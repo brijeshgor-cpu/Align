@@ -5,6 +5,7 @@ function demonstrate(id,seconds,mirror=seconds>=15,sideDuration=15) {
  slot.style.transform=flip?'scaleX(-1)':'none'
  // The still card mirrors for the second side too; only the animation needs drawing.
  if(slot.dataset.still)return
+ if(slot.dataset.frames)return playFrames(slot,id,seconds)
  const reduced=!enabled('animation')||matchMedia('(prefers-reduced-motion: reduce)').matches
  const t=seconds%sideDuration
  const ease=x=>(1-Math.cos(Math.PI*Math.min(1,Math.max(0,x))))/2
@@ -610,3 +611,21 @@ const shirts=['pbcgytgo','bcgycggb','pbcgbtgo','gybbpocg','obccgggb','obgcbygg',
 const men=new Set([1,3,5,7,8,10,13,15,17,19,21,25,27,29,31,33,35,42,44,46,49,53,55,57,59,61,63,65,67,68,70,72,74,77,79,81,85,87,89,91,99])
 const deep=new Set([4,7,12,17,20,23,32,35,45,47,54,58,60,62,66,71,74,78,80,85,88,92])
 const backgrounds=["#D2BBF3", "#9DE1DC", "#FDE7A1", "#FEBCAB", "#A4C9FA", "#F8B8D4", "#B4E4BA", "#CFBCF3", "#FDE7A0", "#9AE1DC", "#FDBEAF", "#9FC9FD", "#D0BCF5", "#B2E5B9", "#F5BAD7", "#FCE6A2", "#D5BBF6", "#97E3E0", "#FDE8A2", "#FCBEB5", "#A9CBFC", "#F9B6DA", "#B3ECC2", "#CFBBF8", "#FDE8A0", "#9AE5E3", "#F8B9CF", "#A4CCFC", "#CFBAF6", "#9FE7E5", "#FBE5A0", "#FBBCB4", "#B4BFF6", "#C7C9D9", "#D3E5B0", "#E2B8D4", "#FCE79E", "#9CE5E4", "#FCBCBB", "#A7CAFB", "#D4BAFA", "#9AE9E3", "#FCE7A1", "#FDBEB5", "#A6CCFC", "#FDB6D8", "#B2ECC6", "#D5BBF9", "#FDE8A0", "#9CE7E3", "#FCB5D6", "#AACEFD", "#D0BCF4", "#94E5E3", "#FBE59B", "#FBBAB5", "#A9CCFC", "#FBB5D8", "#B1EABE", "#CCBAF5", "#FCE69B", "#9DE7D7", "#FCBBD9", "#FDE99D", "#D2BDF7", "#A6E6E7", "#FCE7A3", "#FCBDB7", "#A9D1FC", "#FCB6DB", "#B2ECC9", "#D1C1F8", "#FDE8A4", "#A2E5E7", "#FDB8D7", "#FDE9A6", "#D5BCF3", "#9EE7DF", "#FCE7A4", "#FDC4B8", "#A8D1FC", "#FAB5DC", "#BAECC1", "#D5C1F5", "#FCE7A3", "#A8ECE3", "#FABBD3", "#BEECCC", "#D4BBF6", "#9EEAE5", "#FCE7A2", "#FCBDB6", "#A2D0FC", "#FAB8D7", "#B6ECC0", "#D5BBF7", "#FDE8A2", "#9CE8E3", "#FCB5D4", "#D0F3BD"]
+
+// Illustrated motion: four frames in a 2x2 sprite, cross-faded on the session clock (5 s a cycle),
+// so pausing freezes the picture. Ping-pong for out-and-back moves, a loop for circles and alternating moves.
+const framesIds=new Set([0,1,5,6,7,10,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,48,49,50,51,53,54,55,56,58,59,60,61,62,63,64,66,67,69,70,71,72,73,74,75,76,77,78,79,80,82,83,85,87,88,89,91,92,93,94,95,97,98,99])
+const framesLoop=new Set([0,18,41,92,6,34,45,61,62,66,67,71,72,89,29,5,37,98])
+function hasFrames(id){return framesIds.has(id)}
+function playFrames(slot,id,seconds){
+ const order=framesLoop.has(id)?[0,1,2,3]:[0,1,2,3,2,1]
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+ const pos=reduced?0:(seconds%5)/5*order.length
+ const k=Math.floor(pos),t=pos-k
+ const fade=Math.min(1,Math.max(0,(t-0.3)/0.4))
+ const [a,b]=slot.children
+ const at=f=>(f%2)*100+'% '+Math.floor(f/2)*100+'%'
+ a.style.backgroundPosition=at(order[k])
+ b.style.backgroundPosition=at(order[(k+1)%order.length])
+ b.style.opacity=fade
+}

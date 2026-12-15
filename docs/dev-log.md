@@ -13,3 +13,11 @@ Shared by ChatGPT (Codex) and Claude. Newest entries at the bottom. See `AGENTS.
   default (`cardMode()` in `app.js`, stored in `localStorage 'align.playerArt'`). The ▶ button switches to the
   animation and is remembered; ▧ switches back. The card mirrors on the second side of sided exercises.
   Also added `AGENTS.md` (shared rules) and this log.
+- **v15 (Claude, 15 Dec 2026): illustrated motion in the player (roadmap R2).** 79 exercises have four AI frames
+  (Gemini Nano Banana Pro, prompts in `tools/frames-spec.json`) packed as `motion/{index}.webp` (2x2 sprite, 512px frames).
+  `playFrames()` in `motion.js` cross-fades them on the session clock (5 s a cycle; ping-pong, or a loop for circles and
+  alternating moves in `framesLoop`), mirrored on the second side. `hasFrames(i)`/`framesIds` list them. The player's
+  ▶/▧ button switches movement/still (`localStorage 'align.playerArt'` = `still`). Lists use the first frames
+  (`motion/thumbs.webp`, 10 columns, in `framesIds` order) so they match the player. Held stretches (20) and Big Toe
+  Lifts (the frames came out wrong twice) keep their original cards. The service worker caches motion frames on first use.
+  The canvas cartoon in `demonstrate()` is no longer shown for these exercises. Added `docs/roadmap.md`.

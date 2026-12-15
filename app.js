@@ -50,6 +50,11 @@ Home:'M3 10L12 3L21 10V21H15V14H9V21H3Z',
 Search:'M10 3a7 7 0 1 0 .01 0M15 15l6 6',Back:'M15 5l-7 7 7 7',Next:'M9 5l7 7-7 7',Close:'M5 5l14 14M19 5L5 19',Pause:'M8 5v14M16 5v14',Play:'M6 4l13 8-13 8Z',Streak:'M11 2Q12 10 16 11L18 7C29 27 -4 27 5 10Q7 6 11 2Z'}
 const icon=k=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+icons[k]+'"/></svg>'
 function art(i){
+ // Exercises with motion frames use their first frame, so lists match the player.
+ if(hasFrames(i)){
+  const k=[...framesIds].indexOf(i),rows=Math.ceil(framesIds.size/10)
+  return '<i class="art" style="background-image:url(motion/thumbs.webp);background-size:1000% '+rows*100+'%;background-position:'+(k%10)*100/9+'% '+Math.floor(k/10)*100/(rows-1)+'%"></i>'
+ }
  const original=i<16
  const tile=original?i:(i-16)%12
  const sheet=original?'poses.webp':'poses-'+Math.floor((i-16)/12)+'.webp'
@@ -331,8 +336,8 @@ function step(i,mode='Move'){
  checkpoint=total/2
  main.innerHTML=`<div class="player"><header>${btn('Close','exitSession()')}<b>${i+1} of ${sequence().length}</b>
  <button class="round" aria-label="Exercise information" onclick="info(${m})">ⓘ</button>
- ${moving?(cardMode()?'<button class="round" aria-label="Show animation" onclick="toggleArt(this)">▶</button>':'<button class="round" aria-label="Show exercise card" onclick="toggleArt(this)">▧</button>'):''}</header>
- <div class="ring">${moving&&cardMode()?art(m).replace('<i ','<i data-still="true" '):art(m)}</div><div><small>${moving?'':mode+' · Up next'}</small><h2>${moves[m][0]}</h2><p>${moves[m][1]}</p><b id="side" aria-live="polite"></b></div>
+ ${moving&&hasFrames(m)?(cardMode()?'<button class="round" aria-label="Show movement" onclick="toggleArt(this)">▶</button>':'<button class="round" aria-label="Show still picture" onclick="toggleArt(this)">▧</button>'):''}</header>
+ <div class="ring">${moving?playerArt(m):art(m)}</div><div><small>${moving?'':mode+' · Up next'}</small><h2>${moves[m][0]}</h2><p>${moves[m][1]}</p><b id="side" aria-live="polite"></b></div>
  <div><div id="time"></div>${moving?'<button class="pill" onclick="extend()">+10 sec</button>':'<button class="pill" onclick="step(index)">Start now</button>'}</div>
  <div class="controls">${btn('Back','step(Math.max(0,index-1))')}<button class="round" id="toggle" onclick="toggleTimer()"></button>${btn('Next',moving?'step(index+1)':'step(index)')}</div>
  ${moving&&next!==undefined?`<div class="nextMove">${art(next)}<div><small>Up next</small><br>${moves[next][0]}</div></div>`:''}</div>`
@@ -380,18 +385,23 @@ function paintTimer(){
  document.querySelector('#time').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')
  document.querySelector('.ring').style.setProperty('--progress',(1-remaining/total)*360+'deg')
 }
-// The illustrated card is the default player view; the drawn animation is optional and remembered.
-function cardMode(){return localStorage.getItem('align.playerArt')!=='animation'}
+// Exercises with illustrated motion frames (motion/{index}.webp, a 2x2 sprite) move by default;
+// the rest show their still card. The choice is remembered.
+function cardMode(){return localStorage.getItem('align.playerArt')==='still'}
+function playerArt(m){
+ if(hasFrames(m)&&!cardMode())return '<i class="art frames" data-frames="'+m+'"><b style="background-image:url(motion/'+m+'.webp)"></b><b style="background-image:url(motion/'+m+'.webp)"></b></i>'
+ if(hasFrames(m))return '<i class="art" data-still="true" style="background-image:url(motion/'+m+'.webp);background-size:200% 200%;background-position:0 0"></i>'
+ return art(m).replace('<i ','<i data-still="true" ')
+}
 // Switch artwork without touching the session clock or pause state.
 function toggleArt(button){
  const ring=document.querySelector('.ring')
- const still=!ring.firstChild.dataset.still
- localStorage.setItem('align.playerArt',still?'card':'animation')
- ring.innerHTML=art(sequence()[index])
- if(still)ring.firstChild.dataset.still='true'
+ const still=!cardMode()
+ localStorage.setItem('align.playerArt',still?'still':'move')
+ ring.innerHTML=playerArt(sequence()[index])
  drawMovement()
  button.textContent=still?'▶':'▧'
- button.ariaLabel=still?'Show animation':'Show exercise card'
+ button.ariaLabel=still?'Show movement':'Show still picture'
 }
 function toggleTimer(){
  paused=!paused

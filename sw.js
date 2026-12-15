@@ -1,11 +1,11 @@
-const version='align-v14'
-const assets=['index.html','app.js','motion.js','library.js','custom.js','guide.js','personal.js','poses.webp',...Array.from({length:7},(_,i)=>'poses-'+i+'.webp'),'neck.webp','logo.svg','icon.png','app.webmanifest']
+const version='align-v15'
+const assets=['index.html','app.js','motion.js','library.js','custom.js','guide.js','personal.js','poses.webp',...Array.from({length:7},(_,i)=>'poses-'+i+'.webp'),'neck.webp','motion/thumbs.webp','logo.svg','icon.png','app.webmanifest']
 const scope=self.registration.scope
 self.oninstall=event=>event.waitUntil((async()=>{
  const cache=await caches.open(version)
  await Promise.all(assets.map(async file=>{
   const url=new URL(file,scope)
-  const response=await fetch(url.href+'?v=14',{cache:'reload'})
+  const response=await fetch(url.href+'?v=15',{cache:'reload'})
   if(!response.ok)throw Error(file)
   await cache.put(url.href,response)
  }))
@@ -14,13 +14,22 @@ self.oninstall=event=>event.waitUntil((async()=>{
 self.onactivate=event=>event.waitUntil((async()=>{
  await self.clients.claim()
  for(const key of await caches.keys()){
-  if(/^align-v([1-9]|10|11|12|13)$/.test(key))await caches.delete(key)
+  if(/^align-v([1-9]|10|11|12|13|14)$/.test(key))await caches.delete(key)
  }
 })())
 self.onfetch=event=>{
  const request=event.request
  if(request.method!=='GET'||!request.url.startsWith(scope))return
  const path=request.url.slice(scope.length).split('?')[0]||'index.html'
+ // Motion frames are cached the first time each one is shown, so they work offline afterwards.
+ if(/^motion\/\d+\.webp$/.test(path))return event.respondWith((async()=>{
+  const cache=await caches.open('align-motion-1')
+  const hit=await cache.match(request.url)
+  if(hit)return hit
+  const response=await fetch(request)
+  if(response.ok)cache.put(request.url,response.clone())
+  return response
+ })())
  if(!assets.includes(path))return
  event.respondWith((async()=>{
   const cache=await caches.open(version)
@@ -31,7 +40,7 @@ self.onfetch=event=>{
     if(response.ok)return response
    }catch{}
   }
-  if(request.mode!=='navigate'&&new URL(request.url).searchParams.get('v')!=='13'&&new URL(request.url).searchParams.has('v')){
+  if(request.mode!=='navigate'&&new URL(request.url).searchParams.get('v')!==version.slice(7)&&new URL(request.url).searchParams.has('v')){
    try{return await fetch(request)}catch{}
   }
   return cached||fetch(request)
