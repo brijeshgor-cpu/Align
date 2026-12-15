@@ -1,13 +1,13 @@
 // The session clock drives each pose, so pausing also freezes the demonstration.
-function demonstrate(id,seconds) {
+function demonstrate(id,seconds,mirror=seconds>=15,sideDuration=15) {
  const slot=document.querySelector('.ring .art')
  if(slot.dataset.still)return
  const reduced=!enabled('animation')||matchMedia('(prefers-reduced-motion: reduce)').matches
- const flip=switches.includes(id)&&seconds>=15
+ const flip=switches.includes(id)&&mirror
  slot.style.transform=flip?'scaleX(-1)':'none'
- const t=seconds%15
+ const t=seconds%sideDuration
  const ease=x=>(1-Math.cos(Math.PI*Math.min(1,Math.max(0,x))))/2
- const hold=ease(Math.min(t,15-t)/2.6)
+ const hold=ease(Math.min(t,sideDuration-t)/2.6)
  if(id===2){
   const pose=Math.round(24*(reduced?1:hold))
   slot.classList.add('neck')

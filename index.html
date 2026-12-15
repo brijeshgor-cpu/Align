@@ -91,9 +91,58 @@ details .tile{background:#232328;border:none;font-size:13px}
 .empty svg{width:44px;height:44px;color:#d3b9fd}
 .empty .pill{margin-top:20px}
 nav{z-index:4}
+body{--accent:#decbff;--ink:#211832;--muted:#b7b2bf}
+body[data-tint=Mint]{--accent:#9ae6cf}
+body[data-tint=Peach]{--accent:#ffc09d}
+body[data-tint=Sky]{--accent:#a6dafa}
+body .cta,.segments [aria-pressed=true],.done,.chips [aria-pressed=true],.tools [aria-pressed=true],#apply{background:var(--accent);color:var(--ink)}
+nav .active,.bar button,.stats b,.today small,.create b,a{color:var(--accent)}
+body .bar button.pill{color:var(--accent)}
+.heart[aria-pressed=true] svg,.marked svg{color:var(--accent);fill:currentColor}
+.today,.nextMove,.plan{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.today small{display:block;overflow-wrap:anywhere}
+.today button:not(.goal){font-size:19px;font-weight:bold;margin-top:5px;text-align:left}
+.goal{background:conic-gradient(var(--accent) var(--done),#383540 0);border-radius:50%;padding:4px;flex:none}
+.goal b{display:grid;place-content:center;border-radius:50%;background:#17161b;width:59px;height:59px;font-size:12px;color:white}
+.actions{margin:15px 0 20px}
+.actions button,.resume{font-weight:bold;font-size:15px;color:var(--accent);border-radius:16px;padding:14px 6px}
+.resume{width:100%;margin-bottom:14px;overflow-wrap:anywhere;background:#242029}
+.anatomy{height:min(44svh,370px);aspect-ratio:200/360;position:relative;margin:12px auto}
+.anatomy svg{width:100%;height:100%}
+.anatomy button{position:absolute;transform:translate(-50%,-50%);border:2px solid #332441;border-radius:50%;width:30px;height:30px;background:var(--accent);color:#221932;font-size:20px}
+.guide .art{width:46%;margin:10px auto}
+dialog h3{margin:17px 0 6px}
+dialog textarea{width:100%;margin:14px 0}
+.quick .cta{position:sticky;bottom:0}
+.quick .segments{margin-top:8px}
+.plan{flex-wrap:wrap;border-bottom:1px solid #8884;padding:14px 0}
+.plan p{width:100%;order:3}
+.setting :is(select,input:not([type=checkbox])){width:51%;height:auto;margin:0;font-size:16px;padding:8px}
+.setting input[type=checkbox]{accent-color:var(--accent)}
+.player{gap:10px}
+.player .ring{width:min(77vw,34svh,365px);background:conic-gradient(var(--accent) var(--progress),#323138 0)}
+.player header{gap:6px}
+.player header b{flex:1}
+.player #time{font-size:48px}
+.nextMove{justify-content:center;text-align:left}
+.nextMove .art{width:46px}
+body.light{color:#252233;background:#f6f5fa;--muted:#635f73}
+.light :is(p,small,nav button){color:var(--muted)}
+.light :is(label,dialog,select,.stats,.week,.segments,.thumb,.pill,.round,.tools button,.chips button,.setting,.resume,.card,.create,details,details .tile,nav,.dock,.heart){background:#fff;color:#282332;border-color:#ddd9eb}
+.light :is(.card,.create,.segments,.pill,.round,details,.tools button,.setting,label,.chips button){box-shadow:0 1px 5px #2b165510}
+.light .card{background:radial-gradient(circle,#f7f5fb 54%,transparent 56%) center/18% 18%,white}
+.light :is(input,.bar button,.stats b,.today small,nav .active,.create b,summary:after,a){color:#594185}
+.light nav .active,.light .tools [aria-pressed=true],.light .chips [aria-pressed=true],.light #apply{background:var(--accent);color:var(--ink);border-radius:24px}
+.light .heart{box-shadow:0 0 0 2px white}
+.light .marked svg,.light .heart[aria-pressed=true] svg{color:#765499;fill:#765499}
+.light input::placeholder{color:#716d7a}
+.light .tile,.light header{border-color:#ddd9e7}
+.light .ring .art{border-color:white}
+.light dialog .tools{background:white}
 </style>
 <main></main>
-<script src="library.js?v=11"></script>
-<script src="motion.js?v=11"></script>
-<script src="custom.js?v=11"></script>
-<script src="app.js?v=11"></script></html>
+<script src="library.js?v=12"></script>
+<script src="motion.js?v=12"></script>
+<script src="custom.js?v=12"></script>
+<script src="guide.js?v=12"></script><script src="personal.js?v=12"></script>
+<script src="app.js?v=12"></script></html>

@@ -86,16 +86,16 @@ function rows(list,exercise=false){
  return list.map(i=>{
  const [name,data]=exercise?moves[i]:routines[i]
  const tag=exercise?'div':'button'
- return '<'+tag+(exercise?'':' onclick="detail('+i+')"')+' class="row"><div class="thumb">'+art(exercise?i:(covers[i]??data[0]))+'</div><span>'+name+'<small>'+(exercise||data.length===1?'30 sec':duration(data.length))+'</small></span>'+(exercise?btn('Saved','save('+(singleStart+i)+')',saved.includes(singleStart+i)?'round marked':'round'):icon('Next'))+'</'+tag+'>'
+ return '<'+tag+(exercise?'':' onclick="detail('+i+')"')+' class="row"><div class="thumb">'+art(exercise?i:(covers[i]??data[0]))+'</div><span>'+name+'<small>'+(exercise?chosen+' sec':timeText(data.length*(custom.find(r=>r.id===i)?.seconds||defaultSeconds())))+'</small></span>'+(exercise?btn('Saved','save('+(singleStart+i)+')',saved.includes(singleStart+i)?'round marked':'round'):icon('Next'))+'</'+tag+'>'
  }).join('')
 }
 function homeAreas(){
  return '<div class="grid mini">'+[11,10,8,9,12,13].map(i=>'<button class="tile" onclick="detail('+i+')">'+art(routines[i][1][0])+routines[i][0]+'</button>').join('')+'</div>'
 }
 function home(){
- return '<header><div><small>'+new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})+'</small><h1 class="brand"><img src="logo.svg" alt="">Align</h1></div><button class="pill" aria-label="Activity streak" onclick="show(3)">'+icon('Streak')+' '+streak()+'</button></header><div class="deck">'+routines.slice(0,4).map(([name,data],i)=>{
+ return '<header><div><small>'+new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})+'</small><h1 class="brand"><img src="logo.svg" alt="">Align</h1></div><button class="pill" aria-label="Activity streak" onclick="show(3)">'+icon('Streak')+' '+streak()+'</button></header>'+dashboard()+'<div class="deck">'+routines.slice(0,4).map(([name,data],i)=>{
  const a=[...new Set(data)].slice(0,8)
- return '<button class="card" onclick="detail('+i+')"><small>'+data.length/2+' minutes</small><h1>'+name+'</h1>'+[a.slice(0,3),a.slice(3,6),a.slice(6)].map(g=>'<div class="cluster">'+g.map(art).join('')+'</div>').join('')+'</button>'
+ return '<button class="card" onclick="detail('+i+')"><small>'+duration(data.length)+'</small><h1>'+name+'</h1>'+[a.slice(0,3),a.slice(3,6),a.slice(6)].map(g=>'<div class="cluster">'+g.map(art).join('')+'</div>').join('')+'</button>'
  }).join('')+'</div><div class="dots">'+ids.slice(0,4).map(i=>'<button aria-label="'+routines[i][0]+'" onclick="go('+i+')"><i></i></button>').join('')+'</div>'
 }
 function go(i){
@@ -128,7 +128,7 @@ let savedTab=0,query='',returnY=0
 const opened=new Set(['Upper Body'])
 const sectionTitle=(title,link='')=>`<div class="bar"><h3>${title}</h3>${link}</div>`
 function homeSections(){
- const recent=[...new Set(historyLog.slice().reverse().map(s=>s.id))].filter(id=>routines[id]&&!singles.includes(id)).slice(0,2)
+ const recent=[...new Set(historyLog.slice().reverse().map(s=>s.id))].filter(id=>id!==9000&&routines[id]&&!singles.includes(id)).slice(0,2)
  const favourites=saved.filter(id=>!singles.includes(id)).slice(0,2)
  return (recent.length?sectionTitle('Recently completed')+rows(recent):'')+
   (favourites.length?sectionTitle('Favourite routines','<button onclick="show(2);savedView(category('+favourites[0]+'))">See all ›</button>')+rows(favourites):'')+
@@ -159,10 +159,14 @@ function results(){
   html=sectionTitle(list.length+' exercises',`<button class="pill" onclick="filterPanel(filters,results)">Filters${n?' · '+n:''}</button>`)+
    (list.length?exerciseTiles(list):'<p>No matches. Try another search or reset your filters.</p>')
  }else{
+  if(!q)html=page===4?'<button class="cta" onclick="bodyMap()">Open body map</button>':'<div class="tools"><button onclick="quickForm()">Quick Stretch</button><button onclick="document.getElementById(&quot;sports&quot;).scrollIntoView()">Sports</button></div>'
   for(const [title,items] of page===4?regions:collections){
    const list=items.filter(id=>match(id)||title.toLowerCase().includes(q))
    if(!list.length)continue
-   if(page===1)html+=sectionTitle(title)+rows(list)
+   if(page===1){
+    if(items[0]>=3000)html+=(title==='Running'?'<h3 id="sports">Sports</h3>':'')+'<details '+(q||opened.has(title)?'open':'')+'><summary>'+title+'</summary>'+rows(list)+'</details>'
+    else html+=sectionTitle(title)+rows(list)
+   }
    else html+=`<details ${q||opened.has(title)?'open':''}><summary>${title}<small>${list.length}</small></summary>
    <div class="grid mini">${list.map(id=>`<button class="tile" onclick="detail(${id})">${art(routines[id][1][0])}${routines[id][0]}</button>`).join('')}</div></details>`
   }
@@ -183,7 +187,7 @@ function savedSection(){
  if(!list.length)return tabs+`<div class="empty">${icon('Saved')}<h3>No saved ${['routines','exercises','custom routines'][savedTab]} yet</h3><p>Tap the heart on a ${['routine','movement','personal routine'][savedTab]} to keep it here.</p><button class="pill" onclick="show(${[1,5,6][savedTab]})">${['Explore routines','Browse exercises','Go to Custom'][savedTab]}</button></div>`
  return tabs+(savedTab===1?exerciseTiles(list):rows(list))
 }
-function activity(){
+function weekView(){
  const days=new Set(historyLog.map(x=>day(new Date(x.date))))
  const week=Array.from({length:7},(_,i)=>{
   const date=new Date()
@@ -191,12 +195,15 @@ function activity(){
   const done=days.has(day(date))
   return `<div aria-label="${day(date)} ${done?'completed':''}">${date.toLocaleDateString('en-GB',{weekday:'short'})}<b class="${done?'done':''}">${date.getDate()}</b></div>`
  }).join('')
+ return '<div class="week">'+week+'</div>'
+}
+function activity(){
  const lengths=historyLog.map(x=>x.steps??(x.name?null:routines[x.id]?.[1].length))
- const mins=lengths.reduce((a,b)=>a+(b||0),0)/2
+ const mins=Math.round(historyLog.reduce((a,b)=>a+sessionSeconds(b),0)/6)/10
  return `<div class="stats"><div><b>${streak()}</b>Day streak</div><div><b>${mins}</b>Minutes</div><div><b>${historyLog.length}</b>Sessions</div></div>
  ${lengths.includes(null)?'<p>Minutes exclude older custom sessions without recorded durations.</p>':''}
- ${sectionTitle('Last 7 days')}<div class="week">${week}</div>
- <details><summary>Settings</summary>${[['sound','Timer sounds'],['animation','Animated demonstrations']].map(([key,name])=>`<label class="setting">${name}<input type="checkbox" ${enabled(key)?'checked':''} onchange="localStorage.setItem('align.${key}',this.checked)"></label>`).join('')}<p>Reduced Motion on your device also limits animations.</p></details>
+ ${sectionTitle('Last 7 days')}${weekView()}
+ ${settings()}${achievements()}
  ${sectionTitle('History')}${historyLog.slice().reverse().map(x=>'<div class="bar">'+(x.name?safeText(x.name):routines[x.id]?.[0]||'Custom routine')+'<small>'+new Date(x.date).toLocaleDateString()+'</small></div>').join('')||'<p>Completed sessions will appear here.</p>'}`
 }
 function enabled(key){return localStorage.getItem('align.'+key)!=='false'}
@@ -208,7 +215,7 @@ function show(i=page){
 }
  page=i
  const active=exploreTabs.includes(i)?1:i
- let html=i===0?home()+homeSections():'<header><h1>'+routes[active]+'</h1></header>'
+ let html=i===0?home()+homeSections()+sectionTitle('Last 7 days')+weekView():'<header><h1>'+routes[active]+'</h1></header>'
  if(active===1){
   const labels=['Routines','Body Areas','Exercises']
   html+=segments(labels,exploreTabs.indexOf(i),'explore')+
@@ -228,16 +235,21 @@ function detail(i){
  if(main.querySelector('nav'))returnY=scrollY
  current=i
  const [name,data]=routines[i]
- main.innerHTML='<header>'+btn('Back','show()')+'<h1>'+name+'</h1>'+btn('Saved','save()',saved.includes(i)?'round marked':'round')+'</header><small>'+(data.length===1?'30 seconds':data.length+' exercises · '+duration(data.length))+'</small><button class="cta" onclick="start()">Start</button><p>Move gently within a comfortable range. Stop if you feel pain or dizziness. Pause to change positions.</p>'+(data.length===1?'<div class="row"><div class="thumb">'+art(data[0])+'</div><span>'+moves[data[0]][1]+'</span></div>':rows(data,true))
+ chosen=i===9000?30:custom.find(r=>r.id===i)?.seconds||defaultSeconds()
+ main.innerHTML='<header>'+btn('Back','show()')+'<h1>'+name+'</h1>'+(i===9000?'':btn('Saved','save()',saved.includes(i)?'round marked':'round'))+'</header><div id="timing">'+timing(data.length)+'</div><button class="cta" onclick="start()">Start</button><p>Move gently within a comfortable range. Stop if you feel pain or dizziness. Pause to change positions.</p>'+(data.length===1?'<div class="row"><div class="thumb">'+art(data[0])+'</div><span>'+moves[data[0]][1]+'</span></div>':rows(data,true))
+ main.querySelector('.cta').insertAdjacentHTML('afterend',`<div class="tools">
+ ${data.length===1?'<button onclick="info(sequence()[0])">Exercise guide</button>':''}
+ ${i===9000?'<button onclick="quickForm()">Change</button><button onclick="quickForm();generateQuick()">Shuffle</button><button onclick="saveQuick()">Save</button>':''}
+ <button onclick="shareRoutine()">Share</button></div>`)
  if(custom.some(r=>r.id===i))main.querySelector('.cta').insertAdjacentHTML('afterend','<div class="tools"><button onclick="buildRoutine(current)">Edit routine</button><button onclick="buildRoutine(current,true)">Duplicate</button></div>')
  scrollTo(0,0)
 }
 function save(id=current){
- const previous=scrollY
+ const previous=scrollY,seconds=chosen
  const original=current
  current=id
  toggleHeart(current)
- detail(original)
+ detail(original);setTiming(seconds)
  scrollTo(0,previous)
 }
 let index,remaining,end,interval,paused,lock,audio,completed,second
@@ -252,33 +264,121 @@ function chime(){
  gain.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.45)
  osc.start();osc.stop(audio.currentTime+.5)
 }
-function start(){
- if(window.AudioContext){audio??=new AudioContext();audio.resume()}
- completed=new Set()
- awake()
- step(0)
+let chosen,phase,total,elapsedByStep,checkpoint
+function timing(n){
+ return `<div class="bar"><small>Seconds per exercise</small><b id="length">${timeText(n*chosen)}</b></div>
+ <div class="segments">${[15,30,45,60].map(s=>`<button aria-pressed="${s===chosen}" onclick="setTiming(${s})">${s}s</button>`).join('')}</div>`
+}
+function setTiming(value){
+ chosen=value
+ document.querySelector('#timing').innerHTML=timing(sequence().length)
+ document.querySelectorAll('.row small').forEach(el=>el.textContent=value+' sec')
 }
 const sequence=()=>routines[current][1]
-function step(i){
+function speak(text){
+ if(!prefs.voice||!window.speechSynthesis||!window.SpeechSynthesisUtterance)return
+ speechSynthesis.cancel()
+ const msg=new SpeechSynthesisUtterance(text)
+ msg.lang='en-GB'
+ speechSynthesis.speak(msg)
+}
+function saveResume(){
+ localStorage.setItem('align.resume',JSON.stringify({id:current,index,seconds:chosen,steps:sequence(),completed:[...completed],elapsed:elapsedByStep}))
+}
+function readResume(){
+ const data=JSON.parse(localStorage.getItem('align.resume')||'null')
+ if(!data)return null
+ if(data.id===9000)routines[9000]=['Quick Stretch',data.steps]
+ if(JSON.stringify(data.steps)===JSON.stringify(routines[data.id]?.[1]))return data
+ return null
+}
+function resumeLast(){
+ const data=readResume()
+ if(!data)return show(0)
+ current=data.id
+ chosen=data.seconds
+ start(data)
+}
+function start(data=null){
+ if(window.AudioContext){audio??=new AudioContext();audio.resume()}
+ completed=new Set(data?.completed)
+ elapsedByStep=data?.elapsed||{}
+ awake()
+ step(data?.index||0,enabled('prep')?'Prepare':'Move')
+}
+function step(i,mode='Move'){
  clearInterval(interval)
+ window.speechSynthesis?.cancel()
  if(i===sequence().length){
   lock?.release()
+  localStorage.removeItem('align.resume')
   const full=completed.size===i
   if(full){
-   historyLog.push({date:Date.now(),steps:i,id:current,name:custom.find(r=>r.id===current)?.name})
+   const seconds=Object.values(elapsedByStep).reduce((a,b)=>a+b,0)
+   historyLog.push({date:Date.now(),steps:i,seconds,id:current,name:current===9000?'Quick Stretch':custom.find(r=>r.id===current)?.name})
    localStorage['align.sessions']=JSON.stringify(historyLog)
   }
   main.innerHTML='<h1>'+(full?'Routine complete':'Session ended')+'</h1><p>'+completed.size+' of '+i+' exercises completed</p><button class="cta" onclick="show(0)">Done</button>'
   return
  }
  index=i
+ phase=mode
  second=false
- const m=sequence()[index]
- main.innerHTML='<div class="player"><header>'+btn('Close','exitSession()')+'<b>'+(i+1)+' of '+sequence().length+'</b><button class="round" aria-label="Show exercise card" onclick="toggleArt(this)">▧</button></header><div class="ring">'+art(m)+'</div><div><h2>'+moves[m][0]+'</h2><p>'+moves[m][1]+'</p><b id="side" aria-live="polite"></b></div><div id="time"></div><div class="controls">'+btn('Back','step(Math.max(0,index-1))')+'<button class="round" id="toggle" onclick="toggleTimer()"></button>'+btn('Next','step(index+1)')+'</div></div>'
+ saveResume()
+ const m=sequence()[index],moving=mode==='Move'
+ const next=sequence()[i+1]
+ total=remaining=1000*(moving?chosen:mode==='Prepare'?5:prefs.rest)
+ checkpoint=total/2
+ main.innerHTML=`<div class="player"><header>${btn('Close','exitSession()')}<b>${i+1} of ${sequence().length}</b>
+ <button class="round" aria-label="Exercise information" onclick="info(${m})">ⓘ</button>
+ ${moving?'<button class="round" aria-label="Show exercise card" onclick="toggleArt(this)">▧</button>':''}</header>
+ <div class="ring">${art(m)}</div><div><small>${moving?'':mode+' · Up next'}</small><h2>${moves[m][0]}</h2><p>${moves[m][1]}</p><b id="side" aria-live="polite"></b></div>
+ <div><div id="time"></div>${moving?'<button class="pill" onclick="extend()">+10 sec</button>':'<button class="pill" onclick="step(index)">Start now</button>'}</div>
+ <div class="controls">${btn('Back','step(Math.max(0,index-1))')}<button class="round" id="toggle" onclick="toggleTimer()"></button>${btn('Next',moving?'step(index+1)':'step(index)')}</div>
+ ${moving&&next!==undefined?`<div class="nextMove">${art(next)}<div><small>Up next</small><br>${moves[next][0]}</div></div>`:''}</div>`
  scrollTo(0,0)
- remaining=30000
+ speak(moving?moves[m][0]:mode+'. Up next, '+moves[m][0])
  paused=true
  toggleTimer()
+}
+function extend(){
+ total+=10000
+ remaining+=10000
+ if(!second)checkpoint=total/2
+ if(!paused)end+=10000
+ paintTimer()
+}
+// Preserve the movement speed when duration changes. Only the hold length varies.
+function drawMovement(){
+ const elapsed=total-remaining
+ const opposite=second&&switches.includes(sequence()[index])
+ const sideSpan=opposite?total-checkpoint:checkpoint
+ demonstrate(sequence()[index],Math.max(0,elapsed-(opposite?checkpoint:0))/1000,opposite,sideSpan/1000)
+}
+function tick(){
+ remaining=Math.max(0,end-Date.now())
+ if(!remaining){
+  chime()
+  if(phase!=='Move')return step(index)
+  completed.add(index)
+  elapsedByStep[index]=total/1000
+  return step(index+1,prefs.rest?'Rest':'Move')
+ }
+ if(phase==='Move'){
+  if(switches.includes(sequence()[index])){
+   if(!second&&total-remaining>=checkpoint){second=true;chime();speak('Switch sides')}
+   const side=document.querySelector('#side')
+   const text=second?'Switch to the other side':'First side · switch halfway'
+   if(side.textContent!==text)side.textContent=text
+  }
+  drawMovement()
+ }
+ paintTimer()
+}
+function paintTimer(){
+ const s=Math.ceil(remaining/1000)
+ document.querySelector('#time').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')
+ document.querySelector('.ring').style.setProperty('--progress',(1-remaining/total)*360+'deg')
 }
 // Switch artwork without touching the session clock or pause state.
 function toggleArt(button){
@@ -286,39 +386,32 @@ function toggleArt(button){
  const still=!ring.firstChild.dataset.still
  ring.innerHTML=art(sequence()[index])
  if(still)ring.firstChild.dataset.still='true'
- else demonstrate(sequence()[index],(30000-remaining)/1000)
+ else drawMovement()
  button.textContent=still?'▶':'▧'
  button.ariaLabel=still?'Show animation':'Show exercise card'
-}
-function tick(){
- remaining=Math.max(0,end-Date.now())
- if(!remaining){completed.add(index);chime();step(index+1);return}
- demonstrate(sequence()[index],(30000-remaining)/1000)
- if(switches.includes(sequence()[index])){
- if(!second&&remaining<=15000){second=true;chime()}
- document.querySelector('#side').textContent=second?'Switch to the other side':'First side · switch halfway'
- }
- document.querySelector('#time').textContent='0:'+String(Math.ceil(remaining/1000)).padStart(2,'0')
- document.querySelector('.ring').style.setProperty('--progress',(1-remaining/30000)*360+'deg')
 }
 function toggleTimer(){
  paused=!paused
  const b=document.querySelector('#toggle')
  b.ariaLabel=paused?'Play':'Pause'
  b.innerHTML=icon(b.ariaLabel)
- if(paused){clearInterval(interval);remaining=Math.max(1,end-Date.now())}
- else{end=Date.now()+remaining;interval=setInterval(tick,50);tick()}
+ if(paused){window.speechSynthesis?.cancel();clearInterval(interval);remaining=Math.max(1,end-Date.now())}
+ else{end=Date.now()+remaining;interval=setInterval(tick,33);tick()}
 }
-function exitSession(){clearInterval(interval);lock?.release();detail(current)}
+function exitSession(){window.speechSynthesis?.cancel();clearInterval(interval);lock?.release();const length=chosen;detail(current);setTiming(length)}
 document.addEventListener('visibilitychange',()=>{
  if(!document.querySelector('.player'))return
  if(document.hidden){if(!paused)toggleTimer()}
  else awake()
 })
+addSports()
+applyAppearance()
 restoreCustom()
 saved=saved.filter(id=>routines[id])
 const views={home:0,routines:1,explore:1,saved:2,activity:3,areas:4,exercises:5,custom:6}
 show(location.hash==='#exercises'?5:views[new URLSearchParams(location.search).get('view')]??0)
+importLink()
+window.addEventListener('hashchange',importLink)
 if('serviceWorker' in navigator && location.protocol!=='file:'){
  const workers=navigator.serviceWorker
  let controlled=!!workers.controller
