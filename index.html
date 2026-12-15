@@ -58,9 +58,42 @@ button:disabled{opacity:.42}
 .step{display:grid;grid-template-columns:18% 1fr;gap:10px;align-items:center;padding:12px 0;border-top:1px solid #242426}
 .step .art{width:100%}.step button{min-width:34px;font-size:17px}.step button:nth-child(n+3){font-size:13px;flex:2}
 .danger{color:#ffa6b2;padding:16px}
+.segments,.stats,.week{display:flex;background:#1c1c20;border-radius:20px;text-align:center;padding:18px 8px;margin-bottom:18px;color:#bcb8c5;font-size:13px}
+.segments{padding:4px;border-radius:15px}
+.segments button,.stats div,.week div{flex:1}
+.segments button{border-radius:12px;padding:12px 0;font-weight:600}
+.segments [aria-pressed=true],.done{background:#e2d3ff;color:#251533}
+.bar h3{margin:0;font-size:19px;letter-spacing:-.5px}
+.row{margin:12px 0;font-size:17px;min-height:62px}
+.row .thumb{width:19%;padding:1.6%;border-radius:26%}
+.row small{font-size:12px}
+.row>svg{width:18px;color:#918999}
+details{margin:14px 0;background:#18181b;border-radius:20px;padding:0 14px}
+summary{cursor:pointer;list-style:none;display:flex;gap:10px;align-items:center;font-weight:600;padding:20px 0}
+summary::-webkit-details-marker{display:none}
+summary small{color:#c2aedc}
+summary:after{content:'+';margin-left:auto;color:#d5bcff;font-size:21px}
+details[open] summary:after{content:'−'}
+details[open]{padding-bottom:14px}
+details .tile{background:#232328;border:none;font-size:13px}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 10px}
+.gallery article{position:relative;text-align:center}
+.pose{width:100%;font-size:14px;line-height:1.3}
+.pose .art{width:92%;margin:0 auto 10px}
+.heart{position:absolute;right:-3px;top:-5px;border-radius:50%;background:#19191c;box-shadow:0 0 0 2px #000;width:34px;height:34px}
+.heart svg{width:18px;height:18px}
+.heart[aria-pressed=true] svg,.marked svg{color:#ddbdff;fill:currentColor}
+.stats b{display:block;font-size:26px;color:#dfcaff;margin-bottom:4px}
+.week b{display:block;width:30px;line-height:30px;border-radius:50%;margin:7px auto 0}
+.setting{justify-content:space-between;border-radius:12px;margin-bottom:8px}
+.setting input{width:20px;height:20px;accent-color:#cdadff}
+.empty{text-align:center;padding:50px 15px}
+.empty svg{width:44px;height:44px;color:#d3b9fd}
+.empty .pill{margin-top:20px}
+nav{z-index:4}
 </style>
 <main></main>
-<script src="library.js?v=10"></script>
-<script src="motion.js?v=10"></script>
-<script src="custom.js?v=10"></script>
-<script src="app.js?v=10"></script></html>
+<script src="library.js?v=11"></script>
+<script src="motion.js?v=11"></script>
+<script src="custom.js?v=11"></script>
+<script src="app.js?v=11"></script></html>

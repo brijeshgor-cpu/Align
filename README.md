@@ -1,6 +1,6 @@
 # Align
 
-A personal mobile stretching app with 100 illustrated exercises, eight routines and 18 targeted sessions. No build step or external services.
+A personal mobile stretching app with 100 illustrated exercises, 13 guided routines and 17 body-area sessions. No build step or external services.
 
 ## iPhone setup
 
@@ -16,4 +16,4 @@ Use the bookmark beside a stretch in a routine to save it individually and launc
 
 ## Custom routines
 
-Open Routines to create a sequence or edit the 10-minute Running example. Select movements in order, review, repeat or reorder them, then name and save. Each step lasts 30 seconds. My routines is searchable by name and area. Saved only in the exercise picker shows individually bookmarked movements. Personal routines are stored locally in this browser.
+Open Custom to create a sequence or edit the 10-minute Running example. Select movements in order, review, repeat or reorder them, then name and save. Each step lasts 30 seconds. My routines is searchable by name and area. Saved only in the exercise picker shows individually bookmarked movements. Personal routines are stored locally in this browser.

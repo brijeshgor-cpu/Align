@@ -42,11 +42,11 @@ const routines=[
 ['Deep Stretch',[6,6,0,7,4,5,14,3,2,15,9,10,11,10,9,13,8,13,8,12,12,10,11,11,13,8,13,8,12,12]],
 ['Neck',[2,0,16,2]],['Shoulders',[3,0,1,7,18,17]],['Lower Back',[10,11,26,25,12,12]],['Hips',[9,13,25,26,12,12]],['Hamstrings',[22,23,8,24]],['Calves',[14,6,20,24]],['Chest',[7,0,19,1]],['Wrists',[15,27,15,27]]]
 const icons={
-Exercises:'M3 5h1m4 0h13M3 12h1m4 0h13M3 19h1m4 0h13',
+Explore:'M12 2a10 10 0 1 0 .01 0M16 8l-2.5 5.5L8 16l2.5-5.5Z',
+Custom:'M12 2a10 10 0 1 0 .01 0M7 12h10M12 7v10',
+Saved:'M12 21L3 12C-3 4 7 0 12 6C17 0 27 4 21 12Z',
+Activity:'M4 20v-6M12 20V4M20 20V9',
 Home:'M3 10L12 3L21 10V21H15V14H9V21H3Z',
-Routines:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
-Saved:'M5 21V4Q5 2 7 2H17Q19 2 19 4V21L12 16Z',
-Activity:'M12 3a4 4 0 1 0 .01 0M4 21a8 7 0 0 1 16 0Z',
 Search:'M10 3a7 7 0 1 0 .01 0M15 15l6 6',Back:'M15 5l-7 7 7 7',Next:'M9 5l7 7-7 7',Close:'M5 5l14 14M19 5L5 19',Pause:'M8 5v14M16 5v14',Play:'M6 4l13 8-13 8Z',Streak:'M11 2Q12 10 16 11L18 7C29 27 -4 27 5 10Q7 6 11 2Z'}
 const icon=k=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+icons[k]+'"/></svg>'
 function art(i){
@@ -67,6 +67,10 @@ extraSessions.forEach((session,i)=>{
  ids.push(1000+i)
  routines[1000+i]=session
 })
+routines[2000]=['Running',running]
+routines[2001]=['Strength Warm Up',[6,0,18,19,22,21,58,56,20,5,67,6]]
+routines[2002]=['Recovery',[0,3,14,52,9,10,11,68,24,12]]
+routines[2003]=['Unwind',[28,2,30,4,84,87,11,12]]
 const read=k=>JSON.parse(localStorage.getItem('align.'+k)||'[]')
 let saved=read('saved'),historyLog=read('sessions'),page=0,current=0,slide=0
 const day=d=>d.toDateString()
@@ -77,25 +81,22 @@ function streak(){
  while(days.has(day(d))){n++;d.setDate(d.getDate()-1)}
  return n
 }
+const covers={0:0,1:1,2:5,3:12,4:18,5:14,6:16,7:8,1009:44,2000:6,2001:21,2002:11,2003:84}
 function rows(list,exercise=false){
  return list.map(i=>{
  const [name,data]=exercise?moves[i]:routines[i]
  const tag=exercise?'div':'button'
- return '<'+tag+(exercise?'':' onclick="detail('+i+')"')+' class="row"><div class="thumb">'+art(exercise?i:data[0])+'</div><span>'+name+'<small>'+(exercise||data.length===1?'30 sec':data.length/2+' minutes')+'</small></span>'+(exercise?btn('Saved','save('+(singleStart+i)+')',saved.includes(singleStart+i)?'round marked':'round'):icon('Next'))+'</'+tag+'>'
+ return '<'+tag+(exercise?'':' onclick="detail('+i+')"')+' class="row"><div class="thumb">'+art(exercise?i:(covers[i]??data[0]))+'</div><span>'+name+'<small>'+(exercise||data.length===1?'30 sec':duration(data.length))+'</small></span>'+(exercise?btn('Saved','save('+(singleStart+i)+')',saved.includes(singleStart+i)?'round marked':'round'):icon('Next'))+'</'+tag+'>'
  }).join('')
 }
-function grid(mini=false){
- return '<div class="grid '+(mini?'mini':'')+'">'+(mini?[11,10,8,9,12,13]:ids.slice(8)).map(i=>'<button class="tile" onclick="detail('+i+')">'+art(routines[i][1][0])+routines[i][0]+'</button>').join('')+'</div>'
+function homeAreas(){
+ return '<div class="grid mini">'+[11,10,8,9,12,13].map(i=>'<button class="tile" onclick="detail('+i+')">'+art(routines[i][1][0])+routines[i][0]+'</button>').join('')+'</div>'
 }
 function home(){
  return '<header><div><small>'+new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})+'</small><h1 class="brand"><img src="logo.svg" alt="">Align</h1></div><button class="pill" aria-label="Activity streak" onclick="show(3)">'+icon('Streak')+' '+streak()+'</button></header><div class="deck">'+routines.slice(0,4).map(([name,data],i)=>{
  const a=[...new Set(data)].slice(0,8)
  return '<button class="card" onclick="detail('+i+')"><small>'+data.length/2+' minutes</small><h1>'+name+'</h1>'+[a.slice(0,3),a.slice(3,6),a.slice(6)].map(g=>'<div class="cluster">'+g.map(art).join('')+'</div>').join('')+'</button>'
- }).join('')+'</div><div class="dots">'+ids.slice(0,4).map(i=>'<button aria-label="'+routines[i][0]+'" onclick="go('+i+')"><i></i></button>').join('')+'</div><label>'+icon('Search')+'<input type="search" placeholder="Search routines or exercises" oninput="search(this.value)"></label><section></section>'
-}
-function search(value){
- const q=value.toLowerCase().trim()
- document.querySelector('section').innerHTML=q?rows([...custom.map(r=>r.id),...singles,...ids].filter(i=>routines[i][0].toLowerCase().includes(q)||routines[i][1].some(m=>moves[m][0].toLowerCase().includes(q))))||'<p>No routines found</p>':'<div class="bar"><small>Browse by area</small><button onclick="show(4)">See all ›</button></div>'+grid(true)
+ }).join('')+'</div><div class="dots">'+ids.slice(0,4).map(i=>'<button aria-label="'+routines[i][0]+'" onclick="go('+i+')"><i></i></button>').join('')+'</div>'
 }
 function go(i){
  const deck=document.querySelector('.deck')
@@ -107,59 +108,135 @@ function go(i){
  deck.scrollLeft=i*step
  deck.onscroll()
 }
-function libraryLink(){
- return '<button class="cta" onclick="show(5)">All '+moves.length+' exercises</button>'
+const collections=[
+ ['Daily Essentials',[1,2,0,6,1009]],
+ ['Sport & Fitness',[4,5,2000,2001]],
+ ['Relax & Recover',[3,7,2002,2003]]
+]
+const regions=[
+ ['Upper Body',[8,9,14,1008,1000]],
+ ['Core & Back',[1007,10]],
+ ['Lower Body',[11,1003,1001,12,1002,1004,13]],
+ ['Hands & Feet',[1006,15,1005]]
+]
+const routes={0:'Home',1:'Explore',2:'Saved',3:'Activity',4:'Body Areas',5:'Exercises',6:'Custom'}
+const exploreTabs=[1,4,5]
+const category=id=>custom.some(r=>r.id===id)?2:singles.includes(id)?1:0
+const names=['Routines','Exercises','Custom']
+const filters={filters:{}}
+let savedTab=0,query='',returnY=0
+const opened=new Set(['Upper Body'])
+const sectionTitle=(title,link='')=>`<div class="bar"><h3>${title}</h3>${link}</div>`
+function homeSections(){
+ const recent=[...new Set(historyLog.slice().reverse().map(s=>s.id))].filter(id=>routines[id]&&!singles.includes(id)).slice(0,2)
+ const favourites=saved.filter(id=>!singles.includes(id)).slice(0,2)
+ return (recent.length?sectionTitle('Recently completed')+rows(recent):'')+
+  (favourites.length?sectionTitle('Favourite routines','<button onclick="show(2);savedView(category('+favourites[0]+'))">See all ›</button>')+rows(favourites):'')+
+  sectionTitle('Browse by area','<button onclick="show(4)">See all ›</button>')+homeAreas()
 }
-let group=-1,query='',libraryScroll=0
-function filterLibrary(){
- const list=group<0?singles:groups[group][1].map(i=>singleStart+i)
- const filtered=list.filter(i=>routines[i][0].toLowerCase().includes(query.toLowerCase().trim()))
- document.querySelector('#count').textContent=filtered.length
- document.querySelector('#results').innerHTML=rows(filtered)||'<p>No matches. Try another name or area.</p>'
+function segments(labels,active,action){
+ return '<div class="segments">'+labels.map((name,i)=>`<button aria-pressed="${active===i}" onclick="${action}(${i})">${name}</button>`).join('')+'</div>'
 }
-function show(i=page){
- const returning=i===5&&page===5
- if(i===5&&!returning){group=-1;query='';libraryScroll=0}
-
- page=i
- const tabs=['Home','Routines','Saved','Activity','Areas','Exercises']
- let html='<header>'+(i===4?btn('Back','show(0)'):'')+'<h1>'+(i===4?'Browse by Area':tabs[i])+'</h1></header>'
- if(!i)html=home()
- if(i===5)html='<header>'+btn('Back','show(1)')+'<h1>Exercises</h1><small id="count">'+moves.length+'</small></header><label>'+icon('Search')+'<input type="search" placeholder="Search exercises" oninput="query=this.value;filterLibrary()"></label><select aria-label="Exercise group" onchange="group=Number(this.value);filterLibrary()"><option value="-1">All exercises</option>'+groups.map(([name],j)=>'<option value="'+j+'">'+name+'</option>').join('')+'</select><section id="results"></section>'
- if(i===1)html+=customSection()+rows(ids.slice(0,8))+libraryLink()+'<button class="cta" onclick="show(4)">Browse by Area</button>'
- if(i===2)html+=rows(saved)||'<p>Tap the bookmark on a routine or stretch to save it here.</p>'
- if(i===3)html+='<h2>'+streak()+' day streak</h2><p>'+historyLog.length+' sessions completed on this device</p>'+historyLog.slice().reverse().map(x=>'<div class="bar">'+(x.name?safeText(x.name):routines[x.id]?.[0]||'Custom routine')+'<small>'+new Date(x.date).toLocaleDateString()+'</small></div>').join('')
- if(i===4)html+=libraryLink()+'<small>'+ids.slice(8).length+' areas</small>'+grid()
- const nav=[0,1,5,2,3].map(j=>{
-  const active=j===(i===4?1:i)
-  return '<button aria-label="'+tabs[j]+'" class="'+(active?'active':'')+'" onclick="show('+j+')">'+icon(tabs[j])+'<span>'+tabs[j]+'</span></button>'
- }).join('')
- main.innerHTML=html+'<nav>'+nav+'</nav>'
- if(i===1)customCards()
- if(i===5){
-  document.querySelector('select').value=group
-  document.querySelector('input').value=query
-  filterLibrary()
-  scrollTo(0,libraryScroll)
-  return
+function explore(index){show(exploreTabs[index])}
+function savedView(index){savedTab=index;show(2)}
+function toggleHeart(id,button){
+ saved=saved.includes(id)?saved.filter(i=>i!==id):[...saved,id]
+ localStorage['align.saved']=JSON.stringify(saved)
+ if(button)button.setAttribute('aria-pressed',saved.includes(id))
+}
+function exerciseTiles(list){
+ return '<div class="gallery">'+list.map(id=>`<article>
+ <button class="pose" onclick="detail(${id})">${art(id-singleStart)}${routines[id][0]}</button>
+ <button class="heart" aria-label="Favourite ${routines[id][0]}" aria-pressed="${saved.includes(id)}" onclick="toggleHeart(${id},this);if(page===2)show(2)">${icon('Saved')}</button></article>`).join('')+'</div>'
+}
+function results(){
+ const q=query.trim().toLowerCase()
+ const match=id=>routines[id][0].toLowerCase().includes(q)
+ let html=''
+ if(page===5){
+  const list=singles.filter(id=>match(id)&&matchesFilters(id-singleStart,filters.filters))
+  const n=Object.values(filters.filters).flat().length
+  html=sectionTitle(list.length+' exercises',`<button class="pill" onclick="filterPanel(filters,results)">Filters${n?' · '+n:''}</button>`)+
+   (list.length?exerciseTiles(list):'<p>No matches. Try another search or reset your filters.</p>')
+ }else{
+  for(const [title,items] of page===4?regions:collections){
+   const list=items.filter(id=>match(id)||title.toLowerCase().includes(q))
+   if(!list.length)continue
+   if(page===1)html+=sectionTitle(title)+rows(list)
+   else html+=`<details ${q||opened.has(title)?'open':''}><summary>${title}<small>${list.length}</small></summary>
+   <div class="grid mini">${list.map(id=>`<button class="tile" onclick="detail(${id})">${art(routines[id][1][0])}${routines[id][0]}</button>`).join('')}</div></details>`
+  }
  }
- if(!i){search('');go(slide)}
- scrollTo(0,0)
+ const area=document.querySelector('#results')
+ area.innerHTML=html||'<p>No matches. Try another search.</p>'
+ area.querySelectorAll('details').forEach(d=>d.ontoggle=()=>{
+  if(!q&&d.isConnected){
+   const title=d.querySelector('summary').firstChild.textContent
+   if(d.open)opened.add(title)
+   else opened.delete(title)
+  }
+ })
+}
+function savedSection(){
+ const list=saved.filter(id=>category(id)===savedTab)
+ const tabs=segments(names,savedTab,'savedView')
+ if(!list.length)return tabs+`<div class="empty">${icon('Saved')}<h3>No saved ${['routines','exercises','custom routines'][savedTab]} yet</h3><p>Tap the heart on a ${['routine','movement','personal routine'][savedTab]} to keep it here.</p><button class="pill" onclick="show(${[1,5,6][savedTab]})">${['Explore routines','Browse exercises','Go to Custom'][savedTab]}</button></div>`
+ return tabs+(savedTab===1?exerciseTiles(list):rows(list))
+}
+function activity(){
+ const days=new Set(historyLog.map(x=>day(new Date(x.date))))
+ const week=Array.from({length:7},(_,i)=>{
+  const date=new Date()
+  date.setDate(date.getDate()-6+i)
+  const done=days.has(day(date))
+  return `<div aria-label="${day(date)} ${done?'completed':''}">${date.toLocaleDateString('en-GB',{weekday:'short'})}<b class="${done?'done':''}">${date.getDate()}</b></div>`
+ }).join('')
+ const lengths=historyLog.map(x=>x.steps??(x.name?null:routines[x.id]?.[1].length))
+ const mins=lengths.reduce((a,b)=>a+(b||0),0)/2
+ return `<div class="stats"><div><b>${streak()}</b>Day streak</div><div><b>${mins}</b>Minutes</div><div><b>${historyLog.length}</b>Sessions</div></div>
+ ${lengths.includes(null)?'<p>Minutes exclude older custom sessions without recorded durations.</p>':''}
+ ${sectionTitle('Last 7 days')}<div class="week">${week}</div>
+ <details><summary>Settings</summary>${[['sound','Timer sounds'],['animation','Animated demonstrations']].map(([key,name])=>`<label class="setting">${name}<input type="checkbox" ${enabled(key)?'checked':''} onchange="localStorage.setItem('align.${key}',this.checked)"></label>`).join('')}<p>Reduced Motion on your device also limits animations.</p></details>
+ ${sectionTitle('History')}${historyLog.slice().reverse().map(x=>'<div class="bar">'+(x.name?safeText(x.name):routines[x.id]?.[0]||'Custom routine')+'<small>'+new Date(x.date).toLocaleDateString()+'</small></div>').join('')||'<p>Completed sessions will appear here.</p>'}`
+}
+function enabled(key){return localStorage.getItem('align.'+key)!=='false'}
+function show(i=page){
+ const back=arguments.length===0
+ if(!back){
+  returnY=0;query=''
+  if(i===2&&page!==2&&saved.length)savedTab=category(saved[0])
+}
+ page=i
+ const active=exploreTabs.includes(i)?1:i
+ let html=i===0?home()+homeSections():'<header><h1>'+routes[active]+'</h1></header>'
+ if(active===1){
+  const labels=['Routines','Body Areas','Exercises']
+  html+=segments(labels,exploreTabs.indexOf(i),'explore')+
+   `<label>${icon('Search')}<input type="search" placeholder="Search ${labels[exploreTabs.indexOf(i)].toLowerCase()}" oninput="query=this.value;results()"></label><section id="results"></section>`
+ }
+ if(i===2)html+=savedSection()
+ if(i===3)html+=activity()
+ if(i===6)html+=customSection()
+ const nav=[0,1,6,2,3].map(j=>`<button aria-label="${routes[j]}" class="${active===j?'active':''}" onclick="show(${j})">${icon(routes[j])}<span>${routes[j]}</span></button>`).join('')
+ main.innerHTML=html+'<nav>'+nav+'</nav>'
+ if(active===1){document.querySelector('input').value=query;results()}
+ if(i===6)customCards()
+ if(i===0)go(slide)
+ scrollTo(0,returnY)
 }
 function detail(i){
- if(page===5&&document.querySelector('#results'))libraryScroll=scrollY
+ if(main.querySelector('nav'))returnY=scrollY
  current=i
  const [name,data]=routines[i]
- main.innerHTML='<header>'+btn('Back','show()')+'<h1>'+name+'</h1>'+btn('Saved','save()',saved.includes(i)?'round marked':'round')+'</header><small>'+(data.length===1?'30 seconds':data.length+' exercises · '+data.length/2+' minutes')+'</small><button class="cta" onclick="start()">Start</button><p>Move gently within a comfortable range. Stop if you feel pain or dizziness. Pause to change positions.</p>'+(data.length===1?'<div class="row"><div class="thumb">'+art(data[0])+'</div><span>'+moves[data[0]][1]+'</span></div>':rows(data,true))
- if(custom.some(r=>r.id===i))main.querySelector('.cta').insertAdjacentHTML('afterend','<button class="pill" onclick="buildRoutine(current)">Edit routine</button>')
+ main.innerHTML='<header>'+btn('Back','show()')+'<h1>'+name+'</h1>'+btn('Saved','save()',saved.includes(i)?'round marked':'round')+'</header><small>'+(data.length===1?'30 seconds':data.length+' exercises · '+duration(data.length))+'</small><button class="cta" onclick="start()">Start</button><p>Move gently within a comfortable range. Stop if you feel pain or dizziness. Pause to change positions.</p>'+(data.length===1?'<div class="row"><div class="thumb">'+art(data[0])+'</div><span>'+moves[data[0]][1]+'</span></div>':rows(data,true))
+ if(custom.some(r=>r.id===i))main.querySelector('.cta').insertAdjacentHTML('afterend','<div class="tools"><button onclick="buildRoutine(current)">Edit routine</button><button onclick="buildRoutine(current,true)">Duplicate</button></div>')
  scrollTo(0,0)
 }
 function save(id=current){
  const previous=scrollY
  const original=current
  current=id
- saved=saved.includes(current)?saved.filter(i=>i!==current):[...saved,current]
- localStorage['align.saved']=JSON.stringify(saved)
+ toggleHeart(current)
  detail(original)
  scrollTo(0,previous)
 }
@@ -168,7 +245,7 @@ async function awake(){
  try{lock=await navigator.wakeLock.request('screen')}catch{}
 }
 function chime(){
- if(!audio)return
+ if(!audio||!enabled('sound'))return
  const osc=audio.createOscillator(),gain=audio.createGain()
  osc.connect(gain).connect(audio.destination)
  gain.gain.value=.15
@@ -188,7 +265,7 @@ function step(i){
   lock?.release()
   const full=completed.size===i
   if(full){
-   historyLog.push({date:Date.now(),id:current,name:custom.find(r=>r.id===current)?.name})
+   historyLog.push({date:Date.now(),steps:i,id:current,name:custom.find(r=>r.id===current)?.name})
    localStorage['align.sessions']=JSON.stringify(historyLog)
   }
   main.innerHTML='<h1>'+(full?'Routine complete':'Session ended')+'</h1><p>'+completed.size+' of '+i+' exercises completed</p><button class="cta" onclick="show(0)">Done</button>'
@@ -240,7 +317,8 @@ document.addEventListener('visibilitychange',()=>{
 })
 restoreCustom()
 saved=saved.filter(id=>routines[id])
-show(new URLSearchParams(location.search).get('view')==='routines'?1:location.hash==='#exercises'||new URLSearchParams(location.search).get('view')==='exercises'?5:0)
+const views={home:0,routines:1,explore:1,saved:2,activity:3,areas:4,exercises:5,custom:6}
+show(location.hash==='#exercises'?5:views[new URLSearchParams(location.search).get('view')]??0)
 if('serviceWorker' in navigator && location.protocol!=='file:'){
  const workers=navigator.serviceWorker
  let controlled=!!workers.controller

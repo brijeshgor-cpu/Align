@@ -34,7 +34,7 @@ function customSection(){
  return `<button class="create" onclick="buildRoutine()"><b>＋</b> Create your own routine</button>
  <div class="bar"><small>My routines</small><button onclick="buildRoutine('running')">Try Running · 10 min</button></div>
  ${custom.length?'<label>'+icon('Search')+'<input id="mineQuery" placeholder="Find my routines" type="search" oninput="customCards()"></label><select id="mineArea" aria-label="Filter my routines" onchange="customCards()"><option value="">All areas</option>'+Object.keys(choices.Area).map(n=>'<option>'+n+'</option>').join('')+'</select>':''}
- <div id="mine"></div><div class="bar"><small>Guided routines</small></div>`
+ <div id="mine"></div>`
 }
 function customCards(){
  const q=document.querySelector('#mineQuery')?.value||''
@@ -44,16 +44,16 @@ function customCards(){
   `<button class="card personal" onclick="detail(${id})"><div class="cluster">${steps.slice(0,3).map(art).join('')}</div><h2>${safeText(name)}</h2><small>${duration(steps.length)}</small></button>`
  ).join('')||'<p>'+(custom.length?'No matching routines.':'Your routines will be saved on this device.')+'</p>'
 }
-function buildRoutine(id){
+function buildRoutine(id,duplicate=false){
  const base=id==='running'?{name:'Running',steps:running}:custom.find(r=>r.id===id)
- draft={id:base?.id,name:base?.name||'',steps:[...(base?.steps||[])],q:'',filters:{},onlySaved:false}
+ draft={id:duplicate?undefined:base?.id,name:duplicate?base.name.slice(0,41)+' (copy)':base?.name||'',steps:[...(base?.steps||[])],q:'',filters:{},onlySaved:false}
  if(base)review()
  else picker()
 }
 function cancelBuild(){
  if((draft.steps.length||draft.name)&&!confirm('Discard unsaved changes?'))return
  if(draft.id)detail(draft.id)
- else show(1)
+ else show(6)
 }
 function picker(){
  main.innerHTML=`<header>${btn('Close','cancelBuild()')}<h2>Select exercises</h2></header>
@@ -68,7 +68,7 @@ function picker(){
 function matchesList(){
  const list=moves.map((_,i)=>i).filter(i=>
   (!draft.onlySaved||saved.includes(singleStart+i))&&moves[i][0].toLowerCase().includes(draft.q.trim().toLowerCase())&&
-  Object.entries(draft.filters).every(([category,names])=>!names.length||names.some(n=>choices[category][n].includes(i))))
+  matchesFilters(i,draft.filters))
  const count=Object.values(draft.filters).flat().length
  document.querySelector('#filters').textContent='Filters'+(count?' · '+count:'')
  document.querySelector('#only').setAttribute('aria-pressed',draft.onlySaved)
@@ -83,20 +83,21 @@ function toggleMove(i){
  else draft.steps.push(i)
  matchesList()
 }
-function filterPanel(){
+function matchesFilters(i,selected){return Object.entries(selected).every(([category,names])=>!names.length||names.some(n=>choices[category][n].includes(i)))}
+function filterPanel(state=draft,refresh=matchesList){
  const panel=document.createElement('dialog')
  panel.innerHTML=`<header><h2>Filter exercises</h2><button class="round" onclick="this.closest('dialog').close()">✕</button></header>
  <p>Match any option within a group and all groups you choose.</p>
- ${Object.entries(choices).map(([key,options])=>`<h3>${key}</h3><div class="chips">${Object.keys(options).map(n=>`<button data-group="${key}" aria-pressed="${draft.filters[key]?.includes(n)||false}" onclick="this.ariaPressed=this.ariaPressed!=='true'">${n}</button>`).join('')}</div>`).join('')}
+ ${Object.entries(choices).map(([key,options])=>`<h3>${key}</h3><div class="chips">${Object.keys(options).map(n=>`<button data-group="${key}" aria-pressed="${state.filters[key]?.includes(n)||false}" onclick="this.ariaPressed=this.ariaPressed!=='true'">${n}</button>`).join('')}</div>`).join('')}
  <div class="tools"><button id="reset">Reset</button><button id="apply">Apply filters</button></div>`
  main.append(panel)
  panel.onclose=()=>panel.remove()
  panel.querySelector('#reset').onclick=()=>panel.querySelectorAll('[data-group]').forEach(b=>b.ariaPressed='false')
  panel.querySelector('#apply').onclick=()=>{
-  draft.filters={}
-  for(const b of panel.querySelectorAll('[aria-pressed=true]'))(draft.filters[b.dataset.group]??=[]).push(b.textContent)
+  state.filters={}
+  for(const b of panel.querySelectorAll('[aria-pressed=true]'))(state.filters[b.dataset.group]??=[]).push(b.textContent)
   panel.close()
-  matchesList()
+  refresh()
  }
  panel.showModal()
 }
@@ -132,7 +133,7 @@ function storeRoutine(){
  if(!name){document.querySelector('#title').focus();return}
  const id=draft.id||Date.now()
  if(!persist([{id,name,steps:draft.steps},...custom.filter(r=>r.id!==id)]))return
- page=1
+ page=6
  detail(id)
 }
 function removeRoutine(){
@@ -141,5 +142,5 @@ function removeRoutine(){
  saved=saved.filter(i=>i!==draft.id)
  localStorage['align.saved']=JSON.stringify(saved)
  delete routines[draft.id]
- show(1)
+ show(6)
 }

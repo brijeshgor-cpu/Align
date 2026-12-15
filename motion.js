@@ -2,7 +2,7 @@
 function demonstrate(id,seconds) {
  const slot=document.querySelector('.ring .art')
  if(slot.dataset.still)return
- const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+ const reduced=!enabled('animation')||matchMedia('(prefers-reduced-motion: reduce)').matches
  const flip=switches.includes(id)&&seconds>=15
  slot.style.transform=flip?'scaleX(-1)':'none'
  const t=seconds%15
