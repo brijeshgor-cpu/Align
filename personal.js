@@ -1,4 +1,4 @@
-const releaseLabel='Align v17 · Updated <time datetime="2026-12-15">15 December 2026</time>'
+const releaseLabel='Align v18 · Updated <time datetime="2026-12-15">15 December 2026</time>'
 const prefs=JSON.parse(localStorage.getItem('align.preferences')||'{}')
 function preference(key,value){
  prefs[key]=value
@@ -26,7 +26,7 @@ function settings(){
  ${selectPref('Rest','rest',[0,5,10,15,30],0)}
  ${selectPref('Appearance','theme',['Dark','Light'],'Dark')}
  ${selectPref('Accent','tint',['Lavender','Mint','Peach','Sky'],'Lavender')}
- ${[['sound','Timer sounds'],['animation','Animations'],['voice','Voice cues'],['prep','5 sec preparation']].map(([key,label])=>`<label class="setting">${label}<input type="checkbox" ${(key==='voice'?prefs.voice:enabled(key))?'checked':''} onchange="${key==='voice'?"preference('voice',this.checked)":"localStorage.setItem('align."+key+"',this.checked)"}"></label>`).join('')}
+ ${[['sound','Timer sounds'],['animation','Animations'],['voice','Voice cues'],['prep','5 sec preparation'],['holds','Smart hold times']].map(([key,label])=>`<label class="setting">${label}<input type="checkbox" ${(key==='voice'?prefs.voice:enabled(key))?'checked':''} onchange="${key==='voice'?"preference('voice',this.checked)":"localStorage.setItem('align."+key+"',this.checked)"}"></label>`).join('')}
  <p>Voice availability depends on your device. Reduced Motion also limits animation.</p>
  <h3>Daily reminder</h3><label class="setting">Local time<input type="time" id="alarm" value="08:00"></label>
  <button class="pill" onclick="calendarFile()">Add to calendar</button><p>Import the event in your calendar to enable daily reminders.</p>

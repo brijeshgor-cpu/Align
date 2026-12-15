@@ -21,7 +21,8 @@ The owner is Brijesh. Both follow these rules so neither overwrites the other's 
 2. Bump the version **after** that pull, to one above the newest on `main`: `?v=N` in `index.html`,
    `version` and `?v=N` in `sw.js` (and add the old number to the cache-clean pattern), and `releaseLabel` in
    `personal.js` with today's date.
-3. Test in a phone-sized browser: no console errors, the player runs, pictures load.
+3. Run `node tools/check.cjs` (needs Playwright). It must end with "All checks passed". When you add a feature,
+   add a check for it there.
 4. Push to `main`, then move your item in `docs/dev-log.md` from **In progress** to **Done** with the version.
 
 ## Hand-over

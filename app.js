@@ -88,10 +88,10 @@ function streak(){
 }
 const covers={0:0,1:1,2:5,3:12,4:18,5:14,6:16,7:8,1009:44,2000:6,2001:21,2002:11,2003:84}
 function rows(list,exercise=false){
- return list.map(i=>{
+ return list.map((i,k)=>{
  const [name,data]=exercise?moves[i]:routines[i]
  const tag=exercise?'div':'button'
- return '<'+tag+(exercise?'':' onclick="detail('+i+')"')+' class="row"><div class="thumb">'+art(exercise?i:(covers[i]??data[0]))+'</div><span>'+name+'<small>'+(exercise?chosen+' sec':timeText(data.length*(custom.find(r=>r.id===i)?.seconds||defaultSeconds())))+'</small></span>'+(exercise?btn('Saved','save('+(singleStart+i)+')',saved.includes(singleStart+i)?'round marked':'round'):icon('Next'))+'</'+tag+'>'
+ return '<'+tag+(exercise?'':' onclick="detail('+i+')"')+' class="row"><div class="thumb">'+art(exercise?i:(covers[i]??data[0]))+'</div><span>'+name+(exercise?'<small data-k="'+k+'">'+stepSeconds(list,k)+' sec':'<small>'+timeText(routineSeconds(data,custom.find(r=>r.id===i)?.seconds||defaultSeconds())))+'</small></span>'+(exercise?btn('Saved','save('+(singleStart+i)+')',saved.includes(singleStart+i)?'round marked':'round'):icon('Next'))+'</'+tag+'>'
  }).join('')
 }
 function homeAreas(){
@@ -271,14 +271,28 @@ function chime(){
  osc.start();osc.stop(audio.currentTime+.5)
 }
 let chosen,phase,total,elapsedByStep,checkpoint
+// R3: deep static stretches hold longer and small hand, foot and neck moves are shorter. The chosen seconds are the
+// routine's average, so its total time stays the same. Settings can turn this off ('Smart hold times').
+const longHolds=new Set([2,3,4,8,9,11,12,13,14,15,31,47,52,57,68,81,84,86,90])
+const shortMoves=new Set([16,17,24,27,28,29,36,37,38,39,40,41,42,43,48,49,59,92,93,94,95,96,97,98])
+const holdWeight=m=>!enabled('holds')?1:longHolds.has(m)?1.5:shortMoves.has(m)?0.75:1
+function stepSeconds(list,k,base=chosen){
+ const mean=list.reduce((a,m)=>a+holdWeight(m),0)/list.length
+ return Math.max(10,Math.round(base*holdWeight(list[k])/mean/5)*5)
+}
+const routineSeconds=(list,base=chosen)=>list.reduce((a,_,k)=>a+stepSeconds(list,k,base),0)
+function byPosition(list){
+ const P=choices.Position,rank=m=>P.Standing.includes(m)?0:P.Seated.includes(m)?1:2
+ return list.map((m,k)=>[m,k]).sort((a,b)=>rank(a[0])-rank(b[0])||a[1]-b[1]).map(([m])=>m)
+}
 function timing(n){
- return `<div class="bar"><small>Seconds per exercise</small><b id="length">${timeText(n*chosen)}</b></div>
+ return `<div class="bar"><small>Seconds per exercise</small><b id="length">${timeText(routineSeconds(sequence()))}</b></div>
  <div class="segments">${[15,30,45,60].map(s=>`<button aria-pressed="${s===chosen}" onclick="setTiming(${s})">${s}s</button>`).join('')}</div>`
 }
 function setTiming(value){
  chosen=value
  document.querySelector('#timing').innerHTML=timing(sequence().length)
- document.querySelectorAll('.row small').forEach(el=>el.textContent=value+' sec')
+ document.querySelectorAll('.row small[data-k]').forEach(el=>el.textContent=stepSeconds(sequence(),+el.dataset.k)+' sec')
 }
 const sequence=()=>routines[current][1]
 function speak(text){
@@ -334,7 +348,7 @@ function step(i,mode='Move'){
  saveResume()
  const m=sequence()[index],moving=mode==='Move'
  const next=sequence()[i+1]
- total=remaining=1000*(moving?chosen:mode==='Prepare'?5:prefs.rest)
+ total=remaining=1000*(moving?stepSeconds(sequence(),i):mode==='Prepare'?5:prefs.rest)
  checkpoint=total/2
  main.innerHTML=`<div class="player"><header>${btn('Close','exitSession()')}<b>${i+1} of ${sequence().length}</b>
  <button class="round" aria-label="Exercise information" onclick="info(${m})">ⓘ</button>
@@ -424,6 +438,9 @@ document.addEventListener('visibilitychange',()=>{
  else awake()
 })
 addSports()
+// R3: built-in routines run standing, then seated, then on the floor (stable, so the designed order holds
+// within each group). Custom routines keep the order their owner chose.
+Object.keys(routines).forEach(k=>{if(+k<singleStart||+k>=1000&&+k<9000)routines[k][1]=byPosition(routines[k][1])})
 applyAppearance()
 restoreCustom()
 saved=saved.filter(id=>routines[id])

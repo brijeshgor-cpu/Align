@@ -105,8 +105,8 @@ function generateQuick(){
   steps.push(pool.shift())
   pool.push(steps.at(-1))
  }
- // Minimise standing-to-floor transitions.
- steps.sort((a,b)=>Number(positions.Floor.includes(a))-Number(positions.Floor.includes(b)))
+ // Standing, then seated, then floor: fewest position changes (R3).
+ steps.splice(0,steps.length,...byPosition(steps))
  document.querySelector('dialog[open]').close()
  quick.steps=steps
  routines[9000]=['Quick Stretch',steps]

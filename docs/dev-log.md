@@ -29,3 +29,17 @@ Shared by ChatGPT (Codex) and Claude. Newest entries at the bottom. See `AGENTS.
 - **v17 (Claude, 15 Dec 2026): motion starts at Prepare.** The owner wanted the movement to start with the 5 s Prepare
   countdown, not when the timer starts. The ring now uses `playerArt()` in every phase and `drawMovement()` runs in
   Prepare and Rest too (Rest shows the next exercise). Prepare is one 5 s cycle, so the motion runs on into Move without a jump.
+- **v18 (Claude, 15 Dec 2026): release checks (R1) and smarter routines (R3).**
+  - R1: `node tools/check.cjs` serves the app locally and, on an iPhone-sized screen, checks syntax, that the version
+    is the same in index.html, sw.js and personal.js, service-worker assets and motion sprites exist, every tab draws
+    without sideways scrolling, every routine opens, totals add up, routines stay position-grouped, a full routine plays
+    to "Routine complete" and is recorded, motion animates and toggles, Quick Stretch builds 20 steps, the body map
+    opens, a shared link previews and a backup restores. It fails on any page error, console error or 404. Run it before
+    every push (AGENTS.md).
+  - R3: hold times per exercise (`stepSeconds()` in app.js): deep static stretches (`longHolds`) ×1.5, small hand, foot
+    and neck moves (`shortMoves`) ×0.75, normalised so the chosen seconds stay the routine's average (totals barely change;
+    min 10 s, rounded to 5). Settings → "Smart hold times" turns it off (`align.holds`, not in backups so old backups
+    still restore). Built-in routines are reordered at start-up standing → seated → floor (`byPosition()`, stable); 8
+    routines changed (Full Body, Sleep, Deep Stretch, Hips, Upper Back, Recovery, Post-run, Long Run Recovery). Quick
+    Stretch uses the same grouping. Custom routines keep their own order. A session paused before this update may not
+    offer Resume once (its saved order differs).

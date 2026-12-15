@@ -1,0 +1,166 @@
+#!/usr/bin/env node
+// Align release check (roadmap R1). Run before every push to main:  node tools/check.cjs
+// Needs Node 18+ and Playwright (npm i -D playwright && npx playwright install chromium, if not already installed).
+// Exits non-zero, listing what failed, if anything is wrong. Add a check here whenever you add a feature.
+const fs = require('fs'), path = require('path'), http = require('http'), { execFileSync } = require('child_process')
+const root = path.resolve(__dirname, '..')
+const fails = [], notes = []
+const fail = m => fails.push(m), ok = m => notes.push('✓ ' + m)
+const read = f => fs.readFileSync(path.join(root, f), 'utf8')
+
+// 1. Static checks: syntax, versions in step, referenced files present.
+const scripts = [...read('index.html').matchAll(/<script src="([^"?]+)\?v=(\d+)"/g)]
+for (const [, f] of scripts) {
+  try { execFileSync(process.execPath, ['--check', path.join(root, f)], { stdio: 'pipe' }) }
+  catch (e) { fail(`syntax error in ${f}: ${String(e.stderr).split('\n').slice(0, 4).join(' ')}`) }
+}
+const versions = new Set(scripts.map(s => s[2]))
+const sw = read('sw.js'), label = read('personal.js').match(/Align v(\d+)/)
+const swVersion = sw.match(/const version='align-v(\d+)'/), swQuery = sw.match(/'\?v=(\d+)'/)
+const v = [...versions][0]
+if (versions.size !== 1) fail('index.html script versions differ: ' + [...versions].join(', '))
+if (!swVersion || swVersion[1] !== v) fail(`sw.js version (${swVersion && swVersion[1]}) differs from index.html (${v})`)
+if (!swQuery || swQuery[1] !== v) fail(`sw.js ?v= (${swQuery && swQuery[1]}) differs from index.html (${v})`)
+if (!label || label[1] !== v) fail(`releaseLabel in personal.js (v${label && label[1]}) differs from index.html (v${v})`)
+const oldCaches = sw.match(/align-v\(([^)]*)\)\$/)
+if (oldCaches && !oldCaches[1].split('|').includes(String(v - 1))) fail(`sw.js doesn't delete the previous cache align-v${v - 1}`)
+const assetList = sw.match(/const assets=(\[.*\])\n/)
+if (!assetList) fail('could not read the service worker asset list')
+else for (const name of new Function('return ' + assetList[1])()) {
+  if (!fs.existsSync(path.join(root, name))) fail('service worker asset missing: ' + name)
+}
+const framesIds = (read('motion.js').match(/const framesIds=new Set\(\[([^\]]*)/) || [, ''])[1].split(',').filter(Boolean).map(Number)
+const missing = framesIds.filter(i => !fs.existsSync(path.join(root, `motion/${i}.webp`)))
+if (missing.length) fail('motion sprites missing: ' + missing.join(', '))
+if (framesIds.length && !fs.existsSync(path.join(root, 'motion/thumbs.webp'))) fail('motion/thumbs.webp missing')
+if (!fails.length) ok(`static: ${scripts.length} scripts, version v${v} consistent, ${framesIds.length} motion sprites present`)
+
+// 2. Browser checks on a phone-sized screen, served locally.
+const types = { '.html': 'text/html', '.js': 'text/javascript', '.webp': 'image/webp', '.png': 'image/png', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json', '.json': 'application/json' }
+const server = http.createServer((req, res) => {
+  const p = path.join(root, decodeURIComponent(req.url.split('?')[0].split('#')[0]).replace(/^\/+/, '') || 'index.html')
+  if (!p.startsWith(root) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { res.writeHead(404); return res.end() }
+  res.writeHead(200, { 'content-type': types[path.extname(p)] || 'application/octet-stream' }); fs.createReadStream(p).pipe(res)
+})
+
+;(async () => {
+  let chromium, devices
+  try { ({ chromium, devices } = require('playwright')) } catch { fail('Playwright not installed: npm i -D playwright && npx playwright install chromium'); return finish() }
+  await new Promise(r => server.listen(0, r))
+  const url = `http://localhost:${server.address().port}/`
+  const browser = await chromium.launch()
+  const ctx = await browser.newContext({ ...devices['iPhone 14 Pro'], deviceScaleFactor: 1, serviceWorkers: 'block' })
+  const page = await ctx.newPage()
+  const errors = []
+  page.on('pageerror', e => errors.push('page error: ' + e.message))
+  page.on('console', m => m.type() === 'error' && errors.push('console: ' + m.text()))
+  page.on('response', r => r.status() >= 400 && errors.push(`HTTP ${r.status()} ${r.url().replace(url, '/')}`))
+  let dialogs = []
+  page.on('dialog', d => { dialogs.push(d.message()); d.accept() })
+  const step = async (name, fn) => {
+    const before = errors.length
+    try { await fn(); if (errors.length > before) fail(`${name}: ${errors.slice(before).join(' | ')}`); else ok(name) }
+    catch (e) { fail(`${name}: ${e.message.split('\n')[0]}`) }
+  }
+  const noSideScroll = async where => {
+    const w = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)
+    if (w > 1) throw Error(`${where} scrolls sideways by ${w}px`)
+  }
+
+  await step('loads', async () => { await page.goto(url); await page.waitForFunction(() => typeof show === 'function' && document.querySelector('main')?.innerHTML.length > 100) })
+  await step('every tab draws', async () => {
+    for (const i of [0, 1, 2, 3, 4, 5, 6]) {
+      await page.evaluate(i => show(i), i); await page.waitForTimeout(150)
+      const len = await page.evaluate(() => document.querySelector('main').innerText.trim().length)
+      if (len < 20) throw Error(`tab ${i} is empty`)
+      await noSideScroll('tab ' + i)
+    }
+  })
+  await step('every routine and exercise opens', async () => {
+    const bad = await page.evaluate(() => {
+      const out = []
+      for (const k of Object.keys(routines)) {
+        try { detail(+k); if (!document.querySelector('.cta')) out.push(k + ' has no Start button') } catch (e) { out.push(k + ': ' + e.message) }
+      }
+      return out
+    })
+    if (bad.length) throw Error(bad.slice(0, 5).join('; '))
+  })
+  await step('routine total matches its steps', async () => {
+    const bad = await page.evaluate(() => {
+      const out = []
+      for (const k of Object.keys(routines)) {
+        const list = routines[k][1]; if (!list.length) continue
+        current = +k; chosen = 30
+        const sum = list.reduce((a, _, j) => a + stepSeconds(list, j), 0)
+        if (sum !== routineSeconds(list)) out.push(k)
+        if (list.some((_, j) => stepSeconds(list, j) < 10)) out.push(k + ' has a step under 10 s')
+      }
+      return out
+    })
+    if (bad.length) throw Error('mismatch in ' + bad.slice(0, 5).join(', '))
+  })
+  await step('built-in routines run standing → seated → floor', async () => {
+    const bad = await page.evaluate(() => {
+      const P = choices.Position, rank = m => P.Standing.includes(m) ? 0 : P.Seated.includes(m) ? 1 : 2
+      return Object.keys(routines).filter(k => (+k < singleStart || +k >= 1000 && +k < 9000) && routines[k][1].some((m, j, a) => j && rank(m) < rank(a[j - 1])))
+    })
+    if (bad.length) throw Error('out of order: ' + bad.join(', '))
+  })
+  await step('a routine plays to the end and is recorded', async () => {
+    await page.evaluate(() => { localStorage['align.prep'] = 'true'; detail(routines.findIndex(r => r && r[0] === 'Posture Reset')) })
+    const before = await page.evaluate(() => historyLog.length)
+    await page.locator('.cta').first().click()
+    for (let n = 0; n < 60; n++) {
+      const done = await page.evaluate(() => { if (!document.querySelector('.player')) return true; end = Date.now(); return false })
+      if (done) break
+      await page.waitForTimeout(120)
+      if (n === 1) { const art = await page.evaluate(() => document.querySelector('.ring .art')?.className); if (!art) throw Error('player has no picture') }
+    }
+    const text = await page.evaluate(() => document.querySelector('main').innerText)
+    if (!/Routine complete/.test(text)) throw Error('did not finish: ' + text.slice(0, 80))
+    if (await page.evaluate(() => historyLog.length) !== before + 1) throw Error('session not recorded')
+  })
+  await step('motion frames animate and toggle', async () => {
+    await page.evaluate(() => { localStorage.removeItem('align.playerArt'); detail(routines.findIndex(r => r && r[0] === 'Chest Opener')) })
+    await page.locator('.cta').first().click(); await page.waitForTimeout(1500)
+    const a = await page.evaluate(() => document.querySelector('.ring .art b')?.style.backgroundPosition)
+    await page.waitForTimeout(1200)
+    const b = await page.evaluate(() => document.querySelector('.ring .art b')?.style.backgroundPosition)
+    if (!a || a === b) throw Error('frames did not change (' + a + ' → ' + b + ')')
+    await page.click('[onclick^="toggleArt"]')
+    if (!await page.evaluate(() => document.querySelector('.ring .art').dataset.still)) throw Error('still toggle failed')
+    await page.click('[onclick^="toggleArt"]')
+    await page.evaluate(() => exitSession())
+  })
+  await step('Quick Stretch builds a routine', async () => {
+    await page.evaluate(() => { quickForm(); quick.minutes = 10; quick.areas = [0, 4]; generateQuick() })
+    await page.waitForTimeout(200)
+    const n = await page.evaluate(() => current === 9000 ? sequence().length : 0)
+    if (n !== 20) throw Error('expected 20 steps, got ' + n)
+  })
+  await step('body map opens', async () => { await page.evaluate(() => { show(0); bodyMap() }); await page.waitForTimeout(200); if (!await page.evaluate(() => !!document.querySelector('dialog[open]'))) throw Error('no dialog'); await page.evaluate(() => document.querySelector('dialog[open]').close()) })
+  await step('shared routine link opens', async () => {
+    await page.goto(url + '#routine=' + encodeURIComponent(JSON.stringify({ name: 'Check', steps: [0, 7, 10], seconds: 30 })))
+    await page.waitForTimeout(500)
+    if (!await page.evaluate(() => /Check/.test(document.querySelector('dialog[open]')?.innerText || ''))) throw Error('no preview')
+  })
+  await step('backup restores', async () => {
+    await page.goto(url); await page.waitForTimeout(300)
+    const json = await page.evaluate(() => { historyLog.push({ date: Date.now(), steps: 3, seconds: 90, id: 0 }); localStorage['align.sessions'] = JSON.stringify(historyLog); return JSON.stringify({ align: 1, data: snapshot() }) })
+    await page.evaluate(() => { localStorage['align.sessions'] = '[]' })
+    dialogs = []
+    await Promise.all([page.waitForEvent('load').catch(() => {}), page.evaluate(j => restoreData(new File([j], 'b.json')), json)])
+    await page.waitForTimeout(400)
+    if (dialogs.some(d => /Could not/.test(d))) throw Error(dialogs.join(' | '))
+    if (await page.evaluate(() => JSON.parse(localStorage['align.sessions'] || '[]').length) < 1) throw Error('sessions not restored')
+  })
+
+  await browser.close(); server.close(); finish()
+})().catch(e => { fail('check crashed: ' + e.message); server.close(); finish() })
+
+function finish() {
+  console.log(notes.join('\n'))
+  if (fails.length) { console.log('\n✗ ' + fails.length + ' problem(s):\n- ' + fails.join('\n- ')); process.exit(1) }
+  console.log('\nAll checks passed.')
+}
