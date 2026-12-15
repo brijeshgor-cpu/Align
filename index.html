@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Align">
+<title>Align</title>
+<link rel="icon" href="icon.png">
+<link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icon.png">
+<style>
+.brand{display:flex;align-items:center;gap:8px;margin-top:5px}.brand img{width:1.12em}.ring .neck{background-image:url(neck.webp);background-size:500% 500%}
+.marked svg{fill:#c8baff}.player header{margin:0;border:none}body:has(.player){padding-bottom:env(safe-area-inset-bottom)}
+*{box-sizing:border-box}body{margin:auto;background:black;color:white;font:16px -apple-system,BlinkMacSystemFont,Arial,sans-serif;max-width:500px;padding:calc(22px + env(safe-area-inset-top)) 5% calc(115px + env(safe-area-inset-bottom));padding-inline:min(5vw,24px)}
+button,input{font:inherit;color:inherit;border:none;background:none;padding:0;cursor:pointer;touch-action:manipulation}
+h1,h2,p{margin:0}h1{font-size:clamp(25px,7.6vw,36px);letter-spacing:-1px}small,p{color:#b1afb4;line-height:1.45}small{font-weight:700;text-transform:uppercase;font-size:13px}
+header,.row,nav,.bar,label{display:flex;align-items:center;gap:12px}header{border-bottom:1px solid #28282b;padding-bottom:18px;margin-bottom:20px;justify-content:space-between}
+svg{width:25px;height:25px;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pill,label,nav,.round,.thumb,.card{background:#1d1d20;border-radius:99px}
+.pill{padding:8px 13px;font-weight:bold}.round{width:46px;height:46px;flex:none}
+.deck{display:flex;gap:14px;overflow:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-right:-5%;padding-right:5%}
+.deck::-webkit-scrollbar{display:none}
+.card{flex:none;width:96%;border-radius:15%;scroll-snap-align:start;padding:7%;text-align:left;background:radial-gradient(circle,#252527 54%,transparent 56%) center/18% 18%,#1c1c1e}
+.card h1{margin:4px 0 12px}
+.art{display:block;aspect-ratio:1;width:24%;border-radius:50%;background-image:url(poses.webp);background-size:400% 400%;flex:none}
+.cluster{display:flex;justify-content:center;gap:3.5%;margin-top:3%}
+.dots{text-align:center;margin:5px 0 12px}.dots button{padding:10px 5px}.dots i{display:block;width:7px;height:7px;border-radius:50%;background:#49494c}.active i{background:white}
+label{padding:13px 18px;color:#aaa}input{width:100%;outline:none;color:white}input::placeholder{color:#ddd}
+.bar{justify-content:space-between;margin:22px 0 14px}.bar button{color:#c5bafa;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.mini{grid-template-columns:repeat(3,1fr);gap:8px}
+.tile{border:1.5px solid #37373e;border-radius:14px;padding:14px 2px;font-weight:bold;font-size:18px}.tile .art{width:54%;margin:0 auto 9px}.mini .tile{font-size:14px}
+nav{position:fixed;bottom:calc(12px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(92%,460px);justify-content:space-around;background:#202023ef;border:1px solid #373739;backdrop-filter:blur(18px)}
+nav button{padding:16px;color:#888}nav .active{color:white}
+.row{width:100%;text-align:left;margin:20px 0;font-size:19px;font-weight:bold}.row span{flex:1}.row small{display:block;margin-top:5px}.thumb{width:23%;padding:3%;border-radius:24%}.thumb .art,.ring .art{width:100%}
+.cta{display:block;width:100%;background:#e4defe;color:#181620;border-radius:50px;font-weight:700;padding:17px;margin:18px 0}
+.player{text-align:center;display:flex;flex-direction:column;justify-content:space-between;min-height:calc(94svh - env(safe-area-inset-top) - env(safe-area-inset-bottom));gap:15px}
+.ring{width:min(86vw,42svh,390px);margin:auto;background:conic-gradient(#dfd4ff var(--progress),#27262c 0);padding:8px;border-radius:50%}.ring .art{border:6px solid black}
+#time{font-size:60px;font-weight:bold;font-variant-numeric:tabular-nums}.player p{margin:8px auto;max-width:330px}.controls{display:flex;justify-content:center;align-items:center;gap:28px}.controls button{width:62px;height:62px}#toggle{width:82px;height:82px}
+</style>
+<main></main>
+<script src="app.js"></script></html>
