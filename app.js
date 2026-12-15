@@ -331,8 +331,8 @@ function step(i,mode='Move'){
  checkpoint=total/2
  main.innerHTML=`<div class="player"><header>${btn('Close','exitSession()')}<b>${i+1} of ${sequence().length}</b>
  <button class="round" aria-label="Exercise information" onclick="info(${m})">ⓘ</button>
- ${moving?'<button class="round" aria-label="Show exercise card" onclick="toggleArt(this)">▧</button>':''}</header>
- <div class="ring">${art(m)}</div><div><small>${moving?'':mode+' · Up next'}</small><h2>${moves[m][0]}</h2><p>${moves[m][1]}</p><b id="side" aria-live="polite"></b></div>
+ ${moving?(cardMode()?'<button class="round" aria-label="Show animation" onclick="toggleArt(this)">▶</button>':'<button class="round" aria-label="Show exercise card" onclick="toggleArt(this)">▧</button>'):''}</header>
+ <div class="ring">${moving&&cardMode()?art(m).replace('<i ','<i data-still="true" '):art(m)}</div><div><small>${moving?'':mode+' · Up next'}</small><h2>${moves[m][0]}</h2><p>${moves[m][1]}</p><b id="side" aria-live="polite"></b></div>
  <div><div id="time"></div>${moving?'<button class="pill" onclick="extend()">+10 sec</button>':'<button class="pill" onclick="step(index)">Start now</button>'}</div>
  <div class="controls">${btn('Back','step(Math.max(0,index-1))')}<button class="round" id="toggle" onclick="toggleTimer()"></button>${btn('Next',moving?'step(index+1)':'step(index)')}</div>
  ${moving&&next!==undefined?`<div class="nextMove">${art(next)}<div><small>Up next</small><br>${moves[next][0]}</div></div>`:''}</div>`
@@ -380,13 +380,16 @@ function paintTimer(){
  document.querySelector('#time').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')
  document.querySelector('.ring').style.setProperty('--progress',(1-remaining/total)*360+'deg')
 }
+// The illustrated card is the default player view; the drawn animation is optional and remembered.
+function cardMode(){return localStorage.getItem('align.playerArt')!=='animation'}
 // Switch artwork without touching the session clock or pause state.
 function toggleArt(button){
  const ring=document.querySelector('.ring')
  const still=!ring.firstChild.dataset.still
+ localStorage.setItem('align.playerArt',still?'card':'animation')
  ring.innerHTML=art(sequence()[index])
  if(still)ring.firstChild.dataset.still='true'
- else drawMovement()
+ drawMovement()
  button.textContent=still?'▶':'▧'
  button.ariaLabel=still?'Show animation':'Show exercise card'
 }
