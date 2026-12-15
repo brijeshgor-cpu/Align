@@ -197,11 +197,21 @@ function step(i){
  index=i
  second=false
  const m=sequence()[index]
- main.innerHTML='<div class="player"><header>'+btn('Close','exitSession()')+'<b>'+(i+1)+' of '+sequence().length+'</b><span style="width:46px"></span></header><div class="ring">'+art(m)+'</div><div><h2>'+moves[m][0]+'</h2><p>'+moves[m][1]+'</p><b id="side" aria-live="polite"></b></div><div id="time"></div><div class="controls">'+btn('Back','step(Math.max(0,index-1))')+'<button class="round" id="toggle" onclick="toggleTimer()"></button>'+btn('Next','step(index+1)')+'</div></div>'
+ main.innerHTML='<div class="player"><header>'+btn('Close','exitSession()')+'<b>'+(i+1)+' of '+sequence().length+'</b><button class="round" aria-label="Show exercise card" onclick="toggleArt(this)">▧</button></header><div class="ring">'+art(m)+'</div><div><h2>'+moves[m][0]+'</h2><p>'+moves[m][1]+'</p><b id="side" aria-live="polite"></b></div><div id="time"></div><div class="controls">'+btn('Back','step(Math.max(0,index-1))')+'<button class="round" id="toggle" onclick="toggleTimer()"></button>'+btn('Next','step(index+1)')+'</div></div>'
  scrollTo(0,0)
  remaining=30000
  paused=true
  toggleTimer()
+}
+// Switch artwork without touching the session clock or pause state.
+function toggleArt(button){
+ const ring=document.querySelector('.ring')
+ const still=!ring.firstChild.dataset.still
+ ring.innerHTML=art(sequence()[index])
+ if(still)ring.firstChild.dataset.still='true'
+ else demonstrate(sequence()[index],(30000-remaining)/1000)
+ button.textContent=still?'▶':'▧'
+ button.ariaLabel=still?'Show animation':'Show exercise card'
 }
 function tick(){
  remaining=Math.max(0,end-Date.now())

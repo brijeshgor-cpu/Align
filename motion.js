@@ -1,6 +1,7 @@
 // The session clock drives each pose, so pausing also freezes the demonstration.
 function demonstrate(id,seconds) {
  const slot=document.querySelector('.ring .art')
+ if(slot.dataset.still)return
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
  const flip=switches.includes(id)&&seconds>=15
  slot.style.transform=flip?'scaleX(-1)':'none'
@@ -24,12 +25,15 @@ function demonstrate(id,seconds) {
  }
  const g=canvas.getContext('2d')
  g.setTransform(canvas.width/300,0,0,canvas.height/300,0,0)
- const palette=['b7a2e5','81d7ce','','ffe29b','9dc5eb','f6aac9','aadfb5','c1b2ed','ffdb91','99dace','ffaf99','9dc8ed','f2b1c7','b1dfbd','c4b3eb','93d8d5']
- g.fillStyle='#'+(palette[id%16]||'f9d98a');g.fillRect(0,0,300,300)
- const hair='#251c39',skin='#ed9765',shade='#c77650',top='#e74162',pants='#232747',far='#393e66'
+ g.fillStyle=backgrounds[id];g.fillRect(0,0,300,300)
+ const hair='#242643',pants='#292e55',far='#454a71'
+ const shortHair=men.has(id)
+ const skin=deep.has(id)?'#b96842':'#ffb67a',shade=deep.has(id)?'#985137':'#df8857'
+ const top=fabrics[shirts[id]]||'#2977c7'
  const {sin,cos,PI}=Math
  const cycle=seconds*2*PI/5
  const p=(1-cos(cycle))/2
+ if([0,16,28].includes(id))return portrait(g,id,p,cycle)
  const h=[3,4,9,14,15,23,26].includes(id)?hold:p
  function dot([x,y],r,color){
   g.fillStyle=color;g.beginPath();g.arc(x,y,r,0,2*PI);g.fill()
@@ -40,30 +44,73 @@ function demonstrate(id,seconds) {
   g.stroke()
  }
  function at([x,y],a,d){return [x+d*sin(a),y+d*cos(a)]}
+ function shape(fill,d){
+  g.fillStyle=fill;g.fill(new Path2D(d))
+ }
+ // Local coordinates run from one joint down to the next.
+ function segment(a,b,width,endWidth,color,calf=false){
+  const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)
+  if(l<1)return
+  g.save();g.translate(...a);g.rotate(Math.atan2(-dx,dy))
+  const r=width/2,u=endWidth/2
+  g.scale(1,l/100)
+  shape(color,`M${-r} 0Q${-r*(calf?1.4:1.1)} 35 ${-u} 100H${u}Q${r*1.03} 32 ${r} 0Z`)
+  shape('#24194524',`M${-r} 0Q${-r*(calf?1.4:1.1)} 35 ${-u} 100H${-u*.54}Q${-r*.8} 40 ${-r} 0`)
+  g.restore();dot(a,r,color);dot(b,u,color)
+ }
  function limb(a,b,c,w,color=skin){
-  line(color,w,a,b);line(color,w*.8,b,c)
+  const arm=color===skin||color===shade
+  segment(a,b,w*1.15,w*.75,color)
+  segment(b,c,w*.75,w*.48,color,true)
+  if(arm){
+   const angle=Math.atan2(c[0]-b[0],c[1]-b[1])
+   segment(c,at(c,angle,w*.67),w*.56,w*.44,color)
+   line(color,w*.22,at(c,angle,w*.22),at(c,angle+.55,w*.58))
+  }
  }
  function leg(a,b,c,d,color=pants){
-  line(skin,9,c,d);limb(a,b,c,20,color)
+  limb(a,b,c,20,color)
+  segment(c,d,10,7,'#fff5e6')
+  line('#474572',1.7,[c[0],c[1]+4],[d[0],d[1]+3])
  }
  function head(q,a=0,profile=false){
   g.save();g.translate(...q);g.rotate(a)
-  dot([-9,-13],7,hair);dot([0,-3],14,hair)
-  dot([profile?4:0,1],11,skin)
-  if(profile)dot([14,3],2.3,skin)
-  line(hair,5,[-10,-2],[1,-9],[10,-8])
-  if(profile)dot([-5,1],6,hair)
-  for(const x of profile?[10]:[-5,5])line(hair,1.3,[x-1,1],[x+1,1])
-  line('#ad5053',1.2,[profile?9:-2,7],[profile?12:2,7])
+  if(shortHair){
+   for(let j=0;j<8;j++)dot(at([0,-4],1.68+j*.42,10),4.6,hair)
+  }else{
+   dot([-9,-14],6.7,hair)
+   line(top,2,[-13,-9],[-4,-15])
+  }
+  dot([0,-3],13.6,hair)
+  if(profile){
+   shape(skin,'M-6 -3Q4 -5 6 -12Q13 -12 13 0L16 4L13 5Q14 13 10 13Q-4 12 -6 -3')
+   dot([-4,3],3.2,skin)
+   shape(hair,'M5 -3Q9 -7 12 -4Q9 -5 5 -3M6 0L12 -2Q11 3 9 1L9 0Z')
+   line('#99483e',.8,[9,7],[12,7])
+  }else{
+   shape(skin,'M-11 -4Q-9 12 0 13Q11 10 11 -6Q6 -6 2 -11Q-1 -6 -11 -4')
+   for(const j of [-1,1]){
+    dot([j*10,1],2,skin)
+    line(hair,.85,[j*3,-2],[j*7,-3])
+    dot([j*5,1],.94,hair)
+   }
+   shape('#9a493f','M-3 7Q0 8 3 7Q0 10 -3 7')
+   shape('#813d372e','M0 1L-1.6 5H1Z')
+  }
   g.restore()
  }
  function torso(hip,s,a=0,profile=true){
   const q=at(s,PI-a,24)
-  line(skin,13,s,q)
-  line(top,profile?30:35,hip,s)
-  if(!profile)line(top,21,[s[0]-16,s[1]],[s[0]+16,s[1]])
-  if(![0,3,7,15].includes(id))dot(hip,16,pants)
-  head(q,a,profile)
+  line(skin,12,s,q)
+  g.save();g.translate(...s)
+  g.rotate(Math.atan2(s[0]-hip[0],hip[1]-s[1]))
+  g.scale(profile?.82:1,Math.hypot(hip[0]-s[0],hip[1]-s[1])/62)
+  shape(pants,'M-16 40H16Q24 65 13 71Q0 79 -14 71Q-23 62 -16 40')
+  shape(top,'M-24 6Q-24 -3 -7 -6Q0 2 7 -6Q25 -3 24 7L17 31Q15 39 18 48Q0 52 -18 48Q-14 35 -19 22Z')
+  shape('#21154432','M-21 5Q-14 27 -6 32L-13 33Q-16 39 -10 49L-18 48Q-15 35 -21 5')
+  shape('#ffffff25','M6 27L18 18L16 29Z')
+  g.restore()
+  if(id!==29)head(q,a,profile)
  }
  function mat(y){line('#00000025',6,[150-Math.sqrt(145**2-(y-150)**2),y],[150+Math.sqrt(145**2-(y-150)**2),y])}
  if(id>=28){
@@ -78,20 +125,19 @@ function demonstrate(id,seconds) {
   const hand=(a,b)=>line(skin,8,a,b)
   const support=(x,y,end)=>line('#00000040',7,[x,y],[x,end])
   if(id<36||id===42||id===43){
-   g.translate(150,150);g.scale(1.42,1.42);g.translate(-150,-116)
+   g.translate(150,150)
+  const zoom=[33,34].includes(id)?1.55:id===30?1.85:2.12
+   g.scale(zoom,zoom);g.translate(-150,-104)
    line(pants,32,[150,172],[150,230])
-   if(id<30){
-    line(top,35,[150,172],[150,103])
-    dot([150,172],16,pants)
-    const q=[150,78+4*p*(id===28)]
-    line(skin,14,[150,103],q)
-    if(id===28)head(q,.45*p,true)
-    else{
-     dot(q,15,hair);dot([150+6*wave,79],11,skin)
-     for(const j of sides)dot([150+8*wave+j*4,79],1,hair)
-     line(hair,5,[141+6*wave,73],[151+6*wave,69],[158+6*wave,73])
-    }
-   }else torso([150,172],[150,103],0,false)
+   torso([150,172],[150,103],0,false)
+   if(id===29){
+    dot([150,76],14,hair)
+    g.save()
+    g.translate(150+4*wave,78)
+    g.scale(1-.18*Math.abs(wave),1)
+    head([0,0],0,false)
+    g.restore()
+   }
    for(const j of sides){
     const a=[150+j*19,104],u=j===1?left:right
     let b=[150+j*23,137],c=[150+j*23,166]
@@ -322,22 +368,17 @@ function demonstrate(id,seconds) {
   return
  }
  // Upper body and wrist mobility
- if(id===16 || id===27){
+ if(id===27){
   g.translate(150,150);g.scale(1.8,1.8);g.translate(-150,-115)
-  const x=id===16?148:115
-  line(top,34,[x,106],[x,210])
-  const q=[x+(id===16?8-9*p:0),78]
-  line(skin,14,[x,106],q)
-  head(q,0,true)
-  if(id===16)limb([x,106],[x,139],[x,172],12)
-  else{
-   limb([x,104],[x+29,110],[x+62,110],11)
-   line(skin,8,[x+62,110],at([x+62,110],.75+1.64*p,17))
-  }
+  torso([115,178],[115,106])
+  limb([115,106],[145,109],[177,110],12)
+  line(skin,8,[177,110],at([177,110],.75+1.64*p,17))
   return
  }
  if([17,18,19].includes(id)){
-  g.translate(150,150);g.scale(1.48,1.48);g.translate(-150,-120)
+  g.translate(150,150)
+  const zoom=id===17?2.45:id===18?1.62:1.86
+  g.scale(zoom,zoom);g.translate(-150,-108)
   line(pants,32,[150,173],[150,232])
   torso([150,177],[150,106],0,false)
   for(const j of [-1,1]){
@@ -347,7 +388,7 @@ function demonstrate(id,seconds) {
     line(top,17,[150,105],a)
     limb(a,at(a,.1*j,33),at(a,.1*j,66),11)
    }
-   if(id===18)line(skin,11,s,[150+j*(80+3*sin(cycle)),105+15*cos(cycle)])
+   if(id===18)limb(s,[150+j*47,105+7*cos(cycle)],[150+j*(75+3*sin(cycle)),105+15*cos(cycle)],11)
    if(id===19){
     const elbow=at(s,j*(1.32+1.19*p),32)
     limb(s,elbow,at(elbow,j*(PI+.36*p),29),11)
@@ -397,18 +438,10 @@ function demonstrate(id,seconds) {
   return
  }
  // Upper-body views
- if([0,3,7,15].includes(id)){
+ if([3,7,15].includes(id)){
   g.translate(150,162);g.scale(2.05,2.05);g.translate(-150,-119)
   const s=[150,102]
-  if(id===0){
-   torso([150,175],s,0,true)
-   const x=149+6*sin(cycle),y=105+6*cos(cycle)
-   limb([x,y],[x+2,y+32],[x+1,y+61],12)
-   dot([x,y],9,top)
-   g.save();g.translate(150,105);g.rotate(-cycle)
-   g.strokeStyle='white';g.lineWidth=2;g.beginPath();g.arc(0,0,18,0,1.9);g.stroke()
-   line('white',2,[14,4],[18,0],[21,5]);g.restore()
-  }else if(id===15){
+  if(id===15){
    torso([118,171],[118,102])
    line(skin,11,[118,104],[180,106])
    const fingers=at([180,106],1.4-h*1.18,15)
@@ -499,7 +532,7 @@ function demonstrate(id,seconds) {
   line(skin,13,s,q)
   g.beginPath();g.moveTo(...hip);g.quadraticCurveTo(143,136-52*h,...s)
   g.strokeStyle=top;g.lineWidth=32;g.stroke()
-  if(![0,3,7,15].includes(id))dot(hip,16,pants);head(q,1.25+.85*h,true)
+  dot(hip,16,pants);head(q,1.25+.85*h,true)
   limb(s,[193,169],[192,204],11)
   line(skin,8,[192,205],[207,205])
  }
@@ -529,3 +562,50 @@ function demonstrate(id,seconds) {
   line(skin,7,[218,92],[218,78])
  }
 }
+
+// Profile portrait in the 288-unit coordinate system of the Chin Tucks card.
+// Skull translates independently of the ribcage and the neck joins both.
+function portrait(g,id,p,cycle){
+ const tuck=id===16?13*p:0
+ const nod=id===28?.42*p:0
+ const roll=id===0?1:0
+ const dx=roll*8*Math.sin(cycle),dy=roll*9*Math.cos(cycle)
+ const dark='#222441',light='#323454',skin='#ffb67a',shadow='#d78556'
+ const fabric=id===28?'#f17c68':'#784999'
+ const paint=(color,path)=>{g.fillStyle=color;g.fill(new Path2D(path))}
+ g.save()
+ g.scale(300/288,300/288)
+ const x=139-tuck
+ paint(skin,`M${x} 88 L${x+31} 95 Q167 139 172 145 L194 167 L177 202 L125 181 Q136 143 ${x} 88`)
+ paint(shadow,`M${x} 85 L${x+31} 98 L${x+31} 122 Q${x+12} 120 ${x} 99`)
+ paint(skin,'M126 170L150 146L195 168L197 271H142Z')
+ paint(fabric,'M126 157Q133 122 169 145L197 169Q220 198 200 215L199 233Q161 242 134 231Z')
+ paint(skin,'M143 139Q163 140 194 169L165 152Z')
+ paint('#311a5440','M200 215Q184 222 171 212Q194 216 206 205L200 216L199 233L193 234Z')
+ paint('#323459','M139 257L198 257L199 295H141Z')
+ g.save()
+ g.translate(141-tuck,102);g.rotate(nod);g.translate(-141,-102)
+ paint(dark,'M116 65C91 41 62 82 79 120Q96 158 75 153Q82 159 90 154C79 171 88 187 106 186C90 172 123 153 119 128C116 105 90 85 116 65')
+ paint(light,'M103 63Q73 72 87 115Q98 138 90 148Q108 129 92 99Q90 76 103 63M112 121Q117 143 99 165Q120 147 112 121')
+ paint(dark,'M140 115C102 105 94 57 133 42C157 32 182 42 182 71L156 103Z')
+ paint(light,'M109 69Q122 34 165 44Q134 44 109 69M111 79Q122 101 142 96Q120 94 111 79')
+ paint(skin,'M140 99Q131 101 132 87Q134 74 147 84L152 86L153 77Q163 70 165 57Q169 46 177 53Q185 64 184 76L193 86Q195 90 187 91L188 96L185 99L188 101L186 105Q191 118 180 116Q157 116 147 100Z')
+ paint(shadow,'M136 91Q134 79 144 87Q139 85 139 93L143 96Q136 96 136 91M149 100Q161 115 182 116Q158 118 149 100')
+ paint(dark,'M166 71Q175 61 182 66L181 68Q175 66 166 71M170 77L182 72L180 76Q180 84 177 81L176 76Z')
+ paint('#fff6e4','M171 77L176 76L176 81Z')
+ paint('#a0504c','M177 97Q183 98 188 96Q187 101 177 97')
+ g.restore()
+ g.translate(dx,dy)
+ paint('#582e66','M126 155Q137 120 170 151L183 166L167 209L167 258L137 255Z')
+ paint(fabric,'M121 173Q122 126 156 138Q183 151 183 184L161 216L129 206Z')
+ paint(skin,'M140 289L135 225C133 210 108 160 133 144C157 128 191 162 173 194Q168 200 167 230L165 289Z')
+ paint(shadow,'M166 240Q169 202 172 177Q176 194 171 201Z M124 176Q126 192 133 213Q123 195 124 176')
+ g.restore()
+ g.restore()
+}
+
+const fabrics={p:'#744d9f',b:'#2376c4',g:'#26836e',y:'#ffbd37',c:'#f87569',n:'#26395d',o:'#f59038',t:'#13999b'}
+const shirts=['pbcgytgo','bcgycggb','pbcgbtgo','gybbpocg','obccgggb','obgcbygg','bgcocbgg','gbboytbg','ccygocgg','cocbgbcb','coggyybg','ybgogbbg','oogg'].join('')
+const men=new Set([1,3,5,7,8,10,13,15,17,19,21,25,27,29,31,33,35,42,44,46,49,53,55,57,59,61,63,65,67,68,70,72,74,77,79,81,85,87,89,91,99])
+const deep=new Set([4,7,12,17,20,23,32,35,45,47,54,58,60,62,66,71,74,78,80,85,88,92])
+const backgrounds=["#D2BBF3", "#9DE1DC", "#FDE7A1", "#FEBCAB", "#A4C9FA", "#F8B8D4", "#B4E4BA", "#CFBCF3", "#FDE7A0", "#9AE1DC", "#FDBEAF", "#9FC9FD", "#D0BCF5", "#B2E5B9", "#F5BAD7", "#FCE6A2", "#D5BBF6", "#97E3E0", "#FDE8A2", "#FCBEB5", "#A9CBFC", "#F9B6DA", "#B3ECC2", "#CFBBF8", "#FDE8A0", "#9AE5E3", "#F8B9CF", "#A4CCFC", "#CFBAF6", "#9FE7E5", "#FBE5A0", "#FBBCB4", "#B4BFF6", "#C7C9D9", "#D3E5B0", "#E2B8D4", "#FCE79E", "#9CE5E4", "#FCBCBB", "#A7CAFB", "#D4BAFA", "#9AE9E3", "#FCE7A1", "#FDBEB5", "#A6CCFC", "#FDB6D8", "#B2ECC6", "#D5BBF9", "#FDE8A0", "#9CE7E3", "#FCB5D6", "#AACEFD", "#D0BCF4", "#94E5E3", "#FBE59B", "#FBBAB5", "#A9CCFC", "#FBB5D8", "#B1EABE", "#CCBAF5", "#FCE69B", "#9DE7D7", "#FCBBD9", "#FDE99D", "#D2BDF7", "#A6E6E7", "#FCE7A3", "#FCBDB7", "#A9D1FC", "#FCB6DB", "#B2ECC9", "#D1C1F8", "#FDE8A4", "#A2E5E7", "#FDB8D7", "#FDE9A6", "#D5BCF3", "#9EE7DF", "#FCE7A4", "#FDC4B8", "#A8D1FC", "#FAB5DC", "#BAECC1", "#D5C1F5", "#FCE7A3", "#A8ECE3", "#FABBD3", "#BEECCC", "#D4BBF6", "#9EEAE5", "#FCE7A2", "#FCBDB6", "#A2D0FC", "#FAB8D7", "#B6ECC0", "#D5BBF7", "#FDE8A2", "#9CE8E3", "#FCB5D4", "#D0F3BD"]
