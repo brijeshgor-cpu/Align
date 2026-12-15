@@ -223,5 +223,23 @@ document.addEventListener('visibilitychange',()=>{
  if(document.hidden){if(!paused)toggleTimer()}
  else awake()
 })
-show()
-if('serviceWorker' in navigator && location.protocol!=='file:')navigator.serviceWorker.register('./sw.js')
+show(location.hash==='#exercises'?5:0)
+if('serviceWorker' in navigator && location.protocol!=='file:'){
+ const workers=navigator.serviceWorker
+ let controlled=!!workers.controller
+ workers.addEventListener('controllerchange',()=>{
+  if(controlled){
+   const update=document.createElement('button')
+   update.className='cta'
+   update.textContent='Update available · Reload Align'
+   update.onclick=()=>location.reload()
+   document.body.prepend(update)
+  }
+  controlled=true
+ })
+ workers.register('./sw.js',{updateViaCache:'none'}).then(registration=>{
+  document.addEventListener('visibilitychange',()=>{
+   if(!document.hidden && navigator.onLine) registration.update().catch(()=>{})
+  })
+ }).catch(()=>{})
+}

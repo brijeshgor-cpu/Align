@@ -1,6 +1,39 @@
-const version='align-v4'
-self.oninstall=e=>e.waitUntil(caches.open(version).then(c=>c.addAll(['./','index.html','app.js','motion.js','library.js','poses.webp','neck.webp','logo.svg','icon.png','app.webmanifest'])))
-self.onactivate=e=>e.waitUntil(self.clients.claim())
-self.onfetch=e=>{
- if(e.request.method==='GET')e.respondWith(caches.open(version).then(async c=>await c.match(e.request)||fetch(e.request)))
+const version='align-v5'
+const assets=['index.html','app.js','motion.js','library.js','poses.webp','neck.webp','logo.svg','icon.png','app.webmanifest']
+const scope=self.registration.scope
+self.oninstall=event=>event.waitUntil((async()=>{
+ const cache=await caches.open(version)
+ await Promise.all(assets.map(async file=>{
+  const url=new URL(file,scope)
+  const response=await fetch(url.href+'?v=5',{cache:'reload'})
+  if(!response.ok)throw Error(file)
+  await cache.put(url.href,response)
+ }))
+ await self.skipWaiting()
+})())
+self.onactivate=event=>event.waitUntil((async()=>{
+ await self.clients.claim()
+ for(const key of await caches.keys()){
+  if(/^align-v[1-4]$/.test(key))await caches.delete(key)
+ }
+})())
+self.onfetch=event=>{
+ const request=event.request
+ if(request.method!=='GET'||!request.url.startsWith(scope))return
+ const path=request.url.slice(scope.length).split('?')[0]||'index.html'
+ if(!assets.includes(path))return
+ event.respondWith((async()=>{
+  const cache=await caches.open(version)
+  const cached=await cache.match(new URL(path,scope).href)
+  if(request.mode==='navigate'){
+   try{
+    const response=await fetch(request,{cache:'no-store'})
+    if(response.ok)return response
+   }catch{}
+  }
+  if(request.mode!=='navigate'&&new URL(request.url).searchParams.get('v')!=='5'&&new URL(request.url).searchParams.has('v')){
+   try{return await fetch(request)}catch{}
+  }
+  return cached||fetch(request)
+ })())
 }
