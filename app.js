@@ -240,6 +240,7 @@ function detail(i){
  if(main.querySelector('nav'))returnY=scrollY
  current=i
  const [name,data]=routines[i]
+ preloadFrames(data)
  chosen=i===9000?30:custom.find(r=>r.id===i)?.seconds||defaultSeconds()
  main.innerHTML='<header>'+btn('Back','show()')+'<h1>'+name+'</h1>'+(i===9000?'':btn('Saved','save()',saved.includes(i)?'round marked':'round'))+'</header><div id="timing">'+timing(data.length)+'</div><button class="cta" onclick="start()">Start</button><p>Move gently within a comfortable range. Stop if you feel pain or dizziness. Pause to change positions.</p>'+(data.length===1?'<div class="row"><div class="thumb">'+art(data[0])+'</div><span>'+moves[data[0]][1]+'</span></div>':rows(data,true))
  main.querySelector('.cta').insertAdjacentHTML('afterend',`<div class="tools">
@@ -309,6 +310,7 @@ function start(data=null){
  completed=new Set(data?.completed)
  elapsedByStep=data?.elapsed||{}
  awake()
+ preloadFrames(sequence())
  step(data?.index||0,enabled('prep')?'Prepare':'Move')
 }
 function step(i,mode='Move'){
@@ -389,7 +391,8 @@ function paintTimer(){
 // the rest show their still card. The choice is remembered.
 function cardMode(){return localStorage.getItem('align.playerArt')==='still'}
 function playerArt(m){
- if(hasFrames(m)&&!cardMode())return '<i class="art frames" data-frames="'+m+'"><b style="background-image:url(motion/'+m+'.webp)"></b><b style="background-image:url(motion/'+m+'.webp)"></b></i>'
+ preloadFrames([m,sequence()[index+1]])
+ if(hasFrames(m)&&!cardMode())return art(m).replace('class="art"','class="art frames" data-frames="'+m+'"').replace('></i>','>')+'<b style="background-image:url(motion/'+m+'.webp)"></b><b style="background-image:url(motion/'+m+'.webp)"></b></i>'
  if(hasFrames(m))return '<i class="art" data-still="true" style="background-image:url(motion/'+m+'.webp);background-size:200% 200%;background-position:0 0"></i>'
  return art(m).replace('<i ','<i data-still="true" ')
 }
@@ -438,6 +441,7 @@ if('serviceWorker' in navigator && location.protocol!=='file:'){
   }
   controlled=true
  })
+ workers.ready.then(r=>setTimeout(()=>r.active?.postMessage('cache-motion'),3000))
  workers.register('./sw.js',{updateViaCache:'none'}).then(registration=>{
   document.addEventListener('visibilitychange',()=>{
    if(!document.hidden && navigator.onLine) registration.update().catch(()=>{})

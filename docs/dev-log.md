@@ -21,3 +21,8 @@ Shared by ChatGPT (Codex) and Claude. Newest entries at the bottom. See `AGENTS.
   (`motion/thumbs.webp`, 10 columns, in `framesIds` order) so they match the player. Held stretches (20) and Big Toe
   Lifts (the frames came out wrong twice) keep their original cards. The service worker caches motion frames on first use.
   The canvas cartoon in `demonstrate()` is no longer shown for these exercises. Added `docs/roadmap.md`.
+- **v16 (Claude, 15 Dec 2026): motion loads instantly.** The owner found each exercise's motion slow to appear (first
+  fetch of each sprite from GitHub Pages). Now: (1) `preloadFrames()` in `motion.js` loads a routine's sprites when its
+  page opens and when a session starts, plus the next exercise's during play; (2) the player shows the first frame from
+  the already-cached `motion/thumbs.webp` underneath while the sprite loads; (3) 3 s after load the page posts
+  `cache-motion` to the service worker, which stores all motion sprites (~1.8 MB, once) in `align-motion-1`.

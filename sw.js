@@ -1,11 +1,11 @@
-const version='align-v15'
+const version='align-v16'
 const assets=['index.html','app.js','motion.js','library.js','custom.js','guide.js','personal.js','poses.webp',...Array.from({length:7},(_,i)=>'poses-'+i+'.webp'),'neck.webp','motion/thumbs.webp','logo.svg','icon.png','app.webmanifest']
 const scope=self.registration.scope
 self.oninstall=event=>event.waitUntil((async()=>{
  const cache=await caches.open(version)
  await Promise.all(assets.map(async file=>{
   const url=new URL(file,scope)
-  const response=await fetch(url.href+'?v=15',{cache:'reload'})
+  const response=await fetch(url.href+'?v=16',{cache:'reload'})
   if(!response.ok)throw Error(file)
   await cache.put(url.href,response)
  }))
@@ -14,9 +14,22 @@ self.oninstall=event=>event.waitUntil((async()=>{
 self.onactivate=event=>event.waitUntil((async()=>{
  await self.clients.claim()
  for(const key of await caches.keys()){
-  if(/^align-v([1-9]|10|11|12|13|14)$/.test(key))await caches.delete(key)
+  if(/^align-v([1-9]|10|11|12|13|14|15)$/.test(key))await caches.delete(key)
  }
 })())
+// The page asks for this once it has loaded: store every motion sprite in the background (about 1.8 MB once),
+// so each exercise starts instantly and works offline. Indices without frames return 404 and are skipped.
+self.onmessage=event=>{
+ if(event.data!=='cache-motion')return
+ event.waitUntil((async()=>{
+  const motion=await caches.open('align-motion-1')
+  for(let i=0;i<100;i++){
+   const url=new URL('motion/'+i+'.webp',scope).href
+   if(await motion.match(url))continue
+   try{const response=await fetch(url);if(response.ok)await motion.put(url,response)}catch{}
+  }
+ })())
+}
 self.onfetch=event=>{
  const request=event.request
  if(request.method!=='GET'||!request.url.startsWith(scope))return

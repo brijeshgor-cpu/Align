@@ -629,3 +629,15 @@ function playFrames(slot,id,seconds){
  b.style.backgroundPosition=at(order[(k+1)%order.length])
  b.style.opacity=fade
 }
+
+// Load motion frames before they're needed: the routine's frames when its page opens, and the next exercise's
+// while the current one plays. Decoded images stay in memory, so the player never waits on the network.
+const framesLoaded={}
+function preloadFrames(list){
+ for(const id of list)if(hasFrames(id)&&!framesLoaded[id]){
+  const img=new Image()
+  img.decoding='async'
+  img.src='motion/'+id+'.webp'
+  framesLoaded[id]=img
+ }
+}
