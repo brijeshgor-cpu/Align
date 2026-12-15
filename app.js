@@ -149,15 +149,7 @@ function step(i){
 function tick(){
  remaining=Math.max(0,end-Date.now())
  if(!remaining){completed.add(index);chime();step(index+1);return}
- if(sequence()[index]===2 && !matchMedia('(prefers-reduced-motion: reduce)').matches){
-  const frame=document.querySelector('.ring .art')
-  const sideTime=(30000-remaining)%15000
-  const fraction=Math.min(1,sideTime/2600,(15000-sideTime)/2600)
-  const pose=Math.round(12*(1-Math.cos(Math.PI*fraction)))
-  frame.classList.add('neck')
-  frame.style.backgroundPosition=(pose%5)*25+'% '+Math.floor(pose/5)*25+'%'
-  frame.style.transform=remaining<=15000?'scaleX(-1)':'none'
- }
+ demonstrate(sequence()[index],(30000-remaining)/1000)
  if([2,3,4,9,14,15].includes(sequence()[index])){
  if(!second&&remaining<=15000){second=true;chime()}
  document.querySelector('#side').textContent=second?'Switch to the other side':'First side · switch halfway'

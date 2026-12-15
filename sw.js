@@ -1,5 +1,5 @@
-const version='align-v1'
-self.oninstall=e=>e.waitUntil(caches.open(version).then(c=>c.addAll(['./','index.html','app.js','poses.webp','neck.webp','logo.svg','icon.png','app.webmanifest'])))
+const version='align-v2'
+self.oninstall=e=>e.waitUntil(caches.open(version).then(c=>c.addAll(['./','index.html','app.js','motion.js','poses.webp','neck.webp','logo.svg','icon.png','app.webmanifest'])))
 self.onactivate=e=>e.waitUntil(self.clients.claim())
 self.onfetch=e=>{
  if(e.request.method==='GET')e.respondWith(caches.open(version).then(async c=>await c.match(e.request)||fetch(e.request)))
