@@ -1,4 +1,4 @@
-# Align 12
+# Align
 
 Static, offline-capable movement library. Serve the directory over HTTPS, or use `python3 -m http.server 8080` for local testing. Open in Safari and use Share → Add to Home Screen. Open online once before using offline.
 
@@ -9,4 +9,4 @@ Static, offline-capable movement library. Serve the directory over HTTPS, or use
 - Activity includes challenges, badges, settings and backup. For reminders, import the generated calendar file and allow calendar notifications. Availability of voices, wake lock, sharing and calendar import depends on your device.
 - No account or hosted data store. Use the same browser or installed app consistently. Export a private JSON file before changing devices or clearing site data. Restoring replaces local data. The backup excludes unfinished sessions.
 
-Release updates must increment the asset versions in index.html and sw.js together. Keep exercise indices and routine IDs stable for bookmarks and shared links.
+Update releaseLabel in personal.js with the version and date. Release updates must increment the asset versions in index.html and sw.js together. Keep exercise indices and routine IDs stable for bookmarks and shared links.

@@ -225,7 +225,7 @@ function show(i=page){
  if(i===3)html+=activity()
  if(i===6)html+=customSection()
  const nav=[0,1,6,2,3].map(j=>`<button aria-label="${routes[j]}" class="${active===j?'active':''}" onclick="show(${j})">${icon(routes[j])}<span>${routes[j]}</span></button>`).join('')
- main.innerHTML=html+'<nav>'+nav+'</nav>'
+ main.innerHTML=html+'<footer>'+releaseLabel+'</footer><nav>'+nav+'</nav>'
  if(active===1){document.querySelector('input').value=query;results()}
  if(i===6)customCards()
  if(i===0)go(slide)

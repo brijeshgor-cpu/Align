@@ -1,3 +1,4 @@
+const releaseLabel='Align v13 · Updated <time datetime="2026-12-15">15 December 2026</time>'
 const prefs=JSON.parse(localStorage.getItem('align.preferences')||'{}')
 function preference(key,value){
  prefs[key]=value
@@ -29,7 +30,7 @@ function settings(){
  <p>Voice availability depends on your device. Reduced Motion also limits animation.</p>
  <h3>Daily reminder</h3><label class="setting">Local time<input type="time" id="alarm" value="08:00"></label>
  <button class="pill" onclick="calendarFile()">Add to calendar</button><p>Import the event in your calendar to enable daily reminders.</p>
- <h3>Align · Version 12</h3><button class="pill" onclick="checkUpdate(this)">Check for updates</button></details>
+ <h3>${releaseLabel}</h3><button class="pill" onclick="checkUpdate(this)">Check for updates</button></details>
  <details><summary>Backup & restore</summary><p>Back up your routines, favourites, history, challenges and settings. Keep the file private. Restore it on another device to transfer your data.</p>
  <div class="tools"><button onclick="exportData()">Export backup</button><button onclick="document.querySelector('#restore').click()">Restore file</button></div>
  <input type="file" hidden id="restore" accept=".json,application/json" onchange="restoreData(this.files[0]);this.value=''"></details>`
