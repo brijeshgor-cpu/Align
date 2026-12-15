@@ -1,6 +1,6 @@
 // The session clock drives each pose, so pausing also freezes the demonstration.
-function demonstrate(id,seconds,preview) {
- const slot=preview||document.querySelector('.ring .art')
+function demonstrate(id,seconds) {
+ const slot=document.querySelector('.ring .art')
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
  const flip=switches.includes(id)&&seconds>=15
  slot.style.transform=flip?'scaleX(-1)':'none'
@@ -10,14 +10,15 @@ function demonstrate(id,seconds,preview) {
  if(id===2){
   const pose=Math.round(24*(reduced?1:hold))
   slot.classList.add('neck')
+  slot.style.backgroundImage='url(neck.webp)'
   slot.style.backgroundPosition=(pose%5)*25+'% '+Math.floor(pose/5)*25+'%'
   return
  }
- if(reduced&&!preview){slot.replaceChildren();return}
+ if(reduced){slot.replaceChildren();return}
  let canvas=slot.firstChild
  if(!canvas){
   canvas=document.createElement('canvas')
-  canvas.width=canvas.height=preview?180:600
+  canvas.width=canvas.height=600
   canvas.style.cssText='width:100%;height:100%;display:block;border-radius:50%'
   slot.append(canvas)
  }

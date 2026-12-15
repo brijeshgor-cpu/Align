@@ -49,16 +49,14 @@ Saved:'M5 21V4Q5 2 7 2H17Q19 2 19 4V21L12 16Z',
 Activity:'M12 3a4 4 0 1 0 .01 0M4 21a8 7 0 0 1 16 0Z',
 Search:'M10 3a7 7 0 1 0 .01 0M15 15l6 6',Back:'M15 5l-7 7 7 7',Next:'M9 5l7 7-7 7',Close:'M5 5l14 14M19 5L5 19',Pause:'M8 5v14M16 5v14',Play:'M6 4l13 8-13 8Z',Streak:'M11 2Q12 10 16 11L18 7C29 27 -4 27 5 10Q7 6 11 2Z'}
 const icon=k=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+icons[k]+'"/></svg>'
-const thumbnails={}
-function thumbnail(i){
- if(!thumbnails[i]){
-  const slot=document.createElement('i')
-  demonstrate(i,[29,40,53,61,62,66,67,71,72,89,93,98].includes(i)?1.25:2.5,slot)
-  thumbnails[i]=slot.firstChild.toDataURL()
- }
- return '<i class="art" style="background-image:url('+thumbnails[i]+');background-size:cover"></i>'
+function art(i){
+ const original=i<16
+ const tile=original?i:(i-16)%12
+ const sheet=original?'poses.webp':'poses-'+Math.floor((i-16)/12)+'.webp'
+ const rows=original?4:3
+ const x=tile%4*100/3,y=Math.floor(tile/4)*100/(rows-1)
+ return '<i class="art" style="background-image:url('+sheet+');background-size:400% '+rows*100+'%;background-position:'+x+'% '+y+'%"></i>'
 }
-const art=i=>i>=16?thumbnail(i):'<i class="art" style="background-position:'+i%4*100/3+'% '+Math.floor(i/4)*100/3+'%"></i>'
 const btn=(k,action,cls='round')=>'<button class="'+cls+'" aria-label="'+k+'" onclick="'+action+'">'+icon(k)+'</button>'
 const ids=routines.map((_,i)=>i)
 const singleStart=routines.length
