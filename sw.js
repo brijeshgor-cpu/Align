@@ -1,11 +1,11 @@
-const version='align-v7'
-const assets=['index.html','app.js','motion.js','library.js','poses.webp','neck.webp','logo.svg','icon.png','app.webmanifest']
+const version='align-v8'
+const assets=['index.html','app.js','motion.js','library.js','custom.js','poses.webp','neck.webp','logo.svg','icon.png','app.webmanifest']
 const scope=self.registration.scope
 self.oninstall=event=>event.waitUntil((async()=>{
  const cache=await caches.open(version)
  await Promise.all(assets.map(async file=>{
   const url=new URL(file,scope)
-  const response=await fetch(url.href+'?v=7',{cache:'reload'})
+  const response=await fetch(url.href+'?v=8',{cache:'reload'})
   if(!response.ok)throw Error(file)
   await cache.put(url.href,response)
  }))
@@ -14,7 +14,7 @@ self.oninstall=event=>event.waitUntil((async()=>{
 self.onactivate=event=>event.waitUntil((async()=>{
  await self.clients.claim()
  for(const key of await caches.keys()){
-  if(/^align-v[1-6]$/.test(key))await caches.delete(key)
+  if(/^align-v[1-7]$/.test(key))await caches.delete(key)
  }
 })())
 self.onfetch=event=>{
@@ -31,7 +31,7 @@ self.onfetch=event=>{
     if(response.ok)return response
    }catch{}
   }
-  if(request.mode!=='navigate'&&new URL(request.url).searchParams.get('v')!=='7'&&new URL(request.url).searchParams.has('v')){
+  if(request.mode!=='navigate'&&new URL(request.url).searchParams.get('v')!=='8'&&new URL(request.url).searchParams.has('v')){
    try{return await fetch(request)}catch{}
   }
   return cached||fetch(request)

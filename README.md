@@ -13,3 +13,7 @@ Run `python3 -m http.server 8080` here and open http://localhost:8080 on the sam
 Each exercise lasts 30 seconds. Follow the text cues and switch sides at the midpoint when prompted. Pause for position changes. Stop if you feel pain or dizziness. The illustrations are visual reminders and may not show the full movement.
 
 Use the bookmark beside a stretch in a routine to save it individually and launch it from Saved. All exercises have timed animated illustrations. Enable reduced motion in your device settings to show still poses.
+
+## Custom routines
+
+Open Routines to create a sequence or edit the 10-minute Running example. Select movements in order, review, repeat or reorder them, then name and save. Each step lasts 30 seconds. My routines is searchable by name and area. Saved only in the exercise picker shows individually bookmarked movements. Personal routines are stored locally in this browser.

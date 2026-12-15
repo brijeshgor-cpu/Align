@@ -36,8 +36,31 @@ nav{gap:0;padding:0 5px}nav button{flex:1;padding:10px 0;color:#b1afb4;display:g
 .player{text-align:center;display:flex;flex-direction:column;justify-content:space-between;min-height:calc(94svh - env(safe-area-inset-top) - env(safe-area-inset-bottom));gap:15px}
 .ring{width:min(86vw,42svh,390px);margin:auto;background:conic-gradient(#dfd4ff var(--progress),#27262c 0);padding:8px;border-radius:50%}.ring .art{border:6px solid black}
 #time{font-size:60px;font-weight:bold;font-variant-numeric:tabular-nums}.player p{margin:8px auto;max-width:330px}.controls{display:flex;justify-content:center;align-items:center;gap:28px}.controls button{width:62px;height:62px}#toggle{width:82px;height:82px}
+.create,.personal{width:100%;border-radius:28px;margin:10px 0;background-color:#1d1d20;text-align:center;font-size:19px;font-weight:bold;padding:22px 12px}
+.create b{display:block;font-size:32px;color:#ceb6ff}
+.personal .art{width:20%}.personal h2{font-size:22px;margin:12px 0 4px}
+h1,h2,.row span,.bar{overflow-wrap:anywhere;min-width:0}
+.pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:19px 9px}
+.pick button{position:relative;font-size:14px;line-height:1.3;align-self:start}
+.pick .art{width:88%;margin:4px auto 10px}
+.pick [aria-pressed=true] .art{outline:3px solid #d9bdff;outline-offset:3px}
+.pick [aria-pressed=true]:after{content:'✓';position:absolute;right:2px;top:0;border-radius:50%;background:#e0ceff;color:#15111a;width:25px;line-height:25px}
+.pick p{grid-column:1/-1}
+.tools,.chips{display:flex;gap:7px;margin:11px 0}
+.tools button,.chips button{border-radius:12px;flex:1;padding:10px 4px;min-height:42px;font-size:14px;background:#252529;color:#ddd}
+.chips{display:grid;grid-template-columns:1fr 1fr}
+.chips [aria-pressed=true],.tools [aria-pressed=true],#apply{background:#dfcbff;color:#16141b}
+dialog{background:#171719;color:white;border:none;width:min(96%,480px);border-radius:24px;max-height:88dvh;overscroll-behavior:contain}
+dialog::backdrop{background:#000a}
+dialog .tools{position:sticky;bottom:0;background:#171719;padding:6px 0}
+.dock{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(95%,470px);background:#000e;padding:0 10px env(safe-area-inset-bottom)}
+button:disabled{opacity:.42}
+.step{display:grid;grid-template-columns:18% 1fr;gap:10px;align-items:center;padding:12px 0;border-top:1px solid #242426}
+.step .art{width:100%}.step button{min-width:34px;font-size:17px}.step button:nth-child(n+3){font-size:13px;flex:2}
+.danger{color:#ffa6b2;padding:16px}
 </style>
 <main></main>
-<script src="library.js?v=7"></script>
-<script src="motion.js?v=7"></script>
-<script src="app.js?v=7"></script></html>
+<script src="library.js?v=8"></script>
+<script src="motion.js?v=8"></script>
+<script src="custom.js?v=8"></script>
+<script src="app.js?v=8"></script></html>

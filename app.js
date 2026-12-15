@@ -97,7 +97,7 @@ function home(){
 }
 function search(value){
  const q=value.toLowerCase().trim()
- document.querySelector('section').innerHTML=q?rows([...singles,...ids].filter(i=>routines[i][0].toLowerCase().includes(q)||routines[i][1].some(m=>moves[m][0].toLowerCase().includes(q))))||'<p>No routines found</p>':'<div class="bar"><small>Browse by area</small><button onclick="show(4)">See all ›</button></div>'+grid(true)
+ document.querySelector('section').innerHTML=q?rows([...custom.map(r=>r.id),...singles,...ids].filter(i=>routines[i][0].toLowerCase().includes(q)||routines[i][1].some(m=>moves[m][0].toLowerCase().includes(q))))||'<p>No routines found</p>':'<div class="bar"><small>Browse by area</small><button onclick="show(4)">See all ›</button></div>'+grid(true)
 }
 function go(i){
  const deck=document.querySelector('.deck')
@@ -128,15 +128,16 @@ function show(i=page){
  let html='<header>'+(i===4?btn('Back','show(0)'):'')+'<h1>'+(i===4?'Browse by Area':tabs[i])+'</h1></header>'
  if(!i)html=home()
  if(i===5)html='<header>'+btn('Back','show(1)')+'<h1>Exercises</h1><small id="count">'+moves.length+'</small></header><label>'+icon('Search')+'<input type="search" placeholder="Search exercises" oninput="query=this.value;filterLibrary()"></label><select aria-label="Exercise group" onchange="group=Number(this.value);filterLibrary()"><option value="-1">All exercises</option>'+groups.map(([name],j)=>'<option value="'+j+'">'+name+'</option>').join('')+'</select><section id="results"></section>'
- if(i===1)html+=libraryLink()+rows(ids.slice(0,8))+'<button class="cta" onclick="show(4)">Browse by Area</button>'
+ if(i===1)html+=customSection()+rows(ids.slice(0,8))+libraryLink()+'<button class="cta" onclick="show(4)">Browse by Area</button>'
  if(i===2)html+=rows(saved)||'<p>Tap the bookmark on a routine or stretch to save it here.</p>'
- if(i===3)html+='<h2>'+streak()+' day streak</h2><p>'+historyLog.length+' sessions completed on this device</p>'+historyLog.slice().reverse().map(x=>'<div class="bar">'+routines[x.id][0]+'<small>'+new Date(x.date).toLocaleDateString()+'</small></div>').join('')
+ if(i===3)html+='<h2>'+streak()+' day streak</h2><p>'+historyLog.length+' sessions completed on this device</p>'+historyLog.slice().reverse().map(x=>'<div class="bar">'+(x.name?safeText(x.name):routines[x.id]?.[0]||'Custom routine')+'<small>'+new Date(x.date).toLocaleDateString()+'</small></div>').join('')
  if(i===4)html+=libraryLink()+'<small>'+ids.slice(8).length+' areas</small>'+grid()
  const nav=[0,1,5,2,3].map(j=>{
   const active=j===(i===4?1:i)
   return '<button aria-label="'+tabs[j]+'" class="'+(active?'active':'')+'" onclick="show('+j+')">'+icon(tabs[j])+'<span>'+tabs[j]+'</span></button>'
  }).join('')
  main.innerHTML=html+'<nav>'+nav+'</nav>'
+ if(i===1)customCards()
  if(i===5){
   document.querySelector('select').value=group
   document.querySelector('input').value=query
@@ -152,6 +153,7 @@ function detail(i){
  current=i
  const [name,data]=routines[i]
  main.innerHTML='<header>'+btn('Back','show()')+'<h1>'+name+'</h1>'+btn('Saved','save()',saved.includes(i)?'round marked':'round')+'</header><small>'+(data.length===1?'30 seconds':data.length+' exercises · '+data.length/2+' minutes')+'</small><button class="cta" onclick="start()">Start</button><p>Move gently within a comfortable range. Stop if you feel pain or dizziness. Pause to change positions.</p>'+(data.length===1?'<div class="row"><div class="thumb">'+art(data[0])+'</div><span>'+moves[data[0]][1]+'</span></div>':rows(data,true))
+ if(custom.some(r=>r.id===i))main.querySelector('.cta').insertAdjacentHTML('afterend','<button class="pill" onclick="buildRoutine(current)">Edit routine</button>')
  scrollTo(0,0)
 }
 function save(id=current){
@@ -188,7 +190,7 @@ function step(i){
   lock?.release()
   const full=completed.size===i
   if(full){
-   historyLog.push({date:Date.now(),id:current})
+   historyLog.push({date:Date.now(),id:current,name:custom.find(r=>r.id===current)?.name})
    localStorage['align.sessions']=JSON.stringify(historyLog)
   }
   main.innerHTML='<h1>'+(full?'Routine complete':'Session ended')+'</h1><p>'+completed.size+' of '+i+' exercises completed</p><button class="cta" onclick="show(0)">Done</button>'
@@ -228,7 +230,9 @@ document.addEventListener('visibilitychange',()=>{
  if(document.hidden){if(!paused)toggleTimer()}
  else awake()
 })
-show(location.hash==='#exercises'||new URLSearchParams(location.search).get('view')==='exercises'?5:0)
+restoreCustom()
+saved=saved.filter(id=>routines[id])
+show(new URLSearchParams(location.search).get('view')==='routines'?1:location.hash==='#exercises'||new URLSearchParams(location.search).get('view')==='exercises'?5:0)
 if('serviceWorker' in navigator && location.protocol!=='file:'){
  const workers=navigator.serviceWorker
  let controlled=!!workers.controller

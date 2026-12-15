@@ -1,0 +1,145 @@
+// Personal routines use timestamp IDs outside the built-in ID range.
+const running=[6,0,18,7,34,61,20,59,55,6,53,23,60,21,22,5,64,67,62,6]
+const choices={
+ 'Type':{
+  'Static stretching':[2,3,4,9,14,15,31,47,52,57,68,81,84,86],
+  'Dynamic stretching':[0,1,5,7,8,10,13,18,22,30,33,34,35,50,51,53,66,69,73,76,85,87,89,91],
+  'Mobility':[0,1,2,7,10,15,16,17,18,19,22,24,26,27,28,29,32,33,35,36,37,38,39,40,41,42,43,44,48,49,51,53,55,59,69,73,76,78,87,88,90,92,93,94,95,96,97,98,99],
+  'Strength':[5,20,21,23,25,44,46,54,56,58,60,70,71,72,74,75,77,79,80,82,83],
+  'Balance':[53,60,64,65,77],
+  'Yoga':[9,10,11,12,13,81,84,85,86,88,90],
+  'Cardio':[6,45,61,62,67]
+ },
+ 'Position':{
+  Standing:[0,1,2,3,4,5,6,7,14,15,16,17,18,19,20,21,22,23,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,46,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67],
+  Seated:[0,1,2,3,7,8,13,15,16,17,19,24,27,28,29,30,31,32,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99],
+  Floor:[8,9,10,11,12,13,24,25,26,...Array.from({length:24},(_,i)=>68+i)]
+ },
+ 'Area':Object.fromEntries(groups.slice(0,9))
+}
+let custom=[],draft
+function safeText(value){
+ const el=document.createElement('div')
+ el.textContent=value
+ return el.innerHTML
+}
+function restoreCustom(){
+ custom=read('custom')
+ for(const item of custom)routines[item.id]=[safeText(item.name),item.steps]
+}
+function duration(n){
+ return (n>=2?Math.floor(n/2)+' min ':'')+(n%2?'30 sec':'')
+}
+function customSection(){
+ return `<button class="create" onclick="buildRoutine()"><b>＋</b> Create your own routine</button>
+ <div class="bar"><small>My routines</small><button onclick="buildRoutine('running')">Try Running · 10 min</button></div>
+ ${custom.length?'<label>'+icon('Search')+'<input id="mineQuery" placeholder="Find my routines" type="search" oninput="customCards()"></label><select id="mineArea" aria-label="Filter my routines" onchange="customCards()"><option value="">All areas</option>'+Object.keys(choices.Area).map(n=>'<option>'+n+'</option>').join('')+'</select>':''}
+ <div id="mine"></div><div class="bar"><small>Guided routines</small></div>`
+}
+function customCards(){
+ const q=document.querySelector('#mineQuery')?.value||''
+ const area=choices.Area[document.querySelector('#mineArea')?.value]
+ const list=custom.filter(r=>(!area||r.steps.some(i=>area.includes(i)))&&r.name.toLowerCase().includes(q.toLowerCase().trim()))
+ document.querySelector('#mine').innerHTML=list.map(({id,name,steps})=>
+  `<button class="card personal" onclick="detail(${id})"><div class="cluster">${steps.slice(0,3).map(art).join('')}</div><h2>${safeText(name)}</h2><small>${duration(steps.length)}</small></button>`
+ ).join('')||'<p>'+(custom.length?'No matching routines.':'Your routines will be saved on this device.')+'</p>'
+}
+function buildRoutine(id){
+ const base=id==='running'?{name:'Running',steps:running}:custom.find(r=>r.id===id)
+ draft={id:base?.id,name:base?.name||'',steps:[...(base?.steps||[])],q:'',filters:{},onlySaved:false}
+ if(base)review()
+ else picker()
+}
+function cancelBuild(){
+ if((draft.steps.length||draft.name)&&!confirm('Discard unsaved changes?'))return
+ if(draft.id)detail(draft.id)
+ else show(1)
+}
+function picker(){
+ main.innerHTML=`<header>${btn('Close','cancelBuild()')}<h2>Select exercises</h2></header>
+ <label>${icon('Search')}<input type="search" id="find" placeholder="Search by name" oninput="draft.q=this.value;matchesList()"></label>
+ <div class="tools"><button onclick="filterPanel()" id="filters"></button><button id="only" onclick="draft.onlySaved=!draft.onlySaved;matchesList()">Saved only</button></div>
+ <div class="bar"><small id="total"></small><button onclick="draft.q='';draft.filters={};draft.onlySaved=false;picker()">Clear filters</button></div>
+ <div class="pick" id="items"></div><div class="dock"><button class="cta" id="next" onclick="review()"></button></div>`
+ document.querySelector('#find').value=draft.q
+ matchesList()
+ scrollTo(0,0)
+}
+function matchesList(){
+ const list=moves.map((_,i)=>i).filter(i=>
+  (!draft.onlySaved||saved.includes(singleStart+i))&&moves[i][0].toLowerCase().includes(draft.q.trim().toLowerCase())&&
+  Object.entries(draft.filters).every(([category,names])=>!names.length||names.some(n=>choices[category][n].includes(i))))
+ const count=Object.values(draft.filters).flat().length
+ document.querySelector('#filters').textContent='Filters'+(count?' · '+count:'')
+ document.querySelector('#only').setAttribute('aria-pressed',draft.onlySaved)
+ document.querySelector('#total').textContent=list.length+' matches'
+ document.querySelector('#items').innerHTML=list.map(i=>`<button onclick="toggleMove(${i})" aria-pressed="${draft.steps.includes(i)}">${art(i)}${moves[i][0]}</button>`).join('')||'<p>No matches. Try fewer filters or save individual exercises first.</p>'
+ const next=document.querySelector('#next')
+ next.disabled=!draft.steps.length
+ next.textContent=next.disabled?'Select exercises':'Review · '+draft.steps.length+' selected · '+duration(draft.steps.length)
+}
+function toggleMove(i){
+ if(draft.steps.includes(i))draft.steps=draft.steps.filter(n=>n!==i)
+ else draft.steps.push(i)
+ matchesList()
+}
+function filterPanel(){
+ const panel=document.createElement('dialog')
+ panel.innerHTML=`<header><h2>Filter exercises</h2><button class="round" onclick="this.closest('dialog').close()">✕</button></header>
+ <p>Match any option within a group and all groups you choose.</p>
+ ${Object.entries(choices).map(([key,options])=>`<h3>${key}</h3><div class="chips">${Object.keys(options).map(n=>`<button data-group="${key}" aria-pressed="${draft.filters[key]?.includes(n)||false}" onclick="this.ariaPressed=this.ariaPressed!=='true'">${n}</button>`).join('')}</div>`).join('')}
+ <div class="tools"><button id="reset">Reset</button><button id="apply">Apply filters</button></div>`
+ main.append(panel)
+ panel.onclose=()=>panel.remove()
+ panel.querySelector('#reset').onclick=()=>panel.querySelectorAll('[data-group]').forEach(b=>b.ariaPressed='false')
+ panel.querySelector('#apply').onclick=()=>{
+  draft.filters={}
+  for(const b of panel.querySelectorAll('[aria-pressed=true]'))(draft.filters[b.dataset.group]??=[]).push(b.textContent)
+  panel.close()
+  matchesList()
+ }
+ panel.showModal()
+}
+function changeStep(i,action){
+ const steps=draft.steps
+ if(action==='repeat')steps.splice(i,0,steps[i])
+ else if(action==='remove')steps.splice(i,1)
+ else [steps[i],steps[i+action]]=[steps[i+action],steps[i]]
+ review(true)
+}
+function review(keep=false){
+ const steps=draft.steps
+ main.innerHTML=`<header>${btn('Close','cancelBuild()')}<h2>${draft.id?'Edit':'New'} routine</h2></header>
+ <label><input id="title" maxlength="48" placeholder="Routine name" aria-label="Routine name" oninput="draft.name=this.value"></label>
+ <div class="bar"><small>${steps.length} × 30 sec · ${duration(steps.length)}</small><button onclick="picker()">Select exercises</button></div>
+ ${steps.map((m,i)=>`<div class="step">${art(m)}<div>${i+1}. ${moves[m][0]}<div class="tools">
+ <button aria-label="Move up" ${i?'':'disabled'} onclick="changeStep(${i},-1)">↑</button>
+ <button aria-label="Move down" ${i===steps.length-1?'disabled':''} onclick="changeStep(${i},1)">↓</button>
+ <button onclick="changeStep(${i},'repeat')">Repeat</button><button onclick="changeStep(${i},'remove')">Remove</button></div></div></div>`).join('')}
+ ${draft.id?'<button class="danger" onclick="removeRoutine()">Delete routine</button>':''}
+ <div class="dock"><button class="cta" onclick="storeRoutine()" ${steps.length?'':'disabled'}>Save routine</button></div>`
+ document.querySelector('#title').value=draft.name
+ if(!keep)scrollTo(0,0)
+}
+function persist(list){
+ try{localStorage['align.custom']=JSON.stringify(list)}
+ catch{alert('Storage unavailable. Your changes have not been saved.');return false}
+ restoreCustom()
+ return true
+}
+function storeRoutine(){
+ const name=draft.name.trim()
+ if(!name){document.querySelector('#title').focus();return}
+ const id=draft.id||Date.now()
+ if(!persist([{id,name,steps:draft.steps},...custom.filter(r=>r.id!==id)]))return
+ page=1
+ detail(id)
+}
+function removeRoutine(){
+ if(!confirm('Delete this routine from this device?'))return
+ if(!persist(custom.filter(r=>r.id!==draft.id)))return
+ saved=saved.filter(i=>i!==draft.id)
+ localStorage['align.saved']=JSON.stringify(saved)
+ delete routines[draft.id]
+ show(1)
+}
