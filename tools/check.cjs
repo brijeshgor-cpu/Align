@@ -6,6 +6,7 @@ const fs = require('fs'), path = require('path'), http = require('http'), { exec
 const root = path.resolve(__dirname, '..')
 const fails = [], notes = []
 const fail = m => fails.push(m), ok = m => notes.push('✓ ' + m)
+const sportsCount = (fs.readFileSync(path.join(path.resolve(__dirname, '..'), 'guide.js'), 'utf8').match(/^ \['[^']+', ?\[\[/gm) || []).length
 const read = f => fs.readFileSync(path.join(root, f), 'utf8')
 
 // 1. Static checks: syntax, versions in step, referenced files present.
@@ -120,6 +121,28 @@ const server = http.createServer((req, res) => {
     const text = await page.evaluate(() => document.querySelector('main').innerText)
     if (!/Routine complete/.test(text)) throw Error('did not finish: ' + text.slice(0, 80))
     if (await page.evaluate(() => historyLog.length) !== before + 1) throw Error('session not recorded')
+  })
+  await step('feedback after a session is saved and used', async () => {
+    await page.click('.feel .segments button:nth-child(1)')
+    await page.click('.chips.tight button:nth-child(10)')
+    await page.click('.cta')
+    const last = await page.evaluate(() => historyLog.at(-1))
+    if (last.feel !== 'easy' || !(last.tight || []).includes(9)) throw Error('not saved: ' + JSON.stringify(last))
+    await page.evaluate(() => show(0))
+    if (!await page.evaluate(() => /Still tight: Hips/.test(document.querySelector('main').innerText))) throw Error('no Still tight link on Home')
+    await page.evaluate(() => detail(routines.findIndex(r => r && r[0] === 'Posture Reset')))
+    if (!await page.evaluate(() => /felt too easy/.test(document.querySelector('main').innerText))) throw Error('no timing hint')
+    await page.evaluate(() => { quick = undefined; quickForm() })
+    if (!await page.evaluate(() => quick.areas.includes(9))) throw Error('Quick Stretch did not preselect Hips')
+    await page.evaluate(() => document.querySelector('dialog[open]').close())
+  })
+  await step('Explore: goal groups and one sports picker', async () => {
+    await page.evaluate(() => { query = ''; show(1) }); await page.waitForTimeout(200)
+    const info = await page.evaluate(() => ({ sports: document.querySelectorAll('#sports').length, chips: document.querySelectorAll('.sportpick button').length, qs: !!document.querySelector('.qs') }))
+    if (info.sports !== 1 || info.chips !== sportsCount || !info.qs) throw Error(JSON.stringify(info))
+    await page.click('.sportpick button:nth-child(2)')
+    if (!await page.evaluate(() => /Match Warm-up/.test(document.querySelector('#results').innerText))) throw Error('sport picker did not switch')
+    await page.click('.sportpick button:nth-child(1)')
   })
   await step('motion frames animate and toggle', async () => {
     await page.evaluate(() => { localStorage.removeItem('align.playerArt'); detail(routines.findIndex(r => r && r[0] === 'Chest Opener')) })

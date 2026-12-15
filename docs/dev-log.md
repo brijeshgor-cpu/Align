@@ -43,3 +43,15 @@ Shared by ChatGPT (Codex) and Claude. Newest entries at the bottom. See `AGENTS.
     routines changed (Full Body, Sleep, Deep Stretch, Hips, Upper Back, Recovery, Post-run, Long Run Recovery). Quick
     Stretch uses the same grouping. Custom routines keep their own order. A session paused before this update may not
     offer Resume once (its saved order differs).
+- **v19 (Claude, 15 Dec 2026): tidy Explore (R5) and "How did it feel?" (R6).**
+  - R5: Explore → Routines opens with a Quick Stretch card (`.qs`), then goal groups in `collections` (app.js): Start
+    your day, At your desk, Before & after exercise, Wind down & recover; then one Sports section with a sport picker
+    (`.sportpick`, `sportPick` in `localStorage 'align.sport'`). The "Running" routine (2000) moved into the Running sport
+    (`addSports` prepends it). Searching still lists every matching routine, sports included. The Sports button and the
+    7 accordions are gone. Routine lengths in lists are rounded to whole minutes.
+  - R6: after a completed session, `feelForm()` (guide.js) asks Too easy / Just right / Too much and which areas are
+    still tight; `saveFeel()` stores `feel` and `tight` (focusAreas indices) on the history entry (backups keep them).
+    Used by: Home's "Still tight: …" link (opens the first area's routine), Quick Stretch's default areas
+    (`tightAreas()`: areas ticked in the last 3 sessions with feedback within 7 days), and `feelHint()` on a routine
+    whose last session felt too easy or too much ("try 45s" / "try 15s").
+  - `tools/check.cjs` covers both.

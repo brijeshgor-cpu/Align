@@ -15,7 +15,7 @@ function addSports(){
    routines[id]=[title,steps]
    return id
   })
-  collections.push([sport,keys])
+  collections.push([sport,s===0?[2000,...keys]:keys])
  })
 }
 function modal(title,content){
@@ -72,7 +72,7 @@ function pickArea(i){
 const supportMoves=[9,14,20,23,36,37,38,39,40,41,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,64,65,84,92,93,94,95,96,97,98,99]
 let quick
 function quickForm(){
- quick??={minutes:5,position:'Any',free:false,areas:[]}
+ quick??={minutes:5,position:'Any',free:false,areas:tightAreas()}
  const d=modal('Quick Stretch',`<small>Active minutes</small><div class="segments">${[2,5,10,15,20].map(n=>`<button aria-pressed="${quick.minutes===n}" onclick="quick.minutes=${n};this.parentNode.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===this))">${n}</button>`).join('')}</div>
  <select aria-label="Position" onchange="quick.position=this.value">${['Any','Standing','Seated','Floor','No floor'].map(s=>`<option value="${s}" ${s===quick.position?'selected':''}>${s==='Any'?'Any position':s}</option>`).join('')}</select>
  <label class="setting">No equipment or support<input type="checkbox" ${quick.free?'checked':''} onchange="quick.free=this.checked"></label>
@@ -111,4 +111,36 @@ function generateQuick(){
  quick.steps=steps
  routines[9000]=['Quick Stretch',steps]
  detail(9000)
+}
+
+// R6: "How did it feel?" after each completed session. Stored on the session in history (feel: easy/right/hard,
+// tight: focusAreas indices) and used for: Home's "Still tight" link, Quick Stretch's default areas, and a timing
+// hint on a routine that last felt too easy or too much.
+let feel={}
+function feelForm(){
+ feel={}
+ return `<div class="feel"><h3>How did that feel?</h3><div class="segments">${[['easy','Too easy'],['right','Just right'],['hard','Too much']].map(([k,l])=>`<button aria-pressed="false" onclick="feel.how='${k}';this.parentNode.querySelectorAll('button').forEach(b=>b.ariaPressed=b===this)">${l}</button>`).join('')}</div>
+ <h3>Anything still tight?</h3><div class="chips tight">${focusAreas.slice(0,-1).map(([name],i)=>`<button aria-pressed="false" onclick="feel.tight=feel.tight||[];feel.tight=feel.tight.includes(${i})?feel.tight.filter(n=>n!==${i}):[...feel.tight,${i}];this.ariaPressed=feel.tight.includes(${i})">${name}</button>`).join('')}</div></div>`
+}
+function saveFeel(){
+ const last=historyLog.at(-1)
+ if(!last||(!feel.how&&!feel.tight?.length))return
+ if(feel.how)last.feel=feel.how
+ if(feel.tight?.length)last.tight=feel.tight
+ localStorage['align.sessions']=JSON.stringify(historyLog)
+}
+// Areas ticked as tight in the last 3 sessions with feedback (within 7 days), most often first.
+// Finishing sessions without ticking them lets them drop off.
+function tightAreas(){
+ const week=Date.now()-7*864e5,count={}
+ for(const x of historyLog.filter(x=>x.date>week&&(x.feel||x.tight)).slice(-3))for(const a of x.tight||[])count[a]=(count[a]||0)+1
+ return Object.entries(count).sort((a,b)=>b[1]-a[1]).map(([a])=>+a).filter(a=>focusAreas[a]).slice(0,3)
+}
+function feelHint(id){
+ const last=historyLog.filter(x=>x.id===id&&x.feel).at(-1)
+ if(!last||last.feel==='right')return ''
+ const options=[15,30,45,60],k=options.indexOf(chosen)
+ const next=last.feel==='easy'?options[k+1]:options[k-1]
+ if(!next)return ''
+ return `<p class="hint">Last time this felt ${last.feel==='easy'?'too easy':'like too much'} · <button class="link" onclick="setTiming(${next});this.parentNode.remove()">try ${next}s</button></p>`
 }

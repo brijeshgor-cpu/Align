@@ -1,4 +1,4 @@
-const releaseLabel='Align v18 · Updated <time datetime="2026-12-15">15 December 2026</time>'
+const releaseLabel='Align v19 · Updated <time datetime="2026-12-15">15 December 2026</time>'
 const prefs=JSON.parse(localStorage.getItem('align.preferences')||'{}')
 function preference(key,value){
  prefs[key]=value
@@ -98,7 +98,7 @@ function dashboard(){
  const recommendation=hour<11?1:hour<16?0:hour<20?2:3
  const last=readResume()
  return `<div class="today"><div><small>Good ${hour<12?'morning':hour<18?'afternoon':'evening'}${prefs.name?', '+safeText(prefs.name):''}</small>
- <button onclick="detail(${recommendation})">Today · ${routines[recommendation][0]} ›</button></div>
+ <button onclick="detail(${recommendation})">Today · ${routines[recommendation][0]} ›</button>${tightAreas().length?`<button class="tightnote" onclick="detail(${focusAreas[tightAreas()[0]][1]})">Still tight: ${tightAreas().map(a=>focusAreas[a][0]).join(', ')} ›</button>`:''}</div>
  <button class="goal" style="--done:${Math.min(360,done/goal*360)}deg" onclick="show(3)" aria-label="Daily goal"><b>${Math.round(done/6)/10}/${goal/60}<br>min</b></button></div>
  <div class="tools actions"><button onclick="quickForm()">✦ Quick Stretch</button><button onclick="bodyMap()">Body map</button></div>
  ${last?`<button class="resume" onclick="resumeLast()">Resume ${routines[last.id][0]} · ${last.index+1}/${last.steps.length} ›</button>`:''}`

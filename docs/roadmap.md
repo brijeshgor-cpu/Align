@@ -9,8 +9,8 @@ Claim an item in `docs/dev-log.md` before starting it.
 | R2 | Illustrated motion: 4 frames per moving exercise, cross-faded in the player | **Done v15** (79 of 80; Big Toe Lifts keeps its still) |
 | R3 | Smarter routines: hold time per exercise, group moves by position (standing / seated / floor) | **Done v18** |
 | R4 | Real reminders: web push for the Home Screen app via a small Cloudflare Worker | To do |
-| R5 | Tidy Explore: one Sports section, routines grouped by goal | To do |
-| R6 | "How did it feel?" after each session, feeding recommendations and Quick Stretch | To do |
+| R5 | Tidy Explore: one Sports section, routines grouped by goal | **Done v19** |
+| R6 | "How did it feel?" after each session, feeding recommendations and Quick Stretch | **Done v19** |
 | R7 | Monthly flexibility check-ins with a progress chart | To do |
 | R8 | Optional cloud backup / sync | Later |
 | R9 | 2–4 week programmes | Later |

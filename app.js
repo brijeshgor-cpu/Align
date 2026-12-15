@@ -91,7 +91,7 @@ function rows(list,exercise=false){
  return list.map((i,k)=>{
  const [name,data]=exercise?moves[i]:routines[i]
  const tag=exercise?'div':'button'
- return '<'+tag+(exercise?'':' onclick="detail('+i+')"')+' class="row"><div class="thumb">'+art(exercise?i:(covers[i]??data[0]))+'</div><span>'+name+(exercise?'<small data-k="'+k+'">'+stepSeconds(list,k)+' sec':'<small>'+timeText(routineSeconds(data,custom.find(r=>r.id===i)?.seconds||defaultSeconds())))+'</small></span>'+(exercise?btn('Saved','save('+(singleStart+i)+')',saved.includes(singleStart+i)?'round marked':'round'):icon('Next'))+'</'+tag+'>'
+ return '<'+tag+(exercise?'':' onclick="detail('+i+')"')+' class="row"><div class="thumb">'+art(exercise?i:(covers[i]??data[0]))+'</div><span>'+name+(exercise?'<small data-k="'+k+'">'+stepSeconds(list,k)+' sec':'<small>'+timeText(Math.max(60,Math.round(routineSeconds(data,custom.find(r=>r.id===i)?.seconds||defaultSeconds())/60)*60)))+'</small></span>'+(exercise?btn('Saved','save('+(singleStart+i)+')',saved.includes(singleStart+i)?'round marked':'round'):icon('Next'))+'</'+tag+'>'
  }).join('')
 }
 function homeAreas(){
@@ -113,11 +113,14 @@ function go(i){
  deck.scrollLeft=i*step
  deck.onscroll()
 }
+// R5: routines grouped by goal; sports have their own section with a picker (addSports adds them).
 const collections=[
- ['Daily Essentials',[1,2,0,6,1009]],
- ['Sport & Fitness',[4,5,2000,2001]],
- ['Relax & Recover',[3,7,2002,2003]]
+ ['Start your day',[1,2]],
+ ['At your desk',[6,0,1009]],
+ ['Before & after exercise',[4,5,2001]],
+ ['Wind down & recover',[3,2003,2002,7]]
 ]
+let sportPick=localStorage.getItem('align.sport')||'Running'
 const regions=[
  ['Upper Body',[8,9,14,1008,1000]],
  ['Core & Back',[1007,10]],
@@ -164,13 +167,15 @@ function results(){
   html=sectionTitle(list.length+' exercises',`<button class="pill" onclick="filterPanel(filters,results)">Filters${n?' · '+n:''}</button>`)+
    (list.length?exerciseTiles(list):'<p>No matches. Try another search or reset your filters.</p>')
  }else{
-  if(!q)html=page===4?'<button class="cta" onclick="bodyMap()">Open body map</button>':'<div class="tools"><button onclick="quickForm()">Quick Stretch</button><button onclick="document.getElementById(&quot;sports&quot;).scrollIntoView()">Sports</button></div>'
+  if(!q)html=page===4?'<button class="cta" onclick="bodyMap()">Open body map</button>':'<button class="qs" onclick="quickForm()"><b>✦ Quick Stretch</b><small>Choose minutes and areas: a routine in seconds</small></button>'
+  const sportNames=sports.map(([name])=>name)
   for(const [title,items] of page===4?regions:collections){
    const list=items.filter(id=>match(id)||title.toLowerCase().includes(q))
    if(!list.length)continue
    if(page===1){
-    if(items[0]>=3000)html+=(title==='Running'?'<h3 id="sports">Sports</h3>':'')+'<details '+(q||opened.has(title)?'open':'')+'><summary>'+title+'</summary>'+rows(list)+'</details>'
-    else html+=sectionTitle(title)+rows(list)
+    if(!sportNames.includes(title))html+=sectionTitle(title)+rows(list)
+    else if(q)html+=sectionTitle(title)+rows(list)
+    else if(title===sportNames[0])html+='<h3 id="sports">Sports</h3><div class="sportpick">'+sportNames.map(n=>`<button aria-pressed="${n===sportPick}" onclick="sportPick='${n}';localStorage.setItem('align.sport',sportPick);results()">${n}</button>`).join('')+'</div>'+rows(collections.find(([t])=>t===sportPick)[1])
    }
    else html+=`<details ${q||opened.has(title)?'open':''}><summary>${title}<small>${list.length}</small></summary>
    <div class="grid mini">${list.map(id=>`<button class="tile" onclick="detail(${id})">${art(routines[id][1][0])}${routines[id][0]}</button>`).join('')}</div></details>`
@@ -242,7 +247,7 @@ function detail(i){
  const [name,data]=routines[i]
  preloadFrames(data)
  chosen=i===9000?30:custom.find(r=>r.id===i)?.seconds||defaultSeconds()
- main.innerHTML='<header>'+btn('Back','show()')+'<h1>'+name+'</h1>'+(i===9000?'':btn('Saved','save()',saved.includes(i)?'round marked':'round'))+'</header><div id="timing">'+timing(data.length)+'</div><button class="cta" onclick="start()">Start</button><p>Move gently within a comfortable range. Stop if you feel pain or dizziness. Pause to change positions.</p>'+(data.length===1?'<div class="row"><div class="thumb">'+art(data[0])+'</div><span>'+moves[data[0]][1]+'</span></div>':rows(data,true))
+ main.innerHTML='<header>'+btn('Back','show()')+'<h1>'+name+'</h1>'+(i===9000?'':btn('Saved','save()',saved.includes(i)?'round marked':'round'))+'</header><div id="timing">'+timing(data.length)+'</div>'+feelHint(i)+'<button class="cta" onclick="start()">Start</button><p>Move gently within a comfortable range. Stop if you feel pain or dizziness. Pause to change positions.</p>'+(data.length===1?'<div class="row"><div class="thumb">'+art(data[0])+'</div><span>'+moves[data[0]][1]+'</span></div>':rows(data,true))
  main.querySelector('.cta').insertAdjacentHTML('afterend',`<div class="tools">
  ${data.length===1?'<button onclick="info(sequence()[0])">Exercise guide</button>':''}
  ${i===9000?'<button onclick="quickForm()">Change</button><button onclick="quickForm();generateQuick()">Shuffle</button><button onclick="saveQuick()">Save</button>':''}
@@ -339,7 +344,7 @@ function step(i,mode='Move'){
    historyLog.push({date:Date.now(),steps:i,seconds,id:current,name:current===9000?'Quick Stretch':custom.find(r=>r.id===current)?.name})
    localStorage['align.sessions']=JSON.stringify(historyLog)
   }
-  main.innerHTML='<h1>'+(full?'Routine complete':'Session ended')+'</h1><p>'+completed.size+' of '+i+' exercises completed</p><button class="cta" onclick="show(0)">Done</button>'
+  main.innerHTML='<h1>'+(full?'Routine complete':'Session ended')+'</h1><p>'+completed.size+' of '+i+' exercises completed</p>'+(full?feelForm():'')+'<button class="cta" onclick="'+(full?'saveFeel();':'')+'show(0)">Done</button>'
   return
  }
  index=i
