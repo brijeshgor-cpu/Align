@@ -3,1100 +3,1700 @@
 "i": 0,
 "n": "Standing Shoulder Rolls",
 "t": "Relax your arms. Slowly circle both shoulders up, back and down.",
-"v": "front view, full body",
+"v": "front, upper body",
 "p": "",
 "mode": "cycle",
 "man": false,
 "deep": false,
-"bg": "#D2BBF3"
+"bg": "#D2BBF3",
+"f": [
+"shoulders relaxed down",
+"both shoulders lifted high toward ears",
+"shoulders squeezed back, chest open",
+"shoulders pressed down and slightly forward"
+]
 },
 {
 "i": 1,
 "n": "Overhead Reach",
 "t": "Reach up as you inhale. Lower your arms as you exhale. Keep your ribs relaxed.",
-"v": "front view, full body",
+"v": "front, full body",
 "p": "",
 "mode": "pingpong",
 "man": true,
 "deep": false,
-"bg": "#9DE1DC"
+"bg": "#9DE1DC",
+"f": [
+"arms relaxed by sides",
+"arms raised forward to shoulder height",
+"arms raised above head at an angle",
+"arms fully overhead, reaching tall"
+]
 },
 {
 "i": 2,
 "n": "Neck Tilt",
 "t": "Ease one ear toward your shoulder without pulling. Keep both shoulders low.",
-"v": "front view, full body",
+"v": "front, upper body",
 "p": "",
 "mode": "hold",
 "man": false,
 "deep": false,
-"bg": "#FDE7A1"
+"bg": "#FDE7A1",
+"f": [
+"head upright, neutral",
+"head tilted slightly toward right shoulder",
+"head tilted more",
+"right ear eased close to right shoulder, left shoulder low"
+]
 },
 {
 "i": 3,
 "n": "Cross-body Stretch",
 "t": "Guide one arm across your chest, supporting it above the elbow.",
-"v": "front view, full body",
+"v": "front, upper body",
 "p": "",
 "mode": "hold",
 "man": true,
 "deep": false,
-"bg": "#FEBCAB"
+"bg": "#FEBCAB",
+"f": [
+"arms by sides",
+"right arm lifted straight across the chest",
+"left hand supports right arm above the elbow",
+"right arm drawn close across chest, gentle stretch"
+]
 },
 {
 "i": 4,
 "n": "Standing Side Bend",
 "t": "Reach one arm overhead and lean gently to the opposite side. Keep your feet planted.",
-"v": "front view, full body",
+"v": "front, full body",
 "p": "",
 "mode": "hold",
 "man": false,
 "deep": true,
-"bg": "#A4C9FA"
+"bg": "#A4C9FA",
+"f": [
+"standing tall, arms by sides",
+"right arm reaching straight overhead",
+"leaning slightly to the left, right arm overhead",
+"deep lean to the left, right arm arching overhead, left hand on left thigh"
+]
 },
 {
 "i": 5,
 "n": "Side Lunges",
 "t": "Take a wide stance. Shift slowly from side to side, bending one knee over the toes.",
-"v": "front view, full body",
+"v": "front, full body",
 "p": "",
 "mode": "cycle",
 "man": true,
 "deep": false,
-"bg": "#F8B8D4"
+"bg": "#F8B8D4",
+"f": [
+"wide stance, standing upright",
+"bending right knee, hips shifting right",
+"centre, both knees soft",
+"bending left knee, hips shifting left"
+]
 },
 {
 "i": 6,
 "n": "March in Place",
 "t": "Lift alternating knees at a comfortable pace. Swing your arms naturally.",
-"v": "side view, full body",
+"v": "front, full body",
 "p": "",
 "mode": "cycle",
 "man": false,
 "deep": false,
-"bg": "#B4E4BA"
+"bg": "#B4E4BA",
+"f": [
+"standing, arms by sides",
+"right knee lifted to hip height, left arm swinging forward",
+"standing, feet together",
+"left knee lifted to hip height, right arm swinging forward"
+]
 },
 {
 "i": 7,
 "n": "Chest Opener",
 "t": "Open your arms wide, then bring them forward. Repeat without arching your back.",
-"v": "front view, full body",
+"v": "front, full body",
 "p": "",
 "mode": "pingpong",
 "man": true,
 "deep": true,
-"bg": "#CFBCF3"
+"bg": "#CFBCF3",
+"f": [
+"arms straight forward at shoulder height, palms together",
+"arms halfway open",
+"arms wide open to the sides at shoulder height",
+"arms reaching slightly behind, chest lifted"
+]
 },
 {
 "i": 8,
 "n": "Seated Forward Fold",
 "t": "Sit tall with soft knees. Hinge forward from your hips until you feel a gentle stretch.",
-"v": "side view, full body",
+"v": "side, full body, seated on floor with legs straight",
 "p": "on a grey yoga mat, barefoot",
 "mode": "hold",
 "man": true,
 "deep": false,
-"bg": "#FDE7A0"
+"bg": "#FDE7A0",
+"f": [
+"sitting tall, hands on thighs",
+"leaning forward slightly from the hips",
+"hands sliding toward shins",
+"folded forward, hands near ankles, long spine"
+]
 },
 {
 "i": 9,
 "n": "Low Lunge",
 "t": "Pad your back knee. Keep your torso tall and shift your hips forward slightly.",
-"v": "side view, full body",
+"v": "side, full body, low lunge on mat",
 "p": "on a grey yoga mat, barefoot",
 "mode": "hold",
 "man": false,
 "deep": false,
-"bg": "#9AE1DC"
+"bg": "#9AE1DC",
+"f": [
+"kneeling upright on both knees",
+"right foot forward, left knee down, torso tall",
+"hips shifting forward a little",
+"hips forward, deep stretch at front of left hip, hands on right knee"
+]
 },
 {
 "i": 10,
 "n": "Cat Stretch",
 "t": "On hands and knees, round your back as you exhale. Return to neutral as you inhale.",
-"v": "side view, full body",
+"v": "side, full body, on hands and knees on mat",
 "p": "on a grey yoga mat, barefoot",
 "mode": "pingpong",
 "man": true,
 "deep": false,
-"bg": "#FDBEAF"
+"bg": "#FDBEAF",
+"f": [
+"flat neutral back",
+"back starting to round",
+"back rounded upward, head dropped",
+"back fully rounded like a cat, chin tucked"
+]
 },
 {
 "i": 11,
 "n": "Child\u2019s Pose",
 "t": "Kneel and ease your hips toward your heels. Rest your forehead on a cushion if needed.",
-"v": "side view, full body",
+"v": "side, full body, on mat",
 "p": "on a grey yoga mat, barefoot",
 "mode": "hold",
 "man": false,
 "deep": false,
-"bg": "#9FC9FD"
+"bg": "#9FC9FD",
+"f": [
+"kneeling upright",
+"leaning forward, hands on mat",
+"hips moving back toward heels, arms forward",
+"hips resting on heels, forehead on mat, arms extended"
+]
 },
 {
 "i": 12,
 "n": "Knees to Chest",
 "t": "Lie on your back. Gently draw both knees in, holding behind your thighs.",
-"v": "side view, full body",
+"v": "side, full body, lying on back on mat",
 "p": "on a grey yoga mat, barefoot",
 "mode": "hold",
 "man": false,
 "deep": true,
-"bg": "#D0BCF5"
+"bg": "#D0BCF5",
+"f": [
+"lying with knees bent, feet on floor",
+"knees lifted, shins parallel to floor",
+"hands holding behind thighs",
+"both knees drawn close to chest"
+]
 },
 {
 "i": 13,
 "n": "Butterfly Stretch",
 "t": "Sit tall with soles together. Let your knees relax outward without pressing down.",
-"v": "front view, full body",
+"v": "front, full body, seated on mat",
 "p": "on a grey yoga mat, barefoot",
 "mode": "hold",
 "man": true,
 "deep": false,
-"bg": "#B2E5B9"
+"bg": "#B2E5B9",
+"f": [
+"sitting tall, legs straight",
+"soles of feet together, knees up",
+"knees lowering outward",
+"knees relaxed wide, holding feet, sitting tall"
+]
 },
 {
 "i": 14,
 "n": "Wall Calf Stretch",
 "t": "Lean against a wall. Keep the back leg straight with its heel on the floor.",
-"v": "side view, full body",
+"v": "side, full body, facing a wall",
 "p": "a plain light wall on one side",
 "mode": "hold",
 "man": false,
 "deep": false,
-"bg": "#F5BAD7"
+"bg": "#F5BAD7",
+"f": [
+"standing facing wall, hands on wall",
+"left leg stepped back",
+"leaning toward the wall, back leg straight",
+"full lean, back heel down, calf stretched"
+]
 },
 {
 "i": 15,
 "n": "Wrist Stretch",
 "t": "Extend one arm palm down. Gently guide the fingers down with your other hand.",
-"v": "front view, full body",
+"v": "front, upper body",
 "p": "sitting on a simple wooden chair",
 "mode": "hold",
 "man": true,
 "deep": false,
-"bg": "#FCE6A2"
+"bg": "#FCE6A2",
+"f": [
+"right arm extended forward, palm down",
+"left hand touching right fingers",
+"left hand easing right fingers downward",
+"right wrist bent fully down, gentle stretch"
+]
 },
 {
 "i": 16,
 "n": "Chin Tucks",
 "t": "Keep your eyes level. Glide your chin straight back a little, then release.",
-"v": "side view, full body",
+"v": "side, head and shoulders, seated",
 "p": "sitting on a simple wooden chair",
 "mode": "pingpong",
 "man": false,
 "deep": false,
-"bg": "#D5BBF6"
+"bg": "#D5BBF6",
+"f": [
+"head upright, chin level",
+"chin gliding slightly back",
+"chin further back, making a double chin",
+"chin fully tucked straight back, eyes level"
+]
 },
 {
 "i": 17,
 "n": "Shoulder Shrugs",
 "t": "Lift both shoulders toward your ears, then slowly relax them down.",
-"v": "front view, full body",
+"v": "front, upper body",
 "p": "",
 "mode": "pingpong",
 "man": true,
 "deep": true,
-"bg": "#97E3E0"
+"bg": "#97E3E0",
+"f": [
+"shoulders relaxed",
+"shoulders lifting",
+"shoulders high near ears",
+"shoulders dropping down, relaxed"
+]
 },
 {
 "i": 18,
 "n": "Arm Circles",
 "t": "Reach out to the sides. Trace small, comfortable circles with your hands.",
-"v": "front view, full body",
+"v": "front, upper body",
 "p": "",
 "mode": "cycle",
 "man": false,
 "deep": false,
-"bg": "#FDE8A2"
+"bg": "#FDE8A2",
+"f": [
+"arms out to sides at shoulder height, hands raised slightly",
+"hands circling forward",
+"hands lowered slightly",
+"hands circling back"
+]
 },
 {
 "i": 19,
 "n": "Goalpost Reach",
 "t": "Bend your elbows with palms forward. Slide your arms up and down without arching your back.",
-"v": "front view, full body",
+"v": "front, upper body",
 "p": "",
 "mode": "pingpong",
 "man": true,
 "deep": false,
-"bg": "#FCBEB5"
+"bg": "#FCBEB5",
+"f": [
+"elbows bent at 90 degrees, hands at shoulder height, palms forward, goalpost shape",
+"arms sliding upward",
+"arms higher, elbows straighter",
+"arms reaching up in a wide Y shape"
+]
 },
 {
 "i": 20,
 "n": "Heel Raises",
 "t": "Hold a stable support. Lift both heels slowly, then lower with control.",
-"v": "side view, full body",
+"v": "side, full body, one hand on chair back",
 "p": "one hand on the back of a sturdy chair for support",
 "mode": "pingpong",
 "man": false,
 "deep": true,
-"bg": "#A9CBFC"
+"bg": "#A9CBFC",
+"f": [
+"standing flat-footed",
+"heels lifting slightly",
+"heels high, on tiptoes",
+"heels lowering back down"
+]
 },
 {
 "i": 21,
 "n": "Mini Squats",
 "t": "Sit your hips back a little. Keep heels down and knees tracking over toes, then stand tall.",
-"v": "front view, full body",
+"v": "side, full body",
 "p": "",
 "mode": "pingpong",
 "man": true,
 "deep": false,
-"bg": "#F9B6DA"
+"bg": "#F9B6DA",
+"f": [
+"standing tall",
+"hips pushing back, knees bending slightly",
+"mini squat, arms forward for balance",
+"standing back up"
+]
 },
 {
 "i": 22,
 "n": "Hip Hinges",
 "t": "Soften your knees and push your hips back. Keep a long spine as you tip forward and return.",
-"v": "side view, full body",
+"v": "side, full body",
 "p": "",
 "mode": "pingpong",
 "man": false,
 "deep": false,
-"bg": "#B3ECC2"
+"bg": "#B3ECC2",
+"f": [
+"standing tall, hands on hips",
+"hips pushing back, knees soft",
+"torso tipped forward at 45 degrees with long flat back",
+"torso nearly parallel to floor, flat back"
+]
 },
 {
 "i": 23,
 "n": "Standing Hamstring Curls",
 "t": "Hold a stable support. Bend one knee, lifting the heel behind you, then lower slowly.",
-"v": "side view, full body",
+"v": "side, full body, one hand on chair back",
 "p": "one hand on the back of a sturdy chair for support",
 "mode": "pingpong",
 "man": false,
 "deep": true,
-"bg": "#CFBBF8"
+"bg": "#CFBBF8",
+"f": [
+"standing on both feet",
+"right knee bending, heel lifting behind",
+"right heel lifted high toward seat",
+"right heel lowering back down"
+]
 },
 {
 "i": 24,
 "n": "Seated Ankle Pumps",
 "t": "Sit tall with legs extended and heels resting down. Point both feet gently, then draw toes toward you.",
-"v": "side view, full body",
+"v": "side, full body, seated on mat legs straight",
 "p": "on a grey yoga mat, barefoot",
 "mode": "pingpong",
 "man": false,
 "deep": false,
-"bg": "#FDE8A0"
+"bg": "#FDE8A0",
+"f": [
+"feet upright, toes up",
+"toes pointing slightly forward",
+"feet fully pointed away",
+"toes drawn back toward shins"
+]
 },
 {
 "i": 25,
 "n": "Glute Bridges",
 "t": "Lie on your back, knees bent and feet planted. Squeeze your glutes and lift your hips without arching, then lower.",
-"v": "side view, full body",
+"v": "side, full body, lying on back on mat",
 "p": "on a grey yoga mat, barefoot",
 "mode": "pingpong",
 "man": true,
 "deep": false,
-"bg": "#9AE5E3"
+"bg": "#9AE5E3",
+"f": [
+"knees bent, feet flat, hips on floor",
+"hips lifting",
+"hips higher",
+"hips fully lifted in a straight line from knees to shoulders"
+]
 },
 {
 "i": 26,
 "n": "Heel Slides",
 "t": "Lie on your back with knees bent. Slowly slide one heel away along the floor, then draw it back.",
-"v": "side view, full body",
+"v": "side, full body, lying on back on mat",
 "p": "on a grey yoga mat, barefoot",
 "mode": "pingpong",
 "man": false,
 "deep": false,
-"bg": "#F8B9CF"
+"bg": "#F8B9CF",
+"f": [
+"both knees bent, feet flat",
+"right heel sliding away along floor",
+"right leg nearly straight on floor",
+"right leg straight on floor"
+]
 },
 {
 "i": 27,
 "n": "Wrist Waves",
 "t": "Extend both forearms with palms down. Slowly bend your wrists up and down in a comfortable range.",
-"v": "front view, full body",
+"v": "side, forearms and hands, seated at table",
 "p": "sitting on a simple wooden chair",
 "mode": "pingpong",
 "man": true,
 "deep": false,
-"bg": "#A4CCFC"
+"bg": "#A4CCFC",
+"f": [
+"both forearms extended, palms down, wrists straight",
+"wrists bending up, fingers pointing up",
+"wrists straight",
+"wrists bending down, fingers pointing down"
+]
 },
 {
 "i": 28,
 "n": "Neck Nods",
 "t": "Sit tall. Slowly nod your chin a little toward your chest and return to level.",
-"v": "side view, full body",
+"v": "side, head and shoulders, seated",
 "p": "sitting on a simple wooden chair",
 "mode": "pingpong",
 "man": false,
 "deep": false,
-"bg": "#CFBAF6"
+"bg": "#CFBAF6",
+"f": [
+"head level, looking forward",
+"chin dipping slightly",
+"chin nodding toward chest",
+"chin back to level"
+]
 },
 {
 "i": 29,
 "n": "Neck Turns",
 "t": "Keep your shoulders facing forward. Look gently to each side, passing through centre.",
-"v": "front view, full body",
+"v": "front, head and shoulders, seated",
 "p": "",
 "mode": "cycle",
 "man": true,
 "deep": false,
-"bg": "#9FE7E5"
+"bg": "#9FE7E5",
+"f": [
+"looking straight forward",
+"head turned to the right",
+"looking straight forward",
+"head turned to the left"
+]
 },
 {
 "i": 30,
 "n": "Self Hug",
 "t": "Wrap your arms around your shoulders, spread your shoulder blades and release.",
-"v": "front view, full body",
+"v": "front, upper body",
 "p": "",
 "mode": "pingpong",
 "man": false,
 "deep": false,
-"bg": "#FBE5A0"
+"bg": "#FBE5A0",
+"f": [
+"arms open wide to the sides",
+"arms moving across the body",
+"arms wrapped around shoulders",
+"tight self hug, upper back rounded"
+]
 },
 {
 "i": 31,
 "n": "Overhead Triceps Stretch",
 "t": "Bend one elbow overhead. Rest the other hand on the upper arm without pulling.",
-"v": "front view, full body",
+"v": "front, upper body",
 "p": "",
 "mode": "hold",
 "man": true,
 "deep": false,
-"bg": "#FBBCB4"
+"bg": "#FBBCB4",
+"f": [
+"arms by sides",
+"right arm raised overhead",
+"right elbow bent behind head",
+"left hand resting on right elbow, triceps stretch"
+]
 },
 {
 "i": 32,
 "n": "Shoulder Blade Squeeze",
 "t": "Bend your elbows, open your forearms and gently draw your shoulder blades together. Release.",
-"v": "front view, full body",
+"v": "back view, upper body",
 "p": "",
 "mode": "pingpong",
 "man": false,
 "deep": true,
-"bg": "#B4BFF6"
+"bg": "#B4BFF6",
+"f": [
+"elbows bent at sides, forearms forward",
+"forearms opening outward",
+"shoulder blades drawing together",
+"shoulder blades fully squeezed together, chest proud"
+]
 },
 {
 "i": 33,
 "n": "Standing Snow Angels",
 "t": "With relaxed shoulders, sweep your arms out and up as far as comfortable, then lower.",
-"v": "front view, full body",
+"v": "front, full body",
 "p": "",
 "mode": "pingpong",
 "man": true,
 "deep": false,
-"bg": "#C7C9D9"
+"bg": "#C7C9D9",
+"f": [
+"arms by sides, palms forward",
+"arms sweeping out to 45 degrees",
+"arms out at shoulder height",
+"arms sweeping overhead in a wide V"
+]
 },
 {
 "i": 34,
 "n": "Alternating High Reaches",
 "t": "Reach up with one arm at a time. Keep your ribs down and your feet still.",
-"v": "front view, full body",
+"v": "front, full body",
 "p": "",
 "mode": "cycle",
 "man": false,
 "deep": false,
-"bg": "#D3E5B0"
+"bg": "#D3E5B0",
+"f": [
+"both arms by sides",
+"right arm reaching high overhead",
+"both arms by sides",
+"left arm reaching high overhead"
+]
 },
 {
 "i": 35,
 "n": "Elbow Closes",
 "t": "Raise bent arms to shoulder height. Bring your elbows toward each other and reopen.",
-"v": "front view, full body",
+"v": "front, upper body",
 "p": "",
 "mode": "pingpong",
 "man": true,
 "deep": true,
-"bg": "#E2B8D4"
+"bg": "#E2B8D4",
+"f": [
+"elbows bent, arms raised wide at shoulder height, forearms upright",
+"elbows moving inward",
+"elbows nearly meeting in front of face",
+"elbows and forearms touching in front of face"
+]
 },
 {
 "i": 36,
 "n": "Finger Spreads",
 "t": "Spread all fingers apart gently and bring them together.",
-"v": "close-up of one forearm and hand resting on a table, side-on",
+"v": "close-up of one hand from above, palm down on a table",
 "p": "",
 "mode": "pingpong",
 "man": false,
 "deep": false,
-"bg": "#FCE79E"
+"bg": "#FCE79E",
+"f": [
+"fingers together, relaxed",
+"fingers spreading a little",
+"fingers spreading wider",
+"fingers fully spread wide apart"
+]
 },
 {
 "i": 37,
 "n": "Thumb Opposition",
 "t": "Slowly touch your thumb to each fingertip in turn.",
-"v": "close-up of one forearm and hand resting on a table, side-on",
+"v": "close-up of one hand, palm facing camera",
 "p": "",
 "mode": "cycle",
 "man": false,
 "deep": false,
-"bg": "#9CE5E4"
+"bg": "#9CE5E4",
+"f": [
+"thumb touching index fingertip",
+"thumb touching middle fingertip",
+"thumb touching ring fingertip",
+"thumb touching little fingertip"
+]
 },
 {
 "i": 38,
 "n": "Hand Pumps",
 "t": "Open your hand wide, then close into a loose fist. Keep your thumb outside.",
-"v": "close-up of one forearm and hand resting on a table, side-on",
+"v": "close-up of one hand, palm facing camera",
 "p": "",
 "mode": "pingpong",
 "man": false,
 "deep": false,
-"bg": "#FCBCBB"
+"bg": "#FCBCBB",
+"f": [
+"hand wide open, fingers spread",
+"fingers half closed",
+"loose fist forming",
+"loose fist, thumb outside"
+]
 },
 {
 "i": 39,
 "n": "Hook Fists",
 "t": "Keep the large knuckles straight. Curl the middle and end finger joints, then straighten.",
-"v": "close-up of one forearm and hand resting on a table, side-on",
+"v": "close-up of one hand, side view",
 "p": "",
 "mode": "pingpong",
 "man": false,
 "deep": false,
-"bg": "#A7CAFB"
+"bg": "#A7CAFB",
+"f": [
+"fingers straight, hand open",
+"middle and end finger joints starting to curl",
+"fingers curled further",
+"hook fist, top knuckles straight, fingertips touching palm base"
+]
 },
 {
 "i": 40,
 "n": "Wrist Side Glides",
 "t": "Rest your forearm on a table with palm down. Sweep the hand gently from side to side.",
-"v": "close-up of one forearm and hand resting on a table, side-on",
+"v": "close-up of one forearm and hand from above, palm down on a table",
 "p": "",
 "mode": "pingpong",
 "man": false,
 "deep": false,
-"bg": "#D4BAFA"
+"bg": "#D4BAFA",
+"f": [
+"hand straight in line with forearm",
+"hand swept slightly toward thumb side",
+"hand straight",
+"hand swept toward little finger side"
+]
 },
 {
 "i": 41,
 "n": "Wrist Circles",
 "t": "Support your forearm and trace small slow circles with your hand.",
-"v": "close-up of one forearm and hand resting on a table, side-on",
+"v": "close-up of one forearm and hand, forearm resting on table edge, hand free",
 "p": "",
 "mode": "cycle",
 "man": false,
 "deep": false,
-"bg": "#9AE9E3"
+"bg": "#9AE9E3",
+"f": [
+"hand bent up",
+"hand turned to the side",
+"hand bent down",
+"hand turned to the other side"
+]
 },
 {
 "i": 42,
 "n": "Elbow Bends",
 "t": "Keep your elbows by your sides. Bring your hands toward your shoulders, then lower.",
-"v": "front view, full body",
+"v": "front, upper body",
 "p": "sitting on a simple wooden chair",
 "mode": "pingpong",
 "man": true,
 "deep": false,
-"bg": "#FCE7A1"
+"bg": "#FCE7A1",
+"f": [
+"arms straight by sides, palms forward",
+"forearms rising",
+"hands halfway up",
+"hands near shoulders, elbows by sides"
+]
 },
 {
 "i": 43,
 "n": "Palm Press",
 "t": "Press palms lightly together at chest height. Lower them slightly with elbows out and return.",
-"v": "front view, full body",
+"v": "front, upper body",
 "p": "sitting on a simple wooden chair",
 "mode": "pingpong",
 "man": false,
 "deep": false,
-"bg": "#FDBEB5"
+"bg": "#FDBEB5",
+"f": [
+"palms pressed together at chest height, elbows out",
+"hands lowering slightly",
+"hands lower at sternum, elbows wide",
+"hands rising back to chest height"
+]
 },
 {
 "i": 44,
 "n": "Chair Knee Extensions",
 "t": "Sit tall on a stable chair. Straighten one knee without locking it, then lower.",
-"v": "side view, full body",
+"v": "side, full body, seated on chair",
 "p": "sitting on a simple wooden chair",
 "mode": "pingpong",
 "man": true,
 "deep": false,
-"bg": "#A6CCFC"
+"bg": "#A6CCFC",
+"f": [
+"both feet flat on floor",
+"right lower leg rising",
+"right lower leg rising higher",
+"right knee straight, leg extended level"
+]
 },
 {
 "i": 45,
 "n": "Seated March",
 "t": "Keep your trunk still. Lift alternating knees a little, placing each foot down softly.",
-"v": "side view, full body",
+"v": "side, full body, seated on chair",
 "p": "sitting on a simple wooden chair",
 "mode": "cycle",
 "man": false,
 "deep": true,
-"bg": "#FDB6D8"
+"bg": "#FDB6D8",
+"f": [
+"both feet flat",
+"right knee lifted a little",
+"both feet flat",
+"left knee lifted a little"
+]
 },
 {
 "i": 46,
 "n": "Sit to Stand",
 "t": "Use a stable chair against a wall. Lean forward, stand up and sit down slowly.",
-"v": "side view, full body",
+"v": "side, full body, chair",
 "p": "sitting on a simple wooden chair",
 "mode": "pingpong",
 "man": true,
 "deep": false,
-"bg": "#B2ECC6"
+"bg": "#B2ECC6",
+"f": [
+"seated tall",
+"leaning forward from hips",
+"half standing",
+"standing fully upright in front of chair"
+]
 },
 {
 "i": 47,
 "n": "Chair Hamstring Stretch",
 "t": "Extend one leg, heel down and toes up. Hinge gently toward it with a long spine.",
-"v": "side view, full body",
+"v": "side, full body, seated at front edge of chair",
 "p": "sitting on a simple wooden chair",
 "mode": "hold",
 "man": false,
 "deep": true,
-"bg": "#D5BBF9"
+"bg": "#D5BBF9",
+"f": [
+"sitting tall, right leg extended, heel on floor, toes up",
+"hands on thighs",
+"hinging slightly forward with a long back",
+"hinged forward over the straight leg, hamstring stretch"
+]
 },
 {
 "i": 48,
 "n": "Seated Heel Lifts",
 "t": "Keep the balls of your feet down. Lift both heels, pause and lower.",
-"v": "side view, full body",
+"v": "side, lower body, seated on chair",
 "p": "sitting on a simple wooden chair",
 "mode": "pingpong",
 "man": false,
 "deep": false,
-"bg": "#FDE8A0"
+"bg": "#FDE8A0",
+"f": [
+"feet flat",
+"heels lifting",
+"heels high, balls of feet down",
+"heels lowering"
+]
 },
 {
 "i": 49,
 "n": "Seated Toe Raises",
 "t": "Keep heels grounded. Lift the fronts of both feet and slowly lower.",
-"v": "side view, full body",
+"v": "side, lower body, seated on chair",
 "p": "sitting on a simple wooden chair",
 "mode": "pingpong",
 "man": true,
 "deep": false,
-"bg": "#9CE7E3"
+"bg": "#9CE7E3",
+"f": [
+"feet flat",
+"front of feet lifting",
+"toes high, heels down",
+"front of feet lowering"
+]
 },
 {
 "i": 50,
 "n": "Chair Forward Fold",
 "t": "Sit securely with feet apart. Hinge forward, resting hands on your thighs, then sit tall.",
-"v": "side view, full body",
+"v": "side, full body, seated on chair, feet apart",
 "p": "sitting on a simple wooden chair",
 "mode": "pingpong",
 "man": false,
 "deep": false,
-"bg": "#FCB5D6"
+"bg": "#FCB5D6",
+"f": [
+"sitting tall",
+"leaning forward, hands on thighs",
+"hinged further forward",
+"folded forward, chest toward knees, hands on thighs"
+]
 },
 {
 "i": 51,
 "n": "Seated Upper Back Reach",
 "t": "Reach forward with both hands. Gently round your upper back, then sit tall.",
-"v": "side view, full body",
+"v": "side, full body, seated on chair",
 "p": "sitting on a simple wooden chair",
 "mode": "pingpong",
 "man": false,
 "deep": false,
-"bg": "#AACEFD"
+"bg": "#AACEFD",
+"f": [
+"sitting tall, arms by sides",
+"both arms reaching forward",
+"arms forward, upper back rounding",
+"upper back fully rounded, head between arms"
+]
 },
 {
 "i": 52,
 "n": "Standing Quad Stretch",
 "t": "Hold a firm support. Bend one knee and take the ankle if comfortable. Keep knees close without pulling.",
-"v": "side view, full body",
+"v": "side, full body, one hand on chair back",
 "p": "one hand on the back of a sturdy chair for support",
 "mode": "hold",
 "man": false,
 "deep": false,
-"bg": "#D0BCF4"
+"bg": "#D0BCF4",
+"f": [
+"standing tall",
+"right knee bending, heel lifting behind",
+"right hand reaching the right ankle",
+"right heel held near seat, knees together, quad stretch"
+]
 },
 {
 "i": 53,
 "n": "Supported Leg Swings",
 "t": "Stand beside a support. Swing one soft knee forward and back in a small controlled arc.",
-"v": "side view, full body",
+"v": "side, full body, one hand on chair back",
 "p": "one hand on the back of a sturdy chair for support",
 "mode": "pingpong",
 "man": true,
 "deep": false,
-"bg": "#94E5E3"
+"bg": "#94E5E3",
+"f": [
+"right leg swinging forward",
+"right leg under hips",
+"right leg swinging back",
+"right leg under hips"
+]
 },
 {
 "i": 54,
 "n": "Standing Hip Extension",
 "t": "Hold a support. Slide one leg back and slightly up without arching your back, then lower.",
-"v": "side view, full body",
+"v": "side, full body, hands on chair back",
 "p": "one hand on the back of a sturdy chair for support",
 "mode": "pingpong",
 "man": false,
 "deep": true,
-"bg": "#FBE59B"
+"bg": "#FBE59B",
+"f": [
+"standing on both feet",
+"right leg sliding back",
+"right leg lifting back a little",
+"right leg extended back, slightly raised"
+]
 },
 {
 "i": 55,
 "n": "Ankle Rocks at Wall",
 "t": "Face a wall in a short split stance. Guide your front knee toward the wall over your toes. Keep the heel down.",
-"v": "side view, full body",
+"v": "side, full body, facing a wall, split stance",
 "p": "a plain light wall on one side",
 "mode": "pingpong",
 "man": true,
 "deep": false,
-"bg": "#FBBAB5"
+"bg": "#FBBAB5",
+"f": [
+"front knee straight",
+"front knee bending forward",
+"front knee moving toward wall",
+"front knee close to wall over toes, heel down"
+]
 },
 {
 "i": 56,
 "n": "Wall Push-ups",
 "t": "Hands on wall at chest height. Bend elbows to lean in, then press away with a straight body.",
-"v": "side view, full body",
+"v": "side, full body, hands on wall at chest height",
 "p": "a plain light wall on one side",
 "mode": "pingpong",
 "man": false,
 "deep": false,
-"bg": "#A9CCFC"
+"bg": "#A9CCFC",
+"f": [
+"arms straight, body straight leaning on wall",
+"elbows bending",
+"chest close to the wall",
+"pressing back to straight arms"
+]
 },
 {
 "i": 57,
 "n": "Wall Lat Stretch",
 "t": "Place hands on a wall. Step back, hinge at the hips and gently lower your chest between your arms.",
-"v": "side view, full body",
+"v": "side, full body, hands on wall",
 "p": "a plain light wall on one side",
 "mode": "hold",
 "man": true,
 "deep": false,
-"bg": "#FBB5D8"
+"bg": "#FBB5D8",
+"f": [
+"standing upright, hands on wall",
+"stepping back",
+"hinging at hips",
+"chest lowered between arms, flat back"
+]
 },
 {
 "i": 58,
 "n": "Split Squats",
 "t": "Use a staggered stance beside a support. Bend both knees slightly and rise. Keep your front heel down.",
-"v": "side view, full body",
+"v": "side, full body, staggered stance, one hand on chair",
 "p": "one hand on the back of a sturdy chair for support",
 "mode": "pingpong",
 "man": false,
 "deep": true,
-"bg": "#B1EABE"
+"bg": "#B1EABE",
+"f": [
+"upright, legs straight",
+"both knees bending",
+"lowest point, back knee near floor",
+"rising back up"
+]
 },
 {
 "i": 59,
 "n": "Standing Toe Lifts",
 "t": "Hold a stable support. Keep your heels planted and lift both forefeet, then lower.",
-"v": "side view, full body",
+"v": "side, lower body, one hand on chair",
 "p": "one hand on the back of a sturdy chair for support",
 "mode": "pingpong",
 "man": true,
 "deep": false,
-"bg": "#CCBAF5"
+"bg": "#CCBAF5",
+"f": [
+"feet flat",
+"forefeet lifting",
+"toes high, heels down",
+"forefeet lowering"
+]
 },
 {
 "i": 60,
 "n": "Side Leg Raises",
 "t": "Hold a stable support. Lift one leg gently out to the side with toes forward, then lower.",
-"v": "front view, full body",
+"v": "front, full body, one hand on chair",
 "p": "one hand on the back of a sturdy chair for support",
 "mode": "pingpong",
 "man": false,
 "deep": true,
-"bg": "#FCE69B"
+"bg": "#FCE69B",
+"f": [
+"standing on both feet",
+"right leg lifting out to the side",
+"right leg lifted higher to the side",
+"right leg lowering"
+]
 },
 {
 "i": 61,
 "n": "Side Step Touch",
 "t": "Step sideways, tap the other foot beside it and travel back. Keep knees soft.",
-"v": "front view, full body",
+"v": "front, full body",
 "p": "",
 "mode": "cycle",
 "man": true,
 "deep": false,
-"bg": "#9DE7D7"
+"bg": "#9DE7D7",
+"f": [
+"feet together",
+"right foot stepping out to the right",
+"feet together on the right",
+"left foot stepping out to the left"
+]
 },
 {
 "i": 62,
 "n": "Low Impact Jacks",
 "t": "Step one foot out as you lift your arms. Return to centre and alternate sides.",
-"v": "front view, full body",
+"v": "front, full body",
 "p": "",
 "mode": "cycle",
 "man": false,
 "deep": true,
-"bg": "#FCBBD9"
+"bg": "#FCBBD9",
+"f": [
+"feet together, arms down",
+"right foot stepped out, arms raised overhead",
+"feet together, arms down",
+"left foot stepped out, arms raised overhead"
+]
 },
 {
 "i": 63,
 "n": "Wide Stance Squats",
 "t": "Stand wide with toes turned slightly out. Lower a little with knees following toes and rise.",
-"v": "front view, full body",
+"v": "front, full body, wide stance, toes out",
 "p": "",
 "mode": "pingpong",
 "man": true,
 "deep": false,
-"bg": "#FDE99D"
+"bg": "#FDE99D",
+"f": [
+"standing tall",
+"knees bending outward",
+"wide squat, hips low",
+"rising back up"
+]
 },
 {
 "i": 64,
 "n": "Side Toe Taps",
 "t": "Keep weight over one foot. Tap the other foot out and in. Use support if needed.",
-"v": "front view, full body",
+"v": "front, full body",
 "p": "one hand on the back of a sturdy chair for support",
 "mode": "pingpong",
 "man": false,
 "deep": false,
-"bg": "#D2BDF7"
+"bg": "#D2BDF7",
+"f": [
+"standing on left foot",
+"right toe tapping out to the side",
+"right foot back beside left",
+"right toe tapping out to the side again"
+]
 },
 {
 "i": 65,
 "n": "Single Leg Balance",
 "t": "Stand next to a support. Lift one foot slightly and hold, touching down whenever needed.",
-"v": "front view, full body",
+"v": "side, full body, hand on chair",
 "p": "one hand on the back of a sturdy chair for support",
 "mode": "hold",
 "man": true,
 "deep": false,
-"bg": "#A6E6E7"
+"bg": "#A6E6E7",
+"f": [
+"standing on both feet",
+"right foot lifting slightly",
+"right foot lifted, balancing on left leg",
+"holding balance on left leg, arms relaxed"
+]
 },
 {
 "i": 66,
 "n": "Standing Side Crunch",
 "t": "With feet apart, slide one hand down the outside of the thigh, return and alternate.",
-"v": "front view, full body",
+"v": "front, full body",
 "p": "",
 "mode": "cycle",
 "man": false,
 "deep": true,
-"bg": "#FCE7A3"
+"bg": "#FCE7A3",
+"f": [
+"standing upright",
+"right hand sliding down the right thigh, side bend",
+"upright",
+"left hand sliding down the left thigh, side bend"
+]
 },
 {
 "i": 67,
 "n": "Cross Body March",
 "t": "Bring one knee toward the opposite hand, then change sides. Stay tall and move slowly.",
-"v": "side view, full body",
+"v": "front, full body",
 "p": "",
 "mode": "cycle",
 "man": true,
 "deep": false,
-"bg": "#FCBDB7"
+"bg": "#FCBDB7",
+"f": [
+"standing tall",
+"right knee lifting toward left hand",
+"standing tall",
+"left knee lifting toward right hand"
+]
 },
 {
 "i": 68,
 "n": "Single Knee Hug",
 "t": "Lie on your back with knees bent. Hold behind one thigh and ease it toward your chest.",
-"v": "side view, full body",
+"v": "side, full body, lying on back on mat",
 "p": "on a grey yoga mat, barefoot",
 "mode": "hold",
 "man": true,
 "deep": false,
-"bg": "#A9D1FC"
+"bg": "#A9D1FC",
+"f": [
+"both knees bent",
+"right knee lifting",
+"hands behind right thigh",
+"right knee hugged to chest, left foot on floor"
+]
 },
 {
 "i": 69,
 "n": "Lying Hamstring Stretch",
 "t": "Support one thigh with both hands. Slowly straighten and bend that knee without locking it.",
-"v": "side view, full body",
+"v": "side, full body, lying on back on mat",
 "p": "on a grey yoga mat, barefoot",
 "mode": "pingpong",
 "man": false,
 "deep": false,
-"bg": "#FCB6DB"
+"bg": "#FCB6DB",
+"f": [
+"right thigh vertical, held by hands, knee bent",
+"right lower leg rising",
+"right leg nearly straight",
+"right leg straight up toward ceiling"
+]
 },
 {
 "i": 70,
 "n": "Straight Leg Raise",
 "t": "Lie with one knee bent. Lift the opposite straight leg a short way and lower slowly.",
-"v": "side view, full body",
+"v": "side, full body, lying on back on mat, left knee bent",
 "p": "on a grey yoga mat, barefoot",
 "mode": "pingpong",
 "man": true,
 "deep": false,
-"bg": "#B2ECC9"
+"bg": "#B2ECC9",
+"f": [
+"right leg straight on floor",
+"right leg lifting",
+"right leg raised to the height of the left knee",
+"right leg lowering"
+]
 },
 {
 "i": 71,
 "n": "Supine March",
 "t": "Lie on your back, knees bent. Lift one foot at a time, keeping your pelvis still.",
-"v": "side view, full body",
+"v": "side, full body, lying on back, knees bent",
 "p": "on a grey yoga mat, barefoot",
 "mode": "cycle",
 "man": false,
 "deep": true,
-"bg": "#D1C1F8"
+"bg": "#D1C1F8",
+"f": [
+"both feet on floor",
+"right foot lifted, knee at 90 degrees",
+"both feet on floor",
+"left foot lifted, knee at 90 degrees"
+]
 },
 {
 "i": 72,
 "n": "Tabletop Toe Taps",
 "t": "Lie on your back with hips and knees bent. Lower one foot to tap the floor, return and alternate. Stop if your back arches.",
-"v": "side view, full body",
+"v": "side, full body, lying on back, both knees bent 90 degrees in tabletop",
 "p": "on a grey yoga mat, barefoot",
 "mode": "cycle",
 "man": true,
 "deep": false,
-"bg": "#FDE8A4"
+"bg": "#FDE8A4",
+"f": [
+"both legs in tabletop",
+"right foot lowering",
+"right toes tapping floor",
+"right leg back to tabletop"
+]
 },
 {
 "i": 73,
 "n": "Lying Arm Arcs",
 "t": "Lie with knees bent. Sweep both arms from above your chest toward the floor overhead and back. Keep ribs relaxed.",
-"v": "side view, full body",
+"v": "side, full body, lying on back, knees bent",
 "p": "on a grey yoga mat, barefoot",
 "mode": "pingpong",
 "man": false,
 "deep": false,
-"bg": "#A2E5E7"
+"bg": "#A2E5E7",
+"f": [
+"arms pointing up above chest",
+"arms moving overhead",
+"arms lower overhead",
+"arms near floor overhead"
+]
 },
 {
 "i": 74,
 "n": "Bridge Heel Lifts",
 "t": "Lift into a low bridge. Keep hips steady as you raise and lower both heels.",
-"v": "side view, full body",
+"v": "side, full body, low bridge on mat",
 "p": "on a grey yoga mat, barefoot",
 "mode": "pingpong",
 "man": true,
 "deep": true,
-"bg": "#FDB8D7"
+"bg": "#FDB8D7",
+"f": [
+"hips lifted, feet flat",
+"heels rising",
+"heels high, hips steady",
+"heels lowering"
+]
 },
 {
 "i": 75,
 "n": "Bent Knee Leg Extension",
 "t": "Lie with knees bent. Lift one thigh upright and extend that leg diagonally away, then return.",
-"v": "side view, full body",
+"v": "side, full body, lying on back",
 "p": "on a grey yoga mat, barefoot",
 "mode": "pingpong",
 "man": false,
 "deep": false,
-"bg": "#FDE9A6"
+"bg": "#FDE9A6",
+"f": [
+"knees bent, feet flat",
+"right thigh upright, knee bent",
+"right leg extending diagonally",
+"right leg straight on a diagonal"
+]
 },
 {
 "i": 76,
 "n": "Quadruped Rock Backs",
 "t": "Start on hands and knees. Shift your hips toward your heels with a long spine, then move forward.",
-"v": "side view, full body",
+"v": "side, full body, hands and knees on mat",
 "p": "on a grey yoga mat, barefoot",
 "mode": "pingpong",
 "man": false,
 "deep": false,
-"bg": "#D5BCF3"
+"bg": "#D5BCF3",
+"f": [
+"hips over knees",
+"hips shifting back",
+"hips further back",
+"hips near heels, arms long"
+]
 },
 {
 "i": 77,
 "n": "Bird Dog",
 "t": "On all fours, reach one arm and the opposite leg away. Keep hips level. Return slowly.",
-"v": "side view, full body",
+"v": "side, full body, hands and knees on mat",
 "p": "on a grey yoga mat, barefoot",
 "mode": "pingpong",
 "man": true,
 "deep": false,
-"bg": "#9EE7DF"
+"bg": "#9EE7DF",
+"f": [
+"neutral all fours",
+"right arm starting to reach forward, left leg starting back",
+"right arm and left leg extending",
+"right arm forward and left leg back, both level with back"
+]
 },
 {
 "i": 78,
 "n": "All Fours Arm Reach",
 "t": "Keep both knees grounded. Slowly lengthen one arm forward and return.",
-"v": "side view, full body",
+"v": "side, full body, hands and knees on mat",
 "p": "on a grey yoga mat, barefoot",
 "mode": "pingpong",
 "man": false,
 "deep": true,
-"bg": "#FCE7A4"
+"bg": "#FCE7A4",
+"f": [
+"all fours",
+"right arm lifting",
+"right arm reaching forward",
+"right arm fully extended forward at shoulder height"
+]
 },
 {
 "i": 79,
 "n": "All Fours Leg Reach",
 "t": "Start on hands and knees. Extend one leg behind you to hip height and bring it back.",
-"v": "side view, full body",
+"v": "side, full body, hands and knees on mat",
 "p": "on a grey yoga mat, barefoot",
 "mode": "pingpong",
 "man": true,
 "deep": false,
-"bg": "#FDC4B8"
+"bg": "#FDC4B8",
+"f": [
+"all fours",
+"right leg sliding back",
+"right leg extending",
+"right leg straight back at hip height"
+]
 },
 {
 "i": 80,
 "n": "Bent Knee Hip Lift",
 "t": "On all fours with one knee bent, lift that heel toward the ceiling without arching your back, then lower.",
-"v": "side view, full body",
+"v": "side, full body, hands and knees on mat",
 "p": "on a grey yoga mat, barefoot",
 "mode": "pingpong",
 "man": false,
 "deep": true,
-"bg": "#A8D1FC"
+"bg": "#A8D1FC",
+"f": [
+"all fours, right knee bent",
+"right knee lifting",
+"right heel rising toward ceiling",
+"right thigh level with back, sole facing ceiling"
+]
 },
 {
 "i": 81,
 "n": "Sphinx Stretch",
 "t": "Lie face down with elbows under shoulders. Press forearms down and gently lift your chest. Keep hips grounded.",
-"v": "side view, full body",
+"v": "side, full body, lying face down on mat",
 "p": "on a grey yoga mat, barefoot",
 "mode": "hold",
 "man": true,
 "deep": false,
-"bg": "#FAB5DC"
+"bg": "#FAB5DC",
+"f": [
+"lying flat on stomach",
+"elbows coming under shoulders",
+"chest lifting on forearms",
+"chest lifted, forearms down, hips on mat, sphinx pose"
+]
 },
 {
 "i": 82,
 "n": "Prone Knee Bends",
 "t": "Lie face down with head supported. Bend one knee, bringing the heel toward your seat, then lower.",
-"v": "side view, full body",
+"v": "side, full body, lying face down on mat",
 "p": "on a grey yoga mat, barefoot",
 "mode": "pingpong",
 "man": false,
 "deep": false,
-"bg": "#BAECC1"
+"bg": "#BAECC1",
+"f": [
+"legs straight",
+"right knee bending",
+"right heel rising",
+"right heel near seat"
+]
 },
 {
 "i": 83,
 "n": "Prone Leg Lift",
 "t": "Lie face down with forehead supported. Lift one straight leg a few centimetres and slowly lower. Keep hips down.",
-"v": "side view, full body",
+"v": "side, full body, lying face down on mat",
 "p": "on a grey yoga mat, barefoot",
 "mode": "pingpong",
 "man": false,
 "deep": false,
-"bg": "#D5C1F5"
+"bg": "#D5C1F5",
+"f": [
+"legs straight",
+"right leg lifting slightly",
+"right leg lifted a few centimetres",
+"right leg lowering"
+]
 },
 {
 "i": 84,
 "n": "Seated Side Reach",
 "t": "Sit cross-legged on a cushion. Rest one hand beside you and reach the other arm overhead into a gentle side bend.",
-"v": "front view, full body",
+"v": "front, full body, seated cross-legged on cushion",
 "p": "on a grey yoga mat, barefoot",
 "mode": "hold",
 "man": false,
 "deep": false,
-"bg": "#FCE7A3"
+"bg": "#FCE7A3",
+"f": [
+"sitting tall, hands down",
+"right arm raising overhead",
+"leaning to the left",
+"right arm arching over head in a side bend"
+]
 },
 {
 "i": 85,
 "n": "Wide Leg Forward Hinge",
 "t": "Sit with legs comfortably apart. Hinge from your hips and walk hands forward a little.",
-"v": "front view, full body",
+"v": "front, full body, seated on mat, legs wide",
 "p": "on a grey yoga mat, barefoot",
 "mode": "pingpong",
 "man": true,
 "deep": true,
-"bg": "#A8ECE3"
+"bg": "#A8ECE3",
+"f": [
+"sitting tall",
+"hands walking forward",
+"leaning forward from hips",
+"leaning forward, hands far forward"
+]
 },
 {
 "i": 86,
 "n": "Straddle Side Stretch",
 "t": "Sit with legs apart. Lean toward one thigh while reaching the opposite arm over your head.",
-"v": "front view, full body",
+"v": "front, full body, seated on mat, legs wide",
 "p": "on a grey yoga mat, barefoot",
 "mode": "hold",
 "man": false,
 "deep": false,
-"bg": "#FABBD3"
+"bg": "#FABBD3",
+"f": [
+"sitting tall",
+"leaning toward left thigh",
+"right arm rising overhead",
+"right arm reaching over head toward left foot"
+]
 },
 {
 "i": 87,
 "n": "Seated Hip Openers",
 "t": "Sit with soles together. Let both knees float up and relax outward slowly. Do not press down.",
-"v": "front view, full body",
+"v": "front, full body, seated on mat, soles together",
 "p": "on a grey yoga mat, barefoot",
 "mode": "pingpong",
 "man": true,
 "deep": false,
-"bg": "#BEECCC"
+"bg": "#BEECCC",
+"f": [
+"knees high",
+"knees lowering",
+"knees lower",
+"knees relaxed wide"
+]
 },
 {
 "i": 88,
 "n": "Seated Cactus Arms",
 "t": "Sit cross-legged. Bring elbows to shoulder level with forearms upright. Draw elbows gently down toward your ribs and release.",
-"v": "front view, full body",
+"v": "front, upper body, seated cross-legged",
 "p": "on a grey yoga mat, barefoot",
 "mode": "pingpong",
 "man": false,
 "deep": true,
-"bg": "#D4BBF6"
+"bg": "#D4BBF6",
+"f": [
+"arms down",
+"elbows raising to shoulder level, forearms up",
+"cactus arms, elbows at shoulder level",
+"elbows drawn down toward ribs"
+]
 },
 {
 "i": 89,
 "n": "Seated Diagonal Reach",
 "t": "Sit tall with legs crossed. Reach one arm diagonally upward and outward, lower and alternate.",
-"v": "front view, full body",
+"v": "front, full body, seated cross-legged",
 "p": "on a grey yoga mat, barefoot",
 "mode": "cycle",
 "man": true,
 "deep": false,
-"bg": "#9EEAE5"
+"bg": "#9EEAE5",
+"f": [
+"hands down",
+"right arm reaching diagonally up and out",
+"hands down",
+"left arm reaching diagonally up and out"
+]
 },
 {
 "i": 90,
 "n": "Seated Eagle Hug",
 "t": "Sit with legs crossed. Stack one bent elbow over the other. Lift your elbows gently, keeping shoulders relaxed.",
-"v": "front view, full body",
+"v": "front, upper body, seated cross-legged",
 "p": "on a grey yoga mat, barefoot",
 "mode": "hold",
 "man": false,
 "deep": false,
-"bg": "#FCE7A2"
+"bg": "#FCE7A2",
+"f": [
+"arms down",
+"elbows bent, right elbow stacked over left",
+"forearms wrapped, palms touching",
+"elbows lifting to shoulder height"
+]
 },
 {
 "i": 91,
 "n": "Seated Chest Lift",
 "t": "Sit cross-legged. Reach arms low and wide, opening the chest as you breathe in. Relax arms as you breathe out.",
-"v": "front view, full body",
+"v": "front, upper body, seated cross-legged",
 "p": "on a grey yoga mat, barefoot",
 "mode": "pingpong",
 "man": true,
 "deep": false,
-"bg": "#FCBDB6"
+"bg": "#FCBDB6",
+"f": [
+"arms relaxed",
+"arms reaching low and wide",
+"chest opening, arms wider",
+"chest lifted, arms wide and low"
+]
 },
 {
 "i": 92,
 "n": "Ankle Circles",
 "t": "Sit on a chair and lift one foot. Trace a small circle with the toes, keeping the knee still.",
-"v": "side view, full body",
+"v": "side, lower body, seated on chair, right foot lifted",
 "p": "sitting on a simple wooden chair",
 "mode": "cycle",
 "man": false,
 "deep": true,
-"bg": "#A2D0FC"
+"bg": "#A2D0FC",
+"f": [
+"toes pointing up",
+"toes pointing outward",
+"toes pointing down",
+"toes pointing inward"
+]
 },
 {
 "i": 93,
 "n": "Ankle In and Out",
 "t": "Sit with one foot lifted. Slowly turn the sole slightly inward and outward without moving the knee.",
-"v": "side view, full body",
+"v": "front, lower body, seated on chair, right foot lifted",
 "p": "sitting on a simple wooden chair",
 "mode": "pingpong",
 "man": false,
 "deep": false,
-"bg": "#FAB8D7"
+"bg": "#FAB8D7",
+"f": [
+"foot neutral",
+"sole turning slightly inward",
+"foot neutral",
+"sole turning slightly outward"
+]
 },
 {
 "i": 94,
 "n": "Toe Spreads",
 "t": "Sit with feet relaxed. Fan your toes apart and bring them back together.",
-"v": "close-up of both bare feet and lower legs, person seated, feet on the floor",
+"v": "close-up of both bare feet on the floor, seen from above",
 "p": "",
 "mode": "pingpong",
 "man": false,
 "deep": false,
-"bg": "#B6ECC0"
+"bg": "#B6ECC0",
+"f": [
+"toes together",
+"toes spreading",
+"toes spreading wider",
+"toes fully fanned apart"
+]
 },
 {
 "i": 95,
 "n": "Toe Curls",
 "t": "Sit with heels resting down. Curl your toes gently toward the soles and release.",
-"v": "close-up of both bare feet and lower legs, person seated, feet on the floor",
+"v": "close-up of both bare feet from the side",
 "p": "",
 "mode": "pingpong",
 "man": false,
 "deep": false,
-"bg": "#D5BBF7"
+"bg": "#D5BBF7",
+"f": [
+"toes flat",
+"toes beginning to curl",
+"toes curling more",
+"toes fully curled"
+]
 },
 {
 "i": 96,
 "n": "Big Toe Lifts",
 "t": "Keep the smaller toes down. Lift just the big toe, then lower. Work one foot at a time.",
-"v": "close-up of both bare feet and lower legs, person seated, feet on the floor",
+"v": "close-up of one bare foot from the front",
 "p": "",
 "mode": "pingpong",
 "man": false,
 "deep": false,
-"bg": "#FDE8A2"
+"bg": "#FDE8A2",
+"f": [
+"all toes down",
+"big toe lifting",
+"big toe lifted high, other toes down",
+"big toe lowering"
+]
 },
 {
 "i": 97,
 "n": "Little Toe Lifts",
 "t": "Keep the big toe grounded. Lift the four smaller toes together and relax.",
-"v": "close-up of both bare feet and lower legs, person seated, feet on the floor",
+"v": "close-up of one bare foot from the front",
 "p": "",
 "mode": "pingpong",
 "man": false,
 "deep": false,
-"bg": "#9CE8E3"
+"bg": "#9CE8E3",
+"f": [
+"all toes down",
+"small toes lifting",
+"four small toes lifted, big toe down",
+"small toes lowering"
+]
 },
 {
 "i": 98,
 "n": "Heel to Toe Rocks",
 "t": "Sit with feet flat. Rock from lifting your toes to lifting your heels and back.",
-"v": "side view, full body",
+"v": "side, lower body, seated on chair",
 "p": "sitting on a simple wooden chair",
 "mode": "cycle",
 "man": false,
 "deep": false,
-"bg": "#FCB5D4"
+"bg": "#FCB5D4",
+"f": [
+"feet flat",
+"toes lifted, heels down",
+"feet flat",
+"heels lifted, toes down"
+]
 },
 {
 "i": 99,
 "n": "Seated Heel Slides",
 "t": "Sit tall on a chair. Slide one foot forward along the floor and back under your knee.",
-"v": "side view, full body",
+"v": "side, full body, seated on chair",
 "p": "sitting on a simple wooden chair",
 "mode": "pingpong",
 "man": true,
 "deep": false,
-"bg": "#D0F3BD"
+"bg": "#D0F3BD",
+"f": [
+"right foot under right knee",
+"right foot sliding forward",
+"right foot further forward, leg straighter",
+"right foot back under knee"
+]
 }
 ]
