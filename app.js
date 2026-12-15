@@ -42,6 +42,7 @@ const routines=[
 ['Deep Stretch',[6,6,0,7,4,5,14,3,2,15,9,10,11,10,9,13,8,13,8,12,12,10,11,11,13,8,13,8,12,12]],
 ['Neck',[2,0,16,2]],['Shoulders',[3,0,1,7,18,17]],['Lower Back',[10,11,26,25,12,12]],['Hips',[9,13,25,26,12,12]],['Hamstrings',[22,23,8,24]],['Calves',[14,6,20,24]],['Chest',[7,0,19,1]],['Wrists',[15,27,15,27]]]
 const icons={
+Exercises:'M3 5h1m4 0h13M3 12h1m4 0h13M3 19h1m4 0h13',
 Home:'M3 10L12 3L21 10V21H15V14H9V21H3Z',
 Routines:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
 Saved:'M5 21V4Q5 2 7 2H17Q19 2 19 4V21L12 16Z',
@@ -89,14 +90,14 @@ function grid(mini=false){
  return '<div class="grid '+(mini?'mini':'')+'">'+(mini?[11,10,8,9,12,13]:ids.slice(8)).map(i=>'<button class="tile" onclick="detail('+i+')">'+art(routines[i][1][0])+routines[i][0]+'</button>').join('')+'</div>'
 }
 function home(){
- return '<header><div><small>'+new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})+'</small><h1 class="brand"><img src="logo.svg" alt="">Align</h1></div><button class="pill" aria-label="Activity streak" onclick="show(3)">'+icon('Streak')+' '+streak()+'</button></header><div class="deck">'+routines.slice(0,4).map(([name,data],i)=>{
+ return '<header><div><small>'+new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})+'</small><h1 class="brand"><img src="logo.svg" alt="">Align</h1></div><button class="pill" aria-label="Activity streak" onclick="show(3)">'+icon('Streak')+' '+streak()+'</button></header>'+libraryLink()+'<div class="deck">'+routines.slice(0,4).map(([name,data],i)=>{
  const a=[...new Set(data)].slice(0,8)
  return '<button class="card" onclick="detail('+i+')"><small>'+data.length/2+' minutes</small><h1>'+name+'</h1>'+[a.slice(0,3),a.slice(3,6),a.slice(6)].map(g=>'<div class="cluster">'+g.map(art).join('')+'</div>').join('')+'</button>'
  }).join('')+'</div><div class="dots">'+ids.slice(0,4).map(i=>'<button aria-label="'+routines[i][0]+'" onclick="go('+i+')"><i></i></button>').join('')+'</div><label>'+icon('Search')+'<input type="search" placeholder="Search routines or exercises" oninput="search(this.value)"></label><section></section>'
 }
 function search(value){
  const q=value.toLowerCase().trim()
- document.querySelector('section').innerHTML=q?rows([...singles,...ids].filter(i=>routines[i][0].toLowerCase().includes(q)||routines[i][1].some(m=>moves[m][0].toLowerCase().includes(q))))||'<p>No routines found</p>':'<div class="bar"><small>Browse by area</small><button onclick="show(4)">See all ›</button></div>'+grid(true)+libraryLink()
+ document.querySelector('section').innerHTML=q?rows([...singles,...ids].filter(i=>routines[i][0].toLowerCase().includes(q)||routines[i][1].some(m=>moves[m][0].toLowerCase().includes(q))))||'<p>No routines found</p>':'<div class="bar"><small>Browse by area</small><button onclick="show(4)">See all ›</button></div>'+grid(true)
 }
 function go(i){
  const deck=document.querySelector('.deck')
@@ -123,15 +124,19 @@ function show(i=page){
  if(i===5&&!returning){group=-1;query='';libraryScroll=0}
 
  page=i
- const tabs=['Home','Routines','Saved','Activity']
- let html='<header>'+(i===4?btn('Back','show(0)'):'')+'<h1>'+(tabs[i]||'Browse by Area')+'</h1></header>'
+ const tabs=['Home','Routines','Saved','Activity','Areas','Exercises']
+ let html='<header>'+(i===4?btn('Back','show(0)'):'')+'<h1>'+(i===4?'Browse by Area':tabs[i])+'</h1></header>'
  if(!i)html=home()
  if(i===5)html='<header>'+btn('Back','show(1)')+'<h1>Exercises</h1><small id="count">'+moves.length+'</small></header><label>'+icon('Search')+'<input type="search" placeholder="Search exercises" oninput="query=this.value;filterLibrary()"></label><select aria-label="Exercise group" onchange="group=Number(this.value);filterLibrary()"><option value="-1">All exercises</option>'+groups.map(([name],j)=>'<option value="'+j+'">'+name+'</option>').join('')+'</select><section id="results"></section>'
  if(i===1)html+=libraryLink()+rows(ids.slice(0,8))+'<button class="cta" onclick="show(4)">Browse by Area</button>'
  if(i===2)html+=rows(saved)||'<p>Tap the bookmark on a routine or stretch to save it here.</p>'
  if(i===3)html+='<h2>'+streak()+' day streak</h2><p>'+historyLog.length+' sessions completed on this device</p>'+historyLog.slice().reverse().map(x=>'<div class="bar">'+routines[x.id][0]+'<small>'+new Date(x.date).toLocaleDateString()+'</small></div>').join('')
- if(i===4)html+=grid()
- main.innerHTML=html+'<nav>'+tabs.map((k,j)=>btn(k,'show('+j+')',j===(i>=4?1:i)?'active':'')).join('')+'</nav>'
+ if(i===4)html+=libraryLink()+'<small>'+ids.slice(8).length+' areas</small>'+grid()
+ const nav=[0,1,5,2,3].map(j=>{
+  const active=j===(i===4?1:i)
+  return '<button aria-label="'+tabs[j]+'" class="'+(active?'active':'')+'" onclick="show('+j+')">'+icon(tabs[j])+'<span>'+tabs[j]+'</span></button>'
+ }).join('')
+ main.innerHTML=html+'<nav>'+nav+'</nav>'
  if(i===5){
   document.querySelector('select').value=group
   document.querySelector('input').value=query
@@ -223,7 +228,7 @@ document.addEventListener('visibilitychange',()=>{
  if(document.hidden){if(!paused)toggleTimer()}
  else awake()
 })
-show(location.hash==='#exercises'?5:0)
+show(location.hash==='#exercises'||new URLSearchParams(location.search).get('view')==='exercises'?5:0)
 if('serviceWorker' in navigator && location.protocol!=='file:'){
  const workers=navigator.serviceWorker
  let controlled=!!workers.controller
