@@ -26,3 +26,6 @@ Shared by ChatGPT (Codex) and Claude. Newest entries at the bottom. See `AGENTS.
   page opens and when a session starts, plus the next exercise's during play; (2) the player shows the first frame from
   the already-cached `motion/thumbs.webp` underneath while the sprite loads; (3) 3 s after load the page posts
   `cache-motion` to the service worker, which stores all motion sprites (~1.8 MB, once) in `align-motion-1`.
+- **v17 (Claude, 15 Dec 2026): motion starts at Prepare.** The owner wanted the movement to start with the 5 s Prepare
+  countdown, not when the timer starts. The ring now uses `playerArt()` in every phase and `drawMovement()` runs in
+  Prepare and Rest too (Rest shows the next exercise). Prepare is one 5 s cycle, so the motion runs on into Move without a jump.

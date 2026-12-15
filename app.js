@@ -338,8 +338,8 @@ function step(i,mode='Move'){
  checkpoint=total/2
  main.innerHTML=`<div class="player"><header>${btn('Close','exitSession()')}<b>${i+1} of ${sequence().length}</b>
  <button class="round" aria-label="Exercise information" onclick="info(${m})">ⓘ</button>
- ${moving&&hasFrames(m)?(cardMode()?'<button class="round" aria-label="Show movement" onclick="toggleArt(this)">▶</button>':'<button class="round" aria-label="Show still picture" onclick="toggleArt(this)">▧</button>'):''}</header>
- <div class="ring">${moving?playerArt(m):art(m)}</div><div><small>${moving?'':mode+' · Up next'}</small><h2>${moves[m][0]}</h2><p>${moves[m][1]}</p><b id="side" aria-live="polite"></b></div>
+ ${hasFrames(m)?(cardMode()?'<button class="round" aria-label="Show movement" onclick="toggleArt(this)">▶</button>':'<button class="round" aria-label="Show still picture" onclick="toggleArt(this)">▧</button>'):''}</header>
+ <div class="ring">${playerArt(m)}</div><div><small>${moving?'':mode+' · Up next'}</small><h2>${moves[m][0]}</h2><p>${moves[m][1]}</p><b id="side" aria-live="polite"></b></div>
  <div><div id="time"></div>${moving?'<button class="pill" onclick="extend()">+10 sec</button>':'<button class="pill" onclick="step(index)">Start now</button>'}</div>
  <div class="controls">${btn('Back','step(Math.max(0,index-1))')}<button class="round" id="toggle" onclick="toggleTimer()"></button>${btn('Next',moving?'step(index+1)':'step(index)')}</div>
  ${moving&&next!==undefined?`<div class="nextMove">${art(next)}<div><small>Up next</small><br>${moves[next][0]}</div></div>`:''}</div>`
@@ -356,8 +356,11 @@ function extend(){
  paintTimer()
 }
 // Preserve the movement speed when duration changes. Only the hold length varies.
+// Prepare and Rest show the coming exercise moving too; Prepare is one 5 s cycle, so the movement runs on
+// into the timed part without a jump.
 function drawMovement(){
  const elapsed=total-remaining
+ if(phase!=='Move')return demonstrate(sequence()[index],elapsed/1000,false,total/1000)
  const opposite=second&&switches.includes(sequence()[index])
  const sideSpan=opposite?total-checkpoint:checkpoint
  demonstrate(sequence()[index],Math.max(0,elapsed-(opposite?checkpoint:0))/1000,opposite,sideSpan/1000)
@@ -379,7 +382,7 @@ function tick(){
    if(side.textContent!==text)side.textContent=text
   }
   drawMovement()
- }
+ }else drawMovement()
  paintTimer()
 }
 function paintTimer(){
