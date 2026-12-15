@@ -30,6 +30,7 @@ moves.push(
  ['Heel Slides','Lie on your back with knees bent. Slowly slide one heel away along the floor, then draw it back.'],
  ['Wrist Waves','Extend both forearms with palms down. Slowly bend your wrists up and down in a comfortable range.']
 )
+moves.push(...additions)
 const routines=[
 ['Posture Reset',[0,2,3,1,4,7,15,16]],
 ['Wake Up',[6,0,1,4,7,5,20,3,17,18]],
@@ -51,7 +52,7 @@ const thumbnails={}
 function thumbnail(i){
  if(!thumbnails[i]){
   const slot=document.createElement('i')
-  demonstrate(i,2.5,slot)
+  demonstrate(i,[29,40,53,61,62,66,67,71,72,89,93,98].includes(i)?1.25:2.5,slot)
   thumbnails[i]=slot.firstChild.toDataURL()
  }
  return '<i class="art" style="background-image:url('+thumbnails[i]+');background-size:cover"></i>'
@@ -62,6 +63,11 @@ const ids=routines.map((_,i)=>i)
 const singleStart=routines.length
 moves.forEach(([name],i)=>routines.push([name,[i]]))
 const singles=moves.map((_,i)=>singleStart+i)
+// Keep area sessions out of the numeric range reserved for individual exercises.
+extraSessions.forEach((session,i)=>{
+ ids.push(1000+i)
+ routines[1000+i]=session
+})
 const read=k=>JSON.parse(localStorage.getItem('align.'+k)||'[]')
 let saved=read('saved'),historyLog=read('sessions'),page=0,current=0,slide=0
 const day=d=>d.toDateString()
@@ -105,24 +111,42 @@ function go(i){
 function libraryLink(){
  return '<button class="cta" onclick="show(5)">All '+moves.length+' exercises</button>'
 }
+let group=-1,query='',libraryScroll=0
+function filterLibrary(){
+ const list=group<0?singles:groups[group][1].map(i=>singleStart+i)
+ const filtered=list.filter(i=>routines[i][0].toLowerCase().includes(query.toLowerCase().trim()))
+ document.querySelector('#count').textContent=filtered.length
+ document.querySelector('#results').innerHTML=rows(filtered)||'<p>No matches. Try another name or area.</p>'
+}
 function show(i=page){
+ const returning=i===5&&page===5
+ if(i===5&&!returning){group=-1;query='';libraryScroll=0}
+
  page=i
  const tabs=['Home','Routines','Saved','Activity']
  let html='<header>'+(i===4?btn('Back','show(0)'):'')+'<h1>'+(tabs[i]||'Browse by Area')+'</h1></header>'
  if(!i)html=home()
- if(i===5)html='<header>'+btn('Back','show(1)')+'<h1>Exercises</h1><small>'+moves.length+'</small></header>'+rows(singles)
+ if(i===5)html='<header>'+btn('Back','show(1)')+'<h1>Exercises</h1><small id="count">'+moves.length+'</small></header><label>'+icon('Search')+'<input type="search" placeholder="Search exercises" oninput="query=this.value;filterLibrary()"></label><select aria-label="Exercise group" onchange="group=Number(this.value);filterLibrary()"><option value="-1">All exercises</option>'+groups.map(([name],j)=>'<option value="'+j+'">'+name+'</option>').join('')+'</select><section id="results"></section>'
  if(i===1)html+=libraryLink()+rows(ids.slice(0,8))+'<button class="cta" onclick="show(4)">Browse by Area</button>'
  if(i===2)html+=rows(saved)||'<p>Tap the bookmark on a routine or stretch to save it here.</p>'
  if(i===3)html+='<h2>'+streak()+' day streak</h2><p>'+historyLog.length+' sessions completed on this device</p>'+historyLog.slice().reverse().map(x=>'<div class="bar">'+routines[x.id][0]+'<small>'+new Date(x.date).toLocaleDateString()+'</small></div>').join('')
  if(i===4)html+=grid()
  main.innerHTML=html+'<nav>'+tabs.map((k,j)=>btn(k,'show('+j+')',j===(i>=4?1:i)?'active':'')).join('')+'</nav>'
+ if(i===5){
+  document.querySelector('select').value=group
+  document.querySelector('input').value=query
+  filterLibrary()
+  scrollTo(0,libraryScroll)
+  return
+ }
  if(!i){search('');go(slide)}
  scrollTo(0,0)
 }
 function detail(i){
+ if(page===5&&document.querySelector('#results'))libraryScroll=scrollY
  current=i
  const [name,data]=routines[i]
- main.innerHTML='<header>'+btn('Back','show()')+'<h1>'+name+'</h1>'+btn('Saved','save()',saved.includes(i)?'round marked':'round')+'</header><small>'+data.length+' exercises · '+data.length/2+' minutes</small><button class="cta" onclick="start()">Start</button><p>Move gently within a comfortable range. Stop if you feel pain or dizziness. Pause to change positions.</p>'+(data.length===1?'<div class="row"><div class="thumb">'+art(data[0])+'</div><span>'+moves[data[0]][1]+'</span></div>':rows(data,true))
+ main.innerHTML='<header>'+btn('Back','show()')+'<h1>'+name+'</h1>'+btn('Saved','save()',saved.includes(i)?'round marked':'round')+'</header><small>'+(data.length===1?'30 seconds':data.length+' exercises · '+data.length/2+' minutes')+'</small><button class="cta" onclick="start()">Start</button><p>Move gently within a comfortable range. Stop if you feel pain or dizziness. Pause to change positions.</p>'+(data.length===1?'<div class="row"><div class="thumb">'+art(data[0])+'</div><span>'+moves[data[0]][1]+'</span></div>':rows(data,true))
  scrollTo(0,0)
 }
 function save(id=current){
@@ -178,7 +202,7 @@ function tick(){
  remaining=Math.max(0,end-Date.now())
  if(!remaining){completed.add(index);chime();step(index+1);return}
  demonstrate(sequence()[index],(30000-remaining)/1000)
- if([2,3,4,9,14,15,23,26].includes(sequence()[index])){
+ if(switches.includes(sequence()[index])){
  if(!second&&remaining<=15000){second=true;chime()}
  document.querySelector('#side').textContent=second?'Switch to the other side':'First side · switch halfway'
  }

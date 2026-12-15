@@ -2,7 +2,7 @@
 function demonstrate(id,seconds,preview) {
  const slot=preview||document.querySelector('.ring .art')
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
- const flip=[2,3,4,9,14,15,23,26].includes(id)&&seconds>=15
+ const flip=switches.includes(id)&&seconds>=15
  slot.style.transform=flip?'scaleX(-1)':'none'
  const t=seconds%15
  const ease=x=>(1-Math.cos(Math.PI*Math.min(1,Math.max(0,x))))/2
@@ -65,6 +65,261 @@ function demonstrate(id,seconds,preview) {
   head(q,a,profile)
  }
  function mat(y){line('#00000025',6,[150-Math.sqrt(145**2-(y-150)**2),y],[150+Math.sqrt(145**2-(y-150)**2),y])}
+ if(id>=28){
+  // Leave room for extended limbs inside the circular crop.
+  if([57,70,73,77,78,79,80,83].includes(id)){
+   g.translate(24,24)
+   g.scale(.84,.84)
+  }
+  const wave=sin(cycle),left=Math.max(0,wave),right=Math.max(0,-wave)
+  const reach=(a,b,f)=>a.map((v,i)=>v+(b[i]-v)*f)
+  const sides=[-1,1]
+  const hand=(a,b)=>line(skin,8,a,b)
+  const support=(x,y,end)=>line('#00000040',7,[x,y],[x,end])
+  if(id<36||id===42||id===43){
+   g.translate(150,150);g.scale(1.42,1.42);g.translate(-150,-116)
+   line(pants,32,[150,172],[150,230])
+   if(id<30){
+    line(top,35,[150,172],[150,103])
+    dot([150,172],16,pants)
+    const q=[150,78+4*p*(id===28)]
+    line(skin,14,[150,103],q)
+    if(id===28)head(q,.45*p,true)
+    else{
+     dot(q,15,hair);dot([150+6*wave,79],11,skin)
+     for(const j of sides)dot([150+8*wave+j*4,79],1,hair)
+     line(hair,5,[141+6*wave,73],[151+6*wave,69],[158+6*wave,73])
+    }
+   }else torso([150,172],[150,103],0,false)
+   for(const j of sides){
+    const a=[150+j*19,104],u=j===1?left:right
+    let b=[150+j*23,137],c=[150+j*23,166]
+    switch(id){
+     case 30:b=[150+j*(47-45*p),111+6*j];c=[150+j*(66-81*p),99+6*j];break
+     case 31:
+      b=at(a,j*(1.65+1.39*hold),32)
+      c=j===1?at(b,-.51*hold,30):reach([100,133],[165,70],hold)
+      if(j===-1)b=reach([105,104],[136,62],hold)
+      break
+     case 32:b=[150+j*(22+8*p),133];c=[150+j*(9+43*p),117];break
+     case 33:b=at(a,j*(.16+2.77*p),32);c=at(b,j*(.16+3.12*p),29);break
+     case 34:b=at(a,j*(1.5+1.5*u),32);c=at(b,j*(2.7+.58*u),29);break
+     case 35:b=[150+j*(48-40*p),104];c=[b[0],75];break
+     case 42:c=at(b,-j*2.86*p,30);break
+     case 43:b=[150+j*44,124+9*p];c=[150+j*4,110+18*p];hand(c,[c[0],c[1]-15]);break
+    }
+    limb(a,b,c,11,j===1?skin:shade)
+   }
+   return
+  }
+  if(id<42){
+   line(shade,56,[150,310],[150,183])
+   g.translate(150,178)
+   if(id===40)g.rotate(.36*wave)
+   if(id===41){g.rotate(.32*wave);g.scale(1,.87+.13*cos(cycle))}
+   line(skin,88,[0,-22],[0,-62])
+   for(let i=0;i<4;i++){
+    const a=[(i-1.5)*22,-86],d=[59,72,65,49][i]
+    const angle=(i-1.5)*(id===36?.31*p:.065)
+    const fold=id===38||id===39?p:id===37?.38:0
+    const b=at(a,PI-angle,d*.5*(1-(id===38?1.6:0)*fold))
+    const c=at(b,PI-angle,d*.5*(1-2*fold))
+    line(skin,19,a,b)
+    line(fold>.5?shade:skin,18,b,c)
+    if(fold<.5)dot(c,6,'#ffccb2')
+   }
+   const target=id===37?[(1.5-3*p)*20,-123-15*sin(p*PI)]:[83,-79]
+   const end=id===37?target:reach(target,[-4,-48],id===38?p:0)
+   line(shade,23,[30,-16],reach([66,-40],[42,-67],id===37?1:p),end)
+   dot(end,7,'#ffccb2')
+   return
+  }
+  if(id<52||id===98||id===99){
+   mat(243)
+   support(78,175,240);support(133,175,240)
+   line(far,7,[77,106],[77,177],[139,177])
+   const rise=id===46?p:0
+   const hip=[104+55*rise,161-26*rise]
+   const a=({46:.44*sin(PI*p),47:.52*hold,50:.81*p,51:.25*p})[id]||0
+   const s=at(hip,PI-a,61)
+   for(const j of sides){
+    const lift=id===45?(j===1?left:right)*23:0
+    const k=[163+6*rise,171-lift+(id===46?15*rise:0)]
+    const heel=id===48?p:id===98?left:0
+    const toes=id===49?p:id===98?right:0
+    const extension=j===1?(id===44?1.5*p:id===47?.97:id===99?.68*p:0):0
+    const ankle=at(k,extension,65)
+    if(id!==44||j!==1)ankle[1]=236-16*heel-lift
+    if(id===47&&j===1)ankle[0]=218
+    const angle=PI/2-.9*heel+.98*toes+(id===47&&j===1?1.38:extension)
+    leg(hip,k,ankle,at(ankle,angle,19),j===1?pants:far)
+   }
+   torso(hip,s,a)
+   if(id===51)limb(s,[s[0]+19+10*p,s[1]+20-15*p],[s[0]+24+35*p,s[1]+5],11)
+   else limb(s,[s[0]+15,s[1]+27],[s[0]+36,s[1]+43],11)
+   return
+  }
+  if(id<60){
+   mat(240)
+   support(219,68,236)
+   let hip=[140,141],a=0,k=[140,184],foot=[140,234]
+   if(id===55){hip=[128+19*p,147+7*p];k=[184+16*p,185]}
+   if(id===56){a=.38+.23*p;hip=at([93,234],PI-a,99);k=at([93,234],PI-a,49);foot=[93,234]}
+   if(id===57){hip=[114-35*hold,143];a=.79+.71*hold;foot=[99,234];k=[101,186]}
+   if(id===58){hip=[135,132+23*p];k=[178+9*p,176+9*p];foot=[182,234]}
+   const s=at(hip,PI-a,62)
+   if(id===55||id===58)leg(hip,[97+12*p,184+14*p],[81,223],[96,236],far)
+   leg(hip,k,foot,at(foot,PI/2+(id===59?p:0),18))
+   let wrist=[212,97]
+   if(id===59)wrist=[211,99]
+   if(id===52){
+    const ankle=at(k,-1.93*hold,48)
+    leg(hip,k,ankle,at(ankle,1.57-1.93*hold,16),far)
+    limb(s,[173,109],wrist,10,shade)
+    wrist=reach([138,144],ankle,hold)
+   }
+   if(id===53||id===54){
+    const angle=id===53?.47*wave:-.31*p
+    const b=at(hip,angle,45),c=at(b,angle,46)
+    leg(hip,b,c,at(c,1.57+angle,17),far)
+   }
+   torso(hip,s,a)
+   if(id===58)wrist=[s[0]+26,s[1]+19]
+   if(id===57)wrist=[214,111+28*hold]
+   if(id===56)wrist=[215,103]
+   const elbow=reach(s,wrist,.5)
+   elbow[1]+=id===56?15+23*p:id===52?0:12
+   limb(s,elbow,wrist,11)
+   return
+  }
+  if(id<68){
+   mat(243)
+   const shift=id===61?25*wave:0
+   const hip=[150+shift,144+(id===63?22*p:0)]
+   const a=id===66?.33*wave:0,s=at(hip,PI-a,62)
+   if([60,64,65].includes(id))support(70,102,239)
+   for(const j of sides){
+    const u=j===1?right:left
+    let x=150+j*18,y=236
+    if(id===60&&j===1){x+=39*p;y-=15*p}
+    if(id===61)x+=shift+j*22*Math.abs(sin(2*cycle))
+    if(id===62)x+=j*43*u
+    if(id===63)x+=j*39
+    if(id===64&&j===1)x+=40*p
+    if(id===65&&j===1)y-=30*hold
+    if(id===67)y-=47*u
+    const knee=[(hip[0]+x)/2+j*(id===63?22:4),hip[1]+45-(id===67?46*u:0)]
+    leg([hip[0]+j*8,hip[1]],knee,[x,y],[x+j*11,y+1])
+   }
+   torso(hip,s,a,false)
+   for(const j of sides){
+    const arm=[s[0]+j*20,s[1]]
+    if([60,64,65].includes(id)&&j===-1)limb(arm,[102,106],[70,103],10)
+    else if(id===67)line(skin,10,arm,[150+j*(25-44*(j===1?left:right)),145])
+    else line(skin,10,arm,at(arm,j*(.15+(id===62?2.61*Math.abs(wave):id===63?1.25*p:0)),62))
+   }
+   return
+  }
+  if(id<76){
+   mat(199)
+   const hip=[141,id===74?155:183],s=[83,183]
+   for(const j of sides){
+    const u=j===1?left:right
+    let a=.58,b=2.56
+    if(id===68&&j===1){a-=1.36*hold;b-=1.12*hold}
+    if(id===69&&j===1){a=-.18;b=1.68-1.42*p}
+    if(id===70&&j===1){a=b=1.52-.8*p}
+    if(id===71){a-=.58*u;b-=.82*u}
+    if(id===72){a=.78*u;b=PI/2+.78*u}
+    if(id===75&&j===1){a=.86*p;b=PI/2-.71*p}
+    let k=at(hip,PI-a,54),ankle=at(k,PI-b,54)
+    if(id===74){k=[184,125];ankle=[210,192-14*p]}
+    leg(hip,k,ankle,at(ankle,PI*1.5-b+(id===74?p:0),16),j===1?pants:far)
+   }
+   torso(hip,s,-PI/2)
+   if(id===73)line(skin,10,s,at(s,PI+1.36*p,64))
+   else if(id===68||id===69)limb(s,[107,151],id===69?[138,146]:reach([139,161],[111,155],hold),11)
+   else line(skin,10,s,[141,192])
+   return
+  }
+  if(id<84){
+   mat(212)
+   if(id<=80){
+    const back=id===76?31*p:0
+    const hip=[113-back,142+.55*back],s=[184-back,142]
+    leg(hip,[112,201],[67,205],[53,206],far)
+    limb(s,[186,171],[184,205],10,shade)
+    if([77,79,80].includes(id)){
+     const b=at(hip,-p*1.57,54)
+     const c=at(b,-PI/2-(id===80?1.48*p:0),46)
+     leg(hip,b,c,at(c,-PI/2,14))
+    }
+    torso(hip,s,1.57)
+    const angle=[77,78].includes(id)?1.56*p:0
+    const end=id===76?[187,205]:at(s,angle,62)
+    line(skin,10,s,end);hand(end,[end[0]+12,end[1]])
+   }else{
+    const hip=[133,192],s=[201,194-(id===81?34*hold:0)]
+    leg(hip,[88,198],[46,205],[32,205],far)
+    if(id>81){
+     const k=[88,198-(id===83?10*p:0)]
+     const c=at(k,-PI/2-(id===82?1.95:.34)*p,45)
+     leg(hip,k,c,[c[0]-12,c[1]+2])
+    }
+    torso(hip,s,id===81?1.5-.59*hold:1.6)
+    limb(s,[203,205],[238,205],10)
+   }
+   return
+  }
+  if(id<92){
+   mat(225)
+   const hip=[150,202],a=[84,86].includes(id)?.49*hold:0
+   const s=at(hip,PI-a,64-(id===85?19*p:0))
+   for(const j of sides){
+    const wide=[85,86].includes(id)
+    const knee=[150+j*54,207-(id===87?30*p:0)]
+    const foot=wide?[150+j*98,218]:[150+j*(id===87?7:-16),218]
+    leg(hip,knee,foot,[foot[0],foot[1]-(wide?17:0)])
+   }
+   torso(hip,s,a,false)
+   for(const j of sides){
+    const arm=[s[0]+19*j,s[1]]
+    let elbow=at(arm,.43*j,31),wrist=at(elbow,.43*j,32)
+    if(id===84||id===86){
+     if(j===-1){
+      elbow=at(arm,-.78-2.79*hold,34);wrist=at(elbow,-.56-3.65*hold,31)
+     }else wrist=[211,201]
+    }
+    if(id===85)wrist=[150+j*22,191+34*p]
+    if(id===87)wrist=[150+j*9,207]
+    if(id===88){elbow=at(arm,j*(1.57-.85*p),33);wrist=at(elbow,PI,30)}
+    if(id===89){elbow=at(arm,j*(.4+2.07*(j===1?right:left)),32);wrist=at(elbow,j*(.4+2.07*(j===1?right:left)),30)}
+    if(id===90){elbow=[150-j*5,159-21*p+j*6];wrist=[150+j*7,elbow[1]-31]}
+    if(id===91){elbow=at(arm,j*(.12+.86*p),32);wrist=at(elbow,j*(.12+.86*p),30)}
+    limb(arm,elbow,wrist,10,j===1?skin:shade)
+   }
+   return
+  }
+  // Foot viewed from above
+  line(shade,69,[150,311],[150,199])
+  g.translate(150,202)
+  if(id===92){g.rotate(.38*wave);g.scale(1,.88+.12*cos(cycle))}
+  if(id===93){g.rotate(.28*wave);g.scale(.94+.06*cos(2*cycle),1)}
+  line(skin,73,[0,2],[0,-91])
+  line(skin,53,[-26,-85],[26,-78])
+  for(let i=0;i<5;i++){
+   const lift=(id===96?i===0:id===97&&i!==0)?p:0
+   const curl=id===95?p:0
+   const x=[-35,-11,9,27,43][i]
+   const y=-130+6*i+22*curl-13*lift
+   const tip=[x+(id===94?x*.39*p:0),y]
+   const r=[12,9,8,7,6][i]
+   line(shade,r*2+2,[x*.83,-82],tip)
+   dot(tip,r,skin)
+   dot([tip[0],y+3],r*.57,'#ffccb2')
+  }
+  return
+ }
  // Upper body and wrist mobility
  if(id===16 || id===27){
   g.translate(150,150);g.scale(1.8,1.8);g.translate(-150,-115)
