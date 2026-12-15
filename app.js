@@ -16,16 +16,30 @@ const moves=[
 ['Butterfly Stretch','Sit tall with soles together. Let your knees relax outward without pressing down.'],
 ['Wall Calf Stretch','Lean against a wall. Keep the back leg straight with its heel on the floor.'],
 ['Wrist Stretch','Extend one arm palm down. Gently guide the fingers down with your other hand.']]
+moves.push(
+ ['Chin Tucks','Keep your eyes level. Glide your chin straight back a little, then release.'],
+ ['Shoulder Shrugs','Lift both shoulders toward your ears, then slowly relax them down.'],
+ ['Arm Circles','Reach out to the sides. Trace small, comfortable circles with your hands.'],
+ ['Goalpost Reach','Bend your elbows with palms forward. Slide your arms up and down without arching your back.'],
+ ['Heel Raises','Hold a stable support. Lift both heels slowly, then lower with control.'],
+ ['Mini Squats','Sit your hips back a little. Keep heels down and knees tracking over toes, then stand tall.'],
+ ['Hip Hinges','Soften your knees and push your hips back. Keep a long spine as you tip forward and return.'],
+ ['Standing Hamstring Curls','Hold a stable support. Bend one knee, lifting the heel behind you, then lower slowly.'],
+ ['Seated Ankle Pumps','Sit tall with legs extended and heels resting down. Point both feet gently, then draw toes toward you.'],
+ ['Glute Bridges','Lie on your back, knees bent and feet planted. Squeeze your glutes and lift your hips without arching, then lower.'],
+ ['Heel Slides','Lie on your back with knees bent. Slowly slide one heel away along the floor, then draw it back.'],
+ ['Wrist Waves','Extend both forearms with palms down. Slowly bend your wrists up and down in a comfortable range.']
+)
 const routines=[
-['Posture Reset',[0,2,3,1,4,7,15,0]],
-['Wake Up',[6,0,1,4,7,5,6,3,0,1]],
-['Full Body',[6,0,7,1,4,5,6,5,14,3,15,2,9,10,11,10,9,13,8,12,10,11,0,1]],
-['Sleep',[0,2,3,4,1,13,8,13,10,11,10,11,8,13,12,12,11,11,12,12]],
-['Pre-Workout',[6,0,7,1,4,6,5,6,5,7,6,1]],
+['Posture Reset',[0,2,3,1,4,7,15,16]],
+['Wake Up',[6,0,1,4,7,5,20,3,17,18]],
+['Full Body',[6,0,7,1,4,5,21,22,14,3,15,2,9,10,11,10,9,13,8,12,25,26,24,1]],
+['Sleep',[0,2,3,4,1,13,8,13,10,11,10,11,8,13,24,8,11,26,12,12]],
+['Pre-Workout',[6,0,7,1,4,18,5,21,23,22,20,6]],
 ['Post-Workout',[0,3,2,4,14,9,10,11,13,8]],
-['Desk Break',[0,2,3,15,7,1]],
+['Desk Break',[16,2,17,15,27,19]],
 ['Deep Stretch',[6,6,0,7,4,5,14,3,2,15,9,10,11,10,9,13,8,13,8,12,12,10,11,11,13,8,13,8,12,12]],
-['Neck',[2,0,7,2]],['Shoulders',[3,0,1,7,3,0]],['Lower Back',[10,11,10,11,12,12]],['Hips',[9,13,9,13,12,12]],['Hamstrings',[8,13,8,12]],['Calves',[14,6,14,6]],['Chest',[7,0,7,1]],['Wrists',[15,0,15,1]]]
+['Neck',[2,0,16,2]],['Shoulders',[3,0,1,7,18,17]],['Lower Back',[10,11,26,25,12,12]],['Hips',[9,13,25,26,12,12]],['Hamstrings',[22,23,8,24]],['Calves',[14,6,20,24]],['Chest',[7,0,19,1]],['Wrists',[15,27,15,27]]]
 const icons={
 Home:'M3 10L12 3L21 10V21H15V14H9V21H3Z',
 Routines:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
@@ -33,11 +47,21 @@ Saved:'M5 21V4Q5 2 7 2H17Q19 2 19 4V21L12 16Z',
 Activity:'M12 3a4 4 0 1 0 .01 0M4 21a8 7 0 0 1 16 0Z',
 Search:'M10 3a7 7 0 1 0 .01 0M15 15l6 6',Back:'M15 5l-7 7 7 7',Next:'M9 5l7 7-7 7',Close:'M5 5l14 14M19 5L5 19',Pause:'M8 5v14M16 5v14',Play:'M6 4l13 8-13 8Z',Streak:'M11 2Q12 10 16 11L18 7C29 27 -4 27 5 10Q7 6 11 2Z'}
 const icon=k=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+icons[k]+'"/></svg>'
-const art=i=>'<i class="art" style="background-position:'+i%4*100/3+'% '+Math.floor(i/4)*100/3+'%"></i>'
+const thumbnails={}
+function thumbnail(i){
+ if(!thumbnails[i]){
+  const slot=document.createElement('i')
+  demonstrate(i,2.5,slot)
+  thumbnails[i]=slot.firstChild.toDataURL()
+ }
+ return '<i class="art" style="background-image:url('+thumbnails[i]+');background-size:cover"></i>'
+}
+const art=i=>i>=16?thumbnail(i):'<i class="art" style="background-position:'+i%4*100/3+'% '+Math.floor(i/4)*100/3+'%"></i>'
 const btn=(k,action,cls='round')=>'<button class="'+cls+'" aria-label="'+k+'" onclick="'+action+'">'+icon(k)+'</button>'
 const ids=routines.map((_,i)=>i)
 const singleStart=routines.length
 moves.forEach(([name],i)=>routines.push([name,[i]]))
+const singles=moves.map((_,i)=>singleStart+i)
 const read=k=>JSON.parse(localStorage.getItem('align.'+k)||'[]')
 let saved=read('saved'),historyLog=read('sessions'),page=0,current=0,slide=0
 const day=d=>d.toDateString()
@@ -62,11 +86,11 @@ function home(){
  return '<header><div><small>'+new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})+'</small><h1 class="brand"><img src="logo.svg" alt="">Align</h1></div><button class="pill" aria-label="Activity streak" onclick="show(3)">'+icon('Streak')+' '+streak()+'</button></header><div class="deck">'+routines.slice(0,4).map(([name,data],i)=>{
  const a=[...new Set(data)].slice(0,8)
  return '<button class="card" onclick="detail('+i+')"><small>'+data.length/2+' minutes</small><h1>'+name+'</h1>'+[a.slice(0,3),a.slice(3,6),a.slice(6)].map(g=>'<div class="cluster">'+g.map(art).join('')+'</div>').join('')+'</button>'
- }).join('')+'</div><div class="dots">'+ids.slice(0,4).map(i=>'<button aria-label="'+routines[i][0]+'" onclick="go('+i+')"><i></i></button>').join('')+'</div><label>'+icon('Search')+'<input type="search" placeholder="Search for a routine" oninput="search(this.value)"></label><section></section>'
+ }).join('')+'</div><div class="dots">'+ids.slice(0,4).map(i=>'<button aria-label="'+routines[i][0]+'" onclick="go('+i+')"><i></i></button>').join('')+'</div><label>'+icon('Search')+'<input type="search" placeholder="Search routines or exercises" oninput="search(this.value)"></label><section></section>'
 }
 function search(value){
  const q=value.toLowerCase().trim()
- document.querySelector('section').innerHTML=q?rows(ids.filter(i=>routines[i][0].toLowerCase().includes(q)||routines[i][1].some(m=>moves[m][0].toLowerCase().includes(q))))||'<p>No routines found</p>':'<div class="bar"><small>Browse by area</small><button onclick="show(4)">See all ›</button></div>'+grid(true)
+ document.querySelector('section').innerHTML=q?rows([...singles,...ids].filter(i=>routines[i][0].toLowerCase().includes(q)||routines[i][1].some(m=>moves[m][0].toLowerCase().includes(q))))||'<p>No routines found</p>':'<div class="bar"><small>Browse by area</small><button onclick="show(4)">See all ›</button></div>'+grid(true)+libraryLink()
 }
 function go(i){
  const deck=document.querySelector('.deck')
@@ -78,16 +102,20 @@ function go(i){
  deck.scrollLeft=i*step
  deck.onscroll()
 }
+function libraryLink(){
+ return '<button class="cta" onclick="show(5)">All '+moves.length+' exercises</button>'
+}
 function show(i=page){
  page=i
  const tabs=['Home','Routines','Saved','Activity']
  let html='<header>'+(i===4?btn('Back','show(0)'):'')+'<h1>'+(tabs[i]||'Browse by Area')+'</h1></header>'
  if(!i)html=home()
- if(i===1)html+=rows(ids.slice(0,8))+'<button class="cta" onclick="show(4)">Browse by Area</button>'
+ if(i===5)html='<header>'+btn('Back','show(1)')+'<h1>Exercises</h1><small>'+moves.length+'</small></header>'+rows(singles)
+ if(i===1)html+=libraryLink()+rows(ids.slice(0,8))+'<button class="cta" onclick="show(4)">Browse by Area</button>'
  if(i===2)html+=rows(saved)||'<p>Tap the bookmark on a routine or stretch to save it here.</p>'
  if(i===3)html+='<h2>'+streak()+' day streak</h2><p>'+historyLog.length+' sessions completed on this device</p>'+historyLog.slice().reverse().map(x=>'<div class="bar">'+routines[x.id][0]+'<small>'+new Date(x.date).toLocaleDateString()+'</small></div>').join('')
  if(i===4)html+=grid()
- main.innerHTML=html+'<nav>'+tabs.map((k,j)=>btn(k,'show('+j+')',j===(i===4?1:i)?'active':'')).join('')+'</nav>'
+ main.innerHTML=html+'<nav>'+tabs.map((k,j)=>btn(k,'show('+j+')',j===(i>=4?1:i)?'active':'')).join('')+'</nav>'
  if(!i){search('');go(slide)}
  scrollTo(0,0)
 }
@@ -150,7 +178,7 @@ function tick(){
  remaining=Math.max(0,end-Date.now())
  if(!remaining){completed.add(index);chime();step(index+1);return}
  demonstrate(sequence()[index],(30000-remaining)/1000)
- if([2,3,4,9,14,15].includes(sequence()[index])){
+ if([2,3,4,9,14,15,23,26].includes(sequence()[index])){
  if(!second&&remaining<=15000){second=true;chime()}
  document.querySelector('#side').textContent=second?'Switch to the other side':'First side · switch halfway'
  }

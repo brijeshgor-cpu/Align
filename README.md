@@ -1,6 +1,6 @@
 # Align
 
-A personal mobile stretching app with 16 illustrated exercises, eight routines and eight targeted sessions. No build step or external services.
+A personal mobile stretching app with 28 illustrated exercises, eight routines and eight targeted sessions. No build step or external services.
 
 ## iPhone setup
 

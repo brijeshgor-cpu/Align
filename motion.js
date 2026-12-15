@@ -1,8 +1,8 @@
 // The session clock drives each pose, so pausing also freezes the demonstration.
-function demonstrate(id,seconds) {
- const slot=document.querySelector('.ring .art')
+function demonstrate(id,seconds,preview) {
+ const slot=preview||document.querySelector('.ring .art')
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
- const flip=[2,3,4,9,14,15].includes(id)&&seconds>=15
+ const flip=[2,3,4,9,14,15,23,26].includes(id)&&seconds>=15
  slot.style.transform=flip?'scaleX(-1)':'none'
  const t=seconds%15
  const ease=x=>(1-Math.cos(Math.PI*Math.min(1,Math.max(0,x))))/2
@@ -13,23 +13,23 @@ function demonstrate(id,seconds) {
   slot.style.backgroundPosition=(pose%5)*25+'% '+Math.floor(pose/5)*25+'%'
   return
  }
- if(reduced){slot.replaceChildren();return}
+ if(reduced&&!preview){slot.replaceChildren();return}
  let canvas=slot.firstChild
  if(!canvas){
   canvas=document.createElement('canvas')
-  canvas.width=canvas.height=600
+  canvas.width=canvas.height=preview?180:600
   canvas.style.cssText='width:100%;height:100%;display:block;border-radius:50%'
   slot.append(canvas)
  }
  const g=canvas.getContext('2d')
- g.setTransform(2,0,0,2,0,0)
+ g.setTransform(canvas.width/300,0,0,canvas.height/300,0,0)
  const palette=['b7a2e5','81d7ce','','ffe29b','9dc5eb','f6aac9','aadfb5','c1b2ed','ffdb91','99dace','ffaf99','9dc8ed','f2b1c7','b1dfbd','c4b3eb','93d8d5']
- g.fillStyle='#'+palette[id];g.fillRect(0,0,300,300)
+ g.fillStyle='#'+(palette[id%16]||'f9d98a');g.fillRect(0,0,300,300)
  const hair='#251c39',skin='#ed9765',shade='#c77650',top='#e74162',pants='#232747',far='#393e66'
  const {sin,cos,PI}=Math
  const cycle=seconds*2*PI/5
  const p=(1-cos(cycle))/2
- const h=[3,4,9,14,15].includes(id)?hold:p
+ const h=[3,4,9,14,15,23,26].includes(id)?hold:p
  function dot([x,y],r,color){
   g.fillStyle=color;g.beginPath();g.arc(x,y,r,0,2*PI);g.fill()
  }
@@ -65,6 +65,81 @@ function demonstrate(id,seconds) {
   head(q,a,profile)
  }
  function mat(y){line('#00000025',6,[150-Math.sqrt(145**2-(y-150)**2),y],[150+Math.sqrt(145**2-(y-150)**2),y])}
+ // Upper body and wrist mobility
+ if(id===16 || id===27){
+  g.translate(150,150);g.scale(1.8,1.8);g.translate(-150,-115)
+  const x=id===16?148:115
+  line(top,34,[x,106],[x,210])
+  const q=[x+(id===16?8-9*p:0),78]
+  line(skin,14,[x,106],q)
+  head(q,0,true)
+  if(id===16)limb([x,106],[x,139],[x,172],12)
+  else{
+   limb([x,104],[x+29,110],[x+62,110],11)
+   line(skin,8,[x+62,110],at([x+62,110],.75+1.64*p,17))
+  }
+  return
+ }
+ if([17,18,19].includes(id)){
+  g.translate(150,150);g.scale(1.48,1.48);g.translate(-150,-120)
+  line(pants,32,[150,173],[150,232])
+  torso([150,177],[150,106],0,false)
+  for(const j of [-1,1]){
+   const s=[150+j*19,105]
+   if(id===17){
+    const a=[s[0],105-11*p]
+    line(top,17,[150,105],a)
+    limb(a,at(a,.1*j,33),at(a,.1*j,66),11)
+   }
+   if(id===18)line(skin,11,s,[150+j*(80+3*sin(cycle)),105+15*cos(cycle)])
+   if(id===19){
+    const elbow=at(s,j*(1.32+1.19*p),32)
+    limb(s,elbow,at(elbow,j*(PI+.36*p),29),11)
+   }
+  }
+  return
+ }
+ if([20,21,22,23].includes(id)){
+  mat(247)
+  const rise=id===20?13*p:0
+  const bend=id===21?25*p:id===22?6*p:0
+  const hip=[143-(bend?26*p:0),146+ bend-rise]
+  const tilt=id===22?.98*p:id===21?.48*p:0
+  const s=at(hip,PI-tilt,62)
+  if(id===20||id===23)line('#00000030',7,[211,89],[211,242])
+  leg(hip,[143+bend*.65,194+bend*.44-rise],[143,240-rise],[161,242],far)
+  if(id===23){
+   const ankle=at([143,194],-1.19*p,46)
+   leg(hip,[143,194],ankle,at(ankle,PI/2-1.19*p,18))
+  }
+  torso(hip,s,tilt)
+  if(id===21)line(skin,11,s,at(s,.25+1.25*p,60))
+  else if(id===22)line(skin,11,s,at(s,0,60))
+  else limb(s,[172,109-rise*.4],[205,98],11)
+  return
+ }
+ if(id===24){
+  mat(210)
+  leg([90,193],[148,195],[204,202],at([204,202],2.05+1.21*p,23))
+  torso([90,193],[90,130])
+  limb([90,130],[79,165],[74,202],11)
+  return
+ }
+ if(id===25||id===26){
+  mat(200)
+  const lift=id===25?31*p:0
+  const hip=[151-lift*.22,184-lift]
+  const shoulder=[85,184]
+  leg(hip,[170+lift*.22,136-lift*.3],[202,193],[218,194],far)
+  if(id===26){
+   const heel=[202+48*p,193]
+   const knee=[(151+heel[0])/2,188-Math.sqrt(55**2-((heel[0]-151)/2)**2)]
+   leg(hip,knee,heel,at(heel,1.5+1.3*p,17))
+  }
+  torso(hip,shoulder,-PI/2)
+  line(skin,10,shoulder,[143,194])
+  return
+ }
  // Upper-body views
  if([0,3,7,15].includes(id)){
   g.translate(150,162);g.scale(2.05,2.05);g.translate(-150,-119)
