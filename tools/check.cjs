@@ -333,6 +333,15 @@ const server = http.createServer((req, res) => {
     })
     if (r.n !== 7 || r.tag !== 1 || !r.doneLast || !/4 of 10 min/.test(r.line) || r.tabs !== 'Mine|Do again' || !r.mine || !r.fav || !r.still || !r.again || r.kept !== 'Do again' || r.chips !== 6 || !r.noTiles || !r.install || r.install2 || !r.recap || r.ms !== 'streak7' || !r.dlg || !r.again2) throw Error(JSON.stringify(r))
   })
+  await step('tapping an exercise in a routine opens its guide; the heart does not', async () => {
+    const r = await page.evaluate(() => {
+      detail(2); const row = document.querySelector('main .row.tapx'), name = row.querySelector('span').childNodes[0].textContent
+      row.querySelector('button').click(); const heart = !document.querySelector('dialog[open]'); row.querySelector('button').click()
+      row.click(); const d = document.querySelector('dialog[open]'), ok = !!d && d.querySelector('h2').textContent === name
+      d?.close(); show(0); return { heart, ok, name }
+    })
+    if (!r.heart || !r.ok) throw Error(JSON.stringify(r))
+  })
   await step('score invite until the check-in is done', async () => {
     const r = await page.evaluate(() => {
       const keep = localStorage['align.checks'], q = () => (show(0), !!document.querySelector('main .topswipe .wake.invite.score') && !!document.querySelector('main .topswipe .wake:not(.invite)'))

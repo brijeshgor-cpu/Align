@@ -460,3 +460,7 @@ Shared by ChatGPT (Codex) and Claude. Newest entries at the bottom. See `AGENTS.
 - Owner: Mine and Favourites were essentially the same. Mine = routines you made plus ones you've hearted (up to 4,
   recently used first); Do again leaves out anything in Mine. Tabs: Mine | Do again.
 - Help text and `help/home2.webp` updated; the service worker clears the old cached copy.
+
+## v75 — Tap an exercise in a routine to see what it is (Claude, 16 December 2026)
+- Owner: on a routine's page, tapping an exercise row opens its guide (`info(m)`: how to do it, why it helps, muscles,
+  form check, easier/harder). The heart still saves it without opening the guide. Help text updated.

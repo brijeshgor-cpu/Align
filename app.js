@@ -159,7 +159,7 @@ function rows(list,exercise=false,play=false){
  return list.map((i,k)=>{
  const [name,data]=exercise?moves[i]:routines[i]
  const tag=exercise?'div':'button'
- return '<'+tag+(exercise?'':' onclick="detail('+i+')"')+' class="row"><div class="thumb">'+art(exercise?i:(covers[i]??data[0]))+'</div><span>'+name+(exercise?'<small data-k="'+k+'">'+stepSeconds(list,k)+' sec':'<small>'+timeText(Math.max(60,Math.round(routineSeconds(data,custom.find(r=>r.id===i)?.seconds||defaultSeconds())/60)*60)))+'</small></span>'+(exercise?btn('Saved','save('+(singleStart+i)+')',saved.includes(singleStart+i)?'round marked':'round'):play?'<span class="rplay" role="button" aria-label="Start '+name+'" onclick="event.stopPropagation();detail('+i+');start()">Start</span>':icon('Next'))+'</'+tag+'>'
+ return '<'+tag+(exercise?' role="button" tabindex="0" aria-label="About '+name+'" onclick="info('+i+')"':' onclick="detail('+i+')"')+' class="row'+(exercise?' tapx':'')+'"><div class="thumb">'+art(exercise?i:(covers[i]??data[0]))+'</div><span>'+name+(exercise?'<small data-k="'+k+'">'+stepSeconds(list,k)+' sec':'<small>'+timeText(Math.max(60,Math.round(routineSeconds(data,custom.find(r=>r.id===i)?.seconds||defaultSeconds())/60)*60)))+'</small></span>'+(exercise?btn('Saved','event.stopPropagation();save('+(singleStart+i)+')',saved.includes(singleStart+i)?'round marked':'round'):play?'<span class="rplay" role="button" aria-label="Start '+name+'" onclick="event.stopPropagation();detail('+i+');start()">Start</span>':icon('Next'))+'</'+tag+'>'
  }).join('')
 }
 function home(){
