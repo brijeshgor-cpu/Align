@@ -283,7 +283,7 @@ const server = http.createServer((req, res) => {
     if (all.length !== 1 || JSON.stringify(all[0].s) !== '[3,3,2,4]') throw Error('same-day re-check did not replace: ' + JSON.stringify(all))
   })
   await step('decluttered Home: status pill, one top card, tools row', async () => {
-    const r = await page.evaluate(() => { show(0); const m = document.querySelector('main'); return { pill: !!m.querySelector('header .status .sc'), wake: m.querySelectorAll('.wake').length, score: !!m.querySelector('button.score'), goal: !!m.querySelector('.goal'), tools: [...m.querySelectorAll('.deck~.actions button')].map(b => b.textContent).join('|') } })
+    const r = await page.evaluate(() => { show(0); const m = document.querySelector('main'); return { pill: !!m.querySelector('header .status .sc'), wake: m.querySelectorAll('.wake:not(.invite)').length, score: !!m.querySelector('button.score'), goal: !!m.querySelector('.goal'), tools: [...m.querySelectorAll('.deck~.actions button')].map(b => b.textContent).join('|') } })
     if (!r.pill || r.wake !== 1 || r.score || r.goal || !/Quick Stretch\|Body map/.test(r.tools)) throw Error(JSON.stringify(r))
   })
   await step('seven weekly leads, each once a week, new order each week', async () => {
@@ -306,7 +306,7 @@ const server = http.createServer((req, res) => {
   })
   await step('score invite until the check-in is done', async () => {
     const r = await page.evaluate(() => {
-      const keep = localStorage['align.checks'], q = () => (show(0), !!document.querySelector('main .wake.invite'))
+      const keep = localStorage['align.checks'], q = () => (show(0), !!document.querySelector('main .topswipe .wake.invite') && !!document.querySelector('main .topswipe .wake:not(.invite)'))
       localStorage.removeItem('align.checks'); localStorage.removeItem('align.scoreLater'); const a = q()
       scoreLater(); const b = q(); localStorage.removeItem('align.scoreLater')
       localStorage['align.checks'] = JSON.stringify([{ date: Date.now(), s: [3, 3, 3, 3] }]); const c = q()

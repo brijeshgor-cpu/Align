@@ -374,3 +374,7 @@ Shared by ChatGPT (Codex) and Claude. Newest entries at the bottom. See `AGENTS.
 - Anyone without a check-in sees "Get your Align score · 2 minutes, 4 questions" in the top-card spot (`scoreInvite()`),
   with Start and Not now (hides it 7 days, `align.scoreLater`). It never shows once a check-in exists. Fixes the gap from
   v50, which removed the score card. The monthly check-in link only shows once there is a first check-in.
+
+## v59 — Score invite and routine card swipe (Claude, 16 December 2026)
+- Owner: while the score invite shows, it shares the top spot with the routine card (Wake Up, today's pick or Sleep
+  Ready) as a swipe (`.topswipe`, invite first, the next card peeking, two dots). Without the invite, just the routine card.

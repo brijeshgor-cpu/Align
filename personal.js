@@ -1,4 +1,4 @@
-const releaseLabel='Align v58 · Updated <time datetime="2026-12-16">16 December 2026</time>'
+const releaseLabel='Align v59 · Updated <time datetime="2026-12-16">16 December 2026</time>'
 const prefs=JSON.parse(localStorage.getItem('align.preferences')||'{}')
 function preference(key,value){
  prefs[key]=value
@@ -113,8 +113,14 @@ function topPick(){
 // for 7 days ('align.scoreLater').
 const scoreInvite=()=>!flexChecks().length&&Date.now()-(+localStorage.getItem('align.scoreLater')||0)>7*864e5
 function scoreLater(){localStorage.setItem('align.scoreLater',Date.now());show(0)}
+// v59 (owner): while the invite shows, it shares the top spot with the routine card as a swipe (invite first, the
+// routine card peeking at the side, dots under).
 function wakeCard(){
- if(scoreInvite())return `<div class="wake am invite"><span><small>Get your Align score</small><b>2 minutes, 4 questions</b>Then watch your flexibility improve.</span><div class="ibtn"><button class="pill" onclick="checkIn()">Start</button><button class="later" onclick="scoreLater()">Not now</button></div></div>`
+ if(!scoreInvite())return routineCard()
+ return `<div class="topswipe" onscroll="const k=Math.round(this.scrollLeft/(this.firstElementChild.offsetWidth+10));this.nextElementSibling.querySelectorAll('i').forEach((d,n)=>d.classList.toggle('on',n===k))">${inviteCard()}${routineCard()}</div><div class="tdots"><i class="on"></i><i></i></div>`
+}
+function inviteCard(){return `<div class="wake am invite"><span><small>Get your Align score</small><b>2 minutes, 4 questions</b>Then watch your flexibility improve.</span><div class="ibtn"><button class="pill" onclick="checkIn()">Start</button><button class="later" onclick="scoreLater()">Not now</button></div></div>`}
+function routineCard(){
  const hour=new Date().getHours(),morning=hour>=4&&hour<12,evening=hour>=18||hour<4,t=topPick()
  const greet=`Good ${morning||hour<4?'morning':evening?'evening':'afternoon'}${prefs.name?', '+safeText(prefs.name):''}`
  if(t.finished)return `<div class="wake done-day"><span><small>${greet}</small><b>Done for today ✓</b>${evening?'See you tomorrow.':'Nice work.'}</span></div>`
