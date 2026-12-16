@@ -15,6 +15,10 @@ The owner is Brijesh. Both follow these rules so neither overwrites the other's 
 - Don't reformat, rename or move code you aren't changing (it creates merge conflicts for the other assistant).
 - Keep exercise indices and routine IDs stable (bookmarks and shared links depend on them).
 - Never force-push and never rewrite history on `main`.
+- Keep the help guide current (owner, v77: no need to ask). When a change alters what a help screenshot shows,
+  retake it (390px wide, light mode, 2x, saved as 560px-wide WebP in `help/`) and update the text in `help.js`.
+  If you replace an existing picture, add it to the cached-file delete list in `sw.js` `onactivate` so phones
+  fetch the new one.
 
 ## Releasing (GitHub Pages serves `main`)
 1. `git pull --rebase origin main` again just before pushing; resolve any conflict by keeping both changes.
