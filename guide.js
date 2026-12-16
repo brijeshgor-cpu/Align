@@ -1,14 +1,14 @@
 // Stable IDs keep sports sessions addressable in local history.
 const sports = [
- ['Running', [['Pre-run',[6,20,55,53,23,61,67,6]],['Post-run',[6,14,151,52,47,9,13]],['Long Run Recovery',[48,49,47,26,68,24,12,11]],['Runner Strength',[105,110,111,103,109,107,108,102]]]],
- ['Football',[['Match Warm-up',[6,61,64,53,5,21,67,62]],['Groin & Hip Mobility',[64,5,9,13,87,85]]]],
- ['Cycling',[['Hip Flexors',[6,54,58,9,25,68]],['Lower Back Recovery',[10,76,11,26,68,12]],['Pre-ride',[6,22,53,5,0,34,21,67]],['Post-ride',[52,54,14,106,9,117,11,12]],['Neck & Shoulders',[16,2,29,0,32,7]]]],
- ['Gym',[['Upper Body',[0,18,32,19,7,56]],['Lower Body',[6,20,22,21,58,23]],['Full Body Warm-up',[6,18,34,21,22,5,56,67]],['Before Legs',[6,53,55,22,21,112,111,114,113]],['Before Upper Body',[18,0,19,33,34,56,32,116,115]],['After Legs',[52,106,14,101,13,117,9,69,11,12]],['After Upper Body',[7,3,31,57,116,81,11]]]],
- ['Golf',[['Shoulder Mobility',[0,32,18,7,35,3]],['Torso Mobility',[34,66,4,10,77,11]],['Pre-round Warm-up',[6,18,34,66,22,53,4,67]],['After the Round',[7,3,31,57,4,52,14,11]]]],
- ['Walking',[['Morning Walk',[6,20,59,61,67,6]],['After Walking',[14,52,47,48,49,24]]]],
- ['Padel & Tennis',[['Shoulders & Wrists',[0,18,19,42,41,27,36,15]],['Calves & Footwork',[6,20,55,61,64,62,6,14]]]],
+ ['Running', [['Pre-run',[6,20,152,55,53,23,61,67,6]],['Post-run',[6,14,151,52,47,9,13]],['Long Run Recovery',[48,49,47,26,68,24,12,11]],['Runner Strength',[105,110,111,103,109,107,108,102]],['Shin & Calf Care',[152,151,153,106,14,105,24]]]],
+ ['Football',[['Match Warm-up',[6,61,64,53,5,21,67,62]],['Groin & Hip Mobility',[64,5,9,150,13,87,85,147]]]],
+ ['Cycling',[['Hip Flexors',[6,54,58,9,25,68]],['Lower Back Recovery',[10,76,11,26,68,12]],['Pre-ride',[6,22,53,5,0,34,21,67]],['Post-ride',[52,54,14,106,9,117,11,12]],['Neck & Shoulders',[16,130,2,29,0,32,7,135]]]],
+ ['Gym',[['Upper Body',[0,18,32,19,7,56]],['Lower Body',[6,20,22,21,58,23]],['Full Body Warm-up',[6,18,34,21,22,5,56,67]],['Before Legs',[6,53,55,22,21,112,111,114,113]],['Before Upper Body',[18,0,19,33,34,56,139,32,116,115]],['After Legs',[52,106,14,151,101,13,147,117,9,69,11,12]],['After Upper Body',[7,135,3,31,140,57,116,81,11]]]],
+ ['Golf',[['Shoulder Mobility',[0,32,18,7,35,3]],['Torso Mobility',[34,66,4,157,10,77,11]],['Pre-round Warm-up',[6,18,34,66,22,53,4,67]],['After the Round',[7,135,3,31,57,4,145,52,14,11]]]],
+ ['Walking',[['Morning Walk',[6,20,59,158,61,67,6]],['After Walking',[14,153,52,151,47,48,49,24]]]],
+ ['Padel & Tennis',[['Shoulders & Wrists',[0,18,19,42,41,27,36,15,144,145]],['Calves & Footwork',[6,20,152,55,61,64,62,6,14]]]],
  // v84: Travel (new sports are appended and new sessions added at the end of a sport, so existing ids keep their history)
- ['Travel',[['In Your Seat',[16,128,2,125,0,32,118,120,122,45,48,49,51]],['After a Long Trip',[6,22,54,52,14,4,7,57,21]],['Hotel Room Reset',[6,0,22,9,11,10,12,69,81]]]]
+ ['Travel',[['In Your Seat',[16,128,2,125,0,32,118,120,122,45,48,49,51]],['After a Long Trip',[6,22,54,52,14,4,157,7,57,21]],['Hotel Room Reset',[6,154,0,22,9,11,10,12,69,81]]]]
 ]
 function addSports(){
  sports.forEach(([sport,list],s)=>{

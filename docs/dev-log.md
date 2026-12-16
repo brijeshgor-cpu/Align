@@ -564,3 +564,17 @@ Shared by ChatGPT (Codex) and Claude. Newest entries at the bottom. See `AGENTS.
 ## v91 — Steady Balance routine (Claude, 16 December 2026)
 - New routine `BAL_ID=2011`, Steady Balance, easiest to hardest, all standing: March in Place, Heel-to-Toe Walk, Tandem Stance, Side Toe Taps, Single Leg Balance, Balance Star Reach, Standing Knee Hug, Single Leg Calf Raise, Single Leg RDL (about 4½ min at 30 s).
 - In the Home carousel (not a weekly lead) with "Builds steadiness and helps prevent falls", cover 160, and in Explore → Before & after exercise.
+
+## v92 — New exercises in existing routines, six new routines (Claude, 16 December 2026)
+- Owner asked to put the v85–v89 exercises into existing routines and create routines where the library now supports them.
+- Body areas: Neck (8 moves: Half Neck Rolls, Neck Isometrics, Scalene, Hand-Assisted, Lying Chin Tucks), Shoulders, Lower Back,
+  Hips (Pigeon, Seated Hip Flexor), Hamstrings (Downward Dog, Towel Calf), Calves (Tibialis Raises, Kneeling Shin, Towel Calf),
+  Chest (Doorway, Hands-Clasped, Single-Arm Wall, Lying Chest Opener), Wrists (no longer two moves repeated), Upper Back, Quadriceps,
+  Inner Thighs, Glutes, Knees, Hands, Core, Arms, Chair Mobility.
+- Routines: Desk Undo, Cool Down, Ready to Move, Strength Warm Up, Recovery, Unwind, Lights Out (two repeats swapped for Lying Chest
+  Opener and Lying Spinal Twist; same length). Wake Up, Sleep Ready, Stand Tall, Head to Toe and Slow Tide unchanged (fixed-length or
+  Home/help routines).
+- Sports: Pre-run, Groin & Hip Mobility, Cycling Neck & Shoulders, Gym Before Upper Body / After Legs / After Upper Body, Golf Torso
+  Mobility / After the Round, Morning Walk, After Walking, Padel & Tennis both, After a Long Trip, Hotel Room Reset.
+- New: Posture Fix (2012), Wrists & Forearms (2013) and Chair Strength (2016) in At your desk; Morning Flow (2014) in Start your day;
+  Bedtime Floor (2015) in Wind down & recover; Running → Shin & Calf Care (3004, appended so existing sport ids keep their history).

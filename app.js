@@ -35,12 +35,12 @@ const routines=[
 ['Stand Tall',[0,2,3,1,4,7,15,16]],
 ['First Light',[6,0,1,4,7,5,20,3,17,18]],
 ['Head to Toe',[6,0,7,1,4,5,21,22,14,3,15,2,9,10,11,10,9,13,8,12,25,26,24,1]],
-['Lights Out',[0,2,3,4,1,13,8,13,10,11,10,11,8,13,24,8,11,26,12,12]],
-['Ready to Move',[6,0,7,1,4,18,5,21,23,22,20,6]],
-['Cool Down',[0,3,2,4,14,9,10,11,13,8]],
-['Desk Undo',[16,2,17,15,27,19]],
+['Lights Out',[0,2,3,4,1,13,8,13,10,11,138,129,8,13,24,8,11,26,12,12]],
+['Ready to Move',[6,0,7,1,4,18,5,21,156,23,22,155,20,6]],
+['Cool Down',[0,3,2,4,14,9,10,11,13,8,126,129]],
+['Desk Undo',[16,130,2,17,15,144,27,19]],
 ['Slow Tide',[6,6,0,7,4,5,14,3,2,15,9,10,11,10,9,13,8,13,8,12,12,10,11,11,13,8,13,8,12,12]],
-['Neck',[2,0,16,2]],['Shoulders',[3,0,1,7,18,17]],['Lower Back',[10,11,26,25,12,12]],['Hips',[9,13,25,26,12,12]],['Hamstrings',[22,23,8,24]],['Calves',[14,6,20,24]],['Chest',[7,0,19,1]],['Wrists',[15,27,15,27]]]
+['Neck',[128,2,16,130,131,132,0,133]],['Shoulders',[3,0,1,7,18,17,135,136]],['Lower Back',[119,10,11,26,25,129,12]],['Hips',[9,13,121,127,25,26,12]],['Hamstrings',[22,23,126,153,8,24]],['Calves',[6,14,152,20,151,153,24]],['Chest',[7,0,19,135,137,136,138,1]],['Wrists',[143,15,27,144,145,41,146]]]
 const icons={
 Explore:'M12 2a10 10 0 1 0 .01 0M16 8l-2.5 5.5L8 16l2.5-5.5Z',
 Custom:'M12 2a10 10 0 1 0 .01 0M7 12h10M12 7v10',
@@ -64,9 +64,9 @@ extraSessions.forEach((session,i)=>{
  routines[1000+i]=session
 })
 routines[2000]=['Running',running]
-routines[2001]=['Strength Warm Up',[6,0,18,19,22,21,58,56,20,5,67,6]]
-routines[2002]=['Recovery',[0,3,14,52,9,10,11,68,24,12]]
-routines[2003]=['Unwind',[28,2,30,4,84,87,11,12]]
+routines[2001]=['Strength Warm Up',[6,0,18,19,155,22,21,156,58,56,20,5,67,6]]
+routines[2002]=['Recovery',[0,3,14,52,151,9,10,11,126,68,24,129,12]]
+routines[2003]=['Unwind',[28,2,30,4,84,87,11,133,129,12]]
 // v30: a 3-minute standing wake-up, gentle to energising. Always 30 s a move so it stays 3 minutes; one tap from Home.
 const WAKE_ID=2004
 routines[WAKE_ID]=['Wake Up',[1,0,29,4,22,6]]
@@ -77,7 +77,7 @@ routines[SLEEP_ID]=['Sleep Ready',[2,90,84,13,11,12]]
 // Hips added for desk days). Each runs standing → seated → floor.
 const DESK_ID=2006,NECK_ID=2007,BACK_ID=2008,HIPS_ID=2009
 // v68: one line on the day's lead card saying why it's worth doing
-const leadWhy={0:'Good for posture after sitting',2:'A full-body reset, top to bottom',2006:'Good after a day at a desk',2007:'Eases a stiff neck from screens',2008:'Gentle relief for a tight lower back',2009:'Opens hips that sit all day',2010:'Every move done in your chair',2011:'Builds steadiness and helps prevent falls',2002:'Helps you recover after exercise',2001:'Gets you ready before a workout',2003:'A slow wind-down for the evening'}
+const leadWhy={0:'Good for posture after sitting',2:'A full-body reset, top to bottom',2006:'Good after a day at a desk',2007:'Eases a stiff neck from screens',2008:'Gentle relief for a tight lower back',2009:'Opens hips that sit all day',2010:'Every move done in your chair',2011:'Builds steadiness and helps prevent falls',2012:'Undoes the hunch from screens and sitting',2013:'Eases wrists after typing and phone use',2014:'A flowing yoga start to the day',2015:'Calm moves you can do on the bed or floor',2016:'Keeps legs strong, all from a chair',2002:'Helps you recover after exercise',2001:'Gets you ready before a workout',2003:'A slow wind-down for the evening'}
 routines[DESK_ID]=['Desk Stretch',[17,3,135,31,15,144,51,47,101]]
 routines[NECK_ID]=['Tech Neck',[128,16,130,2,132,29,32,19,7]]
 routines[BACK_ID]=['Lower Back Relief',[22,10,76,11,25,68,129,12]]
@@ -92,6 +92,13 @@ routines[BAL_ID]=['Steady Balance',[6,158,159,64,65,160,100,105,110]]
 // the lead is always the carousel's first card. First Light and Lights Out stay in the carousel but don't lead (their
 // times are covered by Wake Up and Sleep Ready). The rest of the carousel is reshuffled daily; routines done today go last.
 const LEADS=[0,2,DESK_ID,NECK_ID,BACK_ID,HIPS_ID,CHAIR_ID,2002,2001,2003] // v55: + Strength Warm Up, Unwind; v87: + Seated Stretch; a week uses 7 of the 10
+// v92: routines built from the new exercises
+const POSTURE_ID=2012,WRIST_ID=2013,FLOW_ID=2014,BEDFLOOR_ID=2015,CHAIRSTR_ID=2016
+routines[POSTURE_ID]=['Posture Fix',[16,130,135,137,32,19,140,134,133]]
+routines[WRIST_ID]=['Wrists & Forearms',[143,41,144,145,15,27,36,146]]
+routines[FLOW_ID]=['Morning Flow',[154,157,155,126,114,127,129,11]]
+routines[BEDFLOOR_ID]=['Bedtime Floor',[133,138,12,129,13,69,11]]
+routines[CHAIRSTR_ID]=['Chair Strength',[46,45,162,161,149,44,48,49,142]]
 const deckIds=[...LEADS,1,3,BAL_ID]
 function seededShuffle(list,seed){let a=seed*2654435761>>>0;const r=()=>(a=a+0x6D2B79F5>>>0,((a^a>>>15)*(a|1)>>>0)/4294967296),l=[...list];for(let i=l.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[l[i],l[j]]=[l[j],l[i]]}return l}
 const dayNum=d=>Math.floor((+d-d.getTimezoneOffset()*6e4)/864e5) // local days since 1 Jan 1970 (a Thursday)
@@ -160,7 +167,7 @@ function streak(){
  while(days.has(day(d))){n++;d.setDate(d.getDate()-1)}
  return n
 }
-const covers={2011:160,2010:118,2004:1,2005:11,2006:51,2007:16,2008:10,2009:117,0:0,1:1,2:5,3:12,4:18,5:14,6:16,7:8,1009:44,2000:6,2001:21,2002:11,2003:84}
+const covers={2016:46,2015:138,2014:154,2013:144,2012:135,2011:160,2010:118,2004:1,2005:11,2006:51,2007:16,2008:10,2009:117,0:0,1:1,2:5,3:12,4:18,5:14,6:16,7:8,1009:44,2000:6,2001:21,2002:11,2003:84}
 function rows(list,exercise=false,play=false){
  return list.map((i,k)=>{
  const [name,data]=exercise?moves[i]:routines[i]
@@ -188,10 +195,10 @@ function go(i){
 }
 // R5: routines grouped by goal; sports have their own section with a picker (addSports adds them).
 const collections=[
- ['Start your day',[WAKE_ID,1,2]],
- ['At your desk',[DESK_ID,CHAIR_ID,NECK_ID,BACK_ID,HIPS_ID,6,0,1009]],
+ ['Start your day',[WAKE_ID,1,FLOW_ID,2]],
+ ['At your desk',[DESK_ID,CHAIR_ID,NECK_ID,POSTURE_ID,WRIST_ID,BACK_ID,HIPS_ID,6,0,CHAIRSTR_ID,1009]],
  ['Before & after exercise',[4,5,2001,BAL_ID]],
- ['Wind down & recover',[SLEEP_ID,3,2003,2002,7]]
+ ['Wind down & recover',[SLEEP_ID,3,BEDFLOOR_ID,2003,2002,7]]
 ]
 let sportPick=localStorage.getItem('align.sport')||'Running'
 const regions=[

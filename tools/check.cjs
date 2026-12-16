@@ -387,7 +387,7 @@ const server = http.createServer((req, res) => {
       detail(singleStart + 13); const single = [...document.querySelector('#timing .segments').querySelectorAll('button')].map(b => b.innerText).join('|'), sc = chosen
       show(0); return { opts, more, back, neck, single, sc }
     })
-    if (r.opts !== '3 min|5 min|10 min' || !r.more || !r.back || !r.neck || r.single !== '30s|45s|60s|90s|2 min' || r.sc < 30) throw Error(JSON.stringify(r))
+    if (!/^3 min( 30 sec)?\|5 min\|10 min$/.test(r.opts) || !r.more || !r.back || !r.neck || r.single !== '30s|45s|60s|90s|2 min' || r.sc < 30) throw Error(JSON.stringify(r))
   })
   await step('Quick Stretch and area routines ask How long have you got, with the name', async () => {
     const r = await page.evaluate(() => {
