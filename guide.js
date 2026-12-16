@@ -8,7 +8,7 @@ const sports = [
  ['Walking',[['Morning Walk',[6,20,59,158,61,67,6]],['After Walking',[14,153,52,151,47,48,49,24]]]],
  ['Padel & Tennis',[['Shoulders & Wrists',[0,18,19,42,41,27,36,15,144,145]],['Calves & Footwork',[6,20,152,55,61,64,62,6,14]]]],
  // v84: Travel (new sports are appended and new sessions added at the end of a sport, so existing ids keep their history)
- ['Travel',[['In Your Seat',[16,128,2,125,0,32,118,120,122,45,48,49,51]],['After a Long Trip',[6,22,54,52,14,4,157,7,57,21]],['Hotel Room Reset',[6,154,0,22,9,11,10,12,69,81]]]]
+ ['Travel',[['In Your Seat',[16,128,131,125,130,143,118,120,122,45,48,49,51]],['After a Long Trip',[6,22,54,52,14,4,157,7,57,21]],['Hotel Room Reset',[6,154,0,22,9,11,10,12,69,81]]]]
 ]
 function addSports(){
  sports.forEach(([sport,list],s)=>{

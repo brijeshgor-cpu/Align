@@ -612,3 +612,17 @@ Shared by ChatGPT (Codex) and Claude. Newest entries at the bottom. See `AGENTS.
 ## v97 — No small picture under the preview (Claude, 16 December 2026)
 - Owner: on a single-exercise page the small thumbnail beside the instructions repeated the new playing preview; it's hidden there
   (`main:has(.preview) .row .thumb`). Routine pages keep their thumbnails.
+
+## v98 — Filters match the videos (Claude, 16 December 2026)
+- Owner: Filter exercises → Seated showed standing exercises (e.g. Standing Shoulder Rolls). Cause: Position listed every place a
+  move *could* be done, so 74 moves counted as seated. Now each exercise has one position, the one its video shows (from
+  frames-spec view/props, checked on contact sheets): Standing 58, Seated 50, Floor 55. Sitting on the mat is Floor; hand and foot
+  close-ups are Seated. Assumption: the user judges by the picture.
+- Audit of every filter: Wide Stance Squats had no Type (now Strength); 7 warm-up/balance moves had no Area, so any area filter hid
+  them: new Area "Whole body & balance" (the Standing warm-ups group). Heel Raises left Knees & quads (it's in Calves & feet);
+  Child's Pose and Knees to Chest added to Static stretching.
+- Knock-on: position tags and the Where are you? filter are now stricter (mixed routines like Tech Neck lose "In a chair");
+  Screen Break swaps Neck Tilt (standing video) for Scalene Stretch; Travel → In Your Seat swaps its 3 standing-video moves for
+  Scalene Stretch, Neck Isometrics and Forearm Turns.
+- check.cjs: one position per exercise, a Type and Area for each, the owner's case (Seated + Neck & posture + Shoulders & arms)
+  shows only seated videos, and matchesFilters agrees with the lists for all 352 single-option combinations.

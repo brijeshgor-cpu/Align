@@ -1,4 +1,4 @@
-const releaseLabel='Align v97 · Updated <time datetime="2026-12-16">16 December 2026</time>'
+const releaseLabel='Align v98 · Updated <time datetime="2026-12-16">16 December 2026</time>'
 const prefs=JSON.parse(localStorage.getItem('align.preferences')||'{}')
 function preference(key,value){
  prefs[key]=value

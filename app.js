@@ -102,7 +102,7 @@ routines[CHAIRSTR_ID]=['Chair Strength',[46,45,162,161,149,44,48,49,142]]
 // v93 (owner): the app's niche is short bursts in a busy day. 2-minute breaks, each done in one place (chair, standing, floor),
 // on Home ("Got 2 minutes?") and first in Explore. Four moves at 30 s = 2 min.
 const BREAKS=[[2020,'Chair Break','At my desk',[128,118,119,101]],[2021,'Standing Break','Standing',[0,7,4,22]],[2022,'Floor Break','On the floor',[10,11,129,12]],
- [2023,'Screen Break','Neck & wrists',[16,2,144,145]],[2024,'Energy Boost','Need energy',[6,18,156,62]],[2025,'Kitchen Counter','Kettle’s on',[52,14,100,157]],
+ [2023,'Screen Break','Neck & wrists',[16,131,144,145]],[2024,'Energy Boost','Need energy',[6,18,156,62]],[2025,'Kitchen Counter','Kettle’s on',[52,14,100,157]],
  // v95 (owner): more floor-only breaks; in Explore and the Where are you? filter, not Home's chips (it keeps six)
  [2026,'Wake Up in Bed','In bed',[133,26,12,129]],[2027,'Floor Hips','Hips on the floor',[13,113,127,147]],[2028,'Floor Back','Back on the floor',[81,76,25,68]]]
 const HOME_BREAKS=BREAKS.slice(0,6)

@@ -403,6 +403,22 @@ const server = http.createServer((req, res) => {
     const s = await page.evaluate(() => { const v = document.querySelector('main .preview video'); const r = v && !v.paused; show(0); return r })
     if (!g || !s) throw Error(JSON.stringify({ g, s }))
   })
+  await step('v98: filters: one position per exercise (its video), every exercise typed and in an area, Seated shows only seated', async () => {
+    const r = await page.evaluate(() => {
+      const n = moves.length, count = cat => Array.from({ length: n }, (_, m) => Object.values(choices[cat]).filter(l => l.includes(m)).length)
+      const pos = count('Position'), bad = { pos: pos.map((c, m) => c === 1 ? null : m).filter(x => x !== null), type: count('Type').map((c, m) => c ? null : m).filter(x => x !== null), area: count('Area').map((c, m) => c ? null : m).filter(x => x !== null) }
+      buildRoutine(); draft.filters = { Position: ['Seated'], Area: ['Neck & posture', 'Shoulders & arms'] }; matchesList()
+      const shown = [...document.querySelectorAll('#items button')].map(b => b.textContent), names = choices.Position.Seated.map(m => moves[m][0])
+      const seatedOnly = shown.length > 5 && shown.every(t => names.includes(t)) && !shown.includes('Standing Shoulder Rolls')
+      let combos = 0, wrong = 0
+      for (const t of ['', ...Object.keys(choices.Type)]) for (const p of ['', ...Object.keys(choices.Position)]) for (const a of ['', ...Object.keys(choices.Area)]) {
+        const f = {}; if (t) f.Type = [t]; if (p) f.Position = [p]; if (a) f.Area = [a]; combos++
+        for (let m = 0; m < n; m++) if (matchesFilters(m, f) !== ((!t || choices.Type[t].includes(m)) && (!p || choices.Position[p].includes(m)) && (!a || choices.Area[a].includes(m)))) wrong++
+      }
+      show(0); return { bad, seatedOnly, n: shown.length, combos, wrong }
+    })
+    if (r.bad.pos.length || r.bad.type.length || r.bad.area.length || !r.seatedOnly || r.wrong) throw Error(JSON.stringify(r))
+  })
   await step('every exercise has a target area', async () => {
     const none = await page.evaluate(() => moves.map((_, m) => m).filter(m => !focusAreas.some(a => a[2].includes(m))))
     if (none.length) throw Error('no area: ' + none.join(','))
