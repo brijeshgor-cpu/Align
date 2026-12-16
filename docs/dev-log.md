@@ -772,3 +772,9 @@ Owner chose Option A, next to the streak, a personal target, and celebrations wi
     "Open this link in Safari/Chrome" with Copy link.
   - `other` (computer, other browsers): name, install steps, and "Can't install? Continue in the browser".
 - Step 1 ticks itself once a name is typed (`wlUpdate()`). Test rewritten for all modes.
+
+## v1.00 (build 115) — Help: Getting started (Claude, 16 December 2026)
+
+- Owner: new Help section "Getting started", after "What Align is". It explains the welcome screen (iPhone Safari, Home
+  Screen app, Android, built-in browsers) with two screenshots: help/welcome.webp (install steps in Safari) and
+  help/welcome2.webp (name, ✓ installed, Open Align in the Home Screen app).

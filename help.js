@@ -3,6 +3,11 @@
 // screen changes a lot).
 const helpSections=[
  ['What Align is','',`<p>Align gives you short, guided stretching routines you can follow anywhere, with a video of every move. A few minutes a day loosens tight spots, helps posture and keeps you moving well.</p>`],
+ ['Getting started','welcome,welcome2',`<p>The first time you open Align, a welcome screen helps you set it up:</p>
+<ul><li><b>In Safari on iPhone</b> it shows how to add Align to your Home Screen: Share → Add to Home Screen, then open Align from there. The Home Screen app keeps its own data, separate from Safari’s, so you start there.</li>
+<li><b>From the Home Screen</b> it asks your first name (only used for your greeting) and shows <b>Open Align</b> once you’ve typed it.</li>
+<li><b>On Android</b> type your name, tap <b>Install Align</b> (or follow the steps for Chrome or Samsung Internet), then open Align from your Home Screen. Your name comes with you.</li>
+<li>Opened the link inside WhatsApp, Instagram or another app? Their built-in browsers can’t install Align: open the link in Safari or Chrome, or use <b>Copy link</b>.</li></ul>`],
  ['Home','home',`<p><b>The top card</b> suggests what to do now: Wake Up in the morning, a routine for the afternoon and Sleep Ready in the evening. Once you’ve done it, it suggests the next one. In the evening it reminds you to keep your streak, and at weekends it offers a longer routine. Under it, a thin bar shows today’s minutes against your goal.</p>
 <p><b>The big cards</b> follow a theme for each day of the week: Monday desk reset, Tuesday neck & shoulders, Wednesday hips & lower back, Thursday upper body & posture, Friday energy & strength, Saturday a longer full-body session and Sunday recover & unwind. The first card is tagged <b>Today</b> with the theme, and a different routine leads it each week.</p>
 <p>Routines you’ve done today move to the end of the big cards with a ✓. On Mondays, the top card shows a recap of last week.</p>
