@@ -416,3 +416,14 @@ Shared by ChatGPT (Codex) and Claude. Newest entries at the bottom. See `AGENTS.
   left, centre, bend right, rest; 3.5 s, `stretchLogo()`) once when the app opens or returns after a minute away
   (`logoOnOpen()`), and on a tap. Off with Animations off or Reduce Motion (`animate()`). Inline styles, because the
   global svg rule overrides presentation attributes.
+
+## v68 — Home: your routines, Do again, today's minutes, milestones (Claude, 16 December 2026)
+- "Your routines" on Home (custom routines, most recently used first, up to 3), only if you have any.
+- "Recently completed" is now "Do again", with one-tap Start buttons (also on Your routines).
+- The day's lead card has a "Today" tag and a one-line reason (`leadWhy`).
+- A slim "Today: 4 of 10 min" line under the top card once you've stretched today; "Daily goal reached ✓" at the goal.
+- Evening top card: "Keep your N-day streak: 3 minutes is enough" when you haven't stretched today.
+- Weekends: after Wake Up, the top card offers Head to Toe (12 min) unless it's the day's lead or done.
+- The carousel has 7 cards (was 11).
+- Milestones celebrated once each on opening Home (`milestone()`/`celebrate()`, `align.celebrated`): 7/30/100/365-day
+  streaks, 10/50/100/250 days stretched, and a check-in that beats the previous one. Confetti only with animations on.

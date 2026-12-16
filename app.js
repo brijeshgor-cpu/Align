@@ -76,6 +76,8 @@ routines[SLEEP_ID]=['Sleep Ready',[2,90,84,13,11,12]]
 // v43: short routines on the Home carousel (owner asked for Desk Stretch and Tech Neck; Lower Back Relief and Tight
 // Hips added for desk days). Each runs standing → seated → floor.
 const DESK_ID=2006,NECK_ID=2007,BACK_ID=2008,HIPS_ID=2009
+// v68: one line on the day's lead card saying why it's worth doing
+const leadWhy={0:'Good for posture after sitting',2:'A full-body reset, top to bottom',2006:'Good after a day at a desk',2007:'Eases a stiff neck from screens',2008:'Gentle relief for a tight lower back',2009:'Opens hips that sit all day',2002:'Helps you recover after exercise',2001:'Gets you ready before a workout',2003:'A slow wind-down for the evening'}
 routines[DESK_ID]=['Desk Stretch',[17,3,31,15,51,47,101]]
 routines[NECK_ID]=['Tech Neck',[16,2,29,32,19,7]]
 routines[BACK_ID]=['Lower Back Relief',[22,10,76,11,25,68,12]]
@@ -137,7 +139,7 @@ function logoOnOpen(){if(!logoPlayed&&document.querySelector('.brand .logo')){lo
 document.addEventListener('visibilitychange',()=>{if(document.hidden)hiddenAt=Date.now();else if(hiddenAt&&Date.now()-hiddenAt>6e4){logoPlayed=false;if(page===0)logoOnOpen()}})
 function homeDeck(){ // the lead stays first; routines done today go to the end
  const [lead,...o]=deckOrder(),done=new Set(historyLog.filter(x=>day(new Date(x.date))===day(new Date())).map(x=>x.id))
- return [lead,...o.filter(i=>!done.has(i)),...o.filter(i=>done.has(i))]
+ return [lead,...o.filter(i=>!done.has(i)),...o.filter(i=>done.has(i))].slice(0,7) // v68: seven cards; the rest are in Explore
 }
 const read=k=>JSON.parse(localStorage.getItem('align.'+k)||'[]')
 let saved=read('saved'),historyLog=read('sessions'),page=0,current=0,slide=0
@@ -150,21 +152,21 @@ function streak(){
  return n
 }
 const covers={2004:1,2005:11,2006:51,2007:16,2008:10,2009:117,0:0,1:1,2:5,3:12,4:18,5:14,6:16,7:8,1009:44,2000:6,2001:21,2002:11,2003:84}
-function rows(list,exercise=false){
+function rows(list,exercise=false,play=false){
  return list.map((i,k)=>{
  const [name,data]=exercise?moves[i]:routines[i]
  const tag=exercise?'div':'button'
- return '<'+tag+(exercise?'':' onclick="detail('+i+')"')+' class="row"><div class="thumb">'+art(exercise?i:(covers[i]??data[0]))+'</div><span>'+name+(exercise?'<small data-k="'+k+'">'+stepSeconds(list,k)+' sec':'<small>'+timeText(Math.max(60,Math.round(routineSeconds(data,custom.find(r=>r.id===i)?.seconds||defaultSeconds())/60)*60)))+'</small></span>'+(exercise?btn('Saved','save('+(singleStart+i)+')',saved.includes(singleStart+i)?'round marked':'round'):icon('Next'))+'</'+tag+'>'
+ return '<'+tag+(exercise?'':' onclick="detail('+i+')"')+' class="row"><div class="thumb">'+art(exercise?i:(covers[i]??data[0]))+'</div><span>'+name+(exercise?'<small data-k="'+k+'">'+stepSeconds(list,k)+' sec':'<small>'+timeText(Math.max(60,Math.round(routineSeconds(data,custom.find(r=>r.id===i)?.seconds||defaultSeconds())/60)*60)))+'</small></span>'+(exercise?btn('Saved','save('+(singleStart+i)+')',saved.includes(singleStart+i)?'round marked':'round'):play?'<span class="rplay" role="button" aria-label="Start '+name+'" onclick="event.stopPropagation();detail('+i+');start()">Start</span>':icon('Next'))+'</'+tag+'>'
  }).join('')
 }
 function homeAreas(){
  return '<div class="grid mini">'+[11,10,8,9,12,13].map(i=>'<button class="tile" onclick="detail('+i+')">'+art(routines[i][1][0])+routines[i][0]+'</button>').join('')+'</div>'
 }
 function home(){
- return '<p class="hdate"><span>'+longDate()+'</span><button class="qhelp" aria-label="How Align works" onclick="helpGuide()">?</button></p><header class="home"><h1 class="brand"><button class="logo" aria-label="Align logo" onclick="stretchLogo()">'+logoSvg()+'</button>Align<span class="tagline">Move well.<br>Feel aligned.</span></h1>'+statusPill()+'</header>'+dashboard()+'<div class="deck">'+homeDeck().map(i=>{
+ return '<p class="hdate"><span>'+longDate()+'</span><button class="qhelp" aria-label="How Align works" onclick="helpGuide()">?</button></p><header class="home"><h1 class="brand"><button class="logo" aria-label="Align logo" onclick="stretchLogo()">'+logoSvg()+'</button>Align<span class="tagline">Move well.<br>Feel aligned.</span></h1>'+statusPill()+'</header>'+dashboard()+'<div class="deck">'+homeDeck().map((i,k)=>{
  const [name,data]=routines[i]
  const a=[...new Set(data)].slice(0,8)
- return '<button class="card" onclick="detail('+i+')"><small>'+duration(data.length)+'</small><h1>'+name+'</h1>'+[a.slice(0,3),a.slice(3,6),a.slice(6)].map(g=>'<div class="cluster">'+g.map(art).join('')+'</div>').join('')+'</button>'
+ return '<button class="card" onclick="detail('+i+')"><small>'+(k===0?'<em class="ttag">Today</em>':'')+duration(data.length)+'</small><h1>'+name+'</h1>'+(k===0&&leadWhy[i]?'<p class="why">'+leadWhy[i]+'</p>':'')+[a.slice(0,3),a.slice(3,6),a.slice(6)].map(g=>'<div class="cluster">'+g.map(art).join('')+'</div>').join('')+'</button>'
  }).join('')+'</div><div class="dots">'+homeDeck().map((i,k)=>'<button aria-label="'+routines[i][0]+'" onclick="go('+k+')"><i></i></button>').join('')+'</div>'+homeTools()
 }
 function go(i){
@@ -200,9 +202,13 @@ let savedTab=0,query='',returnY=0
 const opened=new Set(['Upper Body'])
 const sectionTitle=(title,link='')=>`<div class="bar"><h3>${title}</h3>${link}</div>`
 function homeSections(){
- const recent=[...new Set(historyLog.slice().reverse().map(s=>s.id))].filter(id=>id!==9000&&id!==PROG_ID&&routines[id]&&!singles.includes(id)).slice(0,2)
+ const used=[...new Set(historyLog.slice().reverse().map(s=>s.id))],mine=custom.map(r=>r.id).filter(id=>routines[id])
+ // v68: your own routines first (most recently used), then one-tap "Do again"
+ const own=[...used.filter(id=>mine.includes(id)),...mine.filter(id=>!used.includes(id)).reverse()].slice(0,3)
+ const recent=used.filter(id=>id!==9000&&id!==PROG_ID&&routines[id]&&!singles.includes(id)&&!mine.includes(id)).slice(0,2)
  const favourites=saved.filter(id=>!singles.includes(id)).slice(0,2)
- return (recent.length?sectionTitle('Recently completed')+rows(recent):'')+
+ return (own.length?sectionTitle('Your routines','<button onclick="show(6)">See all ›</button>')+rows(own,false,true):'')+
+  (recent.length?sectionTitle('Do again')+rows(recent,false,true):'')+
   (favourites.length?sectionTitle('Favourite routines','<button onclick="show(2);savedView(category('+favourites[0]+'))">See all ›</button>')+rows(favourites):'')+
   sectionTitle('Browse by area','<button onclick="show(4)">See all ›</button>')+homeAreas()
 }
@@ -345,7 +351,7 @@ function show(i=page){
  if(i===6)html+=customSection()
  const nav=[0,1,6,2,3].map(j=>`<button aria-label="${routes[j]}" class="${active===j?'active':''}" onclick="show(${j})">${icon(routes[j])}<span>${routes[j]}</span></button>`).join('')
  main.innerHTML=html+'<footer onclick="devTap()">'+releaseLabel+'</footer><nav>'+nav+'</nav>'
- if(i===0)logoOnOpen()
+ if(i===0){logoOnOpen();setTimeout(celebrate,900)}
  if(active===1){document.querySelector('input').value=query;results()}
  if(i===6)customCards()
  if(i===0)go(slide)

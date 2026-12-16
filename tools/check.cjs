@@ -304,6 +304,24 @@ const server = http.createServer((req, res) => {
     })
     if (!r.ok) throw Error(JSON.stringify(r))
   })
+  await step('Home v68: 7 cards, Today tag, minutes, your routines, Do again, milestones', async () => {
+    const r = await page.evaluate(() => {
+      const keepH = historyLog, keepC = custom, keepR = { ...routines }, keepCel = localStorage['align.celebrated']
+      historyLog = [{ id: 2, date: Date.now(), seconds: 240, steps: 8 }]
+      custom = [{ id: 777001, name: 'My Running', steps: [0, 1, 2] }]; routines[777001] = ['My Running', [0, 1, 2]]
+      show(0); const m = document.querySelector('main')
+      const cards = m.querySelectorAll('.deck .card').length, tag = m.querySelectorAll('.deck .card .ttag').length
+      const line = m.querySelector('.goalline')?.innerText || '', own = /Your routines/.test(m.innerText) && /My Running/.test(m.innerText)
+      const again = /Do again/.test(m.innerText) && !/Recently completed/.test(m.innerText) && m.querySelectorAll('.rplay').length >= 2
+      historyLog = Array.from({ length: 8 }, (_, k) => ({ id: 0, date: Date.now() - k * 864e5, seconds: 200 }))
+      localStorage.removeItem('align.celebrated'); const ms = milestone()?.[0]; celebrate(); const dlg = !!document.querySelector('dialog.cele'); document.querySelector('dialog.cele')?.close()
+      const again2 = milestone()?.[0] !== ms
+      historyLog = keepH; custom = keepC; for (const k in routines) if (!(k in keepR)) delete routines[k]
+      if (keepCel) localStorage['align.celebrated'] = keepCel; else localStorage.removeItem('align.celebrated'); show(0)
+      return { cards, tag, line, own, again, ms, dlg, again2 }
+    })
+    if (r.cards !== 7 || r.tag !== 1 || !/4 of 10 min/.test(r.line) || !r.own || !r.again || r.ms !== 'streak7' || !r.dlg || !r.again2) throw Error(JSON.stringify(r))
+  })
   await step('score invite until the check-in is done', async () => {
     const r = await page.evaluate(() => {
       const keep = localStorage['align.checks'], q = () => (show(0), !!document.querySelector('main .topswipe .wake.invite:not(.name)') && !!document.querySelector('main .topswipe .wake:not(.invite)'))

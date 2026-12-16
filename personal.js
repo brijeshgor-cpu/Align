@@ -1,4 +1,4 @@
-const releaseLabel='Align v67 · Updated <time datetime="2026-12-16">16 December 2026</time>'
+const releaseLabel='Align v68 · Updated <time datetime="2026-12-16">16 December 2026</time>'
 const prefs=JSON.parse(localStorage.getItem('align.preferences')||'{}')
 function preference(key,value){
  prefs[key]=value
@@ -104,10 +104,12 @@ function topPick(){
  const since=new Date();if(hour<4)since.setDate(since.getDate()-1);since.setHours(morning?4:evening?18:0,0,0,0)
  const doneId=id=>historyLog.some(x=>x.id===id&&x.date>=+since)
  const today=new Set(historyLog.filter(x=>day(new Date(x.date))===day(new Date())).map(x=>x.id))
- const [lead,...rest]=deckOrder(),next=[...rest,lead].find(id=>!today.has(id)) // the lead is already first in the carousel, so the top card suggests another
+ const [lead,...rest]=deckOrder(),wkend=[0,6].includes(new Date().getDay())
+ // the lead is already first in the carousel, so the top card suggests another; v68: weekends offer the longer Head to Toe first
+ const next=[...(wkend&&lead!==2?[2]:[]),...rest,lead].find(id=>!today.has(id))
  if(evening)return doneId(SLEEP_ID)?{finished:true}:{id:SLEEP_ID,time:true}
  if(morning&&!doneId(WAKE_ID))return {id:WAKE_ID,time:true}
- return next==null?{finished:true}:{id:next,next:morning||today.size>0}
+ return next==null?{finished:true}:{id:next,next:morning||today.size>0,weekend:wkend&&next===2}
 }
 // v58: anyone without a check-in gets this card in the top spot until they do it (then never again). Not now hides it
 // for 7 days ('align.scoreLater').
@@ -115,6 +117,21 @@ const scoreInvite=()=>!flexChecks().length&&Date.now()-(+localStorage.getItem('a
 function scoreLater(){localStorage.setItem('align.scoreLater',Date.now());show(0)}
 // v59 (owner): while the invite shows, it shares the top spot with the routine card as a swipe (invite first, the
 // routine card peeking at the side, dots under).
+// v68: milestones celebrated once each on Home: streaks of 7/30/100/365 days, 10/50/100/250 days stretched, and a
+// check-in that beats the one before ('align.celebrated').
+function milestone(){
+ const seen=JSON.parse(localStorage.getItem('align.celebrated')||'[]'),st=streak(),days=new Set(historyLog.map(x=>day(new Date(x.date)))).size,c=flexChecks()
+ const list=[...[365,100,30,7].filter(n=>st>=n).slice(0,1).map(n=>['streak'+n,n+'-day streak','You’ve stretched '+n+' days in a row. Keep it going!']),
+  ...[250,100,50,10].filter(n=>days>=n).slice(0,1).map(n=>['days'+n,n+' days stretched','That’s '+n+' days you’ve made time for yourself.'])]
+ if(c.length>1){const t=x=>x.s.reduce((a,b)=>a+b,0),a=t(c.at(-1)),b=t(c.at(-2));if(a>b)list.push(['score'+c.at(-1).date,'Flexibility up '+(a-b),'Your check-in went from '+b+'/20 to '+a+'/20. The stretching is working.'])}
+ return list.find(([k])=>!seen.includes(k))
+}
+function celebrate(){
+ const m=milestone();if(page!==0||!m||document.querySelector('dialog[open]'))return
+ const seen=JSON.parse(localStorage.getItem('align.celebrated')||'[]');seen.push(m[0]);localStorage.setItem('align.celebrated',JSON.stringify(seen))
+ const d=modal('',`<div class="celebrate">${animate()?'<div class="confetti">'+Array.from({length:24},(_,k)=>`<i style="--x:${(k*37)%100}%;--d:${(k%6)*.12}s;--c:${['#E07A5F','#3BA99B','#F2C14E','#9CC5A1'][k%4]}"></i>`).join('')+'</div>':''}<b>${m[1]}</b><p>${m[2]}</p><button class="pill" onclick="this.closest('dialog').close()">Nice!</button></div>`)
+ d.classList.add('cele')
+}
 // v64: the top spot is a swipe when there's something to set up: a name card (until a name is saved or skipped,
 // 'align.nameAsked'), the score invite (until the first check-in), then the routine card.
 // v65: ", Bobby" after a line when a name is set, else nothing.
@@ -133,7 +150,9 @@ function routineCard(){
  const greet=`Good ${morning||hour<4?'morning':evening?'evening':'afternoon'}${prefs.name?', '+safeText(prefs.name):''}`
  if(t.finished)return `<div class="wake done-day"><span><small>${greet}</small><b>Done for today ✓</b>${evening?'See you tomorrow.':'Nice work.'}</span></div>`
  const id=t.id,cover=id===WAKE_ID?1:id===SLEEP_ID?11:covers[id]
- const sub=id===WAKE_ID?'6 standing moves, no mat':id===SLEEP_ID?'6 slow moves, on the bed is fine':routines[id][1].length+' moves · today’s pick'
+ const st=streak(),stretched=historyLog.some(x=>day(new Date(x.date))===day(new Date()))
+ // v68: in the evening, a streak at risk is the reason to stretch
+ const sub=evening&&!stretched&&st>0?`Keep your ${st}-day streak: 3 minutes is enough`:id===WAKE_ID?'6 standing moves, no mat':id===SLEEP_ID?'6 slow moves, on the bed is fine':t.weekend?routines[id][1].length+' moves · a longer one for the weekend':routines[id][1].length+' moves · today’s pick'
  return `<div class="wake am${evening?' pm':''}"><button class="wtap" onclick="detail(${id})">${art(cover)}<span><small>${greet}${t.next?' · next':''}</small><b>${routines[id][0]} · ${duration(routines[id][1].length)}</b>${sub}</span></button><button class="pill" onclick="detail(${id});start()">Start</button></div>`
 }
 // v50: the header's status pill: streak, then the Align score; the ring around it fills with today's minutes.
@@ -146,7 +165,10 @@ function sessionSeconds(x){return x.seconds??(x.steps??(x.name?0:routines[x.id]?
 function dashboard(){
  const last=readResume(),p=readProg()
  const notes=`${tightAreas().length?`<button class="tightnote" onclick="detail(${focusAreas[tightAreas()[0]][1]})">Still tight: ${tightAreas().map(a=>focusAreas[a][0]).join(', ')} ›</button>`:''}${flexDue()&&flexChecks().length?'<button class="tightnote" onclick="checkIn()">Monthly flexibility check-in ›</button>':''}`
- return `${wakeCard()}${p?progCard():''}${notes?`<div class="today">${notes}</div>`:''}
+ const goal=(prefs.goal||10)*60,done=historyLog.filter(x=>day(new Date(x.date))===day(new Date())).reduce((a,x)=>a+sessionSeconds(x),0),m=Math.round(done/60)
+ // v68: today's minutes against the daily goal, under the top card
+ const goalLine=done<=0?'':`<div class="goalline${done>=goal?' met':''}"><span>${done>=goal?`Daily goal reached ✓ · ${m} min today`:`Today: ${m} of ${goal/60} min`}</span><i style="--p:${Math.min(100,Math.round(done/goal*100))}%"></i></div>`
+ return `${wakeCard()}${goalLine}${p?progCard():''}${notes?`<div class="today">${notes}</div>`:''}
  ${last?`<button class="resume" onclick="resumeLast()">Resume ${routines[last.id][0]} · ${last.index+1}/${last.steps.length} ›</button>`:''}`
 }
 // v50: small buttons under the carousel.
