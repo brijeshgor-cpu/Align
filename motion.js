@@ -1,9 +1,10 @@
 // v25: every exercise has a short looping clay video (video/{index}.mp4, 720px square, about 140 KB) and a
-// still in video/thumbs.webp (10x10 sprite, 240px tiles). The video sits on top of its still, so the still
+// still in video/thumbs.webp (10 columns x 12 rows from v40, 240px tiles). The video sits on top of its still, so the still
 // shows while the clip loads, offline before it was ever played, and in still-picture mode.
-function hasVideo(id){return Number.isInteger(id)&&id>=0&&id<100}
+function hasVideo(id){return Number.isInteger(id)&&id>=0&&id<EXERCISES}
+const EXERCISES=118,ROWS=12
 function stillArt(id){
- return '<i class="art" style="background-image:url(video/thumbs.webp);background-size:1000% 1000%;background-position:'+(id%10)*100/9+'% '+Math.floor(id/10)*100/9+'%"></i>'
+ return '<i class="art" style="background-image:url(video/thumbs.webp);background-size:1000% '+ROWS*100+'%;background-position:'+(id%10)*100/9+'% '+Math.floor(id/10)*100/(ROWS-1)+'%"></i>'
 }
 function videoArt(id,still){
  return stillArt(id).replace('class="art"','class="art vid"'+(still?' data-still="true"':' data-video="'+id+'"'))

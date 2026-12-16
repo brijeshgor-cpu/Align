@@ -259,3 +259,18 @@ Shared by ChatGPT (Codex) and Claude. Newest entries at the bottom. See `AGENTS.
   (`seconds`, Smart hold times apply). `stepSeconds()` uses `times` exactly; the routine page then shows "Your exercise
   times" with Change times instead of the 15/30/45/60 switch. Times travel in backups, sync and share links
   (`validRoutine` checks them: 10–600 s, one per step).
+
+## v40 — 18 new exercises, runner and gym sessions (Claude, 16 December 2026)
+- Owner approved the batch: exercises 100–117, specs in `tools/new-exercises-v40.json` (name, text, guidance, muscles,
+  type, position, groups), merged into `frames-spec.json` / `video-spec.json` / `muscle-spec.json`.
+  - Owner's Bend routine: Standing Knee Hug, Chair Figure Four, Bird Dog Hold, Split Squat Hold, Sumo Squat Hold.
+  - Runners: Single Leg Calf Raise, Bent Knee Calf Stretch (soleus), Clamshells, Side Plank, Single Leg Bridge,
+    Single Leg RDL, Forward Lunges.
+  - Lifting: Deep Squat Hold, 90/90 Hip Switch, World's Greatest Stretch, Thoracic Open Book, Thread the Needle,
+    Couch Stretch.
+- Clips: Gemini video, same clay style; 105 and 106 regenerated with explicit prompts (one-leg rise; bent back knee
+  took two tries). 90/90 Hip Switch reads as a gentle knee rock: accepted. Encoded like v25 (centre crop, or full width
+  with blurred edge bands for lying/wide moves). `video/thumbs.webp` is now 10 x 12 (`EXERCISES`, `ROWS` in motion.js).
+- Sessions: Sports → Running → Runner Strength; Sports → Gym → Before Legs, Before Upper Body, After Legs, After Upper
+  Body (new sessions appended so existing sport ids keep their history).
+- Composio cost: 21 videos x $0.3475 = $7.30 (3 retries) + 18 muscle pictures $0.87 = about $8.17.

@@ -394,7 +394,7 @@ function countdown(msLeft,span){
 let chosen,phase,total,elapsedByStep,checkpoint
 // R3: deep static stretches hold longer and small hand, foot and neck moves are shorter. The chosen seconds are the
 // routine's average, so its total time stays the same. Settings can turn this off ('Smart hold times').
-const longHolds=new Set([2,3,4,8,9,11,12,13,14,15,31,47,52,57,68,81,84,86,90])
+const longHolds=new Set([2,3,4,8,9,11,12,13,14,15,31,47,52,57,68,81,84,86,90,101,106,112,117])
 const shortMoves=new Set([16,17,24,27,28,29,36,37,38,39,40,41,42,43,48,49,59,92,93,94,95,96,97,98])
 const holdWeight=m=>!enabled('holds')?1:longHolds.has(m)?1.5:shortMoves.has(m)?0.75:1
 function stepSeconds(list,k,base=chosen){

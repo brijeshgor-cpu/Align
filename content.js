@@ -101,7 +101,25 @@ const guidance=[
  ['Builds control of the big toe, which helps balance and walking.','Lift it a little and help with your fingers if needed.','Hold the lift for 3 seconds.'],
  ['Builds control of the smaller toes.','Lift them a little.','Hold the lift for 3 seconds.'],
  ['Moves the ankles fully and helps circulation.','Make a smaller rock.','Rock slower and pause at each end.'],
- ['Gently mobilises the knee while seated.','Make shorter slides.','Slide slower and further.']
+ ['Gently mobilises the knee while seated.','Make shorter slides.','Slide slower and further.'],
+ ["Opens the hip and glute of the lifted leg and trains balance on the standing leg.", "Hold a wall or chair with one hand and lift the knee less.", "Rise onto the toes of the standing foot as you hug."],
+ ["Stretches the deep glute and piriformis, which often tighten with running and sitting.", "Stay upright and just let the knee relax down.", "Hinge further forward and press gently on the crossed knee."],
+ ["Builds a steady trunk that resists twisting, which protects the lower back.", "Lift just the leg, or just the arm.", "Make a small fist and squeeze, or reach further."],
+ ["Strengthens each leg on its own, the way running loads them.", "Hold less deep, or keep a hand on a chair.", "Lower further or hold longer."],
+ ["Strengthens the thighs and inner thighs and opens the hips.", "Stay higher, with less bend.", "Sink lower and lift the heels for a few seconds."],
+ ["Builds calf and Achilles strength for the load of every running stride.", "Use both feet, or rise only halfway.", "Lower slowly for three seconds, or stand with the heel off a step."],
+ ["Stretches the soleus, the deep calf muscle that straight-leg stretches miss.", "Take a shorter step back.", "Bend the back knee further, keeping the heel down."],
+ ["Strengthens the side of the hip, which keeps the knee in line when you run.", "Make a smaller opening.", "Lift the heels off the floor too, or pause at the top."],
+ ["Strengthens the side of the trunk and hip together, for a steady pelvis.", "Keep your bottom knee on the floor.", "Lift the top leg a little."],
+ ["Builds glute and hamstring strength one side at a time.", "Keep both feet down (a regular bridge).", "Hold at the top for three seconds."],
+ ["Strengthens the hamstrings and glutes and trains single-leg balance.", "Hinge less, and keep a hand on the chair.", "Let go of the support and reach further."],
+ ["Warms up and strengthens the legs in a running-like pattern.", "Take a shorter step and lower less.", "Lower slower, or step straight into the next lunge."],
+ ["Opens the ankles, hips and lower back for squats and everyday bending.", "Hold a support in front, or rest the heels on a folded towel.", "Shift slowly side to side, or reach one arm up."],
+ ["Moves the hips through inward and outward rotation, which tightens with lifting and running.", "Keep your hands behind you and move slowly.", "Sit up tall without using your hands."],
+ ["Opens the hip flexors, hamstrings and upper back in one move, a classic warm-up.", "Put the back knee down.", "Hold the top for a breath, then straighten the front leg."],
+ ["Restores upper-back rotation, which helps posture, pressing and arm swing.", "Open only as far as the arm drops comfortably.", "Breathe out and pause in the open position."],
+ ["Mobilises the upper back and stretches the back of the shoulder.", "Make smaller movements and keep the shoulder off the mat.", "Pause and breathe in each end position."],
+ ["A deep stretch for the front of the hip and thigh, which tighten with sitting, running and cycling.", "Keep your hands on the front knee and lean forward a little.", "Squeeze the glute of the back leg and lift the chest taller."]
 ]
 const levelNames=['Easier','Standard','Harder']
 const readLevels=()=>JSON.parse(localStorage.getItem('align.levels')||'{}')
@@ -222,5 +240,23 @@ const muscleText=[
 "Big toe extensor and foot muscles",
 "Small toe extensors and foot muscles",
 "Calves and shins",
-"Hamstrings and hip flexors"
+"Hamstrings and hip flexors",
+"Glutes and hip extensors of the lifted leg, balance in the standing ankle",
+"Glutes, piriformis and the deep hip rotators",
+"Deep core, lower back, glutes and shoulder stabilisers",
+"Quadriceps, glutes and the hip flexor of the back leg",
+"Inner thighs (adductors), quadriceps and glutes",
+"Calves (gastrocnemius and soleus) and Achilles tendon",
+"Soleus (deep calf) and Achilles tendon",
+"Gluteus medius and the hip outward rotators",
+"Obliques, deep core and the side of the hip (gluteus medius)",
+"Glutes and hamstrings",
+"Hamstrings, glutes and the ankle stabilisers",
+"Quadriceps, glutes and hamstrings",
+"Hips, inner thighs, ankles and lower back",
+"Hip rotators, glutes and the hip capsule",
+"Hip flexors, hamstrings, glutes and upper back",
+"Upper back (thoracic spine), chest and obliques",
+"Upper back, rear shoulder and the muscles between the shoulder blades",
+"Hip flexors and quadriceps of the back leg"
 ]

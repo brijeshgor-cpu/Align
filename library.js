@@ -80,21 +80,39 @@ const additions=[
  ['Big Toe Lifts','Keep the smaller toes down. Lift just the big toe, then lower. Work one foot at a time.'],
  ['Little Toe Lifts','Keep the big toe grounded. Lift the four smaller toes together and relax.'],
  ['Heel to Toe Rocks','Sit with feet flat. Rock from lifting your toes to lifting your heels and back.'],
- ['Seated Heel Slides','Sit tall on a chair. Slide one foot forward along the floor and back under your knee.']
+ ['Seated Heel Slides','Sit tall on a chair. Slide one foot forward along the floor and back under your knee.'],
+ ['Standing Knee Hug','Stand tall. Draw one knee up to your chest and hug it in with both hands. Keep the standing leg long.'],
+ ['Chair Figure Four','Sit tall. Cross one ankle over the other knee. Hinge forward with a long back until you feel the outer hip.'],
+ ['Bird Dog Hold','On all fours, reach one arm forward and the opposite leg back. Hold them level, hips square.'],
+ ['Split Squat Hold','Step one foot forward. Lower until both knees bend near right angles and hold, torso tall.'],
+ ['Sumo Squat Hold','Take a wide stance, toes turned out. Sit down between your heels and hold, knees over toes.'],
+ ['Single Leg Calf Raise','Stand on one foot with a hand on a support. Rise slowly onto the ball of the foot, then lower all the way.'],
+ ['Bent Knee Calf Stretch','Lean on a wall with one foot back. Keep the heel down and bend the back knee to feel the low calf.'],
+ ['Clamshells','Lie on your side, knees bent and heels together. Open the top knee like a clam, then close it slowly.'],
+ ['Side Plank','Lie on your side on one forearm, elbow under the shoulder. Lift your hips into a straight line and hold.'],
+ ['Single Leg Bridge','Lie on your back, knees bent. Straighten one leg and lift your hips with the other, then lower.'],
+ ['Single Leg RDL','Stand on one leg with a soft knee. Hinge forward as the other leg reaches back, back long, then stand up.'],
+ ['Forward Lunges','Step one foot forward and lower both knees. Push back up to standing. Keep your torso tall.'],
+ ['Deep Squat Hold','Feet a little wider than hips. Sit all the way down, heels down, elbows gently easing the knees out.'],
+ ['90/90 Hip Switch','Sit with both knees bent to one side at right angles. Swing both knees over to the other side, then back.'],
+ ['World’s Greatest Stretch','From a low lunge, place the inside hand down. Rotate and reach the other arm to the ceiling, then back.'],
+ ['Thoracic Open Book','Lie on your side, knees bent, arms together. Open the top arm over to the other side, following it with your eyes.'],
+ ['Thread the Needle','On all fours, reach one arm up to the ceiling, then thread it under your body, resting the shoulder down.'],
+ ['Couch Stretch','Kneel with your back foot up on a sofa or bench behind you. Step the other foot forward and lift your chest.']
 ]
-const switches=[2,3,4,9,14,15,23,26,31,44,47,52,53,54,55,58,60,64,65,68,69,70,75,77,78,79,80,82,83,84,86,90,92,93,96,97,99]
+const switches=[2,3,4,9,14,15,23,26,31,44,47,52,53,54,55,58,60,64,65,68,69,70,75,77,78,79,80,82,83,84,86,90,92,93,96,97,99,100,101,102,103,105,106,107,108,109,110,111,114,115,116,117]
 const groups=[
  ['Neck & posture',[2,16,28,29,17,0,32,51]],
- ['Shoulders & arms',[0,1,3,17,18,19,31,33,34,42,56,57,78]],
+ ['Shoulders & arms',[0,1,3,17,18,19,31,33,34,42,56,57,78,116]],
  ['Hands & wrists',[15,27,36,37,38,39,40,41,43]],
- ['Chest & upper back',[7,30,32,35,51,56,57,73,88,90,91]],
- ['Back & core',[4,10,11,12,25,50,66,68,71,72,75,76,77,81,84,89]],
- ['Hips & glutes',[5,9,13,22,25,26,53,54,60,63,74,79,80,83,85,86,87]],
- ['Knees & quads',[20,21,26,44,45,46,52,58,70,82,99]],
- ['Hamstrings',[8,22,23,47,53,69,82,85]],
- ['Calves & feet',[14,20,24,48,49,55,59,92,93,94,95,96,97,98]],
- ['Standing warm-ups',[6,18,21,33,34,53,61,62,64,65,66,67]],
- ['Chair exercises',[44,45,46,47,48,49,50,51,98,99]]
+ ['Chest & upper back',[7,30,32,35,51,56,57,73,88,90,91,114,115,116]],
+ ['Back & core',[4,10,11,12,25,50,66,68,71,72,75,76,77,81,84,89,102,108,115]],
+ ['Hips & glutes',[5,9,13,22,25,26,53,54,60,63,74,79,80,83,85,86,87,100,101,103,104,107,108,109,110,112,113,114,117]],
+ ['Knees & quads',[20,21,26,44,45,46,52,58,70,82,99,103,104,111,112,117]],
+ ['Hamstrings',[8,22,23,47,53,69,82,85,109,110,114]],
+ ['Calves & feet',[14,20,24,48,49,55,59,92,93,94,95,96,97,98,105,106]],
+ ['Standing warm-ups',[6,18,21,33,34,53,61,62,64,65,66,67,100,111]],
+ ['Chair exercises',[44,45,46,47,48,49,50,51,98,99,101]]
 ]
 const extraSessions=[
  ['Upper Back',[0,30,32,35,51,57]],
