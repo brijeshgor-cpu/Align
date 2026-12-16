@@ -24,6 +24,8 @@ const helpSections=[
  ['Your history','history',`<p>Activity → History has a calendar of the days you stretched. Use ‹ › to go back a month, and tap a day to see its sessions.</p>`],
  ['Create your own routine','custom',`<p>In <b>Custom</b>, tap Create your own routine and pick exercises. You can set each exercise’s time, change the order, and use <b>Add again</b> to repeat a move (for example a calf stretch at the start and the end).</p>
 <p><b>Share</b> sends a link so a friend gets their own copy. Paste one you’ve been sent with Add a shared routine.</p>`],
+ ['Filtering exercises','filters,filters2',`<p>Explore → Exercises and Select exercises (when you make a routine) have <b>Filters</b>. Pick any of <b>Type</b> (static or dynamic stretching, mobility, strength, balance, yoga, cardio), <b>Position</b> and <b>Area</b>, then Apply filters.</p>
+<p>Within a group, an exercise can match any option you pick (Neck & posture <i>or</i> Shoulders & arms); across groups it must match all of them (and Seated). <b>Position</b> is how the exercise’s video shows it: Seated means on a chair, and sitting on a mat counts as Floor. <b>Clear filters</b> or Reset shows everything again.</p>`],
  ['Settings','',`<p>Activity → Settings:</p>
 <ul><li><b>You:</b> your name and daily goal (in minutes).</li>
 <li><b>Sessions:</b> exercise length, rest between exercises, the 5-second preparation, the 3-2-1 countdown, breathing pace and smart hold times (longer for deep stretches).</li>
@@ -40,6 +42,6 @@ function helpGuide(){
  track('tap','help')
  const id=k=>'help'+k
  const d=modal('How Align works',`<div class="help"><div class="hcont">${helpSections.map(([t],k)=>`<button onclick="document.getElementById('${id(k)}').scrollIntoView({behavior:'smooth',block:'start'})">${t}</button>`).join('')}</div>
- ${helpSections.map(([t,img,html],k)=>`<section id="${id(k)}"><h3>${t}</h3>${html}${img?`<img src="help/${img}.webp" alt="" loading="lazy" decoding="async">`:''}</section>`).join('')}</div>`)
+ ${helpSections.map(([t,img,html],k)=>`<section id="${id(k)}"><h3>${t}</h3>${html}${img?img.split(',').map(f=>`<img src="help/${f}.webp" alt="" loading="lazy" decoding="async">`).join(''):''}</section>`).join('')}</div>`)
  d.classList.add('helpd')
 }

@@ -626,3 +626,9 @@ Shared by ChatGPT (Codex) and Claude. Newest entries at the bottom. See `AGENTS.
   Scalene Stretch, Neck Isometrics and Forearm Turns.
 - check.cjs: one position per exercise, a Type and Area for each, the owner's case (Seated + Neck & posture + Shoulders & arms)
   shows only seated videos, and matchesFilters agrees with the lists for all 352 single-option combinations.
+
+## v99 — Help: Filtering exercises (Claude, 16 December 2026)
+- Owner asked for help screenshots of the filters. New help section "Filtering exercises" with two screenshots (help/filters.webp:
+  the panel with Seated + Neck & posture + Shoulders & arms; help/filters2.webp: the 12 seated matches), explaining any-within /
+  all-across groups and that Position follows the video (Seated = chair, mat = Floor). A help section can now take several images
+  (comma-separated).
