@@ -355,3 +355,6 @@ Shared by ChatGPT (Codex) and Claude. Newest entries at the bottom. See `AGENTS.
   seeded by the week; Monday never repeats the previous Sunday). The lead is always the carousel's first card; the rest
   reshuffle daily and routines done today go last. First Light and Lights Out stay in the carousel (9 cards) but don't lead.
 - The afternoon/"Next" top card suggests from the rest of today's order, so it never duplicates the lead.
+
+## v54 — Shorter done line (Claude, 16 December 2026)
+- Owner: the "Done for today" card says just "Nice work." (dropped "Browse below for more.").

@@ -1,4 +1,4 @@
-const releaseLabel='Align v53 · Updated <time datetime="2026-12-16">16 December 2026</time>'
+const releaseLabel='Align v54 · Updated <time datetime="2026-12-16">16 December 2026</time>'
 const prefs=JSON.parse(localStorage.getItem('align.preferences')||'{}')
 function preference(key,value){
  prefs[key]=value
@@ -112,7 +112,7 @@ function topPick(){
 function wakeCard(){
  const hour=new Date().getHours(),morning=hour>=4&&hour<12,evening=hour>=18||hour<4,t=topPick()
  const greet=`Good ${morning||hour<4?'morning':evening?'evening':'afternoon'}${prefs.name?', '+safeText(prefs.name):''}`
- if(t.finished)return `<div class="wake done-day"><span><small>${greet}</small><b>Done for today ✓</b>${evening?'See you tomorrow.':'Nice work. Browse below for more.'}</span></div>`
+ if(t.finished)return `<div class="wake done-day"><span><small>${greet}</small><b>Done for today ✓</b>${evening?'See you tomorrow.':'Nice work.'}</span></div>`
  const id=t.id,cover=id===WAKE_ID?1:id===SLEEP_ID?11:covers[id]
  const sub=id===WAKE_ID?'6 standing moves, no mat':id===SLEEP_ID?'6 slow moves, on the bed is fine':routines[id][1].length+' moves · today’s pick'
  return `<div class="wake am${evening?' pm':''}"><button class="wtap" onclick="detail(${id})">${art(cover)}<span><small>${t.next?'Next':greet}</small><b>${routines[id][0]} · ${duration(routines[id][1].length)}</b>${sub}</span></button><button class="pill" onclick="detail(${id});start()">Start</button></div>`
