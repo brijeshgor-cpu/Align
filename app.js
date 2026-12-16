@@ -382,10 +382,11 @@ function detail(i){
  chosen=isArea(i)?areaSecs:i===9000||i===WAKE_ID||i===SLEEP_ID?30:i===PROG_ID?progSeconds:custom.find(r=>r.id===i)?.seconds||defaultSeconds()
  if(singles.includes(i))chosen=Math.max(30,chosen)
  main.innerHTML='<header>'+btn('Back','show()')+'<h1>'+name+'</h1>'+(i===9000||i===PROG_ID?'':btn('Saved','save()',saved.includes(i)?'round marked':'round'))+'</header>'+(i===PROG_ID?progWhy():'')+'<div id="timing">'+timing(data.length)+'</div>'+(i===PROG_ID?'':feelHint(i))+'<button class="cta" onclick="start()">Start</button><p>Move gently within a comfortable range. Stop if you feel pain or dizziness. Pause to change positions.</p>'+(data.length===1?'<div class="row"><div class="thumb">'+art(data[0])+'</div><span>'+moves[data[0]][1]+'</span></div>':rows(data,true))
- main.querySelector('.cta').insertAdjacentHTML('afterend',`<div class="tools">
- ${data.length===1?'<button onclick="info(sequence()[0])">Exercise guide</button>':''}
- ${i===9000?'<button onclick="quickForm()">Change</button><button onclick="quickForm();generateQuick()">Shuffle</button><button onclick="saveQuick()">Save</button>':''}
- <button onclick="shareRoutine()">Share</button></div>`)
+ // v83 (owner): Share only on routines you made and Quick Stretch; built-in, area and single-exercise pages don't have it
+ const tools=(data.length===1?'<button onclick="info(sequence()[0])">Exercise guide</button>':'')+
+  (i===9000?'<button onclick="quickForm()">Change</button><button onclick="quickForm();generateQuick()">Shuffle</button><button onclick="saveQuick()">Save</button>':'')+
+  (i===9000||custom.some(r=>r.id===i)?'<button onclick="shareRoutine()">Share</button>':'')
+ if(tools)main.querySelector('.cta').insertAdjacentHTML('afterend',`<div class="tools">${tools}</div>`)
  if(custom.some(r=>r.id===i))main.querySelector('.cta').insertAdjacentHTML('afterend','<div class="tools"><button onclick="buildRoutine(current)">Edit routine</button><button onclick="buildRoutine(current,true)">Duplicate</button></div>')
  scrollTo(0,0)
 }

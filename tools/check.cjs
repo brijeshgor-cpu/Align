@@ -196,6 +196,15 @@ const server = http.createServer((req, res) => {
     })
     if (!r.text) throw Error(JSON.stringify(r))
   })
+  await step('Share only on your own routines and Quick Stretch', async () => {
+    const r = await page.evaluate(() => {
+      const has = () => [...document.querySelectorAll('main button')].some(b => b.textContent === 'Share')
+      detail(0); const built = has(); detail(10); const area = has(); detail(singleStart + 13); const single = has()
+      custom.push({ id: 777002, name: 'Mine', steps: [0, 1], seconds: 30 }); routines[777002] = ['Mine', [0, 1]]; detail(777002); const own = has()
+      custom.pop(); delete routines[777002]; show(0); return { built, area, single, own }
+    })
+    if (r.built || r.area || r.single || !r.own) throw Error(JSON.stringify(r))
+  })
   await step('no difficulty setting on routine pages', async () => {
     const r = await page.evaluate(() => { localStorage['align.levels'] = '{"5":2}'; detail(WAKE_ID); const t = document.querySelector('main').innerText; const txt = moveText(5); start(); const inPlayer = !!document.querySelector('.player .levels'); exitSession?.(); localStorage.removeItem('align.levels'); show(0); return { has: /Difficulty|Easier|Harder/.test(t), plain: txt === moves[5][1], inPlayer } })
     if (r.has || !r.plain || r.inPlayer) throw Error(JSON.stringify(r))

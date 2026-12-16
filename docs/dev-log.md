@@ -502,3 +502,7 @@ Shared by ChatGPT (Codex) and Claude. Newest entries at the bottom. See `AGENTS.
 - Owner: Easier / Standard / Harder added nothing when following the videos. Removed from routine pages and the player;
   saved levels (`align.levels`) are ignored, so every move shows its standard text. The exercise guide keeps its
   "Make it easier / harder" tips. Help text and `help/routine.webp`, `help/player.webp` updated.
+
+## v83 — Share only on your own routines (Claude, 16 December 2026)
+- Owner: no Share on built-in routines, What feels tight? (area) routines or single exercises. It stays on routines you
+  made and Quick Stretch. `help/routine.webp` retaken (already on the service worker's clear list).
