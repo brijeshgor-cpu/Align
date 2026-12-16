@@ -1,11 +1,11 @@
-const version='align-v19'
+const version='align-v20'
 const assets=['index.html','app.js','motion.js','library.js','custom.js','guide.js','personal.js','poses.webp',...Array.from({length:7},(_,i)=>'poses-'+i+'.webp'),'neck.webp','motion/thumbs.webp','logo.svg','icon.png','app.webmanifest']
 const scope=self.registration.scope
 self.oninstall=event=>event.waitUntil((async()=>{
  const cache=await caches.open(version)
  await Promise.all(assets.map(async file=>{
   const url=new URL(file,scope)
-  const response=await fetch(url.href+'?v=19',{cache:'reload'})
+  const response=await fetch(url.href+'?v=20',{cache:'reload'})
   if(!response.ok)throw Error(file)
   await cache.put(url.href,response)
  }))
@@ -14,7 +14,7 @@ self.oninstall=event=>event.waitUntil((async()=>{
 self.onactivate=event=>event.waitUntil((async()=>{
  await self.clients.claim()
  for(const key of await caches.keys()){
-  if(/^align-v([1-9]|10|11|12|13|14|15|16|17|18)$/.test(key))await caches.delete(key)
+  if(/^align-v([1-9]|10|11|12|13|14|15|16|17|18|19)$/.test(key))await caches.delete(key)
  }
 })())
 // The page asks for this once it has loaded: store every motion sprite in the background (about 1.8 MB once),
@@ -57,5 +57,21 @@ self.onfetch=event=>{
    try{return await fetch(request)}catch{}
   }
   return cached||fetch(request)
+ })())
+}
+
+// R4: reminder pushes carry no payload; the text follows the time of day (same picks as Home's "Today").
+self.onpush=event=>{
+ const hour=new Date().getHours()
+ const pick=hour<11?'Wake Up':hour<16?'Posture Reset':hour<20?'Full Body':'Sleep'
+ event.waitUntil(self.registration.showNotification('Time to stretch',{body:'Today: '+pick+'. A few minutes makes a difference.',icon:'icon.png',badge:'icon.png',tag:'align-reminder'}))
+}
+self.onnotificationclick=event=>{
+ event.notification.close()
+ event.waitUntil((async()=>{
+  const all=await clients.matchAll({type:'window',includeUncontrolled:true})
+  const open=all.find(c=>c.url.startsWith(scope))
+  if(open)return open.focus()
+  return clients.openWindow(scope)
  })())
 }

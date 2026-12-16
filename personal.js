@@ -1,4 +1,4 @@
-const releaseLabel='Align v19 · Updated <time datetime="2026-12-15">15 December 2026</time>'
+const releaseLabel='Align v20 · Updated <time datetime="2026-12-16">16 December 2026</time>'
 const prefs=JSON.parse(localStorage.getItem('align.preferences')||'{}')
 function preference(key,value){
  prefs[key]=value
@@ -28,8 +28,7 @@ function settings(){
  ${selectPref('Accent','tint',['Lavender','Mint','Peach','Sky'],'Lavender')}
  ${[['sound','Timer sounds'],['animation','Animations'],['voice','Voice cues'],['prep','5 sec preparation'],['holds','Smart hold times']].map(([key,label])=>`<label class="setting">${label}<input type="checkbox" ${(key==='voice'?prefs.voice:enabled(key))?'checked':''} onchange="${key==='voice'?"preference('voice',this.checked)":"localStorage.setItem('align."+key+"',this.checked)"}"></label>`).join('')}
  <p>Voice availability depends on your device. Reduced Motion also limits animation.</p>
- <h3>Daily reminder</h3><label class="setting">Local time<input type="time" id="alarm" value="08:00"></label>
- <button class="pill" onclick="calendarFile()">Add to calendar</button><p>Import the event in your calendar to enable daily reminders.</p>
+ <h3>Daily reminder</h3>${reminderPanel()}
  <h3>${releaseLabel}</h3><button class="pill" onclick="checkUpdate(this)">Check for updates</button></details>
  <details><summary>Backup & restore</summary><p>Back up your routines, favourites, history, challenges and settings. Keep the file private. Restore it on another device to transfer your data.</p>
  <div class="tools"><button onclick="exportData()">Export backup</button><button onclick="document.querySelector('#restore').click()">Restore file</button></div>
@@ -98,7 +97,7 @@ function dashboard(){
  const recommendation=hour<11?1:hour<16?0:hour<20?2:3
  const last=readResume()
  return `<div class="today"><div><small>Good ${hour<12?'morning':hour<18?'afternoon':'evening'}${prefs.name?', '+safeText(prefs.name):''}</small>
- <button onclick="detail(${recommendation})">Today · ${routines[recommendation][0]} ›</button>${tightAreas().length?`<button class="tightnote" onclick="detail(${focusAreas[tightAreas()[0]][1]})">Still tight: ${tightAreas().map(a=>focusAreas[a][0]).join(', ')} ›</button>`:''}</div>
+ <button onclick="detail(${recommendation})">Today · ${routines[recommendation][0]} ›</button>${tightAreas().length?`<button class="tightnote" onclick="detail(${focusAreas[tightAreas()[0]][1]})">Still tight: ${tightAreas().map(a=>focusAreas[a][0]).join(', ')} ›</button>`:''}${flexDue()?'<button class="tightnote" onclick="checkIn()">Monthly flexibility check-in ›</button>':''}</div>
  <button class="goal" style="--done:${Math.min(360,done/goal*360)}deg" onclick="show(3)" aria-label="Daily goal"><b>${Math.round(done/6)/10}/${goal/60}<br>min</b></button></div>
  <div class="tools actions"><button onclick="quickForm()">✦ Quick Stretch</button><button onclick="bodyMap()">Body map</button></div>
  ${last?`<button class="resume" onclick="resumeLast()">Resume ${routines[last.id][0]} · ${last.index+1}/${last.steps.length} ›</button>`:''}`
@@ -135,13 +134,14 @@ function importLink(){
  }catch{alert('This Align link is incomplete or invalid.')}
  history.replaceState(null,'',location.pathname+location.search)
 }
-const backupKeys=['saved','sessions','custom','preferences','animation','sound','prep']
+const backupKeys=['saved','sessions','custom','preferences','animation','sound','prep','checks']
 function snapshot(){return Object.fromEntries(backupKeys.map(k=>[k,localStorage.getItem('align.'+k)]))}
 function exportData(){
  download('Align-backup.json','application/json',JSON.stringify({align:1,data:snapshot()}))
 }
 function writeBackup(data){
  for(const key of backupKeys){
+  if(data[key]===undefined)continue
   if(data[key]===null)localStorage.removeItem('align.'+key)
   else localStorage.setItem('align.'+key,data[key])
  }
@@ -153,7 +153,8 @@ async function restoreData(file){
   const validId=n=>Number.isSafeInteger(n)&&n>=0
   const list=key=>JSON.parse(data[key]||'[]')
   const profile=JSON.parse(data.preferences||'{}')
-  if(align!==1||!backupKeys.every(k=>data[k]===null||typeof data[k]==='string')||
+  if(align!==1||!backupKeys.every(k=>data[k]==null||typeof data[k]==='string')||
+   !list('checks').every(x=>validId(x.date)&&Array.isArray(x.s)&&x.s.length===flexTests.length&&x.s.every(n=>Number.isInteger(n)&&n>=1&&n<=5))||
    !list('custom').every(r=>validRoutine(r)&&validId(r.id)&&r.id>1e10)||
    !list('saved').every(validId)||!list('sessions').every(x=>validId(x.id)&&validId(x.date)&&(!x.steps||validId(x.steps))&&(!x.seconds||validId(x.seconds))&&(!x.name||typeof x.name==='string'))||
    !profile||typeof profile!=='object'||Array.isArray(profile)||
@@ -166,4 +167,84 @@ async function restoreData(file){
   localStorage.removeItem('align.resume')
   location.reload()
  }catch{alert('Could not restore this backup. Check the file and available storage.')}
+}
+
+// R4: daily reminder notifications through Web Push. The align-push Worker (worker/push.js) keeps the
+// subscription, time, time zone and days, and pushes once a day; the service worker shows the notification.
+// iPhone only allows this for the Home Screen app. The calendar file stays as a fallback.
+const PUSH_API='https://align-push.fc27-fpl.workers.dev'
+const PUSH_KEY='BKMRFZXM0NFoelyUbyUWNAosWgSxJCzednl59nnylahmzWmncULA5IulJMW2_45LQyVryGagTBNIssNU20a8_IE'
+const reminder=()=>JSON.parse(localStorage.getItem('align.reminder')||'{"on":false,"time":"08:00","days":"all"}')
+function reminderPanel(){
+ const r=reminder(),supported='serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window
+ const ios=/iPhone|iPad/.test(navigator.userAgent),home=navigator.standalone||matchMedia('(display-mode: standalone)').matches
+ const time=`<label class="setting">Time<input type="time" id="alarm" value="${r.time}"></label>
+ <div class="segments" id="remDays">${[['all','Every day'],['week','Weekdays']].map(([k,l])=>`<button aria-pressed="${r.days===k}" onclick="this.parentNode.querySelectorAll('button').forEach(b=>b.ariaPressed=b===this)" data-k="${k}">${l}</button>`).join('')}</div>`
+ const calendar=`<p>Or <button class="link" onclick="calendarFile()">add a daily event to your calendar</button>.</p>`
+ if(!supported||ios&&!home)return time+`<p>${ios?'To get notifications, add Align to your Home Screen (Share → Add to Home Screen) and open it from there.':'This browser can’t show notifications.'}</p>`+calendar
+ return time+`<p id="remState">${r.on?'Reminders are on at '+r.time+(r.days==='week'?' on weekdays':' every day')+'.':'Get a notification at this time to stretch.'}</p>
+ <div class="tools">${r.on?'<button onclick="setReminder(true)">Save time</button><button onclick="testReminder(this)">Send a test</button><button onclick="setReminder(false)">Turn off</button>':'<button onclick="setReminder(true)">Turn on reminders</button>'}</div>`+calendar
+}
+async function setReminder(on){
+ const state=document.querySelector('#remState'),say=t=>{if(state)state.textContent=t}
+ const time=document.querySelector('#alarm').value||'08:00',days=document.querySelector('#remDays [aria-pressed=true]')?.dataset.k||'all'
+ try{
+  const reg=await navigator.serviceWorker.ready
+  let sub=await reg.pushManager.getSubscription()
+  if(!on){
+   if(sub){await fetch(PUSH_API+'/unsubscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({endpoint:sub.endpoint})});await sub.unsubscribe()}
+   localStorage.setItem('align.reminder',JSON.stringify({on:false,time,days}))
+   return show(3)
+  }
+  if(await Notification.requestPermission()!=='granted')return say('Notifications are blocked. Allow them for Align in Settings → Notifications.')
+  sub??=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:Uint8Array.from(atob(PUSH_KEY.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))})
+  const r=await fetch(PUSH_API+'/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({subscription:sub,time,tz:Intl.DateTimeFormat().resolvedOptions().timeZone,days:days==='week'?[1,2,3,4,5]:[0,1,2,3,4,5,6]})})
+  if(!r.ok)throw Error()
+  localStorage.setItem('align.reminder',JSON.stringify({on:true,time,days}))
+  show(3);document.querySelector('#settings').open=true
+ }catch{say('Couldn’t set the reminder. Check your connection and try again.')}
+}
+async function testReminder(button){
+ button.textContent='Sending…'
+ try{
+  const sub=await (await navigator.serviceWorker.ready).pushManager.getSubscription()
+  const r=sub&&await fetch(PUSH_API+'/test',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({endpoint:sub.endpoint})})
+  button.textContent=r?.ok?'Sent ✓':'Didn’t send'
+ }catch{button.textContent='Didn’t send'}
+}
+
+// R7: monthly flexibility check-in. Four self-scored tests (1–5), stored in 'align.checks' as {date, s:[…]}
+// and included in backups. Activity shows the trend; Home nudges when one is due (28 days, or never after 3 sessions).
+const flexTests=[
+ ['Sit and reach',8,'Sit with legs straight and reach toward your toes without bouncing. Where do your fingertips reach?',['Knees','Mid-shin','Ankles','Toes','Past toes'],12],
+ ['Shoulder reach',31,'Reach one hand down your back from above and the other up from below. Score the tighter side.',['Hand-width gap','Few cm gap','Fingertips touch','Fingers overlap','Hands overlap'],9],
+ ['Hip opening',13,'Sit with soles together and heels close. How far are your knees from the floor?',['Above hips','Two fists','One fist','A few fingers','On the floor'],11],
+ ['Neck turn',29,'Sit tall and turn your head as far as is comfortable. Where does your chin reach? Score the tighter side.',['Barely turns','Halfway','Nearly to shoulder','Over shoulder','Past shoulder'],8]
+]
+const flexChecks=()=>JSON.parse(localStorage.getItem('align.checks')||'[]')
+const flexDue=()=>{const c=flexChecks();return c.length?Date.now()-c.at(-1).date>28*864e5:historyLog.length>=3}
+function checkIn(k=0,answers=[]){
+ document.querySelector('dialog[open]')?.close()
+ if(k===flexTests.length){
+  const list=flexChecks();list.push({date:Date.now(),s:answers})
+  localStorage.setItem('align.checks',JSON.stringify(list))
+  show(3);setTimeout(()=>document.querySelector('#flex')?.scrollIntoView({block:'start'}),50)
+  return
+ }
+ const [name,move,how,levels]=flexTests[k]
+ modal(`${name} · ${k+1} of ${flexTests.length}`,`<div class="flexart">${art(move)}</div><p>${how}</p>
+ <div class="flexopts">${levels.map((l,i)=>`<button onclick="checkIn(${k+1},${JSON.stringify([...answers,i+1])})"><b>${i+1}</b>${l}</button>`).join('')}</div>
+ <p class="hint">Warm up first, move slowly and stop before it hurts.</p>`)
+}
+function flexSection(){
+ const c=flexChecks()
+ if(!c.length)return `<div id="flex">${sectionTitle('Flexibility check-in')}<p>Four quick tests, about 2 minutes, once a month. See your flexibility improve over time.</p><button class="pill" onclick="checkIn()">Start check-in</button></div>`
+ const last=c.at(-1),first=c[0],total=x=>x.s.reduce((a,b)=>a+b,0)
+ const next=new Date(last.date+28*864e5)
+ const spark=i=>{const v=c.slice(-6).map(x=>x.s[i]);if(v.length<2)return '';const w=60,h=18;return `<svg class="spark" viewBox="0 0 ${w} ${h}" aria-hidden="true"><polyline fill="none" stroke="currentColor" stroke-width="2" points="${v.map((n,j)=>(j*w/(v.length-1)).toFixed(1)+','+(h-2-(n-1)*(h-4)/4).toFixed(1)).join(' ')}"/></svg>`}
+ const weakest=last.s.indexOf(Math.min(...last.s))
+ return `<div id="flex">${sectionTitle('Flexibility check-in',flexDue()?'<button onclick="checkIn()">Check in now</button>':'')}
+ <div class="flexsum"><b>${total(last)}/20</b><span>${c.length>1?(total(last)-total(first)>=0?'+':'')+(total(last)-total(first))+' since your first check-in':'Your starting point'}<br><small>${flexDue()?'Due now':'Next check-in '+next.toLocaleDateString('en-GB',{day:'numeric',month:'short'})}</small></span></div>
+ ${flexTests.map(([name,,,levels],i)=>`<div class="flexrow"><span>${name}<small>${levels[last.s[i]-1]}</small></span>${spark(i)}<b>${last.s[i]}/5</b></div>`).join('')}
+ <button class="tightnote" onclick="detail(${flexTests[weakest][4]})">Work on ${flexTests[weakest][0].toLowerCase()}: ${routines[flexTests[weakest][4]][0]} routine ›</button></div>`
 }

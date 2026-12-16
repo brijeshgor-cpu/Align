@@ -28,3 +28,8 @@ The owner is Brijesh. Both follow these rules so neither overwrites the other's 
 ## Hand-over
 - `docs/dev-log.md` is the shared log. Add entries at the bottom; don't edit the other assistant's text.
 - Write what changed, why, the version and anything the other assistant should know.
+
+## The reminder Worker
+`worker/` is a Cloudflare Worker (align-push) on the owner's account. GitHub Pages doesn't run it: a change there only takes
+effect after `npx wrangler deploy` from `worker/` with Cloudflare access. If you can't deploy, change the app only and note
+the Worker change needed in `docs/dev-log.md`.

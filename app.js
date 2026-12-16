@@ -213,6 +213,7 @@ function activity(){
  return `<div class="stats"><div><b>${streak()}</b>Day streak</div><div><b>${mins}</b>Minutes</div><div><b>${historyLog.length}</b>Sessions</div></div>
  ${lengths.includes(null)?'<p>Minutes exclude older custom sessions without recorded durations.</p>':''}
  ${sectionTitle('Last 7 days')}${weekView()}
+ ${flexSection()}
  ${settings()}${achievements()}
  ${sectionTitle('History')}${historyLog.slice().reverse().map(x=>'<div class="bar">'+(x.name?safeText(x.name):routines[x.id]?.[0]||'Custom routine')+'<small>'+new Date(x.date).toLocaleDateString()+'</small></div>').join('')||'<p>Completed sessions will appear here.</p>'}`
 }

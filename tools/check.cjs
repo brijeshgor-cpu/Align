@@ -168,6 +168,26 @@ const server = http.createServer((req, res) => {
     await page.waitForTimeout(500)
     if (!await page.evaluate(() => /Check/.test(document.querySelector('dialog[open]')?.innerText || ''))) throw Error('no preview')
   })
+  await step('flexibility check-in saves and shows', async () => {
+    await page.goto(url); await page.waitForTimeout(300)
+    await page.evaluate(() => checkIn())
+    for (const n of [2, 3, 1, 4]) { await page.waitForTimeout(120); await page.click(`dialog[open] .flexopts button:nth-child(${n})`) }
+    await page.waitForTimeout(300)
+    const saved = await page.evaluate(() => JSON.parse(localStorage['align.checks'] || '[]').at(-1)?.s)
+    if (JSON.stringify(saved) !== '[2,3,1,4]') throw Error('saved ' + JSON.stringify(saved))
+    if (!await page.evaluate(() => /10\/20/.test(document.querySelector('#flex')?.innerText || ''))) throw Error('Activity does not show 10/20')
+  })
+  await step('reminder settings show', async () => {
+    await page.evaluate(() => show(3)); await page.waitForTimeout(200)
+    if (!await page.evaluate(() => !!document.querySelector('#alarm') && /Turn on reminders|Home Screen|can’t show/.test(document.querySelector('main').textContent))) throw Error('no reminder controls')
+  })
+  await step('an older backup (no check-ins) still restores', async () => {
+    const json = await page.evaluate(() => { const d = snapshot(); delete d.checks; return JSON.stringify({ align: 1, data: d }) })
+    dialogs = []
+    await Promise.all([page.waitForEvent('load').catch(() => {}), page.evaluate(j => restoreData(new File([j], 'old.json')), json)])
+    await page.waitForTimeout(400)
+    if (dialogs.some(d => /Could not/.test(d))) throw Error(dialogs.join(' | '))
+  })
   await step('backup restores', async () => {
     await page.goto(url); await page.waitForTimeout(300)
     const json = await page.evaluate(() => { historyLog.push({ date: Date.now(), steps: 3, seconds: 90, id: 0 }); localStorage['align.sessions'] = JSON.stringify(historyLog); return JSON.stringify({ align: 1, data: snapshot() }) })

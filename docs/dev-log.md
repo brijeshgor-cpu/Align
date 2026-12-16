@@ -55,3 +55,19 @@ Shared by ChatGPT (Codex) and Claude. Newest entries at the bottom. See `AGENTS.
     (`tightAreas()`: areas ticked in the last 3 sessions with feedback within 7 days), and `feelHint()` on a routine
     whose last session felt too easy or too much ("try 45s" / "try 15s").
   - `tools/check.cjs` covers both.
+- **v20 (Claude, 16 Dec 2026): reminder notifications (R4) and flexibility check-ins (R7).**
+  - R4: `worker/push.js` is a Cloudflare Worker, **align-push** (https://align-push.fc27-fpl.workers.dev, on the owner's
+    Cloudflare account, deployed by Claude with wrangler from `worker/`). It stores Web Push subscriptions in KV (`SUBS`)
+    with time, time zone and days (`/subscribe`, `/unsubscribe`, `/test`; CORS for the github.io origin; only known push
+    services) and a cron every 5 minutes sends each one an empty push once a day within 15 minutes after its time. VAPID
+    private key: Worker secret `VAPID_PRIVATE`; the public key is in `personal.js` (`PUSH_KEY`) and the Worker. The app's
+    `sw.js` shows the notification (`onpush`, text by time of day) and opens Align on tap. Settings → Daily reminder:
+    time, Every day / Weekdays, Turn on / Save time / Send a test / Turn off (`reminderPanel()`, `setReminder()`,
+    `localStorage 'align.reminder'`, device-only, not in backups). iPhone needs the Home Screen app; otherwise it explains
+    and offers the calendar file as before.
+  - R7: four self-scored tests (`flexTests` in personal.js: sit and reach, shoulder reach, hip opening, neck turn; 1–5),
+    stored in `align.checks` (added to backups; restore still accepts older backups without it). `checkIn()` walks
+    through them in a dialog; Activity's `flexSection()` shows the total /20, change since the first check-in, each test's
+    level and a sparkline of the last 6, the next date (28 days) and a link to the routine for the weakest test. Home shows
+    "Monthly flexibility check-in ›" when due (`flexDue()`: 28 days, or never checked after 3 sessions).
+  - `tools/check.cjs` covers the check-in, the reminder panel and restoring an older backup.
