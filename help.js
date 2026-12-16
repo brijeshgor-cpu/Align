@@ -8,7 +8,7 @@ const helpSections=[
 <p>Routines you’ve done today move to the end of the big cards with a ✓. On Mondays, the top card shows a recap of last week.</p>
 <p><b>The pill at the top right</b> shows your streak (🔥, days in a row) and your Align score. Its outline fills as you reach your daily goal.</p>`],
  ['Further down Home','home2',`<p>Under the cards: <b>Quick Stretch</b> builds a short routine for the areas you pick, <b>Body map</b> lets you tap where you feel tight, and <b>Programmes</b> are 2–4 week plans.</p>
-<p><b>Quick start</b> has two tabs, each with a Start button: <b>Mine</b> (routines you’ve made and ones you’ve hearted) and <b>Do again</b> (others you’ve done recently).</p>
+<p><b>Quick start</b> has two tabs, each with a Start button: <b>Do again</b> (routines you’ve done recently) and <b>Mine</b> (routines you’ve made and ones you’ve hearted).</p>
 <p><b>What feels tight?</b> opens the routine for that area. Areas you marked tight after a session this week are outlined.</p>`],
  ['Routines and exercises','routine',`<p>A <b>routine</b> is a set of exercises played one after another, like Stand Tall or Tight Hips. Open one to choose the <b>seconds per exercise</b> and the <b>difficulty</b> (Easier, Standard, Harder), then tap Start.</p>
 <p>An <b>exercise</b> is a single move. Explore lists them all by body area.</p>`],

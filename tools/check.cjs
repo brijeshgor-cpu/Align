@@ -310,14 +310,13 @@ const server = http.createServer((req, res) => {
       const dk = deckOrder()
       historyLog = [{ id: dk[2], date: Date.now(), seconds: 240, steps: 8 }]
       custom = [{ id: 777001, name: 'My Running', steps: [0, 1, 2] }]; routines[777001] = ['My Running', [0, 1, 2]]; saved = [2008]
-      localStorage.removeItem('align.qsTab'); show(0); let m = document.querySelector('main')
+      localStorage.removeItem('align.qsTab2'); show(0); let m = document.querySelector('main')
       const cards = [...m.querySelectorAll('.deck .card')], tag = m.querySelectorAll('.deck .card .ttag').length
       const doneLast = cards.length === 7 && cards.at(-1).classList.contains('isdone') && !!cards.at(-1).querySelector('.dtag')
       const line = m.querySelector('.goalline')?.innerText || ''
-      const tabs = [...m.querySelectorAll('.qtabs .segments button')].map(b => b.innerText).join('|'), mine = /My Running/.test(m.innerText)
-      const fav = /Lower Back Relief/.test(m.innerText) && /My Running/.test(m.innerText)
-      scrollTo(0, 600); const y0 = scrollY; quickTab('Do again'); m = document.querySelector('main'); const still = scrollY === y0 && y0 > 0
-      const again = !/My Running/.test(document.querySelector('#quickbox').innerText)
+      const tabs = [...m.querySelectorAll('.qtabs .segments button')].map(b => b.innerText).join('|'), again = !/My Running/.test(document.querySelector('#quickbox').innerText)
+      scrollTo(0, 600); const y0 = scrollY; quickTab('Mine'); m = document.querySelector('main'); const still = scrollY === y0 && y0 > 0
+      const box = document.querySelector('#quickbox').innerText, mine = /My Running/.test(box), fav = /Lower Back Relief/.test(box)
       show(0); const kept = document.querySelector('.qtabs .segments [aria-pressed=true]')?.innerText
       const chips = document.querySelectorAll('.tightchips button').length, noTiles = !/Browse by area/.test(document.querySelector('main').innerText)
       const install = !!document.querySelector('.wake.install'); installLater(); const install2 = !!document.querySelector('.wake.install'); localStorage.removeItem('align.installLater')
@@ -328,10 +327,10 @@ const server = http.createServer((req, res) => {
       localStorage.removeItem('align.celebrated'); const ms = milestone()?.[0]; celebrate(); const dlg = !!document.querySelector('dialog.cele'); document.querySelector('dialog.cele')?.close()
       const again2 = milestone()?.[0] !== ms
       historyLog = keepH; custom = keepC; saved = keepS; for (const k in routines) if (!(k in keepR)) delete routines[k]
-      localStorage.removeItem('align.qsTab'); if (keepCel) localStorage['align.celebrated'] = keepCel; else localStorage.removeItem('align.celebrated'); show(0)
+      localStorage.removeItem('align.qsTab2'); if (keepCel) localStorage['align.celebrated'] = keepCel; else localStorage.removeItem('align.celebrated'); show(0)
       return { n: cards.length, tag, doneLast, line, tabs, mine, fav, still, again, kept, chips, noTiles, install, install2, st, recap: /3 days · 15 min/.test(recap) && /Best run 2 days/.test(recap), ms, dlg, again2 }
     })
-    if (r.n !== 7 || r.tag !== 1 || !r.doneLast || !/4 of 10 min/.test(r.line) || r.tabs !== 'Mine|Do again' || !r.mine || !r.fav || !r.still || !r.again || r.kept !== 'Do again' || r.chips !== 6 || !r.noTiles || !r.install || r.install2 || !r.recap || r.ms !== 'streak7' || !r.dlg || !r.again2) throw Error(JSON.stringify(r))
+    if (r.n !== 7 || r.tag !== 1 || !r.doneLast || !/4 of 10 min/.test(r.line) || r.tabs !== 'Do again|Mine' || !r.mine || !r.fav || !r.still || !r.again || r.kept !== 'Mine' || r.chips !== 6 || !r.noTiles || !r.install || r.install2 || !r.recap || r.ms !== 'streak7' || !r.dlg || !r.again2) throw Error(JSON.stringify(r))
   })
   await step('tapping an exercise in a routine opens its guide; the heart does not', async () => {
     const r = await page.evaluate(() => {

@@ -213,15 +213,16 @@ function quickTabs(){
  const favourites=saved.filter(id=>!singles.includes(id)&&routines[id]),pool=[...new Set([...made,...favourites])]
  const mine=[...used.filter(id=>pool.includes(id)),...pool.filter(id=>!used.includes(id))].slice(0,4)
  const recent=used.filter(id=>id!==9000&&id!==PROG_ID&&routines[id]&&!singles.includes(id)&&!pool.includes(id)).slice(0,3)
- return [['Mine',mine,favourites.length?'show(2)':'show(6)'],['Do again',recent,'actTab=1;show(3)']].filter(t=>t[1].length)
+ // v79 (owner): Do again comes first and is the default; the remembered tab uses a new key so everyone starts there
+ return [['Do again',recent,'actTab=1;show(3)'],['Mine',mine,favourites.length?'show(2)':'show(6)']].filter(t=>t[1].length)
 }
 function quickHTML(){
- const tabs=quickTabs(),pick=tabs.find(t=>t[0]===localStorage.getItem('align.qsTab'))||tabs[0]
+ const tabs=quickTabs(),pick=tabs.find(t=>t[0]===localStorage.getItem('align.qsTab2'))||tabs[0]
  return '<div id="quickbox">'+(pick?sectionTitle(tabs.length>1?'Quick start':pick[0]==='Mine'?'Your routines':pick[0],'<button onclick="'+pick[2]+'">See all ›</button>')+
   (tabs.length>1?'<div class="qtabs">'+segments(tabs.map(t=>t[0]),tabs.indexOf(pick),'quickTabAt')+'</div>':'')+rows(pick[1],false,true):'')+'</div>'
 }
 function quickTabAt(i){quickTab(quickTabs()[i][0])}
-function quickTab(name){localStorage.setItem('align.qsTab',name);const box=document.getElementById('quickbox');if(box)box.outerHTML=quickHTML();else show(0)}
+function quickTab(name){localStorage.setItem('align.qsTab2',name);const box=document.getElementById('quickbox');if(box)box.outerHTML=quickHTML();else show(0)}
 function homeSections(){
  const tight=new Set(typeof tightAreas==='function'?tightAreas().map(a=>focusAreas[a][1]):[])
  return quickHTML()+sectionTitle('What feels tight?','<button onclick="show(4)">See all ›</button>')+

@@ -482,3 +482,7 @@ Shared by ChatGPT (Codex) and Claude. Newest entries at the bottom. See `AGENTS.
 - Owner: the exercise guide has a Do this one button that opens the exercise on its own page (choose the time, then
   Start). Hidden during a session and on that exercise's own page.
 - Help text and `help/exercise.webp` updated; the service worker clears the old cached picture.
+
+## v79 — Quick start: Do again first (Claude, 16 December 2026)
+- Owner: Do again comes before Mine and opens by default. The remembered tab moved to `align.qsTab2`, so everyone
+  starts on Do again once. Help text and `help/home2.webp` updated (already on the service worker's clear list).
