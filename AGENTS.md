@@ -64,5 +64,6 @@ Align must stay visibly distinct from other stretching apps (the owner may relea
   made in the page (`beepWav`, `beepFiles`), unlocked on the Start tap by `unlockAudio()` → `unlockBeepFiles()`. Web
   Audio is only the fallback. Confirmed working on the owner's iPhone in v35; don't move beeps back to Web Audio alone.
 - Any new sound must be unlocked inside a tap. Settings → Test sound checks the phone; `?sounddebug` logs each beep.
-- Beep in silent mode (`navigator.audioSession.type = 'playback'` plus a looping silent track) is off by default.
+- Beep in silent mode (`navigator.audioSession.type = 'playback'` plus a looping silent track) is off by default;
+  confirmed on the owner's iPhone with the ringer on silent (v35).
   iPhones can't vibrate from a web app; Screen flash is the silent cue.
