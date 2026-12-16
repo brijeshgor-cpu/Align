@@ -1,11 +1,11 @@
-const version='align-v65'
-const assets=['index.html','app.js','motion.js','library.js','custom.js','guide.js','content.js','programme.js','sync.js','personal.js','video/thumbs.webp','logo.svg','fonts/fraunces.woff2','icon.png','app.webmanifest']
+const version='align-v66'
+const assets=['index.html','app.js','motion.js','library.js','custom.js','guide.js','content.js','programme.js','sync.js','help.js','personal.js','video/thumbs.webp','logo.svg','fonts/fraunces.woff2','icon.png','app.webmanifest']
 const scope=self.registration.scope
 self.oninstall=event=>event.waitUntil((async()=>{
  const cache=await caches.open(version)
  await Promise.all(assets.map(async file=>{
   const url=new URL(file,scope)
-  const response=await fetch(url.href+'?v=65',{cache:'reload'})
+  const response=await fetch(url.href+'?v=66',{cache:'reload'})
   if(!response.ok)throw Error(file)
   await cache.put(url.href,response)
  }))
@@ -17,7 +17,7 @@ self.onactivate=event=>event.waitUntil((async()=>{
  const clips=await caches.open('align-video-1')
  for(const file of ['video/6.mp4','video/67.mp4'])await clips.delete(new URL(file,scope).href)
  for(const key of await caches.keys()){
-  if(/^align-v([1-9]|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24|25|26|27|28|29|30|31|32|33|34|35|36|37|38|39|40|41|42|43|44|45|46|47|48|49|50|51|52|53|54|55|56|57|58|59|60|61|62|63|64)$/.test(key)||key==='align-motion-1')await caches.delete(key)
+  if(/^align-v([1-9]|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24|25|26|27|28|29|30|31|32|33|34|35|36|37|38|39|40|41|42|43|44|45|46|47|48|49|50|51|52|53|54|55|56|57|58|59|60|61|62|63|64|65)$/.test(key)||key==='align-motion-1')await caches.delete(key)
  }
 })())
 self.onfetch=event=>{
@@ -26,7 +26,7 @@ self.onfetch=event=>{
  const path=request.url.slice(scope.length).split('?')[0]||'index.html'
  // v25 exercise clips (and v26 muscle pictures): kept the first time each one is played (about 140 KB each), so they work offline after.
  // Safari asks for video in byte ranges, so a cached clip is answered with the part it asks for (206).
- if(/^(video\/\d+\.mp4|muscles\/\d+\.webp)$/.test(path))return event.respondWith((async()=>{
+ if(/^(video\/\d+\.mp4|muscles\/\d+\.webp|help\/\w+\.webp)$/.test(path))return event.respondWith((async()=>{
   const cache=await caches.open('align-video-1')
   const key=new URL(path,scope).href
   let hit=await cache.match(key)

@@ -404,3 +404,9 @@ Shared by ChatGPT (Codex) and Claude. Newest entries at the bottom. See `AGENTS.
 ## v65 — Name on Custom and Saved (Claude, 16 December 2026)
 - Owner: with a name set, Custom reads "Bobby, create your own routine" and Saved's empty states "No saved routines yet,
   Bobby" (`nameTag()`); without one, unchanged.
+
+## v66 — How Align works (Claude, 16 December 2026)
+- A help guide (`help.js`, `helpGuide()`), opened from the ? beside the date on Home and from Settings → About: what Align
+  is, Home, routines and exercises, a session, exercise details, the Align score, history, creating and sharing routines,
+  every setting, and good-to-know (Home Screen, backup, safety). Seven screenshots from the app (`help/*.webp`, 19–28 KB each,
+  cached after first view like the muscle pictures). Refresh them when a screen changes a lot.

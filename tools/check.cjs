@@ -344,6 +344,14 @@ const server = http.createServer((req, res) => {
     })
     if (!r.asked || !r.gone) throw Error(JSON.stringify(r))
   })
+  await step('help guide opens from Home with its pictures', async () => {
+    await page.evaluate(() => { show(0); document.querySelector('.qhelp').click() })
+    await page.waitForTimeout(300)
+    const r = await page.evaluate(() => { const d = document.querySelector('dialog[open].helpd'); return { open: !!d, sections: d?.querySelectorAll('section').length, imgs: [...(d?.querySelectorAll('img') || [])].map(i => i.getAttribute('src')) } })
+    await page.evaluate(() => document.querySelector('dialog[open]')?.close())
+    if (!r.open || r.sections < 8 || r.imgs.length < 6) throw Error(JSON.stringify(r))
+    for (const src of r.imgs) if (!fs.existsSync(path.join(root, src))) throw Error('missing ' + src)
+  })
   await step('Activity Stats and History tabs', async () => {
     const r = await page.evaluate(() => {
       const now = Date.now(); historyLog = [3, 2, 1, 0].map(d => ({ id: 0, date: now - d * 864e5, seconds: 300, steps: 6 })).concat([{ id: 2009, date: now - 10 * 864e5, seconds: 120, steps: 7 }])

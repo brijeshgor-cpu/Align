@@ -1,0 +1,38 @@
+// v66: "How Align works": a help guide opened from the ? at the top of Home and from Settings → About. Plain words,
+// one section per part of the app, with screenshots (help/*.webp, taken from the app itself; refresh them when a
+// screen changes a lot).
+const helpSections=[
+ ['What Align is','',`<p>Align gives you short, guided stretching routines you can follow anywhere, with a video of every move. A few minutes a day loosens tight spots, helps posture and keeps you moving well.</p>`],
+ ['Home','home',`<p><b>The top card</b> suggests what to do now: Wake Up in the morning, a routine for the afternoon and Sleep Ready in the evening. Once you’ve done it, it suggests the next one.</p>
+<p><b>The big cards</b> are today’s routines. The first card changes every day, and each one leads only once a week.</p>
+<p><b>The pill at the top right</b> shows your streak (🔥, days in a row) and your Align score. Its outline fills as you reach your daily goal.</p>
+<p>Under the cards: <b>Quick Stretch</b> builds a short routine for the areas you pick, <b>Body map</b> lets you tap where you feel tight, and <b>Programmes</b> are 2–4 week plans.</p>`],
+ ['Routines and exercises','routine',`<p>A <b>routine</b> is a set of exercises played one after another, like Stand Tall or Tight Hips. Open one to choose the <b>seconds per exercise</b> and the <b>difficulty</b> (Easier, Standard, Harder), then tap Start.</p>
+<p>An <b>exercise</b> is a single move. Explore lists them all by body area.</p>`],
+ ['During a session','player',`<p>Each exercise plays a video with a timer. Before the next one you’ll see <b>3, 2, 1</b> with one beep. For stretches you hold, a <b>breathing pace</b> guides you: breathe in for 4 seconds and out for 6 (slower for Sleep Ready).</p>
+<p>The buttons under the timer go <b>back</b>, <b>pause</b> and <b>skip</b>. Tap <b>+10 sec</b> to stay longer and ⓘ for how to do the move. For moves done on each side, Align tells you when to switch.</p>`],
+ ['Exercise details','exercise',`<p>Tap ⓘ on any exercise to see how to do it, why it helps and the muscles it works.</p>`],
+ ['Your Align score','score',`<p>Your score is out of 100:</p>
+<ul><li><b>Flexibility, up to 70.</b> A 2-minute check-in with 4 quick self-tests (sit and reach, shoulder reach, hip opening and neck turn). You score each from 1 to 5. Do it once a month.</li>
+<li><b>Consistency, up to 30.</b> Stretch on 10 of the last 14 days for full marks: 3 points a day, any routine.</li></ul>
+<p>Activity → Stats shows your score, streaks and minutes, with routines to raise your weakest test. You can re-check any time.</p>`],
+ ['Your history','history',`<p>Activity → History has a calendar of the days you stretched. Use ‹ › to go back a month, and tap a day to see its sessions.</p>`],
+ ['Create your own routine','custom',`<p>In <b>Custom</b>, tap Create your own routine and pick exercises. You can set each exercise’s time, change the order, and use <b>Add again</b> to repeat a move (for example a calf stretch at the start and the end).</p>
+<p><b>Share</b> sends a link so a friend gets their own copy. Paste one you’ve been sent with Add a shared routine.</p>`],
+ ['Settings','',`<p>Activity → Settings:</p>
+<ul><li><b>You:</b> your name and daily goal (in minutes).</li>
+<li><b>Sessions:</b> exercise length, rest between exercises, the 5-second preparation, the 3-2-1 countdown, breathing pace and smart hold times (longer for deep stretches).</li>
+<li><b>Sound & motion:</b> timer sounds, beep in silent mode, screen flash, voice cues and animations.</li>
+<li><b>Reminders:</b> a daily notification at the time you choose.</li>
+<li><b>Appearance:</b> light, dark or automatic, and the accent colour.</li>
+<li><b>Backup & sync:</b> keep your data safe in the cloud, or move it to a new phone, with your own code.</li></ul>`],
+ ['Good to know','',`<ul><li><b>Add Align to your Home Screen</b> (Safari → Share → Add to Home Screen) and open it from there. Reminders only work that way, and Safari keeps its own separate data.</li>
+<li>Your data stays on your phone. Turn on <b>Backup & sync</b> so you don’t lose it if you delete the app or change phones.</li>
+<li>Move gently and stop if anything hurts. Align isn’t medical advice: if you have an injury or condition, check with a professional first.</li></ul>`]
+]
+function helpGuide(){
+ const id=k=>'help'+k
+ const d=modal('How Align works',`<div class="help"><div class="hcont">${helpSections.map(([t],k)=>`<button onclick="document.getElementById('${id(k)}').scrollIntoView({behavior:'smooth',block:'start'})">${t}</button>`).join('')}</div>
+ ${helpSections.map(([t,img,html],k)=>`<section id="${id(k)}"><h3>${t}</h3>${html}${img?`<img src="help/${img}.webp" alt="" loading="lazy" decoding="async">`:''}</section>`).join('')}</div>`)
+ d.classList.add('helpd')
+}
