@@ -560,3 +560,7 @@ Shared by ChatGPT (Codex) and Claude. Newest entries at the bottom. See `AGENTS.
 
 ## v90 — Help screenshots for Home retaken (Claude, 16 December 2026)
 - home.webp and home2.webp retaken after v87–v89 (new lead rotation with Seated Stretch, longer Desk Stretch and Tech Neck). Routine, player and exercise screenshots unchanged.
+
+## v91 — Steady Balance routine (Claude, 16 December 2026)
+- New routine `BAL_ID=2011`, Steady Balance, easiest to hardest, all standing: March in Place, Heel-to-Toe Walk, Tandem Stance, Side Toe Taps, Single Leg Balance, Balance Star Reach, Standing Knee Hug, Single Leg Calf Raise, Single Leg RDL (about 4½ min at 30 s).
+- In the Home carousel (not a weekly lead) with "Builds steadiness and helps prevent falls", cover 160, and in Explore → Before & after exercise.

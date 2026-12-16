@@ -77,7 +77,7 @@ routines[SLEEP_ID]=['Sleep Ready',[2,90,84,13,11,12]]
 // Hips added for desk days). Each runs standing → seated → floor.
 const DESK_ID=2006,NECK_ID=2007,BACK_ID=2008,HIPS_ID=2009
 // v68: one line on the day's lead card saying why it's worth doing
-const leadWhy={0:'Good for posture after sitting',2:'A full-body reset, top to bottom',2006:'Good after a day at a desk',2007:'Eases a stiff neck from screens',2008:'Gentle relief for a tight lower back',2009:'Opens hips that sit all day',2010:'Every move done in your chair',2002:'Helps you recover after exercise',2001:'Gets you ready before a workout',2003:'A slow wind-down for the evening'}
+const leadWhy={0:'Good for posture after sitting',2:'A full-body reset, top to bottom',2006:'Good after a day at a desk',2007:'Eases a stiff neck from screens',2008:'Gentle relief for a tight lower back',2009:'Opens hips that sit all day',2010:'Every move done in your chair',2011:'Builds steadiness and helps prevent falls',2002:'Helps you recover after exercise',2001:'Gets you ready before a workout',2003:'A slow wind-down for the evening'}
 routines[DESK_ID]=['Desk Stretch',[17,3,135,31,15,144,51,47,101]]
 routines[NECK_ID]=['Tech Neck',[128,16,130,2,132,29,32,19,7]]
 routines[BACK_ID]=['Lower Back Relief',[22,10,76,11,25,68,129,12]]
@@ -85,11 +85,14 @@ routines[HIPS_ID]=['Tight Hips',[100,101,13,9,117,113,11]]
 // v87 (owner): a whole routine in the chair, head to hips, from the v85–v86 seated moves; a Home lead card.
 const CHAIR_ID=2010
 routines[CHAIR_ID]=['Seated Stretch',[128,125,119,118,120,124,122,121,123]]
+// v91 (owner): standing balance, from easiest to hardest, using the v89 balance moves. In the Home carousel (not a lead).
+const BAL_ID=2011
+routines[BAL_ID]=['Steady Balance',[6,158,159,64,65,160,100,105,110]]
 // v53 (owner): seven lead routines, one per day, each once a week (Monday to Sunday) in a new random order every week;
 // the lead is always the carousel's first card. First Light and Lights Out stay in the carousel but don't lead (their
 // times are covered by Wake Up and Sleep Ready). The rest of the carousel is reshuffled daily; routines done today go last.
 const LEADS=[0,2,DESK_ID,NECK_ID,BACK_ID,HIPS_ID,CHAIR_ID,2002,2001,2003] // v55: + Strength Warm Up, Unwind; v87: + Seated Stretch; a week uses 7 of the 10
-const deckIds=[...LEADS,1,3]
+const deckIds=[...LEADS,1,3,BAL_ID]
 function seededShuffle(list,seed){let a=seed*2654435761>>>0;const r=()=>(a=a+0x6D2B79F5>>>0,((a^a>>>15)*(a|1)>>>0)/4294967296),l=[...list];for(let i=l.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[l[i],l[j]]=[l[j],l[i]]}return l}
 const dayNum=d=>Math.floor((+d-d.getTimezoneOffset()*6e4)/864e5) // local days since 1 Jan 1970 (a Thursday)
 function weekLeads(w){ // Monday … Sunday of week w; Monday never repeats the previous Sunday
@@ -157,7 +160,7 @@ function streak(){
  while(days.has(day(d))){n++;d.setDate(d.getDate()-1)}
  return n
 }
-const covers={2010:118,2004:1,2005:11,2006:51,2007:16,2008:10,2009:117,0:0,1:1,2:5,3:12,4:18,5:14,6:16,7:8,1009:44,2000:6,2001:21,2002:11,2003:84}
+const covers={2011:160,2010:118,2004:1,2005:11,2006:51,2007:16,2008:10,2009:117,0:0,1:1,2:5,3:12,4:18,5:14,6:16,7:8,1009:44,2000:6,2001:21,2002:11,2003:84}
 function rows(list,exercise=false,play=false){
  return list.map((i,k)=>{
  const [name,data]=exercise?moves[i]:routines[i]
@@ -187,7 +190,7 @@ function go(i){
 const collections=[
  ['Start your day',[WAKE_ID,1,2]],
  ['At your desk',[DESK_ID,CHAIR_ID,NECK_ID,BACK_ID,HIPS_ID,6,0,1009]],
- ['Before & after exercise',[4,5,2001]],
+ ['Before & after exercise',[4,5,2001,BAL_ID]],
  ['Wind down & recover',[SLEEP_ID,3,2003,2002,7]]
 ]
 let sportPick=localStorage.getItem('align.sport')||'Running'
