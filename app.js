@@ -73,6 +73,14 @@ routines[WAKE_ID]=['Wake Up',[1,0,29,4,22,6]]
 // v31: its evening partner, 3 calm minutes ending lying down (can be done on the bed).
 const SLEEP_ID=2005
 routines[SLEEP_ID]=['Sleep Ready',[2,90,84,13,11,12]]
+// v43: short routines on the Home carousel (owner asked for Desk Stretch and Tech Neck; Lower Back Relief and Tight
+// Hips added for desk days). Each runs standing → seated → floor.
+const DESK_ID=2006,NECK_ID=2007,BACK_ID=2008,HIPS_ID=2009
+routines[DESK_ID]=['Desk Stretch',[17,3,31,15,51,47,101]]
+routines[NECK_ID]=['Tech Neck',[16,2,29,32,19,7]]
+routines[BACK_ID]=['Lower Back Relief',[22,10,76,11,25,68,12]]
+routines[HIPS_ID]=['Tight Hips',[100,101,13,9,117,113,11]]
+const deckIds=[0,1,DESK_ID,NECK_ID,BACK_ID,HIPS_ID,2,3]
 const read=k=>JSON.parse(localStorage.getItem('align.'+k)||'[]')
 let saved=read('saved'),historyLog=read('sessions'),page=0,current=0,slide=0
 const day=d=>d.toDateString()
@@ -83,7 +91,7 @@ function streak(){
  while(days.has(day(d))){n++;d.setDate(d.getDate()-1)}
  return n
 }
-const covers={2004:1,2005:11,0:0,1:1,2:5,3:12,4:18,5:14,6:16,7:8,1009:44,2000:6,2001:21,2002:11,2003:84}
+const covers={2004:1,2005:11,2006:51,2007:16,2008:10,2009:117,0:0,1:1,2:5,3:12,4:18,5:14,6:16,7:8,1009:44,2000:6,2001:21,2002:11,2003:84}
 function rows(list,exercise=false){
  return list.map((i,k)=>{
  const [name,data]=exercise?moves[i]:routines[i]
@@ -95,10 +103,11 @@ function homeAreas(){
  return '<div class="grid mini">'+[11,10,8,9,12,13].map(i=>'<button class="tile" onclick="detail('+i+')">'+art(routines[i][1][0])+routines[i][0]+'</button>').join('')+'</div>'
 }
 function home(){
- return '<header><div><small>'+new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})+'</small><h1 class="brand"><img src="logo.svg" alt="">Align</h1></div><button class="pill" aria-label="Activity streak" onclick="show(3)">'+icon('Streak')+' '+streak()+'</button></header>'+dashboard()+'<div class="deck">'+routines.slice(0,4).map(([name,data],i)=>{
+ return '<header><div><small>'+new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})+'</small><h1 class="brand"><img src="logo.svg" alt="">Align</h1></div><button class="pill" aria-label="Activity streak" onclick="show(3)">'+icon('Streak')+' '+streak()+'</button></header>'+dashboard()+'<div class="deck">'+deckIds.map(i=>{
+ const [name,data]=routines[i]
  const a=[...new Set(data)].slice(0,8)
  return '<button class="card" onclick="detail('+i+')"><small>'+duration(data.length)+'</small><h1>'+name+'</h1>'+[a.slice(0,3),a.slice(3,6),a.slice(6)].map(g=>'<div class="cluster">'+g.map(art).join('')+'</div>').join('')+'</button>'
- }).join('')+'</div><div class="dots">'+ids.slice(0,4).map(i=>'<button aria-label="'+routines[i][0]+'" onclick="go('+i+')"><i></i></button>').join('')+'</div>'
+ }).join('')+'</div><div class="dots">'+deckIds.map((i,k)=>'<button aria-label="'+routines[i][0]+'" onclick="go('+k+')"><i></i></button>').join('')+'</div>'
 }
 function go(i){
  const deck=document.querySelector('.deck')
@@ -113,7 +122,7 @@ function go(i){
 // R5: routines grouped by goal; sports have their own section with a picker (addSports adds them).
 const collections=[
  ['Start your day',[WAKE_ID,1,2]],
- ['At your desk',[6,0,1009]],
+ ['At your desk',[DESK_ID,NECK_ID,BACK_ID,HIPS_ID,6,0,1009]],
  ['Before & after exercise',[4,5,2001]],
  ['Wind down & recover',[SLEEP_ID,3,2003,2002,7]]
 ]

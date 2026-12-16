@@ -284,3 +284,14 @@ Shared by ChatGPT (Codex) and Claude. Newest entries at the bottom. See `AGENTS.
 - Owner's Bend routine starts and ends with the wall calf stretch; Align's builder only repeated an exercise next to
   itself. "Repeat" is now **Add again**: the copy (same length) goes to the end of the routine, is scrolled to and
   briefly highlighted; ↑/↓ move it anywhere else.
+
+## v43 — Short routines on the Home carousel (Claude, 16 December 2026)
+- Owner asked for short Home routines like Desk Stretch and Tech Neck. Added (`DESK_ID` 2006 … `HIPS_ID` 2009):
+  - Desk Stretch (3½ min): Shoulder Shrugs, Cross-body, Overhead Triceps, Wrist Stretch, then on the chair: Upper
+    Back Reach, Chair Hamstring Stretch, Chair Figure Four. Floor-seated moves were left out (wrong for a desk).
+  - Tech Neck (3 min): Chin Tucks, Neck Tilt, Neck Turns, Shoulder Blade Squeeze, Goalpost Reach, Chest Opener.
+  - Lower Back Relief (3½ min): Hip Hinges, Cat Stretch, Quadruped Rock Backs, Child's Pose, Glute Bridges, Single
+    Knee Hug, Knees to Chest.
+  - Tight Hips (3½ min): Standing Knee Hug, Chair Figure Four, Butterfly, Low Lunge, Couch Stretch, 90/90, Child's Pose.
+- Home carousel is `deckIds` (Stand Tall, First Light, then the four, then Head to Toe, Lights Out); dots follow it.
+  All four are also in Explore → At your desk.
