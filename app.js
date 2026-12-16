@@ -100,6 +100,8 @@ function deckOrder(d=new Date()){
  if(lead===UNWIND_ID&&h>=4&&h<18)lead=wd===0&&full[7]===weekLeads(w-1)[6]?full[8]:full[7]
  return [lead,...seededShuffle(deckIds.filter(i=>i!==lead),n)]
 }
+// v57 (owner): the date back above the header, e.g. "Wednesday 16th December".
+function longDate(d=new Date()){const n=d.getDate(),o=n%100>10&&n%100<14?'th':['th','st','nd','rd'][n%10]||'th';return d.toLocaleDateString('en-GB',{weekday:'long'})+' '+n+o+' '+d.toLocaleDateString('en-GB',{month:'long'})}
 function homeDeck(){ // the lead stays first; routines done today go to the end
  const [lead,...o]=deckOrder(),done=new Set(historyLog.filter(x=>day(new Date(x.date))===day(new Date())).map(x=>x.id))
  return [lead,...o.filter(i=>!done.has(i)),...o.filter(i=>done.has(i))]
@@ -126,7 +128,7 @@ function homeAreas(){
  return '<div class="grid mini">'+[11,10,8,9,12,13].map(i=>'<button class="tile" onclick="detail('+i+')">'+art(routines[i][1][0])+routines[i][0]+'</button>').join('')+'</div>'
 }
 function home(){
- return '<header class="home"><h1 class="brand"><img src="logo.svg" alt="">Align<span class="tagline">Move well.<br>Feel aligned.</span></h1>'+statusPill()+'</header>'+dashboard()+'<div class="deck">'+homeDeck().map(i=>{
+ return '<p class="hdate">'+longDate()+'</p><header class="home"><h1 class="brand"><img src="logo.svg" alt="">Align<span class="tagline">Move well.<br>Feel aligned.</span></h1>'+statusPill()+'</header>'+dashboard()+'<div class="deck">'+homeDeck().map(i=>{
  const [name,data]=routines[i]
  const a=[...new Set(data)].slice(0,8)
  return '<button class="card" onclick="detail('+i+')"><small>'+duration(data.length)+'</small><h1>'+name+'</h1>'+[a.slice(0,3),a.slice(3,6),a.slice(6)].map(g=>'<div class="cluster">'+g.map(art).join('')+'</div>').join('')+'</button>'

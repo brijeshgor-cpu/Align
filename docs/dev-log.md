@@ -366,3 +366,6 @@ Shared by ChatGPT (Codex) and Claude. Newest entries at the bottom. See `AGENTS.
 ## v56 — Unwind leads only in the evening (Claude, 16 December 2026)
 - Owner: on Unwind's day the lead is one of the week's spare routines (not otherwise used that week) until 6pm, then
   Unwind from 6pm to 4am (`deckOrder()`).
+
+## v57 — Date back on Home (Claude, 16 December 2026)
+- Owner: "Wednesday 16th December" above the header (`longDate()`, `.hdate`, normal case so the ordinal reads right).
