@@ -216,7 +216,9 @@ function activity(){
  ${sectionTitle('History')}${recent.length?'<div class="group">'+recent.map(x=>'<div class="hrow"><span>'+(x.name?safeText(x.name):routines[x.id]?.[0]||'Custom routine')+'</span><small>'+new Date(x.date).toLocaleDateString('en-GB',{day:'numeric',month:'short'})+(sessionSeconds(x)?' · '+Math.max(1,Math.round(sessionSeconds(x)/60))+' min':'')+'</small></div>').join('')+'</div>'+(historyLog.length>10?'<p class="gnote">Showing your last 10 of '+historyLog.length+' sessions.</p>':''):'<p class="gnote">Completed sessions will appear here.</p>'}
  ${achievements()}${settings()}</div>`
 }
-function enabled(key){return localStorage.getItem('align.'+key)!=='false'}
+// Settings that start off (v32); every other on/off setting starts on.
+const offByDefault=['silentbeep']
+function enabled(key){const v=localStorage.getItem('align.'+key);return v===null?!offByDefault.includes(key):v!=='false'}
 function show(i=page){
  const back=arguments.length===0
  if(!back){
@@ -277,7 +279,29 @@ function beep(freq=440,len=.45,vol=.15){
  gain.gain.exponentialRampToValueAtTime(.001,t+len)
  osc.start(t);osc.stop(t+len+.05)
 }
-const chime=()=>beep(880,.45,.18)
+const chime=()=>{beep(880,.45,.18);nudge(true)}
+// v32: silent alerts. iPhones mute web sounds on silent and web pages can't vibrate them, so: a vibration where the
+// phone allows it (Android), the iOS switch-toggle haptic as an experiment (may only fire on a tap), and a screen flash.
+// 'Beep in silent mode' asks Safari to play the session's sound like media (audioSession 'playback'), off by default
+// because it can pause other audio.
+function nudge(go){
+ if(enabled('buzz')){
+  try{navigator.vibrate?.(go?[90,60,90]:40)}catch{}
+  if(!navigator.vibrate){
+   let h=document.querySelector('#hap')
+   if(!h){h=document.createElement('label');h.id='hap';h.setAttribute('aria-hidden','true');h.innerHTML='<input type="checkbox" switch tabindex="-1">';document.body.append(h)}
+   h.click()
+  }
+ }
+ if(enabled('flash')){
+  let f=document.querySelector('#flash')
+  if(!f){f=document.createElement('i');f.id='flash';f.setAttribute('aria-hidden','true');document.body.append(f)}
+  f.className='';void f.offsetWidth;f.className=go?'go':'on'
+ }
+}
+function audioMode(on){
+ try{if(navigator.audioSession)navigator.audioSession.type=on&&enabled('silentbeep')&&enabled('sound')?'playback':'auto'}catch{}
+}
 // 3-2-1 before the end of each part (exercise, Prepare, Rest) and before switching sides. The number pulses over the
 // video; beeps follow the Timer sounds setting. Settings → '3-2-1 countdown' turns it off.
 let countLast=0
@@ -288,6 +312,7 @@ function countdown(msLeft,span){
  if(s===countLast)return
  countLast=s
  beep(520,.14,.16)
+ nudge(false)
  const ring=document.querySelector('.ring')
  let b=el
  if(!b&&ring){b=document.createElement('b');b.id='cd';b.setAttribute('aria-hidden','true');ring.append(b)}
@@ -344,6 +369,7 @@ function resumeLast(){
  start(data)
 }
 function start(data=null){
+ audioMode(true)
  if(window.AudioContext){audio??=new AudioContext();audio.resume()}
  completed=new Set(data?.completed)
  elapsedByStep=data?.elapsed||{}
@@ -355,7 +381,7 @@ function step(i,mode='Move'){
  clearInterval(interval)
  window.speechSynthesis?.cancel()
  if(i===sequence().length){
-  lock?.release()
+  lock?.release();audioMode(false)
   localStorage.removeItem('align.resume')
   const full=completed.size===i
   if(full){
@@ -460,7 +486,7 @@ function toggleTimer(){
  if(paused){document.querySelector('.ring video')?.pause();window.speechSynthesis?.cancel();clearInterval(interval);remaining=Math.max(1,end-Date.now())}
  else{end=Date.now()+remaining;interval=setInterval(tick,33);tick()}
 }
-function exitSession(){window.speechSynthesis?.cancel();clearInterval(interval);lock?.release();const length=chosen;detail(current);setTiming(length)}
+function exitSession(){window.speechSynthesis?.cancel();clearInterval(interval);lock?.release();audioMode(false);const length=chosen;detail(current);setTiming(length)}
 document.addEventListener('visibilitychange',()=>{
  if(!document.querySelector('.player'))return
  if(document.hidden){if(!paused)toggleTimer()}

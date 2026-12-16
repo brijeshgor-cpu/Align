@@ -245,6 +245,11 @@ nav .active:after{content:'';position:absolute;bottom:3px;width:5px;height:5px;b
 #side{display:block;margin-top:8px}
 #cd{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;font:650 clamp(88px,30vw,140px)/1 Fraunces,Georgia,serif;color:#fff;text-shadow:0 4px 24px #0008;opacity:0}
 #cd.pop{animation:cdpop .95s ease-out forwards}
+#flash{position:fixed;inset:0;pointer-events:none;z-index:50;opacity:0;box-shadow:inset 0 0 0 10px var(--accent),inset 0 0 90px 20px color-mix(in srgb,var(--accent) 45%,transparent)}
+#flash.on{animation:flash .5s ease-out}
+#flash.go{animation:flash .9s ease-out;background:color-mix(in srgb,var(--accent) 22%,transparent)}
+@keyframes flash{0%{opacity:1}100%{opacity:0}}
+#hap{position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden}
 @keyframes cdpop{0%{opacity:0;transform:scale(1.5)}15%{opacity:1;transform:scale(1)}75%{opacity:1}100%{opacity:0;transform:scale(.9)}}
 @media (prefers-reduced-motion:reduce){#cd.pop{animation:none;opacity:1}}
 /* v28 cloud backup (R8) */
@@ -282,8 +287,8 @@ em.lvl{display:block;font-style:normal;color:var(--accentText);margin-top:6px;fo
 .guide h3{font-family:Fraunces,Georgia,serif}
 </style>
 <main></main>
-<script src="library.js?v=31"></script>
-<script src="motion.js?v=31"></script>
-<script src="custom.js?v=31"></script>
-<script src="guide.js?v=31"></script><script src="personal.js?v=31"></script>
-<script src="content.js?v=31"></script><script src="programme.js?v=31"></script><script src="sync.js?v=31"></script><script src="app.js?v=31"></script></html>
+<script src="library.js?v=32"></script>
+<script src="motion.js?v=32"></script>
+<script src="custom.js?v=32"></script>
+<script src="guide.js?v=32"></script><script src="personal.js?v=32"></script>
+<script src="content.js?v=32"></script><script src="programme.js?v=32"></script><script src="sync.js?v=32"></script><script src="app.js?v=32"></script></html>

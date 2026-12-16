@@ -6,7 +6,7 @@
 // entry, fields combined); favourites and personal routines follow the newest add or remove ('align.marks' keeps the
 // times, so a removal on one device sticks); per-exercise levels, settings and switches keep this device's values over
 // the other's; the programme with the later start or end wins. The code is kept in 'align.sync' (never in backups).
-const SYNC_KEYS=['saved','sessions','custom','preferences','animation','sound','prep','countdown','checks','levels','programme','marks']
+const SYNC_KEYS=['saved','sessions','custom','preferences','animation','sound','prep','countdown','silentbeep','buzz','flash','checks','levels','programme','marks']
 const CODE_ALPHABET='ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
 const syncInfo=()=>JSON.parse(localStorage.getItem('align.sync')||'null')
 const setSyncInfo=v=>v?localStorage.setItem('align.sync',JSON.stringify(v)):localStorage.removeItem('align.sync')
@@ -79,7 +79,7 @@ function mergeData(a,b){
  out.custom=JSON.stringify([...byId.values()].filter(r=>keep('custom',r.id)).sort((x,y)=>y.id-x.id))
  out.levels=JSON.stringify({...(B('levels')||{}),...(A('levels')||{})})
  out.preferences=JSON.stringify({...(B('preferences')||{}),...(A('preferences')||{})})
- for(const k of ['animation','sound','prep','countdown'])out[k]=a[k]??b[k]
+ for(const k of ['animation','sound','prep','countdown','silentbeep','buzz','flash'])out[k]=a[k]??b[k]
  const pa=A('programme'),pb=B('programme'),when=p=>p?Math.max(p.start||0,p.ended||0):-1
  out.programme=when(pb)>when(pa)?b.programme:a.programme
  return out

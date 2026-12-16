@@ -194,3 +194,16 @@ Shared by ChatGPT (Codex) and Claude. Newest entries at the bottom. See `AGENTS.
 - New 3-minute routine **Sleep Ready** (id 2005): Neck Tilt, Seated Eagle Hug, Seated Side Reach, Butterfly, Child's Pose, Knees to Chest. All slow, seated or lying, fine on a bed. It heads the Wind down collection and is in Explore.
 - Home card by time of day (`wakeCard()` in personal.js): Wake Up from 4am to noon, Sleep Ready from 6pm to 4am, no card from noon to 6pm. "Done today ✓" counts from 4am (Wake Up) or 6pm (Sleep Ready), so a session at 10pm still shows as done at 1am.
 - Checked: all checks pass; Home tested at 07:30, 15:00, 22:00 and 01:00.
+
+## v32 — Silent alerts (Claude, 16 December 2026)
+- Owner keeps the phone on silent (vibrate only), so the 3-2-1 beeps weren't heard. iPhones mute web sounds on silent
+  and don't let web apps vibrate (no Vibration API), so v32 adds three routes, all in Settings → Sound & motion:
+  - **Beep in silent mode** (`align.silentbeep`, off by default; `offByDefault` in app.js): during a session
+    `audioMode(true)` sets Safari's `navigator.audioSession.type = 'playback'`, so timer sounds play with the ringer off.
+    It may pause other audio while a session runs; it returns to 'auto' at the end or on Close.
+  - **Vibration** (`align.buzz`, on): `nudge()` vibrates on 3-2-1 (40 ms) and each new part (90-60-90) where
+    `navigator.vibrate` exists (Android). Without it (iPhone) it clicks a hidden `<input type="checkbox" switch>` label,
+    which gives a haptic tap on recent iOS. Experiment: it may only fire on a real tap, not from a timer.
+  - **Screen flash** (`align.flash`, on): `#flash` pulses an accent glow round the screen at 3-2-1 and a stronger one
+    at each new part.
+- All three are in backups and sync. `tools/check.cjs`: vibration count, flash and the audio session switching.
