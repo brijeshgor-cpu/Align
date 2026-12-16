@@ -335,19 +335,19 @@ const server = http.createServer((req, res) => {
       historyLog.length = 0; localStorage.removeItem('align.nameAsked'); delete prefs.name; installEvent = null
       out.due = welcomeDue()
       // iPhone Safari: install steps only, no name, no button
-      set(UA.ios, false); let w = open(); out.ios = [w.dataset.mode, !!w.querySelector('#wlName'), !!w.querySelector('#wlGo'), /Add to Home Screen/.test(w.innerText)].join()
+      set(UA.ios, false); let w = open(); out.ios = [w.dataset.mode, !!w.querySelector('#wlName'), !!w.querySelector('#wlGo'), /Add to Home Screen/.test(w.textContent), w.querySelectorAll('.wlpics img').length].join()
       // iPhone Home Screen app: button only once a name is typed; Open Align saves it
       set(UA.ios, true); w = open(); out.app0 = vis(w); type('Robin'); out.app1 = vis(w) && w.querySelector('#wlS1>i').textContent === '✓'
       closeWelcome(); out.closed = !document.getElementById('welcome') && prefs.name === 'Robin' && !welcomeDue() && /Robin/.test(document.querySelector('main .greet')?.innerText || '')
       // Android Chrome: name saved as typed, locked until installed; the installed app then skips the welcome
       localStorage.removeItem('align.welcomed'); localStorage.removeItem('align.nameAsked'); delete prefs.name
-      set(UA.and, false); w = open(); type('Kim'); out.and0 = [w.dataset.mode, prefs.name, vis(w), w.querySelector('#wlLock').innerText].join()
+      set(UA.and, false); w = open(); type('Kim'); out.and0 = [w.dataset.mode, prefs.name, vis(w), w.querySelector('#wlLock').innerText].join(); out.andPics = w.querySelectorAll('.wlpics img[src^="welcome/and"]').length
       const ev = new Event('beforeinstallprompt'); ev.prompt = () => {}; ev.userChoice = Promise.resolve({}); dispatchEvent(ev)
       out.btn = w.querySelector('.wlinst')?.innerText; dispatchEvent(new Event('appinstalled')); out.and1 = vis(w) && /Installed/.test(w.innerText)
       w.remove(); set(UA.and, true); out.andApp = welcomeDue() === false && localStorage['align.welcomed'] === '1'
       // Samsung Internet: its own steps first
       localStorage.removeItem('align.welcomed'); localStorage.removeItem('align.nameAsked'); delete prefs.name; installEvent = null
-      set(UA.sam, false); w = open(); out.sam = [...w.querySelectorAll('.wlos .wlh')].map(x => x.innerText).join('|')
+      set(UA.sam, false); w = open(); out.sam = [...w.querySelectorAll('.wlos .wlh')].map(x => x.innerText).join('|') + (w.querySelector('.wlpics') ? '|pics' : '')
       // WhatsApp's browser: open in Safari, copy link
       set(UA.wa, false); w = open(); out.wa = [w.dataset.mode, /Open this link in Safari/.test(w.innerText), /WhatsApp/.test(w.innerText), !!w.querySelector('.wlcopy'), !!w.querySelector('#wlGo')].join()
       // computer: can continue in the browser
@@ -358,7 +358,7 @@ const server = http.createServer((req, res) => {
       if (keep.n) preference('name', keep.n); else { delete prefs.name; localStorage['align.preferences'] = JSON.stringify(prefs) }
       show(0); return out
     })
-    const ok = !r.existing && r.due && r.ios === 'ios,false,false,true' && !r.app0 && r.app1 && r.closed && r.and0 === 'android,Kim,false,Install Align to continue' &&
+    const ok = !r.existing && r.due && r.ios === 'ios,false,false,true,4' && !r.app0 && r.app1 && r.closed && r.and0 === 'android,Kim,false,Install Align to continue' && r.andPics === 4 &&
       r.btn === 'Install Align' && r.and1 && r.andApp && r.sam === 'Samsung Internet|Using Chrome?' && r.wa === 'inapp,true,true,true,false' && !r.mac0 && r.mac1
     if (!ok) throw new Error(JSON.stringify(r))
   })

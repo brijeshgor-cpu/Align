@@ -812,3 +812,8 @@ Owner chose Option A, next to the streak, a personal target, and celebrations wi
   started card) and Settings → About in Help names About Align. The about page's logo now shows in full with Reduced
   Motion (its arch and body stayed at opacity 0 when the animation was turned off).
 - Build 122: Help's Home screenshot (help/home.webp) retaken with the backup prompt, and the Home section explains it.
+- Build 123: the welcome screen shows a picture for each install step, swiped sideways (`wlPics()`, `welcome/ios1-4.webp`
+  for iPhone Safari, `welcome/and1-4.webp` for Android Chrome; 400px WebP, about 11 KB each, cached for offline in the
+  service worker's asset list). The text steps fold under "Prefer text steps?". Chrome and Edge on iPhone, Samsung
+  Internet, Chrome's own Install button and desktop keep the text steps (the pictures show Safari and Chrome menus).
+  On Android Chrome the Samsung Internet box stays visible under the pictures. Help's welcome picture retaken.
