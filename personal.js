@@ -1,4 +1,4 @@
-const releaseLabel='Align v28 · Updated <time datetime="2026-12-16">16 December 2026</time>'
+const releaseLabel='Align v29 · Updated <time datetime="2026-12-16">16 December 2026</time>'
 const prefs=JSON.parse(localStorage.getItem('align.preferences')||'{}')
 function preference(key,value){
  prefs[key]=value
@@ -29,7 +29,7 @@ const group=(title,rows,note='')=>`<h4 class="gcap">${title}</h4><div class="gro
 function settings(){
  return `<details id="settings"><summary>Settings</summary>
  ${group('You',`<label class="setting">Name<input type="text" maxlength="32" placeholder="Your name" value="${safeText(prefs.name||'').replaceAll('"','&quot;')}" onchange="preference('name',this.value.trim())"></label>${selectPref('Daily goal','goal',[2,5,10,15,20,30,45,60],10)}`)}
- ${group('Sessions',selectPref('Exercise length','seconds',[15,30,45,60],30)+selectPref('Rest','rest',[0,5,10,15,30],0)+toggle('prep','5 sec preparation')+toggle('holds','Smart hold times'),'Smart hold times give long holds more time and quick moves less.')}
+ ${group('Sessions',selectPref('Exercise length','seconds',[15,30,45,60],30)+selectPref('Rest','rest',[0,5,10,15,30],0)+toggle('prep','5 sec preparation')+toggle('countdown','3-2-1 countdown')+toggle('holds','Smart hold times'),'The countdown beeps before each exercise ends and before switching sides (with Timer sounds on). Smart hold times give long holds more time and quick moves less.')}
  ${group('Sound & motion',toggle('sound','Timer sounds')+toggle('voice','Voice cues')+toggle('animation','Animations'),'Voice depends on your device. Reduced Motion also limits animation.')}
  ${group('Appearance',selectPref('Theme','theme',['Auto','Light','Dark'],'Auto')+selectPref('Accent','tint',['Terracotta','Sea','Sage','Sun'],tintMap[prefs.tint]||'Terracotta'))}
  <h4 class="gcap">Daily reminder</h4>${reminderPanel()}
@@ -138,7 +138,7 @@ function importLink(){
  }catch{alert('This Align link is incomplete or invalid.')}
  history.replaceState(null,'',location.pathname+location.search)
 }
-const backupKeys=['saved','sessions','custom','preferences','animation','sound','prep','checks','levels','programme','marks']
+const backupKeys=['saved','sessions','custom','preferences','animation','sound','prep','countdown','checks','levels','programme','marks']
 function snapshot(){return Object.fromEntries(backupKeys.map(k=>[k,localStorage.getItem('align.'+k)]))}
 function exportData(){
  download('Align-backup.json','application/json',JSON.stringify({align:1,data:snapshot()}))

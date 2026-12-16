@@ -261,13 +261,31 @@ let index,remaining,end,interval,paused,lock,audio,completed,second
 async function awake(){
  try{lock=await navigator.wakeLock.request('screen')}catch{}
 }
-function chime(){
+// v29: beeps. A short low beep for each of the last 3 seconds and a higher "go" beep when the next part starts.
+function beep(freq=440,len=.45,vol=.15){
  if(!audio||!enabled('sound'))return
- const osc=audio.createOscillator(),gain=audio.createGain()
+ const osc=audio.createOscillator(),gain=audio.createGain(),t=audio.currentTime
+ osc.type='sine';osc.frequency.value=freq
  osc.connect(gain).connect(audio.destination)
- gain.gain.value=.15
- gain.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.45)
- osc.start();osc.stop(audio.currentTime+.5)
+ gain.gain.setValueAtTime(vol,t)
+ gain.gain.exponentialRampToValueAtTime(.001,t+len)
+ osc.start(t);osc.stop(t+len+.05)
+}
+const chime=()=>beep(880,.45,.18)
+// 3-2-1 before the end of each part (exercise, Prepare, Rest) and before switching sides. The number pulses over the
+// video; beeps follow the Timer sounds setting. Settings → '3-2-1 countdown' turns it off.
+let countLast=0
+function countdown(msLeft,span){
+ const el=document.querySelector('#cd')
+ const s=Math.ceil(msLeft/1000)
+ if(!enabled('countdown')||span<4500||s>3||s<1){if(el?.textContent){el.textContent='';el.className=''}return}
+ if(s===countLast)return
+ countLast=s
+ beep(520,.14,.16)
+ const ring=document.querySelector('.ring')
+ let b=el
+ if(!b&&ring){b=document.createElement('b');b.id='cd';b.setAttribute('aria-hidden','true');ring.append(b)}
+ if(b){b.textContent=s;b.className='';void b.offsetWidth;b.className='pop'}
 }
 let chosen,phase,total,elapsedByStep,checkpoint
 // R3: deep static stretches hold longer and small hand, foot and neck moves are shorter. The chosen seconds are the
@@ -345,6 +363,7 @@ function step(i,mode='Move'){
  index=i
  phase=mode
  second=false
+ countLast=0
  saveResume()
  const m=sequence()[index],moving=mode==='Move'
  const next=sequence()[i+1]
@@ -384,6 +403,7 @@ function drawMovement(){
 function tick(){
  remaining=Math.max(0,end-Date.now())
  if(!remaining){
+  countLast=0
   chime()
   if(phase!=='Move')return step(index)
   completed.add(index)
@@ -392,13 +412,15 @@ function tick(){
  }
  if(phase==='Move'){
   if(switches.includes(sequence()[index])){
-   if(!second&&total-remaining>=checkpoint){second=true;chime();speak('Switch sides')}
+   if(!second&&total-remaining>=checkpoint){second=true;countLast=0;countdown(0,0);chime();speak('Switch sides')}
    const side=document.querySelector('#side')
    const text=second?'Switch to the other side':'First side · switch halfway'
    if(side.textContent!==text)side.textContent=text
   }
   drawMovement()
  }else drawMovement()
+ const toSwitch=phase==='Move'&&!second&&switches.includes(sequence()[index])?checkpoint-(total-remaining):Infinity
+ countdown(Math.min(remaining,toSwitch),toSwitch<remaining?checkpoint:total)
  paintTimer()
 }
 function paintTimer(){

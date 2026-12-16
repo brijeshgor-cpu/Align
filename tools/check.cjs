@@ -162,6 +162,17 @@ const server = http.createServer((req, res) => {
     await page.click('[onclick^="toggleArt"]')
     await page.evaluate(() => exitSession())
   })
+  await step('3-2-1 countdown shows before the next exercise', async () => {
+    await page.evaluate(() => { detail(routines.findIndex(r => r && r[0] === 'Chest Opener')) })
+    await page.locator('.cta').first().click(); await page.waitForTimeout(400)
+    const seen = await page.evaluate(async () => {
+      step(0, 'Move'); end = Date.now() + 3300
+      const got = new Set()
+      for (let i = 0; i < 40; i++) { await new Promise(r => setTimeout(r, 100)); const t = document.querySelector('#cd')?.textContent; if (t) got.add(t) }
+      const r = [...got].sort().join(''); exitSession(); return r
+    })
+    if (!/123/.test(seen)) throw Error('countdown showed: ' + JSON.stringify(seen))
+  })
   await step('programme starts, adapts to feedback and records', async () => {
     const r = await page.evaluate(() => {
       localStorage.removeItem('align.programme'); historyLog = historyLog.filter(x => x.id !== PROG_ID)

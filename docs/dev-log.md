@@ -172,3 +172,12 @@ Shared by ChatGPT (Codex) and Claude. Newest entries at the bottom. See `AGENTS.
 - Fixed: in light mode the selected reminder Repeat option was unreadable (accent text on accent).
 - `tools/check.cjs`: two browser contexts against a mock of the sync routes: the cloud copy is ciphertext, a wrong code
   is refused, device B merges A's data, and B's removed favourite stays removed on A.
+
+## v29 — 3-2-1 countdown with beeps (Claude, 16 December 2026)
+- Owner asked for a countdown from 3 with a beep between exercises.
+- `countdown()` in app.js: over the last 3 seconds of each part (exercise, 5 s Prepare, Rest) and before switching
+  sides, a short 520 Hz beep each second and a big number pulsing over the video (`#cd`); the next part starts with a
+  higher 880 Hz "go" beep (`beep()`; `chime()` is now that beep). Skipped for parts under 4.5 s. Beeps follow Timer
+  sounds; Settings → Sessions → '3-2-1 countdown' (`align.countdown`, in backups and sync) turns it off.
+- Fixed: "First side · switch halfway" sat beside the difficulty switch; it's now on its own line.
+- `tools/check.cjs`: the countdown shows 3, 2 and 1 before the next exercise.
