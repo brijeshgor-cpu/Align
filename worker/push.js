@@ -90,6 +90,19 @@ async function sync(req, env, path, body) {
   return json(req, { error: 'not found' }, 404)
 }
 
+// v84: anonymous usage counts (Workers Analytics Engine dataset align_usage). One data point per event: event, item
+// (a routine/page key), phone type, app version; doubles: a count (steps, minutes) and seconds. No IP, no ID is stored.
+const EVENTS = ['open', 'view', 'start', 'resume', 'done', 'quit', 'tap']
+const PLATFORMS = ['ios-app', 'ios-web', 'android-app', 'android-web', 'desktop']
+function usage(req, env, b) {
+  if (!ORIGINS.includes(req.headers.get('Origin'))) return json(req, { error: 'forbidden' }, 403)
+  const item = typeof b?.i === 'string' ? b.i : ''
+  if (!EVENTS.includes(b?.e) || !PLATFORMS.includes(b?.pl) || !/^[\w:.\- ]{0,40}$/.test(item) || !/^\d{1,4}$/.test(String(b?.v))) return json(req, { error: 'bad event' }, 400)
+  const num = x => Number.isFinite(+x) ? Math.max(0, Math.min(100000, +x)) : 0
+  env.USAGE?.writeDataPoint({ blobs: [b.e, item, b.pl, 'v' + b.v], doubles: [num(b.n), num(b.s)], indexes: [b.e] })
+  return cors(req, new Response(null, { status: 204 }))
+}
+
 export default {
   async fetch(req, env) {
     if (req.method === 'OPTIONS') return cors(req, new Response(null, { status: 204 }))
@@ -98,6 +111,7 @@ export default {
     let body
     try { body = await req.json() } catch { return json(req, { error: 'bad json' }, 400) }
     if (path.startsWith('/sync/')) return sync(req, env, path, body)
+    if (path === '/u') return usage(req, env, body)
     const endpoint = body?.subscription?.endpoint || body?.endpoint
     let host
     try { host = new URL(endpoint).hostname } catch { return json(req, { error: 'bad endpoint' }, 400) }

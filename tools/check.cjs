@@ -205,6 +205,17 @@ const server = http.createServer((req, res) => {
     })
     if (r.built || r.area || r.single || !r.own) throw Error(JSON.stringify(r))
   })
+  await step('privacy page, usage switch, anonymous keys, nothing sent locally', async () => {
+    const r = await page.evaluate(() => {
+      let sent = 0; const keep = navigator.sendBeacon; navigator.sendBeacon = () => { sent++; return true }
+      track('tap', 'x'); navigator.sendBeacon = keep
+      custom.push({ id: 777003, name: 'Secret name', steps: [0], seconds: 30 }); const k = [routineKey(777003), routineKey(9000), routineKey(10), routineKey(singleStart + 5)]; custom.pop()
+      privacy(); const d = document.querySelector('dialog[open]'), ok = /Privacy/.test(d.innerText) && /encrypted/.test(d.innerText) && !!d.querySelector('input.switch'); d.close()
+      actTab = 0; show(3); const sw = /Share anonymous usage/.test(document.querySelector('main').textContent); show(0)
+      return { sent, k, ok, sw, plans: programmes.map(p => p.name), travel: sports.some(s => s[0] === 'Travel') }
+    })
+    if (r.sent || r.k.join() !== 'custom,quick,r:10,ex:5' || !r.ok || !r.sw || !r.plans.includes('Morning Mobility') || !r.travel) throw Error(JSON.stringify(r))
+  })
   await step('no difficulty setting on routine pages', async () => {
     const r = await page.evaluate(() => { localStorage['align.levels'] = '{"5":2}'; detail(WAKE_ID); const t = document.querySelector('main').innerText; const txt = moveText(5); start(); const inPlayer = !!document.querySelector('.player .levels'); exitSession?.(); localStorage.removeItem('align.levels'); show(0); return { has: /Difficulty|Easier|Harder/.test(t), plain: txt === moves[5][1], inPlayer } })
     if (r.has || !r.plain || r.inPlayer) throw Error(JSON.stringify(r))

@@ -29,12 +29,14 @@ const helpSections=[
 <li><b>Sound & motion:</b> timer sounds, beep in silent mode, screen flash, voice cues and animations.</li>
 <li><b>Reminders:</b> a daily notification at the time you choose.</li>
 <li><b>Appearance:</b> light, dark or automatic, and the accent colour.</li>
-<li><b>Backup & sync:</b> keep your data safe in the cloud, or move it to a new phone, with your own code.</li></ul>`],
+<li><b>Backup & sync:</b> keep your data safe in the cloud, or move it to a new phone, with your own code.</li>
+<li><b>About:</b> this guide, <b>Privacy</b> (what’s stored and where) and <b>Share anonymous usage</b>, which you can turn off.</li></ul>`],
  ['Good to know','install',`<ul><li><b>Add Align to your Home Screen</b> and open it from there, like an app.<br><b>iPhone:</b> Safari → Share → Add to Home Screen. Reminders only work this way, and the Home Screen app keeps its own data, separate from Safari’s.<br><b>Android:</b> Chrome → menu ⋮ → Add to Home screen (or Install app). Samsung Internet: menu ≡ → Add page to → Home screen. Your history carries over.</li>
 <li>Your data stays on your phone. Turn on <b>Backup & sync</b> so you don’t lose it if you delete the app or change phones.</li>
 <li>Move gently and stop if anything hurts. Align isn’t medical advice: if you have an injury or condition, check with a professional first.</li></ul>`]
 ]
 function helpGuide(){
+ track('tap','help')
  const id=k=>'help'+k
  const d=modal('How Align works',`<div class="help"><div class="hcont">${helpSections.map(([t],k)=>`<button onclick="document.getElementById('${id(k)}').scrollIntoView({behavior:'smooth',block:'start'})">${t}</button>`).join('')}</div>
  ${helpSections.map(([t,img,html],k)=>`<section id="${id(k)}"><h3>${t}</h3>${html}${img?`<img src="help/${img}.webp" alt="" loading="lazy" decoding="async">`:''}</section>`).join('')}</div>`)

@@ -11,5 +11,9 @@ id = "ca20c95ff1064cfc8799eaf454a8ff45"
 binding = "ALIGN_SYNC"
 id = "949b2ba1ccae4797b8cf006a69ad3206"
 
+[[analytics_engine_datasets]]
+binding = "USAGE"
+dataset = "align_usage"
+
 [triggers]
 crons = ["*/5 * * * *"]

@@ -1,4 +1,4 @@
-const releaseLabel='Align v83 · Updated <time datetime="2026-12-16">16 December 2026</time>'
+const releaseLabel='Align v84 · Updated <time datetime="2026-12-16">16 December 2026</time>'
 const prefs=JSON.parse(localStorage.getItem('align.preferences')||'{}')
 function preference(key,value){
  prefs[key]=value
@@ -35,7 +35,7 @@ function settings(){
  <h4 class="gcap">Daily reminder</h4>${reminderPanel()}
  ${group('Backup & sync',syncRows()+'<button class="setting" onclick="exportData()">Export backup file<span>›</span></button><button class="setting" onclick="document.querySelector(\'#restore\').click()">Restore from file<span>›</span></button>','Cloud backup is end-to-end encrypted with your sync code and works across your devices. A backup file saves the same data on this device; keep it private.')}
  <input type="file" hidden id="restore" accept=".json,application/json" onchange="restoreData(this.files[0]);this.value=''">
- ${group('About',`<button class="setting" onclick="helpGuide()">How Align works<span>›</span></button><div class="setting">Version<span class="val">${releaseLabel.replace(/^Align /,'').replace(' · Updated',' ·')}</span></div><button class="setting" onclick="checkUpdate(this.querySelector('span'))">Check for updates<span>›</span></button>`)}
+ ${group('About',`<button class="setting" onclick="helpGuide()">How Align works<span>›</span></button><button class="setting" onclick="privacy()">Privacy<span>›</span></button>`+toggle('usage','Share anonymous usage')+`<div class="setting">Version<span class="val">${releaseLabel.replace(/^Align /,'').replace(' · Updated',' ·')}</span></div><button class="setting" onclick="checkUpdate(this.querySelector('span'))">Check for updates<span>›</span></button>`)}
  </details>`
 }
 async function checkUpdate(b){
@@ -148,6 +148,7 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvent=e})
 function installCard(){return `<div class="wake am invite install"><span><small>Add to Home Screen</small><b>Use Align like an app</b>Reminders, offline use and full screen.</span><div class="ibtn"><button class="pill" onclick="installHow()">${installEvent?'Install':'Show me'}</button><button class="later" onclick="installLater()">Not now</button></div></div>`}
 function installLater(){localStorage.setItem('align.installLater',Date.now());show(0)}
 function installHow(){
+ track('tap','install')
  if(installEvent){installEvent.prompt();installEvent.userChoice.then(()=>{installEvent=null;show(0)});return}
  // v72: steps for both iPhone and Android, the reader's own phone first
  const ios=/iPhone|iPad|Macintosh/.test(navigator.userAgent)&&'ontouchend' in document
@@ -289,6 +290,30 @@ async function restoreData(file){
 // iPhone only allows this for the Home Screen app. The calendar file stays as a fallback.
 const PUSH_API='https://align-push.fc27-fpl.workers.dev'
 const PUSH_KEY='BKMRFZXM0NFoelyUbyUWNAosWgSxJCzednl59nnylahmzWmncULA5IulJMW2_45LQyVryGagTBNIssNU20a8_IE'
+// v84 (owner): anonymous usage counts, so improvements follow what people actually use. One small POST per event to
+// the Worker's /u (Workers Analytics Engine): event, a routine or page key (custom routines are just "custom"), the
+// app version and a phone type. No name, no ID, nothing stored on the device to link events. Off with Settings → About
+// → Share anonymous usage; not sent from dev mode or outside the live site.
+const appVersion=(releaseLabel.match(/v(\d+)/)||[])[1]||'0'
+function routineKey(id){return custom.some(r=>r.id===id)?'custom':id===9000?'quick':id===PROG_ID?'prog:'+(readProg()?.g??'-'):id>=singleStart&&id<singleStart+moves.length?'ex:'+(id-singleStart):'r:'+id}
+function track(e,item='',n=0,secs=0){
+ try{
+  if(!enabled('usage')||devMode()||!/\.github\.io$/.test(location.hostname)||!navigator.sendBeacon)return
+  const ios=/iPhone|iPad/.test(navigator.userAgent)||/Macintosh/.test(navigator.userAgent)&&'ontouchend' in document,android=/Android/.test(navigator.userAgent)
+  const pl=ios?(standalone()?'ios-app':'ios-web'):android?(standalone()?'android-app':'android-web'):'desktop'
+  navigator.sendBeacon(PUSH_API+'/u',JSON.stringify({e,i:String(item).slice(0,40),n:Math.round(n)||0,s:Math.round(secs)||0,v:appVersion,pl}))
+ }catch{}
+}
+function privacy(){
+ track('tap','privacy')
+ modal('Privacy',`<div class="privacy"><p><b>No account, no ads, nothing sold.</b> Align doesn’t track you across apps or websites.</p>
+ <h3>On your phone</h3><p>Your history, routines, check-ins, name and settings are stored only on this device.</p>
+ <h3>Cloud backup (if you turn it on)</h3><p>Your data is encrypted on your phone with your sync code before it’s sent. Our server only stores scrambled data it can’t read: without your code, nobody can, us included. You can delete it any time in Backup &amp; sync.</p>
+ <h3>Reminders (if you turn them on)</h3><p>Our server keeps your phone’s notification address, reminder time, time zone and days, only to send the reminder. Turning reminders off deletes them.</p>
+ <h3>Anonymous usage</h3><p>Align counts things like “a routine was started or finished” and “a page was opened”, with the app version and the type of device (iPhone, Android or computer). There’s no name, no ID and no IP address stored, and nothing links one count to another or to you. It only shows which parts of Align are used, so we know what to improve.</p>
+ <label class="setting">Share anonymous usage<input type="checkbox" role="switch" class="switch" ${enabled('usage')?'checked':''} onchange="localStorage.setItem('align.usage',this.checked)"></label>
+ <h3>Everything else</h3><p>Videos, pictures and fonts come from Align itself. There are no third-party trackers or analytics services.</p></div>`)
+}
 const reminder=()=>JSON.parse(localStorage.getItem('align.reminder')||'{"on":false,"time":"08:00","days":"all"}')
 function reminderPanel(){
  const r=reminder(),supported='serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window

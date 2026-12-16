@@ -226,7 +226,7 @@ function quickTab(name){localStorage.setItem('align.qsTab2',name);const box=docu
 function homeSections(){
  const tight=new Set(typeof tightAreas==='function'?tightAreas().map(a=>focusAreas[a][1]):[])
  return quickHTML()+sectionTitle('What feels tight?','<button onclick="show(4)">See all ›</button>')+
-  '<div class="tightchips">'+[[8,'Neck'],[9,'Shoulders'],[10,'Lower back'],[11,'Hips'],[12,'Hamstrings'],[13,'Calves']].map(([id,n])=>`<button class="${tight.has(id)?'on':''}" onclick="detail(${id})">${n}</button>`).join('')+'</div>'
+  '<div class="tightchips">'+[[8,'Neck'],[9,'Shoulders'],[10,'Lower back'],[11,'Hips'],[12,'Hamstrings'],[13,'Calves']].map(([id,n])=>`<button class="${tight.has(id)?'on':''}" onclick="track('tap','tight:${n}');detail(${id})">${n}</button>`).join('')+'</div>'
 }
 function segments(labels,active,action){
  return '<div class="segments">'+labels.map((name,i)=>`<button aria-pressed="${active===i}" onclick="${action}(${i})">${name}</button>`).join('')+'</div>'
@@ -350,6 +350,7 @@ const offByDefault=['silentbeep']
 function enabled(key){const v=localStorage.getItem('align.'+key);return v===null?!offByDefault.includes(key):v!=='false'}
 function show(i=page){
  const back=arguments.length===0
+ if(!back&&i!==page)track('view',routes[i]||String(i))
  if(!back){
   returnY=0;query=''
   if(i===2&&page!==2&&saved.length)savedTab=category(saved[0])
@@ -566,6 +567,7 @@ function areaApply(i,t){
  areaSecs=pool.length>=n?30:Math.min(120,Math.round(t/pool.length/5)*5)
 }
 function setAreaLen(t){
+ track('tap','len:'+routineKey(current),t)
  areaPick[current]=t;const y=scrollY;detail(current);scrollTo(0,y)
 }
 function timing(n){
@@ -612,6 +614,7 @@ function resumeLast(){
  start(data)
 }
 function start(data=null){
+ track(data?'resume':'start',routineKey(current),sequence().length,routineSeconds(sequence()))
  audioMode(true)
  unlockAudio()
  completed=new Set(data?.completed)
@@ -631,6 +634,7 @@ function step(i,mode='Move'){
    const seconds=Object.values(elapsedByStep).reduce((a,b)=>a+b,0)
    historyLog.push({date:Date.now(),steps:i,seconds,id:current,name:current===9000?'Quick Stretch':current===PROG_ID?routines[PROG_ID][0]:custom.find(r=>r.id===current)?.name,...(current===PROG_ID&&readProg()?{prog:readProg().g}:{})})
    localStorage['align.sessions']=JSON.stringify(historyLog)
+   track('done',routineKey(current),i,seconds)
   }
   main.innerHTML='<h1>'+(full?'Routine complete':'Session ended')+'</h1><p>'+completed.size+' of '+i+' exercises completed</p>'+(full&&current===PROG_ID&&readProg()?`<p class="pdone">${progDone(readProg())>=progTotal(readProg())?'Programme complete ★':'Day '+progDone(readProg())+' of '+progTotal(readProg())+' done.'} Your answers below shape the next session.</p>`:'')+(full?feelForm():'')+'<button class="cta" onclick="'+(full?'saveFeel();':'')+'show(0)">Done</button>'
   return
@@ -746,7 +750,7 @@ function toggleTimer(){
  if(paused){document.querySelector('.ring video')?.pause();window.speechSynthesis?.cancel();clearInterval(interval);remaining=Math.max(1,end-Date.now())}
  else{unlockAudio();end=Date.now()+remaining;interval=setInterval(tick,33);tick()}
 }
-function exitSession(){window.speechSynthesis?.cancel();clearInterval(interval);lock?.release();audioMode(false);silentTrack?.pause();const length=chosen;detail(current);setTiming(length)}
+function exitSession(){track('quit',routineKey(current),index);window.speechSynthesis?.cancel();clearInterval(interval);lock?.release();audioMode(false);silentTrack?.pause();const length=chosen;detail(current);setTiming(length)}
 document.addEventListener('visibilitychange',()=>{
  if(!document.querySelector('.player'))return
  if(document.hidden){if(!paused)toggleTimer()}
@@ -782,3 +786,4 @@ if('serviceWorker' in navigator && location.protocol!=='file:'){
   })
  }).catch(()=>{})
 }
+setTimeout(()=>track('open'),1500) // v84: one count per app load

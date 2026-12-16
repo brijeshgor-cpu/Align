@@ -10,10 +10,12 @@ const PROG_ID=9100
 const programmes=[
  {name:'Touch Your Toes',about:'Loosen hamstrings, calves and lower back so you can fold further with less effort.',weeks:3,areas:['Hamstrings','Calves','Lower back'],test:0,cover:8},
  {name:'Open Hips',about:'Ease hips stiff from sitting, for easier squats, stairs and sitting cross-legged.',weeks:3,areas:['Hips','Inner thighs','Glutes'],test:2,cover:13},
- {name:'Desk Reset',about:'Undo hours at a screen: neck, upper back, chest and wrists.',weeks:2,areas:['Neck','Upper back','Chest','Wrists'],test:3,cover:19},
+ {name:'Desk Reset',about:'Undo hours at a desk: neck, upper back, chest, wrists, lower back and hips.',weeks:2,areas:['Neck','Upper back','Chest','Wrists','Lower back','Hips'],test:3,cover:19},
  {name:'Shoulder Freedom',about:'Reach overhead and behind your back more easily, without shrugging.',weeks:3,areas:['Shoulders','Chest','Upper back','Arms'],test:1,cover:31},
  {name:'Back Care',about:'Gentle mobility and core control for a calmer lower back.',weeks:3,areas:['Lower back','Core','Hips','Hamstrings'],test:null,cover:10},
- {name:'Whole Body Flow',about:'A balanced daily habit that reaches every major area.',weeks:4,areas:['Neck','Shoulders','Upper back','Lower back','Hips','Hamstrings','Calves','Core'],test:null,cover:4}
+ {name:'Whole Body Flow',about:'A balanced daily habit that reaches every major area.',weeks:4,areas:['Neck','Shoulders','Upper back','Lower back','Hips','Hamstrings','Calves','Core'],test:null,cover:4},
+ // v84 (owner): a four-week morning habit
+ {name:'Morning Mobility',about:'Wake your body up each morning for four weeks (28 mornings): neck, shoulders, back, hips and legs.',weeks:4,areas:['Neck','Shoulders','Upper back','Lower back','Hips','Hamstrings','Calves'],test:null,cover:34}
 ]
 const phaseNames={2:['Foundation','Deepen'],3:['Foundation','Build','Deepen'],4:['Foundation','Build','Deepen','Consolidate']}
 const phaseText={Foundation:'learning the moves',Build:'a little more each time',Deepen:'longer holds',Consolidate:'making it stick'}
@@ -127,6 +129,7 @@ function progAbout(g){
  <button class="cta" onclick="startProg()">Start programme</button>`)
 }
 function startProg(){
+ track('tap','prog-start')
  const p=readProg(),{g,days,floor}=progDraft
  if(p&&progDone(p)<progTotal(p)&&!confirm(`End ${programmes[p.g].name} and start ${programmes[g].name}? Your finished sessions stay in your history.`))return
  saveProg({g,start:Date.now(),days,floor,base:flexChecks().at(-1)?.s||null})

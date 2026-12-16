@@ -2,11 +2,13 @@
 const sports = [
  ['Running', [['Pre-run',[6,20,55,53,23,61,67,6]],['Post-run',[6,14,52,47,9,13]],['Long Run Recovery',[48,49,47,26,68,24,12,11]],['Runner Strength',[105,110,111,103,109,107,108,102]]]],
  ['Football',[['Match Warm-up',[6,61,64,53,5,21,67,62]],['Groin & Hip Mobility',[64,5,9,13,87,85]]]],
- ['Cycling',[['Hip Flexors',[6,54,58,9,25,68]],['Lower Back Recovery',[10,76,11,26,68,12]]]],
+ ['Cycling',[['Hip Flexors',[6,54,58,9,25,68]],['Lower Back Recovery',[10,76,11,26,68,12]],['Pre-ride',[6,22,53,5,0,34,21,67]],['Post-ride',[52,54,14,106,9,117,11,12]],['Neck & Shoulders',[16,2,29,0,32,7]]]],
  ['Gym',[['Upper Body',[0,18,32,19,7,56]],['Lower Body',[6,20,22,21,58,23]],['Full Body Warm-up',[6,18,34,21,22,5,56,67]],['Before Legs',[6,53,55,22,21,112,111,114,113]],['Before Upper Body',[18,0,19,33,34,56,32,116,115]],['After Legs',[52,106,14,101,13,117,9,69,11,12]],['After Upper Body',[7,3,31,57,116,81,11]]]],
- ['Golf',[['Shoulder Mobility',[0,32,18,7,35,3]],['Torso Mobility',[34,66,4,10,77,11]]]],
+ ['Golf',[['Shoulder Mobility',[0,32,18,7,35,3]],['Torso Mobility',[34,66,4,10,77,11]],['Pre-round Warm-up',[6,18,34,66,22,53,4,67]],['After the Round',[7,3,31,57,4,52,14,11]]]],
  ['Walking',[['Morning Walk',[6,20,59,61,67,6]],['After Walking',[14,52,47,48,49,24]]]],
- ['Padel & Tennis',[['Shoulders & Wrists',[0,18,19,42,41,27,36,15]],['Calves & Footwork',[6,20,55,61,64,62,6,14]]]]
+ ['Padel & Tennis',[['Shoulders & Wrists',[0,18,19,42,41,27,36,15]],['Calves & Footwork',[6,20,55,61,64,62,6,14]]]],
+ // v84: Travel (new sports are appended and new sessions added at the end of a sport, so existing ids keep their history)
+ ['Travel',[['In Your Seat',[16,2,29,0,32,45,48,49,92,41,51]],['After a Long Trip',[6,22,54,52,14,4,7,57,21]],['Hotel Room Reset',[6,0,22,9,11,10,12,69,81]]]]
 ]
 function addSports(){
  sports.forEach(([sport,list],s)=>{
@@ -55,7 +57,7 @@ function info(m){
  // session, or when you're already on that exercise's own page.
  const solo=!document.querySelector('.player')&&!(current===singleStart+m&&main.querySelector('#timing'))
  modal(moves[m][0],`<div class="guide">${art(m)}<small>${level} · 30 sec ${switches.includes(m)?'· 15 per side':''}</small>
- <p>${moves[m][1]}</p>${solo?`<button class="cta solo" onclick="this.closest('dialog').close();detail(${singleStart+m})">Do this one</button>`:''}${guidance[m]?`<h3>Why this helps</h3><p>${guidance[m][0]}</p>`:''}<h3>Target muscles</h3>${hasVideo(m)?`<img class="musc" src="muscles/${m}.webp" alt="Line drawing with the target muscles shaded" loading="lazy" width="600" height="600">`:''}<p>${muscleText[m]||muscles}</p>
+ <p>${moves[m][1]}</p>${solo?`<button class="cta solo" onclick="track('tap','solo');this.closest('dialog').close();detail(${singleStart+m})">Do this one</button>`:''}${guidance[m]?`<h3>Why this helps</h3><p>${guidance[m][0]}</p>`:''}<h3>Target muscles</h3>${hasVideo(m)?`<img class="musc" src="muscles/${m}.webp" alt="Line drawing with the target muscles shaded" loading="lazy" width="600" height="600">`:''}<p>${muscleText[m]||muscles}</p>
  <h3>Form check</h3><p>${mistake}</p>${guidance[m]?`<h3>Make it easier</h3><p>${guidance[m][1]}</p><h3>Make it harder</h3><p>${guidance[m][2]}</p>`:`<h3>Easier option</h3><p>${easier}</p>`}
  <h3>Safety</h3><p>Move gently and breathe normally. Stop for pain, numbness or dizziness. Use sturdy support for balance.</p></div>`)
 }
@@ -133,6 +135,7 @@ function generateQuick(){
  steps.splice(0,steps.length,...byPosition(steps))
  document.querySelector('dialog[open]').close()
  quick.steps=steps
+ track('tap','quick-build',quick.minutes)
  routines[9000]=['Quick Stretch',steps]
  detail(9000)
 }

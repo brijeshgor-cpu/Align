@@ -506,3 +506,14 @@ Shared by ChatGPT (Codex) and Claude. Newest entries at the bottom. See `AGENTS.
 ## v83 — Share only on your own routines (Claude, 16 December 2026)
 - Owner: no Share on built-in routines, What feels tight? (area) routines or single exercises. It stays on routines you
   made and Quick Stretch. `help/routine.webp` retaken (already on the service worker's clear list).
+
+## v84 — Travel and sport sessions, Morning Mobility, Privacy, anonymous usage counts (Claude, 16 December 2026)
+- Sports (existing moves): Cycling + Pre-ride, Post-ride, Neck & Shoulders; Golf + Pre-round Warm-up, After the Round;
+  new Travel: In Your Seat, After a Long Trip, Hotel Room Reset (appended, so existing ids keep their history).
+- Programmes: Desk Reset now also covers lower back and hips; new Morning Mobility (4 weeks, 28 mornings).
+- Settings → About: Privacy page (what's stored where; backup encryption; reminders; usage counts) and a Share
+  anonymous usage switch (`align.usage`, on by default).
+- Usage counts: `track(e, item, n, secs)` sends open, view, start/resume/done/quit (with step) and a few taps (help,
+  quick-build, tight chips, solo, install, prog-start, area length) to the Worker's `/u` → Analytics Engine
+  `align_usage`. Custom routines are only "custom"; no name, ID or IP. Not sent locally or in dev mode.
+- Worker deployed with the `USAGE` binding; checked a test event is stored and other origins are refused.

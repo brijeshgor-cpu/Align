@@ -37,6 +37,10 @@ The owner is Brijesh. Both follow these rules so neither overwrites the other's 
 `worker/` is a Cloudflare Worker (align-push) on the owner's account. GitHub Pages doesn't run it: a change there only takes
 effect after `npx wrangler deploy` from `worker/` with Cloudflare access. If you can't deploy, change the app only and note
 the Worker change needed in `docs/dev-log.md`.
+Deploy (Claude): `CLOUDFLARE_ACCOUNT_ID=32d4d4bcdb3511c48210e711f67006e0 CLOUDFLARE_API_TOKEN=dummy npx -y wrangler@3 deploy`
+(the session proxy supplies the real token). From v84 it also takes anonymous usage counts at `/u` into the Analytics
+Engine dataset `align_usage` (blobs: event, item, platform, version; doubles: count, seconds). Read them with the SQL
+API (`POST /accounts/{id}/analytics_engine/sql`). Never add identifiers or IP addresses to these events.
 
 ## Brand ("Coast", from v23)
 Align must stay visibly distinct from other stretching apps (the owner may release it).
