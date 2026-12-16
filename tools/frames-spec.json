@@ -2169,5 +2169,20 @@
 "chin centred low on the chest",
 "left ear towards left shoulder"
 ]
+},
+{
+"i": 129,
+"n": "Lying Spinal Twist",
+"t": "Lie on your back, knees bent, arms out wide. Lower both knees to one side, keep both shoulders down and turn your head the other way.",
+"v": "from above, full body lying on mat",
+"p": "lying on a grey yoga mat",
+"mode": "hold",
+"man": false,
+"f": [
+"lying on back, knees bent, arms wide",
+"knees starting to lower right",
+"knees lowered right, shoulders down",
+"both knees lowered to the right, arms in a T, shoulders flat, head turned left"
+]
 }
 ]

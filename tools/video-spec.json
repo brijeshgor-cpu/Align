@@ -1030,5 +1030,13 @@
   "lying": false,
   "close": false,
   "prompt": "see docs/dev-log.md v86"
+ },
+ {
+  "i": 129,
+  "n": "Lying Spinal Twist",
+  "mode": "hold",
+  "lying": true,
+  "close": false,
+  "prompt": "see docs/dev-log.md v88"
  }
 ]

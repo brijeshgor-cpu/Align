@@ -30,12 +30,12 @@ if (!assetList) fail('could not read the service worker asset list')
 else for (const name of new Function('return ' + assetList[1])()) {
   if (!fs.existsSync(path.join(root, name))) fail('service worker asset missing: ' + name)
 }
-const missing = Array.from({ length: 129 }, (_, i) => i).filter(i => !fs.existsSync(path.join(root, `video/${i}.mp4`)))
+const missing = Array.from({ length: 130 }, (_, i) => i).filter(i => !fs.existsSync(path.join(root, `video/${i}.mp4`)))
 if (missing.length) fail('exercise videos missing: ' + missing.join(', '))
 if (!fs.existsSync(path.join(root, 'video/thumbs.webp'))) fail('video/thumbs.webp missing')
-const noMuscle = Array.from({ length: 129 }, (_, i) => i).filter(i => !fs.existsSync(path.join(root, `muscles/${i}.webp`)))
+const noMuscle = Array.from({ length: 130 }, (_, i) => i).filter(i => !fs.existsSync(path.join(root, `muscles/${i}.webp`)))
 if (noMuscle.length) fail('muscle pictures missing: ' + noMuscle.join(', '))
-if (!fails.length) ok(`static: ${scripts.length} scripts, version v${v} consistent, ${129 - missing.length} exercise videos and ${129 - noMuscle.length} muscle pictures present`)
+if (!fails.length) ok(`static: ${scripts.length} scripts, version v${v} consistent, ${130 - missing.length} exercise videos and ${130 - noMuscle.length} muscle pictures present`)
 
 // 2. Browser checks on a phone-sized screen, served locally.
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.webp': 'image/webp', '.png': 'image/png', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json', '.json': 'application/json', '.mp4': 'video/mp4' }

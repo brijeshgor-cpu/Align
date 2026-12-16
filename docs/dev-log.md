@@ -536,3 +536,9 @@ Shared by ChatGPT (Codex) and Claude. Newest entries at the bottom. See `AGENTS.
 - New routine `CHAIR_ID=2010`, "Seated Stretch": Half Neck Rolls, Neck to Armpit, Cat-Cow, Twist, Side Bend, Lean-Backs, Knee to Chest, Hip Flexor, Hip Hinge (about 4½ min at 30 s). Every move in the chair, head to hips.
 - In the Home carousel and the weekly lead rotation (`LEADS` now 10; a week uses 7), with the line "Every move done in your chair" and cover 118. Also in Explore → At your desk, after Desk Stretch.
 - The older Chair Mobility (1009, mostly feet, knees and march) stays as it is.
+
+## v88 — Lying Spinal Twist (Claude, 16 December 2026)
+- New exercise 129, Lying Spinal Twist: the library had no floor twist. Clay video (top-down, letterbox crop 920), muscle picture, thumbnail.
+- Tagged Static, Yoga, Floor, sided, long hold; Back & core, Hips & glutes; areas Lower back, Upper back, Hips, Glutes.
+- Lower Back Relief now ends Lying Spinal Twist → Child's Pose (8 moves).
+- Composio cost: $0.3475 video + $0.049 image = $0.40.

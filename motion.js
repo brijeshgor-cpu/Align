@@ -2,7 +2,7 @@
 // still in video/thumbs.webp (10 columns x 12 rows from v40, 240px tiles). The video sits on top of its still, so the still
 // shows while the clip loads, offline before it was ever played, and in still-picture mode.
 function hasVideo(id){return Number.isInteger(id)&&id>=0&&id<EXERCISES}
-const EXERCISES=129,ROWS=14
+const EXERCISES=130,ROWS=14
 function stillArt(id){
  return '<i class="art" style="background-image:url(video/thumbs.webp);background-size:1000% '+ROWS*100+'%;background-position:'+(id%10)*100/9+'% '+Math.floor(id/10)*100/(ROWS-1)+'%"></i>'
 }

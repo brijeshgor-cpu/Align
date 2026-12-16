@@ -80,7 +80,7 @@ const DESK_ID=2006,NECK_ID=2007,BACK_ID=2008,HIPS_ID=2009
 const leadWhy={0:'Good for posture after sitting',2:'A full-body reset, top to bottom',2006:'Good after a day at a desk',2007:'Eases a stiff neck from screens',2008:'Gentle relief for a tight lower back',2009:'Opens hips that sit all day',2010:'Every move done in your chair',2002:'Helps you recover after exercise',2001:'Gets you ready before a workout',2003:'A slow wind-down for the evening'}
 routines[DESK_ID]=['Desk Stretch',[17,3,31,15,51,47,101]]
 routines[NECK_ID]=['Tech Neck',[128,16,2,29,32,19,7]]
-routines[BACK_ID]=['Lower Back Relief',[22,10,76,11,25,68,12]]
+routines[BACK_ID]=['Lower Back Relief',[22,10,76,11,25,68,129,12]]
 routines[HIPS_ID]=['Tight Hips',[100,101,13,9,117,113,11]]
 // v87 (owner): a whole routine in the chair, head to hips, from the v85–v86 seated moves; a Home lead card.
 const CHAIR_ID=2010
@@ -534,7 +534,7 @@ function countdown(msLeft,span){
 let chosen,phase,total,elapsedByStep,checkpoint
 // R3: deep static stretches hold longer and small hand, foot and neck moves are shorter. The chosen seconds are the
 // routine's average, so its total time stays the same. Settings can turn this off ('Smart hold times').
-const longHolds=new Set([2,3,4,8,9,11,12,13,14,15,31,47,52,57,68,81,84,86,90,101,106,112,117,121,126,127])
+const longHolds=new Set([2,3,4,8,9,11,12,13,14,15,31,47,52,57,68,81,84,86,90,101,106,112,117,121,126,127,129])
 const shortMoves=new Set([16,17,24,27,28,29,36,37,38,39,40,41,42,43,48,49,59,92,93,94,95,96,97,98])
 const holdWeight=m=>!enabled('holds')?1:longHolds.has(m)?1.5:shortMoves.has(m)?0.75:1
 function stepSeconds(list,k,base=chosen){
