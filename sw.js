@@ -1,11 +1,11 @@
-const version='align-v20'
+const version='align-v21'
 const assets=['index.html','app.js','motion.js','library.js','custom.js','guide.js','personal.js','poses.webp',...Array.from({length:7},(_,i)=>'poses-'+i+'.webp'),'neck.webp','motion/thumbs.webp','logo.svg','icon.png','app.webmanifest']
 const scope=self.registration.scope
 self.oninstall=event=>event.waitUntil((async()=>{
  const cache=await caches.open(version)
  await Promise.all(assets.map(async file=>{
   const url=new URL(file,scope)
-  const response=await fetch(url.href+'?v=20',{cache:'reload'})
+  const response=await fetch(url.href+'?v=21',{cache:'reload'})
   if(!response.ok)throw Error(file)
   await cache.put(url.href,response)
  }))
@@ -14,7 +14,7 @@ self.oninstall=event=>event.waitUntil((async()=>{
 self.onactivate=event=>event.waitUntil((async()=>{
  await self.clients.claim()
  for(const key of await caches.keys()){
-  if(/^align-v([1-9]|10|11|12|13|14|15|16|17|18|19)$/.test(key))await caches.delete(key)
+  if(/^align-v([1-9]|10|11|12|13|14|15|16|17|18|19|20)$/.test(key))await caches.delete(key)
  }
 })())
 // The page asks for this once it has loaded: store every motion sprite in the background (about 1.8 MB once),
@@ -60,11 +60,14 @@ self.onfetch=event=>{
  })())
 }
 
-// R4: reminder pushes carry no payload; the text follows the time of day (same picks as Home's "Today").
+// R4: reminder pushes carry an encrypted JSON payload ({title, body}, both optional; v21). Without one the text
+// follows the time of day (same picks as Home's "Today").
 self.onpush=event=>{
+ let d={}
+ try{d=event.data?.json()||{}}catch{}
  const hour=new Date().getHours()
  const pick=hour<11?'Wake Up':hour<16?'Posture Reset':hour<20?'Full Body':'Sleep'
- event.waitUntil(self.registration.showNotification('Time to stretch',{body:'Today: '+pick+'. A few minutes makes a difference.',icon:'icon.png',badge:'icon.png',tag:'align-reminder'}))
+ event.waitUntil(self.registration.showNotification(d.title||'Time to stretch',{body:d.body||'Today: '+pick+'. A few minutes makes a difference.',icon:'icon.png',badge:'icon.png',tag:'align-reminder'}))
 }
 self.onnotificationclick=event=>{
  event.notification.close()

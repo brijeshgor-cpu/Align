@@ -71,3 +71,12 @@ Shared by ChatGPT (Codex) and Claude. Newest entries at the bottom. See `AGENTS.
     level and a sparkline of the last 6, the next date (28 days) and a link to the routine for the weakest test. Home shows
     "Monthly flexibility check-in ›" when due (`flexDue()`: 28 days, or never checked after 3 sessions).
   - `tools/check.cjs` covers the check-in, the reminder panel and restoring an older backup.
+
+## v21 — Reminder fix (Claude, 16 December 2026)
+- Problem: Send a test and the daily reminder didn't appear on iPhone, although Apple accepted each push (201).
+  The pushes were empty; iOS can drop pushes without a payload.
+- Worker: stores the subscription's keys and sends an encrypted payload (RFC 8291, aes128gcm; round-trip checked
+  against the `http_ece` library), Urgency high. Falls back to an empty push for subscriptions without keys.
+- App: re-sends the subscription with its keys once per load while reminders are on (`syncReminder`), so the
+  existing subscription upgrades without re-tapping. The service worker shows the payload's title and text.
+  Send a test now says why it failed (status, or not subscribed).

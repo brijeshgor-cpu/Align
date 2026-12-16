@@ -1,4 +1,4 @@
-const releaseLabel='Align v20 · Updated <time datetime="2026-12-16">16 December 2026</time>'
+const releaseLabel='Align v21 · Updated <time datetime="2026-12-16">16 December 2026</time>'
 const prefs=JSON.parse(localStorage.getItem('align.preferences')||'{}')
 function preference(key,value){
  prefs[key]=value
@@ -204,12 +204,23 @@ async function setReminder(on){
   show(3);document.querySelector('#settings').open=true
  }catch{say('Couldn’t set the reminder. Check your connection and try again.')}
 }
+// v21: re-send the subscription (with its encryption keys) once per load while reminders are on, so older
+// subscriptions stored without keys get payload pushes, and a subscription iOS renewed is picked up.
+async function syncReminder(){
+ const r=reminder();if(!r.on||!('serviceWorker' in navigator))return
+ try{
+  const sub=await (await navigator.serviceWorker.ready).pushManager.getSubscription()
+  if(sub)await fetch(PUSH_API+'/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({subscription:sub,time:r.time,tz:Intl.DateTimeFormat().resolvedOptions().timeZone,days:r.days==='week'?[1,2,3,4,5]:[0,1,2,3,4,5,6]})})
+ }catch{}
+}
+setTimeout(syncReminder,2000)
 async function testReminder(button){
  button.textContent='Sending…'
  try{
   const sub=await (await navigator.serviceWorker.ready).pushManager.getSubscription()
   const r=sub&&await fetch(PUSH_API+'/test',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({endpoint:sub.endpoint})})
-  button.textContent=r?.ok?'Sent ✓':'Didn’t send'
+  const j=r&&await r.json().catch(()=>({}))
+  button.textContent=!sub?'Not subscribed: turn reminders off and on':r.ok?'Sent ✓':'Didn’t send ('+(j.status||r.status)+')'
  }catch{button.textContent='Didn’t send'}
 }
 

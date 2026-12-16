@@ -1,6 +1,7 @@
 // Align reminders (roadmap R4): a Cloudflare Worker that stores Web Push subscriptions and sends each one a
 // daily reminder at its chosen local time. Deployed as "align-push" (see worker/wrangler.toml).
-// The push carries no payload, so nothing needs encrypting: the app's service worker shows the notification text.
+// Pushes carry an encrypted payload (RFC 8291, aes128gcm) when the subscription's keys are stored: iOS can drop
+// empty pushes (v21). Without keys it falls back to an empty push and the service worker's default text.
 // Secret: VAPID_PRIVATE (the private key as JWK JSON). KV: SUBS (one entry per subscription).
 const ORIGINS = ['https://brijeshgor-cpu.github.io', 'http://localhost:8091']
 const PUBLIC_KEY = 'BKMRFZXM0NFoelyUbyUWNAosWgSxJCzednl59nnylahmzWmncULA5IulJMW2_45LQyVryGagTBNIssNU20a8_IE'
@@ -19,8 +20,36 @@ async function vapidHeader(endpoint, env) {
   return `vapid t=${header}.${claims}.${b64u(sig)}, k=${PUBLIC_KEY}`
 }
 
-async function send(endpoint, env) {
-  const r = await fetch(endpoint, { method: 'POST', headers: { Authorization: await vapidHeader(endpoint, env), TTL: '3600', Urgency: 'normal', 'Content-Length': '0' } })
+const unb64u = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0))
+const cat = (...a) => { const o = new Uint8Array(a.reduce((n, x) => n + x.length, 0)); let i = 0; for (const x of a) { o.set(x, i); i += x.length } return o }
+async function hkdf(salt, ikm, info, bits) {
+  const k = await crypto.subtle.importKey('raw', ikm, 'HKDF', false, ['deriveBits'])
+  return new Uint8Array(await crypto.subtle.deriveBits({ name: 'HKDF', hash: 'SHA-256', salt, info }, k, bits))
+}
+// RFC 8291 / 8188: one aes128gcm record.
+async function encrypt(keys, text) {
+  const ua = unb64u(keys.p256dh), auth = unb64u(keys.auth)
+  const eph = await crypto.subtle.generateKey({ name: 'ECDH', namedCurve: 'P-256' }, true, ['deriveBits'])
+  const as = new Uint8Array(await crypto.subtle.exportKey('raw', eph.publicKey))
+  const uaKey = await crypto.subtle.importKey('raw', ua, { name: 'ECDH', namedCurve: 'P-256' }, false, [])
+  const shared = new Uint8Array(await crypto.subtle.deriveBits({ name: 'ECDH', public: uaKey }, eph.privateKey, 256))
+  const ikm = await hkdf(auth, shared, cat(enc('WebPush: info\0'), ua, as), 256)
+  const salt = crypto.getRandomValues(new Uint8Array(16))
+  const cek = await hkdf(salt, ikm, enc('Content-Encoding: aes128gcm\0'), 128)
+  const nonce = await hkdf(salt, ikm, enc('Content-Encoding: nonce\0'), 96)
+  const key = await crypto.subtle.importKey('raw', cek, 'AES-GCM', false, ['encrypt'])
+  const ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv: nonce }, key, cat(enc(text), new Uint8Array([2]))))
+  return cat(salt, new Uint8Array([0, 0, 16, 0, 65]), as, ct)
+}
+
+async function send(sub, env, msg) {
+  const headers = { Authorization: await vapidHeader(sub.endpoint, env), TTL: '3600', Urgency: 'high' }
+  let body = null
+  if (sub.keys?.p256dh && sub.keys?.auth) {
+    body = await encrypt(sub.keys, JSON.stringify(msg || {}))
+    Object.assign(headers, { 'Content-Encoding': 'aes128gcm', 'Content-Type': 'application/octet-stream' })
+  } else headers['Content-Length'] = '0'
+  const r = await fetch(sub.endpoint, { method: 'POST', headers, body })
   return r.status
 }
 
@@ -58,14 +87,17 @@ export default {
       try { new Intl.DateTimeFormat('en', { timeZone: body.tz }); tz = body.tz } catch {}
       const days = Array.isArray(body.days) && body.days.every(d => Number.isInteger(d) && d >= 0 && d <= 6) ? [...new Set(body.days)] : [0, 1, 2, 3, 4, 5, 6]
       const old = await env.SUBS.get(key, 'json')
-      await env.SUBS.put(key, JSON.stringify({ endpoint, time, tz, days, last: old?.last || '' }))
+      const k = body?.subscription?.keys
+      const keys = k && typeof k.p256dh === 'string' && typeof k.auth === 'string' && k.p256dh.length < 200 && k.auth.length < 50 ? { p256dh: k.p256dh, auth: k.auth } : old?.keys
+      await env.SUBS.put(key, JSON.stringify({ endpoint, keys, time, tz, days, last: old?.last || '' }))
       return json(req, { ok: true, time, tz, days })
     }
     if (path === '/unsubscribe') { await env.SUBS.delete(key); return json(req, { ok: true }) }
     if (path === '/test') {
-      if (!await env.SUBS.get(key)) return json(req, { error: 'not subscribed' }, 404)
-      const status = await send(endpoint, env)
-      return json(req, { ok: status < 300, status }, status < 300 ? 200 : 502)
+      const sub = await env.SUBS.get(key, 'json')
+      if (!sub) return json(req, { error: 'not subscribed' }, 404)
+      const status = await send(sub, env, { title: 'Align test', body: 'Reminders are working. You’ll get one at ' + sub.time + '.' })
+      return json(req, { ok: status < 300, status, payload: !!sub.keys }, status < 300 ? 200 : 502)
     }
     return json(req, { error: 'not found' }, 404)
   },
@@ -81,7 +113,7 @@ export default {
       const due = now.minutes >= h * 60 + m && now.minutes < h * 60 + m + 15
       const weekday = new Date(now.day + 'T12:00:00Z').getUTCDay()
       if (!due || sub.last === now.day || !sub.days.includes(weekday)) continue
-      const status = await send(sub.endpoint, env)
+      const status = await send(sub, env)
       if (status === 404 || status === 410) await env.SUBS.delete(name)
       else if (status < 300) await env.SUBS.put(name, JSON.stringify({ ...sub, last: now.day }))
     }
