@@ -330,6 +330,10 @@ const server = http.createServer((req, res) => {
     })
     if (!r.hidden || !r.shown || r.before !== 1 || r.after !== 0 || !r.invite || r.merged !== 0) throw Error(JSON.stringify(r))
   })
+  await step('countdown beeps once, at 1', async () => {
+    const n = await page.evaluate(() => { const real = beep; let c = 0; beep = () => { c++ }; countLast = 0; for (const ms of [2900, 1900, 900]) countdown(ms, 10000); countLast = 0; countdown(0, 0); beep = real; return c })
+    if (n !== 1) throw Error('beeps: ' + n)
+  })
   await step('Activity Stats and History tabs', async () => {
     const r = await page.evaluate(() => {
       const now = Date.now(); historyLog = [3, 2, 1, 0].map(d => ({ id: 0, date: now - d * 864e5, seconds: 300, steps: 6 })).concat([{ id: 2009, date: now - 10 * 864e5, seconds: 120, steps: 7 }])

@@ -387,3 +387,7 @@ Shared by ChatGPT (Codex) and Claude. Newest entries at the bottom. See `AGENTS.
 ## v61 — Reset score hidden (Claude, 16 December 2026)
 - Owner: Reset score is for testing only. It shows only with testing tools on (`devMode()`, `align.dev`, this device
   only, not synced): tap the version line at the bottom of any page 5 times within 3 s, or open with ?dev=1 (?dev=0 off).
+
+## v62 — One countdown beep (Claude, 16 December 2026)
+- Owner: the 3-2-1 countdown beeps once, at 1 (`countdown()`); 3 and 2 show silently. The higher chime as the next part
+  starts is unchanged. Test sound plays the same pair.

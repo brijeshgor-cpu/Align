@@ -433,7 +433,7 @@ function unlockAudio(){
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&audio&&audio.state!=='running')audio.resume().catch(()=>{})})
 function testSound(button){
  audioMode(true);unlockAudio()
- beep(520,.14,.3);setTimeout(()=>beep(520,.14,.3),500);setTimeout(()=>beep(880,.45,.36),1000)
+ beep(520,.14,.3);setTimeout(()=>beep(880,.45,.36),1000)
  setTimeout(()=>{
   audioMode(false);silentTrack?.pause()
   const st=audio?audio.state:'not available',el=button.parentElement.querySelector('.tstat')
@@ -455,7 +455,7 @@ function nudge(go){
 function audioMode(on){
  try{if(navigator.audioSession)navigator.audioSession.type=on&&enabled('silentbeep')&&enabled('sound')?'playback':'auto'}catch{}
 }
-// 3-2-1 before the end of each part (exercise, Prepare, Rest) and before switching sides. The number pulses over the
+// 3-2-1 (one beep, at 1) before the end of each part (exercise, Prepare, Rest) and before switching sides. The number pulses over the
 // video; beeps follow the Timer sounds setting. Settings → '3-2-1 countdown' turns it off.
 let countLast=0
 function countdown(msLeft,span){
@@ -464,7 +464,7 @@ function countdown(msLeft,span){
  if(!enabled('countdown')||span<4500||s>3||s<1){if(el?.textContent){el.textContent='';el.className=''}return}
  if(s===countLast)return
  countLast=s
- beep(520,.14,.3)
+ if(s===1)beep(520,.14,.3) // v62 (owner): one beep at 1, not at 3 and 2; the numbers still show
  nudge(false)
  const ring=document.querySelector('.ring')
  let b=el
