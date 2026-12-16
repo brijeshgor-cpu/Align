@@ -67,6 +67,9 @@ routines[2000]=['Running',running]
 routines[2001]=['Strength Warm Up',[6,0,18,19,22,21,58,56,20,5,67,6]]
 routines[2002]=['Recovery',[0,3,14,52,9,10,11,68,24,12]]
 routines[2003]=['Unwind',[28,2,30,4,84,87,11,12]]
+// v30: a 3-minute standing wake-up, gentle to energising. Always 30 s a move so it stays 3 minutes; one tap from Home.
+const WAKE_ID=2004
+routines[WAKE_ID]=['Wake Up',[1,0,29,4,22,6]]
 const read=k=>JSON.parse(localStorage.getItem('align.'+k)||'[]')
 let saved=read('saved'),historyLog=read('sessions'),page=0,current=0,slide=0
 const day=d=>d.toDateString()
@@ -77,7 +80,7 @@ function streak(){
  while(days.has(day(d))){n++;d.setDate(d.getDate()-1)}
  return n
 }
-const covers={0:0,1:1,2:5,3:12,4:18,5:14,6:16,7:8,1009:44,2000:6,2001:21,2002:11,2003:84}
+const covers={2004:1,0:0,1:1,2:5,3:12,4:18,5:14,6:16,7:8,1009:44,2000:6,2001:21,2002:11,2003:84}
 function rows(list,exercise=false){
  return list.map((i,k)=>{
  const [name,data]=exercise?moves[i]:routines[i]
@@ -106,7 +109,7 @@ function go(i){
 }
 // R5: routines grouped by goal; sports have their own section with a picker (addSports adds them).
 const collections=[
- ['Start your day',[1,2]],
+ ['Start your day',[WAKE_ID,1,2]],
  ['At your desk',[6,0,1009]],
  ['Before & after exercise',[4,5,2001]],
  ['Wind down & recover',[3,2003,2002,7]]
@@ -240,7 +243,7 @@ function detail(i){
  current=i
  const [name,data]=routines[i]
  preloadVideos(data)
- chosen=i===9000?30:i===PROG_ID?progSeconds:custom.find(r=>r.id===i)?.seconds||defaultSeconds()
+ chosen=i===9000||i===WAKE_ID?30:i===PROG_ID?progSeconds:custom.find(r=>r.id===i)?.seconds||defaultSeconds()
  main.innerHTML='<header>'+btn('Back','show()')+'<h1>'+name+'</h1>'+(i===9000||i===PROG_ID?'':btn('Saved','save()',saved.includes(i)?'round marked':'round'))+'</header>'+(i===PROG_ID?progWhy():'')+'<div id="timing">'+timing(data.length)+'</div>'+(i===PROG_ID?'':feelHint(i))+'<button class="cta" onclick="start()">Start</button><p>Move gently within a comfortable range. Stop if you feel pain or dizziness. Pause to change positions.</p>'+(data.length===1?'<div class="row"><div class="thumb">'+art(data[0])+'</div><span>'+moves[data[0]][1]+'</span></div>':rows(data,true))
  main.querySelector('.cta').insertAdjacentHTML('afterend',`<div class="tools">
  ${data.length===1?'<button onclick="info(sequence()[0])">Exercise guide</button>':''}

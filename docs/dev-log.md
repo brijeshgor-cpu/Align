@@ -181,3 +181,11 @@ Shared by ChatGPT (Codex) and Claude. Newest entries at the bottom. See `AGENTS.
   sounds; Settings → Sessions → '3-2-1 countdown' (`align.countdown`, in backups and sync) turns it off.
 - Fixed: "First side · switch halfway" sat beside the difficulty switch; it's now on its own line.
 - `tools/check.cjs`: the countdown shows 3, 2 and 1 before the next exercise.
+
+## v30 — Wake Up on Home (Claude, 16 December 2026)
+- Owner asked for a short wake-up routine on Home to start the day.
+- New routine `WAKE_ID` 2004 "Wake Up": 6 standing moves, gentle to energising (Overhead Reach, Standing Shoulder
+  Rolls, Neck Turns, Standing Side Bend, Hip Hinges, March in Place), always 30 s a move (about 3 min with smart holds).
+- Home: `wakeCard()` at the top of the dashboard. Start begins at once (one tap); tapping the card opens the routine.
+  4am–noon it says "Start your day" with a filled Start button; after a session that day it shows "Done today ✓".
+  Also first in Explore → Start your day.

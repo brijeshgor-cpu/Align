@@ -1,4 +1,4 @@
-const releaseLabel='Align v29 · Updated <time datetime="2026-12-16">16 December 2026</time>'
+const releaseLabel='Align v30 · Updated <time datetime="2026-12-16">16 December 2026</time>'
 const prefs=JSON.parse(localStorage.getItem('align.preferences')||'{}')
 function preference(key,value){
  prefs[key]=value
@@ -93,6 +93,11 @@ function achievements(){
  const badges=[[historyLog.length>=1,'First session'],[historyLog.length>=10,'10 sessions'],[historyLog.length>=50,'50 sessions'],[streak()>=7,'7-day streak'],[custom.length>0,'Routine creator']]
  return `<details class="card-d"><summary>Challenges & badges<small>${badges.filter(b=>b[0]).length}/${badges.length} badges</small></summary><p class="gnote">Finish a programme routine on separate days. Rest days won’t erase progress.</p><div class="group">${challengeCards()}</div><h4 class="gcap">Badges</h4><div class="badges">${badges.map(([won,title])=>`<span class="${won?'won':''}">${won?'★':'○'} ${title}</span>`).join('')}</div></details>`
 }
+// v30: Wake Up on Home: one tap starts the 3-minute routine. Mornings it leads with "Start your day".
+function wakeCard(){
+ const hour=new Date().getHours(),done=historyLog.some(x=>x.id===WAKE_ID&&day(new Date(x.date))===day(new Date()))
+ return `<div class="wake${hour>=4&&hour<12&&!done?' am':''}"><button class="wtap" onclick="detail(WAKE_ID)">${art(1)}<span><small>${done?'Done today ✓':hour>=4&&hour<12?'Start your day':'Wake up your body'}</small><b>Wake Up · 3 min</b>6 standing moves, no mat</span></button><button class="pill" onclick="detail(WAKE_ID);start()">${done?'Again':'Start'}</button></div>`
+}
 function sessionSeconds(x){return x.seconds??(x.steps??(x.name?0:routines[x.id]?.[1].length||0))*30}
 function dashboard(){
  const now=new Date(),hour=now.getHours()
@@ -103,7 +108,7 @@ function dashboard(){
  return `<div class="today"><div><small>Good ${hour<12?'morning':hour<18?'afternoon':'evening'}${prefs.name?', '+safeText(prefs.name):''}</small>
  <button onclick="detail(${recommendation})">Today · ${routines[recommendation][0]} ›</button>${tightAreas().length?`<button class="tightnote" onclick="detail(${focusAreas[tightAreas()[0]][1]})">Still tight: ${tightAreas().map(a=>focusAreas[a][0]).join(', ')} ›</button>`:''}${flexDue()?'<button class="tightnote" onclick="checkIn()">Monthly flexibility check-in ›</button>':''}</div>
  <button class="goal" style="--done:${Math.min(360,done/goal*360)}deg;--pct:${Math.min(100,done/goal*100)}%" onclick="show(3)" aria-label="Daily goal"><b>${Math.round(done/6)/10}/${goal/60}<br>min</b></button></div>
- ${progCard()}${scoreCard()}<div class="tools actions"><button onclick="quickForm()">✦ Quick Stretch</button><button onclick="bodyMap()">Body map</button></div>
+ ${wakeCard()}${progCard()}${scoreCard()}<div class="tools actions"><button onclick="quickForm()">✦ Quick Stretch</button><button onclick="bodyMap()">Body map</button></div>
  ${last?`<button class="resume" onclick="resumeLast()">Resume ${routines[last.id][0]} · ${last.index+1}/${last.steps.length} ›</button>`:''}`
 }
 function appURL(){return location.origin+location.pathname}
