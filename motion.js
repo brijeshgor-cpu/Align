@@ -10,6 +10,9 @@ function videoArt(id,still){
  return stillArt(id).replace('class="art"','class="art vid"'+(still?' data-still="true"':' data-video="'+id+'"'))
   .replace('></i>','><video src="video/'+id+'.mp4" muted playsinline loop preload="auto" disablepictureinpicture disableremoteplayback aria-hidden="true"></video></i>')
 }
+// v96 (owner): opening an exercise plays its clip straight away, as a glimpse of the move (a still when animation is off).
+function previewArt(id){return hasVideo(id)?videoArt(id,!animate()):art(id)}
+function playPreviews(root=document){root.querySelectorAll('.art.vid[data-video] video').forEach(v=>{if(!v.closest('.ring'))v.play().catch(()=>{})})}
 function animate(){return enabled('animation')&&!matchMedia('(prefers-reduced-motion: reduce)').matches}
 // Called on every clock tick: mirror for the second side, and keep the clip playing only while the
 // session runs (pausing the session freezes the demonstration).

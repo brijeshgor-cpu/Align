@@ -396,6 +396,13 @@ const server = http.createServer((req, res) => {
     })
     if (!f.ok || f.prog || !f.sports || !f.chair || !f.back) throw Error(JSON.stringify(f))
   })
+  await step('v96: the exercise guide and single-exercise page play the clip at once', async () => {
+    await page.evaluate(() => { show(0); info(13) }); await page.waitForTimeout(900)
+    const g = await page.evaluate(() => { const v = document.querySelector('dialog[open] .guide video'); const r = v && !v.paused; document.querySelector('dialog[open]').close(); return r })
+    await page.evaluate(() => detail(singleStart + 13)); await page.waitForTimeout(900)
+    const s = await page.evaluate(() => { const v = document.querySelector('main .preview video'); const r = v && !v.paused; show(0); return r })
+    if (!g || !s) throw Error(JSON.stringify({ g, s }))
+  })
   await step('every exercise has a target area', async () => {
     const none = await page.evaluate(() => moves.map((_, m) => m).filter(m => !focusAreas.some(a => a[2].includes(m))))
     if (none.length) throw Error('no area: ' + none.join(','))

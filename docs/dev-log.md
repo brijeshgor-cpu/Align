@@ -602,3 +602,9 @@ Shared by ChatGPT (Codex) and Claude. Newest entries at the bottom. See `AGENTS.
   Switch, Pigeon, Frog) and Floor Back (2028: Sphinx, Quadruped Rock Backs, Glute Bridges, Single Knee Hug), 2 min each.
 - In Explore's Got 2 minutes? group and the Floor filter; Home keeps its six chips (`HOME_BREAKS`). Another 2 minutes? chains the
   floor breaks: Floor Break → Floor Hips → Floor Back → Floor Break; Wake Up in Bed → Floor Break.
+
+## v96 — Exercise clips play when opened (Claude, 16 December 2026)
+- Owner: tapping an exercise should play its video straight away, as a glimpse of the move.
+- The exercise guide (`info`) and the single-exercise page (`detail` for singles, new `.preview` above How long) show the looping
+  clip and play it at once (`previewArt`, `playPreviews` in motion.js). Muted and inline, so browsers allow autoplay. With
+  animation off or reduced motion it stays a still picture.

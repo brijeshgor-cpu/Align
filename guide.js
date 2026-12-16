@@ -56,10 +56,11 @@ function info(m){
  // v78 (owner): "Do this one" opens the exercise on its own, where you set the time and start. Not shown during a
  // session, or when you're already on that exercise's own page.
  const solo=!document.querySelector('.player')&&!(current===singleStart+m&&main.querySelector('#timing'))
- modal(moves[m][0],`<div class="guide">${art(m)}<small>${level} · 30 sec ${switches.includes(m)?'· 15 per side':''}</small>
+ const d=modal(moves[m][0],`<div class="guide">${previewArt(m)}<small>${level} · 30 sec ${switches.includes(m)?'· 15 per side':''}</small>
  <p>${moves[m][1]}</p>${solo?`<button class="cta solo" onclick="track('tap','solo');this.closest('dialog').close();detail(${singleStart+m})">Do this one</button>`:''}${guidance[m]?`<h3>Why this helps</h3><p>${guidance[m][0]}</p>`:''}<h3>Target muscles</h3>${hasVideo(m)?`<img class="musc" src="muscles/${m}.webp" alt="Line drawing with the target muscles shaded" loading="lazy" width="600" height="600">`:''}<p>${muscleText[m]||muscles}</p>
  <h3>Form check</h3><p>${mistake}</p>${guidance[m]?`<h3>Make it easier</h3><p>${guidance[m][1]}</p><h3>Make it harder</h3><p>${guidance[m][2]}</p>`:`<h3>Easier option</h3><p>${easier}</p>`}
  <h3>Safety</h3><p>Move gently and breathe normally. Stop for pain, numbness or dizziness. Use sturdy support for balance.</p></div>`)
+ playPreviews(d)
 }
 function bodyMap(back=false){
  const spots=back?[[0,50,18],[3,50,28],[4,50,42],[11,50,53],[14,37,64],[15,35,83],[16,65,94]]:
