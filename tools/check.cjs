@@ -221,7 +221,7 @@ const server = http.createServer((req, res) => {
   })
   await step('breathing pace shows on held stretches only', async () => {
     const r = await page.evaluate(async () => {
-      detail(SLEEP_ID); start(); step(0, 'Move'); end = Date.now() + 20000
+      detail(SLEEP_ID); start(); step(0, 'Move'); end = Date.now() + total
       await new Promise(r => setTimeout(r, 300))
       const b = document.querySelector('#breath'), hold = !b.hidden && b.textContent
       step(sequence().length - 1, 'Move'); end = Date.now() + 2000; await new Promise(r => setTimeout(r, 200))
