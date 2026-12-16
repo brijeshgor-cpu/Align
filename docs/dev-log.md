@@ -189,3 +189,8 @@ Shared by ChatGPT (Codex) and Claude. Newest entries at the bottom. See `AGENTS.
 - Home: `wakeCard()` at the top of the dashboard. Start begins at once (one tap); tapping the card opens the routine.
   4am–noon it says "Start your day" with a filled Start button; after a session that day it shows "Done today ✓".
   Also first in Explore → Start your day.
+
+## v31 · 16 December 2026 · Sleep Ready and time-of-day cards (Claude)
+- New 3-minute routine **Sleep Ready** (id 2005): Neck Tilt, Seated Eagle Hug, Seated Side Reach, Butterfly, Child's Pose, Knees to Chest. All slow, seated or lying, fine on a bed. It heads the Wind down collection and is in Explore.
+- Home card by time of day (`wakeCard()` in personal.js): Wake Up from 4am to noon, Sleep Ready from 6pm to 4am, no card from noon to 6pm. "Done today ✓" counts from 4am (Wake Up) or 6pm (Sleep Ready), so a session at 10pm still shows as done at 1am.
+- Checked: all checks pass; Home tested at 07:30, 15:00, 22:00 and 01:00.

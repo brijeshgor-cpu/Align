@@ -1,4 +1,4 @@
-const releaseLabel='Align v30 · Updated <time datetime="2026-12-16">16 December 2026</time>'
+const releaseLabel='Align v31 · Updated <time datetime="2026-12-16">16 December 2026</time>'
 const prefs=JSON.parse(localStorage.getItem('align.preferences')||'{}')
 function preference(key,value){
  prefs[key]=value
@@ -93,10 +93,15 @@ function achievements(){
  const badges=[[historyLog.length>=1,'First session'],[historyLog.length>=10,'10 sessions'],[historyLog.length>=50,'50 sessions'],[streak()>=7,'7-day streak'],[custom.length>0,'Routine creator']]
  return `<details class="card-d"><summary>Challenges & badges<small>${badges.filter(b=>b[0]).length}/${badges.length} badges</small></summary><p class="gnote">Finish a programme routine on separate days. Rest days won’t erase progress.</p><div class="group">${challengeCards()}</div><h4 class="gcap">Badges</h4><div class="badges">${badges.map(([won,title])=>`<span class="${won?'won':''}">${won?'★':'○'} ${title}</span>`).join('')}</div></details>`
 }
-// v30: Wake Up on Home: one tap starts the 3-minute routine. Mornings it leads with "Start your day".
+// v30/v31: a 3-minute routine on Home that fits the time of day: Wake Up 4am–noon, Sleep Ready 6pm–4am, neither in
+// the afternoon (both stay in Explore). One tap on Start begins it; after a session that day it shows "Done today ✓".
 function wakeCard(){
- const hour=new Date().getHours(),done=historyLog.some(x=>x.id===WAKE_ID&&day(new Date(x.date))===day(new Date()))
- return `<div class="wake${hour>=4&&hour<12&&!done?' am':''}"><button class="wtap" onclick="detail(WAKE_ID)">${art(1)}<span><small>${done?'Done today ✓':hour>=4&&hour<12?'Start your day':'Wake up your body'}</small><b>Wake Up · 3 min</b>6 standing moves, no mat</span></button><button class="pill" onclick="detail(WAKE_ID);start()">${done?'Again':'Start'}</button></div>`
+ const hour=new Date().getHours(),morning=hour>=4&&hour<12,evening=hour>=18||hour<4
+ if(!morning&&!evening)return ''
+ const [id,cover,lead,sub]=morning?[WAKE_ID,1,'Start your day','6 standing moves, no mat']:[SLEEP_ID,11,'Before bed','6 slow moves, on the bed is fine']
+ const since=new Date();if(hour<4)since.setDate(since.getDate()-1);since.setHours(morning?4:18,0,0,0)
+ const done=historyLog.some(x=>x.id===id&&x.date>=+since)
+ return `<div class="wake${done?'':' am'}${evening?' pm':''}"><button class="wtap" onclick="detail(${id})">${art(cover)}<span><small>${done?'Done today ✓':lead}</small><b>${routines[id][0]} · 3 min</b>${sub}</span></button><button class="pill" onclick="detail(${id});start()">${done?'Again':'Start'}</button></div>`
 }
 function sessionSeconds(x){return x.seconds??(x.steps??(x.name?0:routines[x.id]?.[1].length||0))*30}
 function dashboard(){
