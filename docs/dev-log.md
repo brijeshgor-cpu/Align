@@ -493,3 +493,7 @@ Shared by ChatGPT (Codex) and Claude. Newest entries at the bottom. See `AGENTS.
   adds the area's others (standing → seated → floor); holds only lengthen when the area runs out of moves, and a
   length needing holds over 60 sec isn't offered (Neck: 2 or 5 min). Resume keeps the longer version.
 - A single exercise's page (from Do this one or Explore) offers 30s, 45s, 60s, 90s, 2 min ("How long").
+
+## v81 — "How long have you got, Bobby?" (Claude, 16 December 2026)
+- Owner: area routines' length label is now "How long have you got, {name}?" (no name: "How long have you got?").
+  Quick Stretch uses the same question (`askLong()`). Help text updated.

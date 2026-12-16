@@ -91,7 +91,7 @@ function quickBody(){
  const note=none?'No moves match. Try another position or allow support.':tooMany?`Too many areas for ${quick.minutes} minutes: pick up to ${n}, or more time.`:`${n} moves of 30 sec · ${what}`+(pool.size<n?` · ${pool.size} different move${pool.size>1?'s':''}, so some repeat`:'')
  const pos=['Any','Standing','Seated','Floor','No floor']
  const gone=dropped.length?`<p class="qnote bad">${dropped.join(', ')} taken off: no ${quick.position==='Any'?'':quick.position.toLowerCase()+' '}moves${quick.free?' without equipment':''}.</p>`:''
- return `<small>How long have you got?</small><div class="segments">${[2,5,10,15,20].map(m=>`<button aria-pressed="${quick.minutes===m}" onclick="quickSet('minutes',${m})">${m} min</button>`).join('')}</div>
+ return `<small>${askLong()}</small><div class="segments">${[2,5,10,15,20].map(m=>`<button aria-pressed="${quick.minutes===m}" onclick="quickSet('minutes',${m})">${m} min</button>`).join('')}</div>
  <small>Position</small><div class="chips qpos">${pos.map(p=>`<button aria-pressed="${quick.position===p}" onclick="quickSet('position','${p}')">${p}</button>`).join('')}</div>
  <label class="setting">${quick.position==='Seated'?'No equipment (a chair is fine)':'No equipment or support'}<input type="checkbox" ${quick.free?'checked':''} onchange="quickSet('free',this.checked)"></label>
  <h3>Target areas</h3><p class="gnote">Leave blank for a mix. The number is how many moves match. Showing areas with ${quick.position==='Any'?'':quick.position.toLowerCase()+' '}moves${quick.free?' that need no equipment':''}.</p>

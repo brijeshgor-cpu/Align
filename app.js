@@ -546,6 +546,8 @@ function byPosition(list){
 // v80 (owner): area routines (What feels tight?, Body map) choose a total length instead of seconds per exercise.
 // Longer adds more moves for that area (its own moves first, then the area's others, ordered standing → seated →
 // floor); only when the area runs out of moves does each hold get longer (lengths needing over 60 sec a hold aren't offered). Single exercises: 30 sec–2 min.
+// v81 (owner): the length question uses the person's name when we have it
+const askLong=()=>'How long have you got'+(prefs.name?', '+safeText(prefs.name):'')+'?'
 const isArea=i=>focusAreas.some(a=>a[1]===i&&i!==2)
 const areaBase={},areaPick={}
 let areaSecs=30
@@ -570,7 +572,7 @@ function timing(n){
  if(own?.length===sequence().length)return `<div class="bar"><small>Your exercise times</small><b id="length">${timeText(routineSeconds(sequence()))}</b></div>
  <div class="tools"><button onclick="buildRoutine(current)">Change times</button></div>${routineLevel()}`
  if(isArea(current)){const pick=areaPick[current]??areaOptions(current)[0],n=sequence().length
-  return `<div class="bar"><small>Routine length</small><b id="length">${timeText(routineSeconds(sequence()))}</b></div>
+  return `<div class="bar"><small>${askLong()}</small><b id="length">${timeText(routineSeconds(sequence()))}</b></div>
  <div class="segments">${areaOptions(current).map(t=>`<button aria-pressed="${t===pick}" onclick="setAreaLen(${t})">${timeText(t)}</button>`).join('')}</div><p class="gnote alen">${n} moves · about ${chosen} sec each${pick>areaOptions(current)[0]?' · more moves for this area added':''}</p>${routineLevel()}`}
  return `<div class="bar"><small>${singles.includes(current)?'How long':'Seconds per exercise'}</small><b id="length">${timeText(routineSeconds(sequence()))}</b></div>
  <div class="segments">${(singles.includes(current)?[30,45,60,90,120]:[15,30,45,60]).map(s=>`<button aria-pressed="${s===chosen}" onclick="setTiming(${s})">${s<90?s+'s':s===90?'90s':'2 min'}</button>`).join('')}</div>${routineLevel()}`

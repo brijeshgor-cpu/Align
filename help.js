@@ -11,7 +11,7 @@ const helpSections=[
 <p><b>Quick start</b> has two tabs, each with a Start button: <b>Do again</b> (routines you’ve done recently) and <b>Mine</b> (routines you’ve made and ones you’ve hearted).</p>
 <p><b>What feels tight?</b> opens the routine for that area. Areas you marked tight after a session this week are outlined.</p>`],
  ['Routines and exercises','routine',`<p>A <b>routine</b> is a set of exercises played one after another, like Stand Tall or Tight Hips. Open one to choose the <b>seconds per exercise</b> and the <b>difficulty</b> (Easier, Standard, Harder), then tap Start.</p>
-<p>Area routines (the ones under <b>What feels tight?</b> and the Body map) let you pick the <b>routine length</b> instead: a longer one adds more moves for that area.</p>
+<p>Area routines (the ones under <b>What feels tight?</b> and the Body map) ask <b>how long you’ve got</b> instead: a longer one adds more moves for that area.</p>
 <p>An <b>exercise</b> is a single move. Explore lists them all by body area. On its own page you can hold it for 30 seconds up to 2 minutes.</p>`],
  ['During a session','player',`<p>Each exercise plays a video with a timer. Before the next one you’ll see <b>3, 2, 1</b> with one beep. For stretches you hold, a <b>breathing pace</b> guides you: breathe in for 4 seconds and out for 6 (slower for Sleep Ready).</p>
 <p>The buttons under the timer go <b>back</b>, <b>pause</b> and <b>skip</b>. Tap <b>+10 sec</b> to stay longer and ⓘ for how to do the move. For moves done on each side, Align tells you when to switch.</p>`],
