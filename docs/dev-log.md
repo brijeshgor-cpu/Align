@@ -156,3 +156,19 @@ Shared by ChatGPT (Codex) and Claude. Newest entries at the bottom. See `AGENTS.
 - Home: programme card (or an invitation). Explore → Routines: Programmes list with Suggested (weakest test, else
   tight areas). Overview: week-by-phase dots, today's plan and reasons, end programme.
 - `tools/check.cjs`: a programme starts, adapts to two "Too easy" sessions (10 min, 45 s) and opens with its reasons.
+
+## v28 — R8 Cloud backup and sync (Claude, 16 December 2026)
+- Owner chose R8 next. No account: a 16-character sync code (80 bits) is the only key. `sync.js` derives the record id
+  and an access token from it (SHA-256) and an AES-GCM key (PBKDF2, 150k rounds) that never leaves the device. The
+  align-push Worker stores only ciphertext in a new KV namespace `ALIGN_SYNC` (`/sync/get|put|del`; put needs the
+  version it merged into, else 409 and the device merges again; a wrong token gets 403). Reminders' `SUBS` is untouched.
+- Each sync downloads, merges, encrypts and uploads: on open, when the app goes to the background, and within 20 s of
+  a local change (not during a session). Merge: sessions and check-ins combined by date (fields combined, so later
+  feedback survives); favourites and personal routines follow the newest add/remove (`align.marks`, new, in backups);
+  levels, settings and switches keep this device's values; the programme with the later start or end wins (ending one
+  now keeps it with `ended`, so it ends on every device).
+- Settings → Backup & sync: Turn on cloud backup (shows the code: Copy / Save to…), Use a sync code from another
+  device, Back up now, Show sync code, Turn off (optionally deleting the cloud copy). File export/restore stays.
+- Fixed: in light mode the selected reminder Repeat option was unreadable (accent text on accent).
+- `tools/check.cjs`: two browser contexts against a mock of the sync routes: the cloud copy is ciphertext, a wrong code
+  is refused, device B merges A's data, and B's removed favourite stays removed on A.

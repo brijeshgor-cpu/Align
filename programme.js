@@ -22,10 +22,11 @@ const testAreas=['Hamstrings','Shoulders','Hips','Neck']
 const areaAt=name=>focusAreas.findIndex(a=>a[0]===name)
 const warmMoves=[6,0,18,1,7,34,22,61,33,5]
 let progSeconds=30
-const readProg=()=>{try{return JSON.parse(localStorage.getItem('align.programme')||'null')}catch{return null}}
+// An ended programme is kept with its end time (v28), so ending it on one device also ends it on synced devices.
+const readProg=()=>{try{const p=JSON.parse(localStorage.getItem('align.programme')||'null');return p&&!p.ended?p:null}catch{return null}}
 function saveProg(p){
- if(p)localStorage.setItem('align.programme',JSON.stringify(p))
- else localStorage.removeItem('align.programme')
+ if(p)return localStorage.setItem('align.programme',JSON.stringify(p))
+ try{const old=JSON.parse(localStorage.getItem('align.programme')||'null');if(old)localStorage.setItem('align.programme',JSON.stringify({...old,ended:Date.now()}))}catch{localStorage.removeItem('align.programme')}
 }
 const progSessions=p=>p?historyLog.filter(x=>x.id===PROG_ID&&x.prog===p.g&&x.date>=p.start):[]
 const progDone=p=>new Set(progSessions(p).map(x=>day(new Date(x.date)))).size

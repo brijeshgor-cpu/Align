@@ -69,6 +69,27 @@ function cors(req, res) {
 }
 const json = (req, data, status = 200) => cors(req, new Response(JSON.stringify(data), { status, headers: { 'Content-Type': 'application/json' } }))
 
+// R8 (v28): end-to-end encrypted cloud backup. The app derives id and tok from the user's sync code and encrypts the
+// data itself, so this only ever sees ciphertext. Records: ALIGN_SYNC[id] = {h: SHA-256(tok), t: version time, data}.
+// put takes prev (the version the device merged into); a different stored version answers 409 so the device merges again.
+const hex = async s => [...new Uint8Array(await crypto.subtle.digest('SHA-256', enc(s)))].map(b => b.toString(16).padStart(2, '0')).join('')
+async function sync(req, env, path, body) {
+  const { id, tok } = body || {}
+  if (!/^[0-9a-f]{64}$/.test(id) || !/^[0-9a-f]{64}$/.test(tok)) return json(req, { error: 'bad code' }, 400)
+  const rec = await env.ALIGN_SYNC.get(id, 'json'), h = await hex(tok)
+  if (rec && rec.h !== h) return json(req, { error: 'forbidden' }, 403)
+  if (path === '/sync/get') return rec ? json(req, { t: rec.t, data: rec.data }) : json(req, { error: 'none' }, 404)
+  if (path === '/sync/put') {
+    if (typeof body.data !== 'string' || body.data.length > 2e6) return json(req, { error: 'bad data' }, 400)
+    if (rec && body.prev !== rec.t) return json(req, { error: 'conflict', t: rec.t }, 409)
+    const t = Date.now()
+    await env.ALIGN_SYNC.put(id, JSON.stringify({ h, t, data: body.data }))
+    return json(req, { ok: true, t })
+  }
+  if (path === '/sync/del') { if (rec) await env.ALIGN_SYNC.delete(id); return json(req, { ok: true }) }
+  return json(req, { error: 'not found' }, 404)
+}
+
 export default {
   async fetch(req, env) {
     if (req.method === 'OPTIONS') return cors(req, new Response(null, { status: 204 }))
@@ -76,6 +97,7 @@ export default {
     if (req.method !== 'POST') return json(req, { ok: true, service: 'align-push' })
     let body
     try { body = await req.json() } catch { return json(req, { error: 'bad json' }, 400) }
+    if (path.startsWith('/sync/')) return sync(req, env, path, body)
     const endpoint = body?.subscription?.endpoint || body?.endpoint
     let host
     try { host = new URL(endpoint).hostname } catch { return json(req, { error: 'bad endpoint' }, 400) }

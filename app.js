@@ -139,6 +139,7 @@ function segments(labels,active,action){
 function explore(index){show(exploreTabs[index])}
 function savedView(index){savedTab=index;show(2)}
 function toggleHeart(id,button){
+ mark('saved',id,saved.includes(id))
  saved=saved.includes(id)?saved.filter(i=>i!==id):[...saved,id]
  localStorage['align.saved']=JSON.stringify(saved)
  if(button)button.setAttribute('aria-pressed',saved.includes(id))

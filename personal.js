@@ -1,4 +1,4 @@
-const releaseLabel='Align v27 · Updated <time datetime="2026-12-16">16 December 2026</time>'
+const releaseLabel='Align v28 · Updated <time datetime="2026-12-16">16 December 2026</time>'
 const prefs=JSON.parse(localStorage.getItem('align.preferences')||'{}')
 function preference(key,value){
  prefs[key]=value
@@ -33,7 +33,7 @@ function settings(){
  ${group('Sound & motion',toggle('sound','Timer sounds')+toggle('voice','Voice cues')+toggle('animation','Animations'),'Voice depends on your device. Reduced Motion also limits animation.')}
  ${group('Appearance',selectPref('Theme','theme',['Auto','Light','Dark'],'Auto')+selectPref('Accent','tint',['Terracotta','Sea','Sage','Sun'],tintMap[prefs.tint]||'Terracotta'))}
  <h4 class="gcap">Daily reminder</h4>${reminderPanel()}
- ${group('Backup & restore','<button class="setting" onclick="exportData()">Export backup<span>›</span></button><button class="setting" onclick="document.querySelector(\'#restore\').click()">Restore from file<span>›</span></button>','Saves your routines, favourites, history, programme, challenges, check-ins and settings. Keep the file private.')}
+ ${group('Backup & sync',syncRows()+'<button class="setting" onclick="exportData()">Export backup file<span>›</span></button><button class="setting" onclick="document.querySelector(\'#restore\').click()">Restore from file<span>›</span></button>','Cloud backup is end-to-end encrypted with your sync code and works across your devices. A backup file saves the same data on this device; keep it private.')}
  <input type="file" hidden id="restore" accept=".json,application/json" onchange="restoreData(this.files[0]);this.value=''">
  ${group('About',`<div class="setting">Version<span class="val">${releaseLabel.replace(/^Align /,'').replace(' · Updated',' ·')}</span></div><button class="setting" onclick="checkUpdate(this.querySelector('span'))">Check for updates<span>›</span></button>`)}
  </details>`
@@ -138,7 +138,7 @@ function importLink(){
  }catch{alert('This Align link is incomplete or invalid.')}
  history.replaceState(null,'',location.pathname+location.search)
 }
-const backupKeys=['saved','sessions','custom','preferences','animation','sound','prep','checks','levels','programme']
+const backupKeys=['saved','sessions','custom','preferences','animation','sound','prep','checks','levels','programme','marks']
 function snapshot(){return Object.fromEntries(backupKeys.map(k=>[k,localStorage.getItem('align.'+k)]))}
 function exportData(){
  download('Align-backup.json','application/json',JSON.stringify({align:1,data:snapshot()}))
@@ -160,7 +160,8 @@ async function restoreData(file){
   if(align!==1||!backupKeys.every(k=>data[k]==null||typeof data[k]==='string')||
    !list('checks').every(x=>validId(x.date)&&Array.isArray(x.s)&&x.s.length===flexTests.length&&x.s.every(n=>Number.isInteger(n)&&n>=1&&n<=5))||
    !(()=>{try{const v=JSON.parse(data.levels||'{}');return v&&typeof v==='object'&&!Array.isArray(v)&&Object.entries(v).every(([k,l])=>guidance[k]&&[0,2].includes(l))}catch{return false}})()||
-   !(()=>{try{const g=JSON.parse(data.programme||'null');return g===null||Number.isInteger(g.g)&&!!programmes[g.g]&&validId(g.start)&&[3,5,7].includes(g.days)&&typeof g.floor==='boolean'&&(g.base===null||Array.isArray(g.base)&&g.base.length===flexTests.length&&g.base.every(n=>Number.isInteger(n)&&n>=1&&n<=5))}catch{return false}})()||
+   !(()=>{try{const g=JSON.parse(data.programme||'null');return g===null||(g.ended===undefined||validId(g.ended))&&Number.isInteger(g.g)&&!!programmes[g.g]&&validId(g.start)&&[3,5,7].includes(g.days)&&typeof g.floor==='boolean'&&(g.base===null||Array.isArray(g.base)&&g.base.length===flexTests.length&&g.base.every(n=>Number.isInteger(n)&&n>=1&&n<=5))}catch{return false}})()||
+   !(()=>{try{const m=JSON.parse(data.marks||'{}');return m&&typeof m==='object'&&!Array.isArray(m)&&Object.values(m).every(o=>o&&typeof o==='object'&&Object.values(o).every(t=>Array.isArray(t)&&t.length===2&&t.every(n=>Number.isFinite(n))))}catch{return false}})()||
    !list('custom').every(r=>validRoutine(r)&&validId(r.id)&&r.id>1e10)||
    !list('saved').every(validId)||!list('sessions').every(x=>validId(x.id)&&validId(x.date)&&(!x.steps||validId(x.steps))&&(!x.seconds||validId(x.seconds))&&(!x.name||typeof x.name==='string'))||
    !profile||typeof profile!=='object'||Array.isArray(profile)||

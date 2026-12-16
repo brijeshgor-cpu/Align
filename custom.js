@@ -133,12 +133,14 @@ function storeRoutine(){
  const name=draft.name.trim()
  if(!name){document.querySelector('#title').focus();return}
  const id=draft.id||Date.now()
+ mark('custom',id,false)
  if(!persist([{id,name,steps:draft.steps,seconds:draft.seconds},...custom.filter(r=>r.id!==id)]))return
  page=6
  detail(id)
 }
 function removeRoutine(){
  if(!confirm('Delete this routine from this device?'))return
+ mark('custom',draft.id,true)
  if(!persist(custom.filter(r=>r.id!==draft.id)))return
  saved=saved.filter(i=>i!==draft.id)
  localStorage['align.saved']=JSON.stringify(saved)

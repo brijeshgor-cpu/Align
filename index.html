@@ -205,7 +205,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:28px 0 4px;li
 .light .act .group>*+*{border-color:var(--line)}
 .light .act .setting{color:var(--text)}
 .light .act .switch{background:var(--s2)}.light .act .switch:checked{background:var(--accent,var(--accent))}
-.light .act .mini{background:var(--s2)}.light .act .mini button{color:var(--muted)}
+.light .act .mini{background:var(--s2)}.light .act .mini button{color:var(--muted)}.light .act .mini [aria-pressed=true]{color:var(--ink)}
 .light .act .setting input[type=time],.light .act .badges .won,.light .act .link,.light .act #flex .tightnote{color:var(--accentText)}
 .act summary small{text-transform:none;letter-spacing:0}
 .light .act .flexsum{background:#fff;box-shadow:0 1px 5px var(--shadow)}
@@ -234,6 +234,10 @@ header{border-color:var(--line)}
 body nav .active,body.light nav .active{background:none;color:var(--accentText);position:relative}
 nav .active:after{content:'';position:absolute;bottom:3px;width:5px;height:5px;border-radius:50%;background:var(--accent)}
 
+/* v28 cloud backup (R8) */
+.code{font:600 clamp(17px,5.6vw,24px)/1.3 ui-monospace,Menlo,monospace;white-space:nowrap;letter-spacing:.5px;text-align:center;background:var(--s1);border-radius:16px;padding:16px 8px;margin:10px 0;color:var(--text);user-select:all;-webkit-user-select:all}
+.light .code{color:var(--text)}
+#syncCode{font:600 20px ui-monospace,Menlo,monospace;letter-spacing:1px;text-transform:uppercase;text-align:center}
 /* v27 programmes (R9) */
 .prog{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--s1);border-radius:20px;padding:14px 16px;margin:0 0 12px}
 .prog span{flex:1;font-size:14px;color:var(--muted);line-height:1.4}.prog b{display:block;color:var(--text);font-size:16px}.prog em{font-style:normal;color:var(--accentText);font-size:20px}
@@ -265,8 +269,8 @@ em.lvl{display:block;font-style:normal;color:var(--accentText);margin-top:6px;fo
 .guide h3{font-family:Fraunces,Georgia,serif}
 </style>
 <main></main>
-<script src="library.js?v=27"></script>
-<script src="motion.js?v=27"></script>
-<script src="custom.js?v=27"></script>
-<script src="guide.js?v=27"></script><script src="personal.js?v=27"></script>
-<script src="content.js?v=27"></script><script src="programme.js?v=27"></script><script src="app.js?v=27"></script></html>
+<script src="library.js?v=28"></script>
+<script src="motion.js?v=28"></script>
+<script src="custom.js?v=28"></script>
+<script src="guide.js?v=28"></script><script src="personal.js?v=28"></script>
+<script src="content.js?v=28"></script><script src="programme.js?v=28"></script><script src="sync.js?v=28"></script><script src="app.js?v=28"></script></html>

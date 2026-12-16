@@ -7,5 +7,9 @@ workers_dev = true
 binding = "SUBS"
 id = "ca20c95ff1064cfc8799eaf454a8ff45"
 
+[[kv_namespaces]]
+binding = "ALIGN_SYNC"
+id = "949b2ba1ccae4797b8cf006a69ad3206"
+
 [triggers]
 crons = ["*/5 * * * *"]

@@ -53,3 +53,8 @@ Align must stay visibly distinct from other stretching apps (the owner may relea
 ## Programmes (R9, from v27)
 - `programme.js` holds the goals and `progPlan()`; routine id 9100 is the generated session. Keep the adaptation rules
   in its header comment and in docs/dev-log.md in step with the code, and keep the "why" lines truthful.
+
+## Cloud sync (R8, from v28)
+- `sync.js` + the Worker's `/sync/*` (KV `ALIGN_SYNC`). The server must only ever see ciphertext. A new stored key goes in
+  `SYNC_KEYS` and `backupKeys`, with a merge rule in `mergeData()`; record removals in `align.marks` (`mark()`) so
+  they sync. Never put the sync code in backups or logs.

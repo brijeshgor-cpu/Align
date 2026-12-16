@@ -12,7 +12,7 @@ Claim an item in `docs/dev-log.md` before starting it.
 | R5 | Tidy Explore: one Sports section, routines grouped by goal | **Done v19** |
 | R6 | "How did it feel?" after each session, feeding recommendations and Quick Stretch | **Done v19** |
 | R7 | Monthly flexibility check-ins with a progress chart | **Done v20** |
-| R8 | Optional cloud backup / sync | Later |
+| R8 | Optional cloud backup / sync | **Done v28** (end-to-end encrypted, sync code, merge across devices) |
 | R9 | 2–4 week programmes | **Done v27** (adaptive: phase, feedback, gaps, check-ins, tight areas) |
 |  | Activity & Settings tidy (owner request) | Done v22 |
 |  | Visual rebrand "Coast" (owner request) | Done v23 |

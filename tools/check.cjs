@@ -55,8 +55,8 @@ const server = http.createServer((req, res) => {
   const page = await ctx.newPage()
   const errors = []
   page.on('pageerror', e => errors.push('page error: ' + e.message))
-  page.on('console', m => m.type() === 'error' && errors.push('console: ' + m.text()))
-  page.on('response', r => r.status() >= 400 && errors.push(`HTTP ${r.status()} ${r.url().replace(url, '/')}`))
+  page.on('console', m => m.type() === 'error' && !/\/sync\//.test(m.location()?.url || '') && errors.push('console: ' + m.text()))
+  page.on('response', r => r.status() >= 400 && !/\/sync\//.test(r.url()) && errors.push(`HTTP ${r.status()} ${r.url().replace(url, '/')}`))
   let dialogs = []
   page.on('dialog', d => { dialogs.push(d.message()); d.accept() })
   const step = async (name, fn) => {
@@ -201,6 +201,49 @@ const server = http.createServer((req, res) => {
     const saved = await page.evaluate(() => JSON.parse(localStorage['align.checks'] || '[]').at(-1)?.s)
     if (JSON.stringify(saved) !== '[2,3,1,4]') throw Error('saved ' + JSON.stringify(saved))
     if (!await page.evaluate(() => /10\/20/.test(document.querySelector('#flex')?.innerText || ''))) throw Error('Activity does not show 10/20')
+  })
+  await step('cloud backup syncs two devices, encrypted', async () => {
+    // A stand-in for the Worker's /sync/* routes, shared by two browser contexts (two devices).
+    const store = {}
+    const mock = async route => {
+      const req = route.request(), path = new URL(req.url()).pathname, b = JSON.parse(req.postData() || '{}')
+      const rec = store[b.id], send = (status, body) => route.fulfill({ status, contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' }, body: JSON.stringify(body) })
+      if (req.method() === 'OPTIONS') return route.fulfill({ status: 204, headers: { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'Content-Type' } })
+      if (rec && rec.tok !== b.tok) return send(403, { error: 'forbidden' })
+      if (path.endsWith('/get')) return rec ? send(200, { t: rec.t, data: rec.data }) : send(404, { error: 'none' })
+      if (path.endsWith('/put')) { if (rec && b.prev !== rec.t) return send(409, {}); store[b.id] = { tok: b.tok, t: Date.now() + Math.random(), data: b.data }; return send(200, { ok: true, t: store[b.id].t }) }
+      if (path.endsWith('/del')) { delete store[b.id]; return send(200, { ok: true }) }
+    }
+    await ctx.route('**/sync/*', mock)
+    const code = await page.evaluate(async () => {
+      historyLog.push({ date: 1700000000000, steps: 3, seconds: 90, id: 0 }); localStorage['align.sessions'] = JSON.stringify(historyLog)
+      if (!saved.includes(1)) toggleHeart(1)
+      mark('custom', 1e11, false); localStorage['align.custom'] = JSON.stringify([{ id: 1e11, name: 'Sync Check', steps: [0, 7], seconds: 30 }, ...read('custom')]); restoreCustom()
+      await syncStart(); document.querySelector('dialog[open]')?.close()
+      return syncInfo()?.code
+    })
+    if (!code || code.length !== 16) throw Error('no code: ' + code)
+    if (Object.values(store).some(r => r.data.includes('Sync Check'))) throw Error('cloud copy is not encrypted')
+    const ctx2 = await browser.newContext({ ...devices['iPhone 14 Pro'], deviceScaleFactor: 1, serviceWorkers: 'block' })
+    await ctx2.route('**/sync/*', mock)
+    const b = await ctx2.newPage()
+    await b.goto(url); await b.waitForFunction(() => typeof show === 'function')
+    const wrong = await b.evaluate(async () => { try { await syncNow('ABCD-EFGH-JKLM-NPQR'); return 'no error' } catch (e) { return e.message } })
+    if (!/No backup/.test(wrong)) throw Error('wrong code: ' + wrong)
+    const got = await b.evaluate(async c => {
+      historyLog.push({ date: 1700000500000, steps: 2, seconds: 60, id: 1 }); localStorage['align.sessions'] = JSON.stringify(historyLog)
+      syncLinkForm(); document.querySelector('#syncCode').value = c.toLowerCase().replace(/(.{4})/g, '$1 '); document.querySelector('#syncGo').click()
+      for (let i = 0; i < 100 && !syncInfo(); i++) await new Promise(r => setTimeout(r, 100))
+      const r = { linked: !!syncInfo(), both: [1700000000000, 1700000500000].every(d => historyLog.some(x => x.date === d)), routine: custom.some(x => x.name === 'Sync Check'), fav: saved.includes(1) }
+      toggleHeart(1); await syncNow()
+      return r
+    }, code)
+    if (!got.linked || !got.both || !got.routine || !got.fav) throw Error('device B: ' + JSON.stringify(got))
+    const back = await page.evaluate(async () => { await syncNow(); return { fav: saved.includes(1), b: historyLog.some(x => x.date === 1700000500000) } })
+    if (back.fav || !back.b) throw Error('device A after B: ' + JSON.stringify(back))
+    await ctx2.close()
+    await page.evaluate(() => { setSyncInfo(null); historyLog = historyLog.filter(x => x.date > 1700001000000); localStorage['align.sessions'] = JSON.stringify(historyLog); localStorage['align.custom'] = JSON.stringify(read('custom').filter(r => r.id !== 1e11)); restoreCustom(); show(0) })
+    await ctx.unroute('**/sync/*')
   })
   await step('reminder settings show', async () => {
     await page.evaluate(() => show(3)); await page.waitForTimeout(200)
