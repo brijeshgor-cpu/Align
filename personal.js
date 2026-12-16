@@ -1,4 +1,4 @@
-const releaseLabel='Align v71 · Updated <time datetime="2026-12-16">16 December 2026</time>'
+const releaseLabel='Align v72 · Updated <time datetime="2026-12-16">16 December 2026</time>'
 const prefs=JSON.parse(localStorage.getItem('align.preferences')||'{}')
 function preference(key,value){
  prefs[key]=value
@@ -149,8 +149,11 @@ function installCard(){return `<div class="wake am invite install"><span><small>
 function installLater(){localStorage.setItem('align.installLater',Date.now());show(0)}
 function installHow(){
  if(installEvent){installEvent.prompt();installEvent.userChoice.then(()=>{installEvent=null;show(0)});return}
+ // v72: steps for both iPhone and Android, the reader's own phone first
  const ios=/iPhone|iPad|Macintosh/.test(navigator.userAgent)&&'ontouchend' in document
- modal('Add to Home Screen',ios?`<ol class="steps"><li>Tap <b>Share</b> <span aria-hidden="true">⬆︎</span> in Safari’s toolbar (on newer iPhones, tap ••• first).</li><li>Scroll down and tap <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>, then open Align from your Home Screen.</li></ol><p class="gnote">The Home Screen app keeps its own history, so start your routines there. Already stretched here? Turn on cloud backup in Settings and restore it with your code in the app.</p>`:`<ol class="steps"><li>Open your browser’s menu (⋮).</li><li>Tap <b>Install app</b> or <b>Add to Home screen</b>.</li><li>Open Align from your Home Screen.</li></ol>`)
+ const iphone=`<h3 class="ih">iPhone or iPad (Safari)</h3><ol class="steps"><li>Tap <b>Share</b> <span aria-hidden="true">⬆︎</span> in Safari’s toolbar (on newer iPhones, tap ••• first).</li><li>Scroll down and tap <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>, then open Align from your Home Screen.</li></ol><p class="gnote">The Home Screen app keeps its own history, separate from Safari’s, so start your routines there. Already stretched in Safari? Turn on Backup &amp; sync in Settings and restore it with your code in the app.</p>`
+ const android=`<h3 class="ih">Android (Chrome)</h3><ol class="steps"><li>Tap the menu <b>⋮</b> at the top right.</li><li>Tap <b>Add to Home screen</b> (or <b>Install app</b>), then <b>Install</b>.</li><li>Open Align from your Home screen or app drawer.</li></ol><p class="gnote">Samsung Internet: tap the menu <b>≡</b> at the bottom, then <b>Add page to</b> → <b>Home screen</b>. On Android the app shares your history with the browser, so nothing is lost.</p>`
+ modal('Add to Home Screen',ios?iphone+android:android+iphone)
 }
 // v70: on Mondays a recap of last week (days, minutes, best run of days) leads the top swipe until you stretch or close it.
 function weekStats(w){

@@ -446,3 +446,8 @@ Shared by ChatGPT (Codex) and Claude. Newest entries at the bottom. See `AGENTS.
 ## v71 — Help guide shows the v70 Home (Claude, 16 December 2026)
 - `help/home.webp` retaken (top of Home, with the Still tight note). New section "Further down Home" with `help/home2.webp`
   (tools row, Quick start tabs, What feels tight? with an outlined area).
+
+## v72 — Add to Home Screen steps for Android too (Claude, 16 December 2026)
+- The install card's Show me lists both iPhone (Safari) and Android (Chrome, plus Samsung Internet), the reader's own
+  phone first. It notes that the Android app shares history with the browser, and the iPhone app doesn't.
+- Help → Good to know gives both sets of steps.
