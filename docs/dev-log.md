@@ -383,3 +383,7 @@ Shared by ChatGPT (Codex) and Claude. Newest entries at the bottom. See `AGENTS.
 - Owner: "Reset score" under the check-in (Activity → Stats) clears the check-ins after a confirm; sessions and streaks stay.
   It sets `align.checksReset` (synced and backed up): `flexChecks()` ignores earlier check-ins and the cloud merge drops them,
   so a synced device can't bring the old score back. The score invite and swipe return on Home.
+
+## v61 — Reset score hidden (Claude, 16 December 2026)
+- Owner: Reset score is for testing only. It shows only with testing tools on (`devMode()`, `align.dev`, this device
+  only, not synced): tap the version line at the bottom of any page 5 times within 3 s, or open with ?dev=1 (?dev=0 off).

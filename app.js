@@ -102,6 +102,12 @@ function deckOrder(d=new Date()){
 }
 // v57 (owner): the date back above the header, e.g. "Wednesday 16th December".
 function longDate(d=new Date()){const n=d.getDate(),o=n%100>10&&n%100<14?'th':['th','st','nd','rd'][n%10]||'th';return d.toLocaleDateString('en-GB',{weekday:'long'})+' '+n+o+' '+d.toLocaleDateString('en-GB',{month:'long'})}
+// v61: owner-only testing tools (Reset score) stay hidden unless turned on: tap the version line 5 times within 3 s (or
+// open the site with ?dev=1; ?dev=0 turns them off). Stored in 'align.dev' on this device only; never synced.
+const devMode=()=>localStorage.getItem('align.dev')==='1'
+{const q=new URLSearchParams(location.search).get('dev');if(q!==null)localStorage.setItem('align.dev',q==='1'?'1':'0')}
+let devTaps=[]
+function devTap(){const t=Date.now();devTaps=[...devTaps.filter(x=>t-x<3000),t];if(devTaps.length<5)return;devTaps=[];localStorage.setItem('align.dev',devMode()?'0':'1');alert('Testing tools '+(devMode()?'on':'off'));show()}
 function homeDeck(){ // the lead stays first; routines done today go to the end
  const [lead,...o]=deckOrder(),done=new Set(historyLog.filter(x=>day(new Date(x.date))===day(new Date())).map(x=>x.id))
  return [lead,...o.filter(i=>!done.has(i)),...o.filter(i=>done.has(i))]
@@ -311,7 +317,7 @@ function show(i=page){
  if(i===3)html+=activity()
  if(i===6)html+=customSection()
  const nav=[0,1,6,2,3].map(j=>`<button aria-label="${routes[j]}" class="${active===j?'active':''}" onclick="show(${j})">${icon(routes[j])}<span>${routes[j]}</span></button>`).join('')
- main.innerHTML=html+'<footer>'+releaseLabel+'</footer><nav>'+nav+'</nav>'
+ main.innerHTML=html+'<footer onclick="devTap()">'+releaseLabel+'</footer><nav>'+nav+'</nav>'
  if(active===1){document.querySelector('input').value=query;results()}
  if(i===6)customCards()
  if(i===0)go(slide)
