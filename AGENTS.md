@@ -58,3 +58,11 @@ Align must stay visibly distinct from other stretching apps (the owner may relea
 - `sync.js` + the Worker's `/sync/*` (KV `ALIGN_SYNC`). The server must only ever see ciphertext. A new stored key goes in
   `SYNC_KEYS` and `backupKeys`, with a merge rule in `mergeData()`; record removals in `align.marks` (`mark()`) so
   they sync. Never put the sync code in backups or logs.
+
+## Session sounds (v29–v35)
+- iPhones: a playing exercise video (even muted) can silently stop Web Audio. Beeps therefore play as two WAV files
+  made in the page (`beepWav`, `beepFiles`), unlocked on the Start tap by `unlockAudio()` → `unlockBeepFiles()`. Web
+  Audio is only the fallback. Confirmed working on the owner's iPhone in v35; don't move beeps back to Web Audio alone.
+- Any new sound must be unlocked inside a tap. Settings → Test sound checks the phone; `?sounddebug` logs each beep.
+- Beep in silent mode (`navigator.audioSession.type = 'playback'` plus a looping silent track) is off by default.
+  iPhones can't vibrate from a web app; Screen flash is the silent cue.
