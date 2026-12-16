@@ -442,3 +442,7 @@ Shared by ChatGPT (Codex) and Claude. Newest entries at the bottom. See `AGENTS.
   close it (`align.recapSeen`). Start the week starts the day's lead.
 - Install card first in the top swipe when Align isn't opened from the Home Screen (Not now: 14 days,
   `align.installLater`); Show me gives iPhone/Android steps, or the browser's install prompt where offered.
+
+## v71 — Help guide shows the v70 Home (Claude, 16 December 2026)
+- `help/home.webp` retaken (top of Home, with the Still tight note). New section "Further down Home" with `help/home2.webp`
+  (tools row, Quick start tabs, What feels tight? with an outlined area).

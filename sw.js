@@ -1,11 +1,11 @@
-const version='align-v70'
+const version='align-v71'
 const assets=['index.html','app.js','motion.js','library.js','custom.js','guide.js','content.js','programme.js','sync.js','help.js','personal.js','video/thumbs.webp','logo.svg','fonts/fraunces.woff2','icon.png','app.webmanifest']
 const scope=self.registration.scope
 self.oninstall=event=>event.waitUntil((async()=>{
  const cache=await caches.open(version)
  await Promise.all(assets.map(async file=>{
   const url=new URL(file,scope)
-  const response=await fetch(url.href+'?v=70',{cache:'reload'})
+  const response=await fetch(url.href+'?v=71',{cache:'reload'})
   if(!response.ok)throw Error(file)
   await cache.put(url.href,response)
  }))
@@ -15,10 +15,10 @@ self.onactivate=event=>event.waitUntil((async()=>{
  await self.clients.claim()
  // Clips remade since they were first cached (v33: March in Place and Cross Body March now alternate knees).
  const clips=await caches.open('align-video-1')
- // v69: the Home help picture was retaken after v68's Home changes.
+ // v69 and v71: the Home help picture was retaken after Home changed (deleted on every update, so it stays fresh).
  for(const file of ['video/6.mp4','video/67.mp4','help/home.webp'])await clips.delete(new URL(file,scope).href)
  for(const key of await caches.keys()){
-  if(/^align-v([1-9]|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24|25|26|27|28|29|30|31|32|33|34|35|36|37|38|39|40|41|42|43|44|45|46|47|48|49|50|51|52|53|54|55|56|57|58|59|60|61|62|63|64|65|66|67|68|69)$/.test(key)||key==='align-motion-1')await caches.delete(key)
+  if(/^align-v([1-9]|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24|25|26|27|28|29|30|31|32|33|34|35|36|37|38|39|40|41|42|43|44|45|46|47|48|49|50|51|52|53|54|55|56|57|58|59|60|61|62|63|64|65|66|67|68|69|70)$/.test(key)||key==='align-motion-1')await caches.delete(key)
  }
 })())
 self.onfetch=event=>{
