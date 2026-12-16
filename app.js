@@ -568,8 +568,9 @@ function breathe(left){
  if(!el)return
  const on=phase==='Move'&&enabled('breath')&&holdMoves.has(sequence()[index])&&left>3500
  if(!on){if(!el.hidden)el.hidden=true;return}
- const t=(total-remaining)%10000,inhale=t<4000
- const k=inhale?t/4000:1-(t-4000)/6000,ease=.5-Math.cos(Math.PI*k)/2
+ // v45: Sleep Ready breathes slower, 4 in and 8 out (5 breaths a minute), to calm down before bed.
+ const out=current===SLEEP_ID?8000:6000,t=(total-remaining)%(4000+out),inhale=t<4000
+ const k=inhale?t/4000:1-(t-4000)/out,ease=.5-Math.cos(Math.PI*k)/2
  el.hidden=false
  el.querySelector('i').style.transform='scale('+(.45+.55*ease).toFixed(3)+')'
  const text=inhale?'Breathe in':'Breathe out'

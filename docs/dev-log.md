@@ -302,3 +302,7 @@ Shared by ChatGPT (Codex) and Claude. Newest entries at the bottom. See `AGENTS.
   Breathe out". Only on held moves (`holdMoves`: static stretches, long holds and the four strength holds), in Move,
   and hidden in the last 3.5 s before a change or side switch so it never overlaps the 3-2-1. No sound.
 - Settings → Sessions → Breathing pace (`align.breath`, on by default; in backups and sync).
+
+## v45 — Slower breathing in Sleep Ready (Claude, 16 December 2026)
+- Owner agreed: Sleep Ready (`SLEEP_ID`) breathes 4 s in, 8 s out (5 breaths a minute) to calm down before bed;
+  every other routine stays at 4 in, 6 out.

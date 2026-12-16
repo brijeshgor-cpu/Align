@@ -226,12 +226,14 @@ const server = http.createServer((req, res) => {
       const b = document.querySelector('#breath'), hold = !b.hidden && b.textContent
       step(sequence().length - 1, 'Move'); end = Date.now() + 2000; await new Promise(r => setTimeout(r, 200))
       const late = document.querySelector('#breath').hidden
+      step(0, 'Move'); end = Date.now() + 30000; total = 30000; remaining = 30000 - 10500; breathe(remaining)
+      const slow = document.querySelector('#breath span').textContent
       exitSession(); detail(WAKE_ID); start(); step(sequence().indexOf(6), 'Move'); end = Date.now() + 20000
       await new Promise(r => setTimeout(r, 300))
       const moving = document.querySelector('#breath').hidden; exitSession()
-      return { hold, late, moving }
+      return { hold, late, moving, slow }
     })
-    if (r.hold !== 'Breathe in' || !r.late || !r.moving) throw Error(JSON.stringify(r))
+    if (r.hold !== 'Breathe in' || !r.late || !r.moving || r.slow !== 'Breathe out') throw Error(JSON.stringify(r))
   })
   await step('programme starts, adapts to feedback and records', async () => {
     const r = await page.evaluate(() => {

@@ -1,4 +1,4 @@
-const releaseLabel='Align v44 · Updated <time datetime="2026-12-16">16 December 2026</time>'
+const releaseLabel='Align v45 · Updated <time datetime="2026-12-16">16 December 2026</time>'
 const prefs=JSON.parse(localStorage.getItem('align.preferences')||'{}')
 function preference(key,value){
  prefs[key]=value
@@ -29,7 +29,7 @@ const group=(title,rows,note='')=>`<h4 class="gcap">${title}</h4><div class="gro
 function settings(){
  return `<details id="settings"><summary>Settings</summary>
  ${group('You',`<label class="setting">Name<input type="text" maxlength="32" placeholder="Your name" value="${safeText(prefs.name||'').replaceAll('"','&quot;')}" onchange="preference('name',this.value.trim())"></label>${selectPref('Daily goal','goal',[2,5,10,15,20,30,45,60],10)}`)}
- ${group('Sessions',selectPref('Exercise length','seconds',[15,30,45,60],30)+selectPref('Rest','rest',[0,5,10,15,30],0)+toggle('prep','5 sec preparation')+toggle('countdown','3-2-1 countdown')+toggle('breath','Breathing pace')+toggle('holds','Smart hold times'),'The countdown beeps before each exercise ends and before switching sides (with Timer sounds on). Breathing pace guides 4 seconds in, 6 out during held stretches. Smart hold times give long holds more time and quick moves less.')}
+ ${group('Sessions',selectPref('Exercise length','seconds',[15,30,45,60],30)+selectPref('Rest','rest',[0,5,10,15,30],0)+toggle('prep','5 sec preparation')+toggle('countdown','3-2-1 countdown')+toggle('breath','Breathing pace')+toggle('holds','Smart hold times'),'The countdown beeps before each exercise ends and before switching sides (with Timer sounds on). Breathing pace guides 4 seconds in, 6 out during held stretches (8 out in Sleep Ready). Smart hold times give long holds more time and quick moves less.')}
  ${group('Sound & motion',toggle('sound','Timer sounds')+`<label class="setting test"><button type="button" class="pill" aria-label="Test sound" onclick="testSound(this)">Test sound</button><span class="tstat" aria-live="polite">Plays the countdown beeps</span></label>`+toggle('silentbeep','Beep in silent mode')+toggle('flash','Screen flash')+toggle('voice','Voice cues')+toggle('animation','Animations'),'Beep in silent mode plays timer sounds even with the ringer off (iPhone), and may pause music while you stretch. Screen flash pulses the screen at 3-2-1 and at each new move. Voice depends on your device. Reduced Motion also limits animation.')}
  ${group('Appearance',selectPref('Theme','theme',['Auto','Light','Dark'],'Auto')+selectPref('Accent','tint',['Terracotta','Sea','Sage','Sun'],tintMap[prefs.tint]||'Terracotta'))}
  <h4 class="gcap">Daily reminder</h4>${reminderPanel()}
