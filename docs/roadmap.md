@@ -18,3 +18,4 @@ Claim an item in `docs/dev-log.md` before starting it.
 |  | Visual rebrand "Coast" (owner request) | Done v23 |
 |  | Own content: routine names, why/easier/harder for 100 exercises, Align score | Done v24 |
 |  | Clay videos for all 100 exercises (replaces the motion frames and pose sheets) | Done v25 |
+|  | Target-muscle pictures and names for all 100 exercises (exercise guide) | Done v26 |

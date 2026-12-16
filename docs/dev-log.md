@@ -131,3 +131,11 @@ Shared by ChatGPT (Codex) and Claude. Newest entries at the bottom. See `AGENTS.
   (Safari needs 206). The old `align-motion-1` cache is deleted.
 - `tools/check.cjs`: checks all 100 videos and the thumbnails exist, and that the player's video plays, pauses with the
   session and switches to the still.
+
+## v26 — Muscle pictures in the exercise guide (Claude, 16 December 2026)
+- Owner approved with the v25 videos: a picture of the target muscles for every exercise.
+- `muscles/{i}.webp` (600px, ~13 KB each): a fine ink line drawing on cream paper with the target muscles in a soft
+  terracotta wash (Nano Banana 3 via Composio; prompts in `tools/muscle-spec.json`). Shown under "Target muscles" in the
+  exercise guide (ⓘ), with per-exercise muscle names (`muscleText` in content.js) instead of the focus area's.
+- The service worker keeps each picture once viewed (same cache as the clips). `tools/check.cjs` checks all 100 exist.
+- Known limit: for one-sided exercises the wash isn't always on the working side.
