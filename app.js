@@ -270,16 +270,55 @@ async function awake(){
  try{lock=await navigator.wakeLock.request('screen')}catch{}
 }
 // v29: beeps. A short low beep for each of the last 3 seconds and a higher "go" beep when the next part starts.
-function beep(freq=440,len=.45,vol=.15){
- if(!audio||!enabled('sound'))return
- const osc=audio.createOscillator(),gain=audio.createGain(),t=audio.currentTime
- osc.type='sine';osc.frequency.value=freq
+function beep(freq=440,len=.45,vol=.3){
+ if(!enabled('sound'))return
+ if(!audio)unlockAudio()
+ if(!audio)return
+ if(audio.state!=='running')audio.resume().catch(()=>{})
+ const osc=audio.createOscillator(),gain=audio.createGain(),t=audio.currentTime+.01
+ osc.type='triangle';osc.frequency.value=freq
  osc.connect(gain).connect(audio.destination)
  gain.gain.setValueAtTime(vol,t)
  gain.gain.exponentialRampToValueAtTime(.001,t+len)
  osc.start(t);osc.stop(t+len+.05)
 }
-const chime=()=>{beep(880,.45,.18);nudge(true)}
+// v34: iPhones only let a page make sound once a tap has started it. unlockAudio() runs inside the tap (Start, play,
+// Test sound): it creates or resumes the audio and plays a silent sample, which is what actually unlocks it. With
+// 'Beep in silent mode' it also loops a silent <audio> track for the session, the older way to make iOS treat the
+// page as media (older iPhones lack navigator.audioSession). iOS can suspend audio in the background, so it's resumed
+// when the page comes back and before every beep.
+let silentTrack
+function silentUrl(){
+ const n=8000,b=new ArrayBuffer(44+n),v=new DataView(b),w=(o,t)=>[...t].forEach((c,i)=>v.setUint8(o+i,c.charCodeAt(0)))
+ w(0,'RIFF');v.setUint32(4,36+n,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true)
+ v.setUint32(24,8000,true);v.setUint32(28,8000,true);v.setUint16(32,1,true);v.setUint16(34,8,true);w(36,'data');v.setUint32(40,n,true)
+ for(let i=0;i<n;i++)v.setUint8(44+i,128)
+ return URL.createObjectURL(new Blob([b],{type:'audio/wav'}))
+}
+function unlockAudio(){
+ const AC=window.AudioContext||window.webkitAudioContext
+ if(!AC)return
+ try{
+  audio??=new AC()
+  audio.resume().catch(()=>{})
+  const src=audio.createBufferSource();src.buffer=audio.createBuffer(1,1,22050);src.connect(audio.destination);src.start(0)
+ }catch{}
+ if(enabled('silentbeep')&&enabled('sound')){
+  silentTrack??=Object.assign(new Audio(silentUrl()),{loop:true})
+  silentTrack.play().catch(()=>{})
+ }
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&audio&&audio.state!=='running')audio.resume().catch(()=>{})})
+function testSound(button){
+ audioMode(true);unlockAudio()
+ beep(520,.14,.3);setTimeout(()=>beep(520,.14,.3),500);setTimeout(()=>beep(880,.45,.36),1000)
+ setTimeout(()=>{
+  audioMode(false);silentTrack?.pause()
+  const st=audio?audio.state:'not available',el=button.parentElement.querySelector('.tstat')
+  if(el)el.textContent=!enabled('sound')?'Timer sounds is off.':st==='running'?'Played. Nothing heard? Turn up the media volume (play a video and press volume up), or turn on Beep in silent mode.':'Sound is blocked ('+st+'). Close Align fully and reopen it, then try again.'
+ },1600)
+}
+const chime=()=>{beep(880,.45,.36);nudge(true)}
 // v32: silent alerts. iPhones mute web sounds on silent and web pages can't vibrate them, so: a vibration where the
 // phone allows it (Android), the iOS switch-toggle haptic as an experiment (may only fire on a tap), and a screen flash.
 // 'Beep in silent mode' asks Safari to play the session's sound like media (audioSession 'playback'), off by default
@@ -311,7 +350,7 @@ function countdown(msLeft,span){
  if(!enabled('countdown')||span<4500||s>3||s<1){if(el?.textContent){el.textContent='';el.className=''}return}
  if(s===countLast)return
  countLast=s
- beep(520,.14,.16)
+ beep(520,.14,.3)
  nudge(false)
  const ring=document.querySelector('.ring')
  let b=el
@@ -370,7 +409,7 @@ function resumeLast(){
 }
 function start(data=null){
  audioMode(true)
- if(window.AudioContext){audio??=new AudioContext();audio.resume()}
+ unlockAudio()
  completed=new Set(data?.completed)
  elapsedByStep=data?.elapsed||{}
  awake()
@@ -381,7 +420,7 @@ function step(i,mode='Move'){
  clearInterval(interval)
  window.speechSynthesis?.cancel()
  if(i===sequence().length){
-  lock?.release();audioMode(false)
+  lock?.release();audioMode(false);silentTrack?.pause()
   localStorage.removeItem('align.resume')
   const full=completed.size===i
   if(full){
@@ -484,9 +523,9 @@ function toggleTimer(){
  b.ariaLabel=paused?'Play':'Pause'
  b.innerHTML=icon(b.ariaLabel)
  if(paused){document.querySelector('.ring video')?.pause();window.speechSynthesis?.cancel();clearInterval(interval);remaining=Math.max(1,end-Date.now())}
- else{end=Date.now()+remaining;interval=setInterval(tick,33);tick()}
+ else{unlockAudio();end=Date.now()+remaining;interval=setInterval(tick,33);tick()}
 }
-function exitSession(){window.speechSynthesis?.cancel();clearInterval(interval);lock?.release();audioMode(false);const length=chosen;detail(current);setTiming(length)}
+function exitSession(){window.speechSynthesis?.cancel();clearInterval(interval);lock?.release();audioMode(false);silentTrack?.pause();const length=chosen;detail(current);setTiming(length)}
 document.addEventListener('visibilitychange',()=>{
  if(!document.querySelector('.player'))return
  if(document.hidden){if(!paused)toggleTimer()}

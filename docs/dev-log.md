@@ -216,3 +216,14 @@ Shared by ChatGPT (Codex) and Claude. Newest entries at the bottom. See `AGENTS.
   short crossfades on the standing pose (about 5.5 s instead of 5 s). Background and character are near-symmetric, so
   the flip doesn't show.
 - `sw.js` deletes the old copies of those two clips from the video cache on activate.
+
+## v34 — Sound fix and Test sound (Claude, 16 December 2026)
+- Owner heard no beeps on iPhone, even with the ringer on. Likely causes: the audio was only `resume()`d on the Start
+  tap, never unlocked by playing a sample (iOS needs that), it could stay suspended after the app went to the
+  background, and the beeps were quiet (media volume, not ringer volume, applies).
+- `unlockAudio()` runs inside the tap (Start, play after pause, Test sound): creates or resumes the AudioContext
+  (`webkitAudioContext` too) and plays a silent 1-sample buffer. With Beep in silent mode it also loops a silent WAV
+  `<audio>` during the session (older iOS without `navigator.audioSession`). Audio resumes on `visibilitychange` and
+  before every beep. Beeps are louder (triangle wave, gain .3/.36).
+- Settings → Sound & motion → **Test sound**: three beeps, then a line saying whether audio is running (if so and
+  nothing was heard: media volume or silent mode) or blocked.

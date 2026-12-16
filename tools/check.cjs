@@ -188,6 +188,15 @@ const server = http.createServer((req, res) => {
     })
     if (r.buzzes < 4 || !r.flash || r.during !== 'playback' || r.after !== 'auto' || r.off) throw Error(JSON.stringify(r))
   })
+  await step('Test sound plays and reports', async () => {
+    const r = await page.evaluate(async () => {
+      show(3); document.querySelector('#settings').open = true
+      const b = [...document.querySelectorAll('button')].find(x => x.textContent === 'Test sound'); b.click()
+      await new Promise(r => setTimeout(r, 1900))
+      return { text: b.parentElement.querySelector('.tstat').textContent, state: audio && audio.state }
+    })
+    if (!r.text) throw Error(JSON.stringify(r))
+  })
   await step('programme starts, adapts to feedback and records', async () => {
     const r = await page.evaluate(() => {
       localStorage.removeItem('align.programme'); historyLog = historyLog.filter(x => x.id !== PROG_ID)
