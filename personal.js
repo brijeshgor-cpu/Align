@@ -1,4 +1,4 @@
-const releaseLabel='Align v49 · Updated <time datetime="2026-12-16">16 December 2026</time>'
+const releaseLabel='Align v50 · Updated <time datetime="2026-12-16">16 December 2026</time>'
 const prefs=JSON.parse(localStorage.getItem('align.preferences')||'{}')
 function preference(key,value){
  prefs[key]=value
@@ -95,27 +95,32 @@ function achievements(){
 }
 // v30/v31: a 3-minute routine on Home that fits the time of day: Wake Up 4am–noon, Sleep Ready 6pm–4am, neither in
 // the afternoon (both stay in Explore). One tap on Start begins it; after a session that day it shows "Done today ✓".
+// v50: the one "do this now" card on Home. Morning: Wake Up; evening: Sleep Ready; afternoon: today's pick. It
+// carries the greeting (the date line and the "Today ·" line are gone).
 function wakeCard(){
  const hour=new Date().getHours(),morning=hour>=4&&hour<12,evening=hour>=18||hour<4
- if(!morning&&!evening)return ''
- const [id,cover,lead,sub]=morning?[WAKE_ID,1,'Start your day','6 standing moves, no mat']:[SLEEP_ID,11,'Before bed','6 slow moves, on the bed is fine']
- const since=new Date();if(hour<4)since.setDate(since.getDate()-1);since.setHours(morning?4:18,0,0,0)
+ const greet=`Good ${morning||hour<4?'morning':evening?'evening':'afternoon'}${prefs.name?', '+safeText(prefs.name):''}`
+ const pick=hour<16?0:2
+ const [id,cover,sub]=morning?[WAKE_ID,1,'6 standing moves, no mat']:evening?[SLEEP_ID,11,'6 slow moves, on the bed is fine']:[pick,covers[pick],routines[pick][1].length+' moves · today’s pick']
+ const since=new Date();if(hour<4)since.setDate(since.getDate()-1);since.setHours(morning?4:evening?18:0,0,0,0)
  const done=historyLog.some(x=>x.id===id&&x.date>=+since)
- return `<div class="wake${done?'':' am'}${evening?' pm':''}"><button class="wtap" onclick="detail(${id})">${art(cover)}<span><small>${done?'Done today ✓':lead}</small><b>${routines[id][0]} · 3 min</b>${sub}</span></button><button class="pill" onclick="detail(${id});start()">${done?'Again':'Start'}</button></div>`
+ return `<div class="wake${done?'':' am'}${evening?' pm':''}"><button class="wtap" onclick="detail(${id})">${art(cover)}<span><small>${done?'Done today ✓':greet}</small><b>${routines[id][0]} · ${duration(routines[id][1].length)}</b>${sub}</span></button><button class="pill" onclick="detail(${id});start()">${done?'Again':'Start'}</button></div>`
+}
+// v50: the header's status pill: streak, then the Align score; the ring around it fills with today's minutes.
+function statusPill(){
+ const goal=(prefs.goal||10)*60,done=historyLog.filter(x=>day(new Date(x.date))===day(new Date())).reduce((a,x)=>a+sessionSeconds(x),0),sc=alignScore()
+ const m=Math.round(done/6)/10
+ return `<div class="status" style="--done:${Math.min(360,done/goal*360)}deg"><div><button onclick="actTab=0;show(3)" aria-label="Streak ${streak()} days, ${m} of ${goal/60} minutes today">${icon('Streak')} ${streak()}</button><i></i><button class="sc" onclick="${sc?"actTab=0;show(3);setTimeout(()=>document.querySelector('.gauge')?.scrollIntoView({block:'center'}),50)":'checkIn()'}" aria-label="Align score ${sc?sc.total:'not set'}">${sc?sc.total:'–'}</button></div></div>`
 }
 function sessionSeconds(x){return x.seconds??(x.steps??(x.name?0:routines[x.id]?.[1].length||0))*30}
 function dashboard(){
- const now=new Date(),hour=now.getHours()
- const goal=(prefs.goal||10)*60
- const done=historyLog.filter(x=>day(new Date(x.date))===day(now)).reduce((s,x)=>s+sessionSeconds(x),0)
- const recommendation=hour<11?1:hour<16?0:hour<20?2:3
- const last=readResume()
- return `<div class="today"><div><small>Good ${hour<12?'morning':hour<18?'afternoon':'evening'}${prefs.name?', '+safeText(prefs.name):''}</small>
- <button onclick="detail(${recommendation})">Today · ${routines[recommendation][0]} ›</button>${tightAreas().length?`<button class="tightnote" onclick="detail(${focusAreas[tightAreas()[0]][1]})">Still tight: ${tightAreas().map(a=>focusAreas[a][0]).join(', ')} ›</button>`:''}${flexDue()?'<button class="tightnote" onclick="checkIn()">Monthly flexibility check-in ›</button>':''}</div>
- <button class="goal" style="--done:${Math.min(360,done/goal*360)}deg;--pct:${Math.min(100,done/goal*100)}%" onclick="show(3)" aria-label="Daily goal"><b>${Math.round(done/6)/10}/${goal/60}<br>min</b></button></div>
- ${wakeCard()}${progCard()}${scoreCard()}<div class="tools actions"><button onclick="quickForm()">✦ Quick Stretch</button><button onclick="bodyMap()">Body map</button></div>
+ const last=readResume(),p=readProg()
+ const notes=`${tightAreas().length?`<button class="tightnote" onclick="detail(${focusAreas[tightAreas()[0]][1]})">Still tight: ${tightAreas().map(a=>focusAreas[a][0]).join(', ')} ›</button>`:''}${flexDue()?'<button class="tightnote" onclick="checkIn()">Monthly flexibility check-in ›</button>':''}`
+ return `${wakeCard()}${p?progCard():''}${notes?`<div class="today">${notes}</div>`:''}
  ${last?`<button class="resume" onclick="resumeLast()">Resume ${routines[last.id][0]} · ${last.index+1}/${last.steps.length} ›</button>`:''}`
 }
+// v50: small buttons under the carousel.
+function homeTools(){return `<div class="tools actions"><button onclick="quickForm()">✦ Quick Stretch</button><button onclick="bodyMap()">Body map</button>${readProg()?'':'<button onclick="progList()">Programmes</button>'}</div>`}
 function appURL(){return location.origin+location.pathname}
 function shareRoutine(){
  const [title,steps]=routines[current]

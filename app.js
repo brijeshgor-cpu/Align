@@ -103,11 +103,11 @@ function homeAreas(){
  return '<div class="grid mini">'+[11,10,8,9,12,13].map(i=>'<button class="tile" onclick="detail('+i+')">'+art(routines[i][1][0])+routines[i][0]+'</button>').join('')+'</div>'
 }
 function home(){
- return '<header><div><small>'+new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})+'</small><h1 class="brand"><img src="logo.svg" alt="">Align<span class="tagline">Move well.<br>Feel aligned.</span></h1></div><button class="pill" aria-label="Activity streak" onclick="show(3)">'+icon('Streak')+' '+streak()+'</button></header>'+dashboard()+'<div class="deck">'+deckIds.map(i=>{
+ return '<header class="home"><h1 class="brand"><img src="logo.svg" alt="">Align<span class="tagline">Move well.<br>Feel aligned.</span></h1>'+statusPill()+'</header>'+dashboard()+'<div class="deck">'+deckIds.map(i=>{
  const [name,data]=routines[i]
  const a=[...new Set(data)].slice(0,8)
  return '<button class="card" onclick="detail('+i+')"><small>'+duration(data.length)+'</small><h1>'+name+'</h1>'+[a.slice(0,3),a.slice(3,6),a.slice(6)].map(g=>'<div class="cluster">'+g.map(art).join('')+'</div>').join('')+'</button>'
- }).join('')+'</div><div class="dots">'+deckIds.map((i,k)=>'<button aria-label="'+routines[i][0]+'" onclick="go('+k+')"><i></i></button>').join('')+'</div>'
+ }).join('')+'</div><div class="dots">'+deckIds.map((i,k)=>'<button aria-label="'+routines[i][0]+'" onclick="go('+k+')"><i></i></button>').join('')+'</div>'+homeTools()
 }
 function go(i){
  const deck=document.querySelector('.deck')

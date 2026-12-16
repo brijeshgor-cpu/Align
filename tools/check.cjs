@@ -282,6 +282,10 @@ const server = http.createServer((req, res) => {
     const all = await page.evaluate(() => JSON.parse(localStorage['align.checks'] || '[]'))
     if (all.length !== 1 || JSON.stringify(all[0].s) !== '[3,3,2,4]') throw Error('same-day re-check did not replace: ' + JSON.stringify(all))
   })
+  await step('decluttered Home: status pill, one top card, tools row', async () => {
+    const r = await page.evaluate(() => { show(0); const m = document.querySelector('main'); return { pill: !!m.querySelector('header .status .sc'), wake: m.querySelectorAll('.wake').length, score: !!m.querySelector('button.score'), goal: !!m.querySelector('.goal'), tools: [...m.querySelectorAll('.deck~.actions button')].map(b => b.textContent).join('|') } })
+    if (!r.pill || r.wake !== 1 || r.score || r.goal || !/Quick Stretch\|Body map/.test(r.tools)) throw Error(JSON.stringify(r))
+  })
   await step('Activity Stats and History tabs', async () => {
     const r = await page.evaluate(() => {
       const now = Date.now(); historyLog = [3, 2, 1, 0].map(d => ({ id: 0, date: now - d * 864e5, seconds: 300, steps: 6 })).concat([{ id: 2009, date: now - 10 * 864e5, seconds: 120, steps: 7 }])

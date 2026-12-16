@@ -330,3 +330,11 @@ Shared by ChatGPT (Codex) and Claude. Newest entries at the bottom. See `AGENTS.
 ## v49 — Tagline (Claude, 16 December 2026)
 - Owner chose "Move well. Feel aligned." beside the name on Home (option C of three mock-ups): `.brand .tagline`, two
   small grey lines after a thin divider. Fits at 320px.
+
+## v50 — Calmer Home (Claude, 16 December 2026)
+- Owner approved the mock-up. Header: logo, tagline and one status pill (`statusPill()`: streak, then the Align score; the
+  ring fills with today's minutes against the daily goal; score taps open Activity → Stats, or the check-in if none).
+- Removed: date line, "Good … · Today · X" line, the daily-goal arch, the Align score card.
+- One top card (`wakeCard()`): Wake Up in the morning, Sleep Ready in the evening, today's pick in the afternoon, headed
+  with the greeting. An active programme keeps its card; Still tight and check-in due links stay as slim lines.
+- Quick Stretch, Body map and Programmes (when none is active) are one row under the carousel (`homeTools()`).
