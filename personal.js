@@ -1,4 +1,4 @@
-const releaseLabel='Align v46 · Updated <time datetime="2026-12-16">16 December 2026</time>'
+const releaseLabel='Align v47 · Updated <time datetime="2026-12-16">16 December 2026</time>'
 const prefs=JSON.parse(localStorage.getItem('align.preferences')||'{}')
 function preference(key,value){
  prefs[key]=value
@@ -277,7 +277,7 @@ function scoreCard(){
  const now=alignScore()
  if(!now)return `<button class="score" onclick="checkIn()"><div class="sv">–<small>ALIGN</small></div><span><b>Get your Align score</b>A 2-minute flexibility check-in, then it tracks your progress.</span></button>`
  const before=alignScore(Date.now()-7*864e5),d=before?now.total-before.total:null
- return `<button class="score" onclick="show(3);setTimeout(()=>document.querySelector('#flex')?.scrollIntoView({block:'start'}),50)"><div class="sv">${now.total}<small>ALIGN</small></div><span><b>Align score${d?` <i>${d>0?'▲ '+d:'▼ '+-d} this week</i>`:''}</b>Flexibility ${now.flex}/70 · Consistency ${now.cons}/30 (${now.days} active day${now.days===1?'':'s'} in 14)</span></button>`
+ return `<button class="score" onclick="actTab=0;show(3);setTimeout(()=>document.querySelector('#flex')?.scrollIntoView({block:'start'}),50)"><div class="sv">${now.total}<small>ALIGN</small></div><span><b>Align score${d?` <i>${d>0?'▲ '+d:'▼ '+-d} this week</i>`:''}</b>Flexibility ${now.flex}/70 · Consistency ${now.cons}/30 (${now.days} active day${now.days===1?'':'s'} in 14)</span></button>`
 }
 const flexDue=()=>{const c=flexChecks();return c.length?Date.now()-c.at(-1).date>28*864e5:historyLog.length>=3}
 function checkIn(k=0,answers=[]){
@@ -287,7 +287,7 @@ function checkIn(k=0,answers=[]){
   if(list.length&&day(new Date(list.at(-1).date))===day(new Date()))list.pop() // a re-check on the same day replaces that day's
   list.push({date:Date.now(),s:answers})
   localStorage.setItem('align.checks',JSON.stringify(list))
-  show(3);setTimeout(()=>document.querySelector('#flex')?.scrollIntoView({block:'start'}),50)
+  actTab=0;show(3);setTimeout(()=>document.querySelector('#flex')?.scrollIntoView({block:'start'}),50)
   return
  }
  const [name,move,how,levels]=flexTests[k]

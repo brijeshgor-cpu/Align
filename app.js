@@ -214,16 +214,66 @@ function weekView(){
  }).join('')
  return '<div class="week">'+week+'</div>'
 }
+// v47: Activity in two tabs (owner's request, from Bend's dashboard): Stats (Align score gauge, six tiles, check-in,
+// badges) and History (a month calendar you can browse, tap a day for its sessions, then the session list).
+let actTab=0,calMonth=null,calDay=null,histAll=false
+function actView(i){actTab=i;calDay=null;histAll=false;show(3)}
+function longestStreak(){
+ const days=[...new Set(historyLog.map(x=>{const d=new Date(x.date);d.setHours(12,0,0,0);return +d}))].sort((a,b)=>a-b)
+ let best=0,run=0
+ days.forEach((d,k)=>{run=k&&Math.round((d-days[k-1])/864e5)===1?run+1:1;best=Math.max(best,run)})
+ return best
+}
+function shortDate(t){
+ const d=new Date(t),y=new Date();y.setDate(y.getDate()-1)
+ return day(d)===day(new Date())?'Today':day(d)===day(y)?'Yesterday':d.toLocaleDateString('en-GB',{day:'numeric',month:'short',...(d.getFullYear()!==new Date().getFullYear()?{year:'numeric'}:{})})
+}
+function scoreGauge(){
+ const sc=alignScore(),v=sc?sc.total:0,a0=-120,sweep=240,r=84,c=100
+ const pt=a=>{const t=(a-90)*Math.PI/180;return [(c+r*Math.cos(t)).toFixed(1),(c+r*Math.sin(t)).toFixed(1)]}
+ const arc=(from,to)=>{const [x1,y1]=pt(from),[x2,y2]=pt(to);return `M${x1} ${y1}A${r} ${r} 0 ${to-from>180?1:0} 1 ${x2} ${y2}`}
+ const end=a0+sweep*v/100,[dx,dy]=pt(end)
+ const doneToday=historyLog.some(x=>day(new Date(x.date))===day(new Date()))
+ const hint=!sc?'':doneToday?'Stretched today ✓':sc.days<10?'Stretch today: <b>+3</b>':'Consistency full: keep it going'
+ return `<div class="gauge"><svg viewBox="0 0 200 170" aria-hidden="true"><path d="${arc(a0,a0+sweep)}" class="gtrack"/>${v?`<path d="${arc(a0,end)}" class="gfill"/>`:''}<circle cx="${dx}" cy="${dy}" r="9" class="gdot"/></svg>
+ <div class="gin"><button class="glabel" onclick="scoreInfo()">Align score <span aria-label="About the score">ⓘ</span></button><b>${sc?v:'–'}</b>${sc?`<small>${hint}</small>`:'<button class="pill" onclick="checkIn()">Get your score</button>'}</div></div>`
+}
+function scoreInfo(){
+ const sc=alignScore()
+ modal('Align score',`<p>Out of 100. Your monthly flexibility check-in gives up to 70; stretching on 10 of the last 14 days gives the other 30, 3 points a day.</p>${sc?`<p>Now: flexibility ${sc.flex}/70, consistency ${sc.cons}/30 (${sc.days} active day${sc.days===1?'':'s'} in 14).</p>`:''}<p class="hint">Re-check your flexibility any time in Stats.</p>`)
+}
+function statTiles(){
+ const days=new Set(historyLog.map(x=>day(new Date(x.date)))).size,mins=Math.round(historyLog.reduce((a,b)=>a+sessionSeconds(b),0)/60),st=streak()
+ const t=[['Current streak',st?st+' day'+(st===1?'':'s'):'–'],['Longest streak',longestStreak()?longestStreak()+' day'+(longestStreak()===1?'':'s'):'–'],['Days stretched',days],['Last stretch',historyLog.length?shortDate(historyLog.at(-1).date):'–'],['Minutes',mins],['Sessions',historyLog.length]]
+ return '<div class="tiles">'+t.map(([k,v])=>`<div><small>${k}</small><b>${v}</b></div>`).join('')+'</div>'
+}
+function sessionName(x){return x.name?safeText(x.name):routines[x.id]?.[0]||'Custom routine'}
+function sessionArt(x){const m=covers[x.id]??(Array.isArray(x.steps)?x.steps[0]:null)??routines[x.id]?.[1]?.[0];return m!=null&&moves[m]?art(m):'<i class="art"></i>'}
+function calendar(){
+ const now=new Date(),m=calMonth||new Date(now.getFullYear(),now.getMonth(),1)
+ const first=new Date(m.getFullYear(),m.getMonth(),1),len=new Date(m.getFullYear(),m.getMonth()+1,0).getDate(),lead=(first.getDay()+6)%7
+ const count={};historyLog.forEach(x=>{const k=day(new Date(x.date));count[k]=(count[k]||0)+1})
+ const earliest=historyLog.length?new Date(historyLog[0].date):now,canBack=first>new Date(earliest.getFullYear(),earliest.getMonth(),1),canFwd=first<new Date(now.getFullYear(),now.getMonth(),1)
+ const cells=Array.from({length:lead},()=>'<span></span>').concat(Array.from({length:len},(_,i)=>{const d=new Date(m.getFullYear(),m.getMonth(),i+1),k=day(d),n=count[k]
+  return `<button class="${n?'done':''}${k===day(now)?' today':''}${calDay===k?' sel':''}" ${n?`onclick="pickDay('${k}')" aria-label="${k}: ${n} session${n===1?'':'s'}"`:'disabled'}>${i+1}</button>`}))
+ const active=Object.keys(count).filter(k=>{const d=new Date(k);return d.getMonth()===m.getMonth()&&d.getFullYear()===m.getFullYear()}).length
+ return `<div class="cal"><div class="calhead"><button aria-label="Previous month" ${canBack?'onclick="calMove(-1)"':'disabled'}>‹</button><b>${m.toLocaleDateString('en-GB',{month:'long',year:'numeric'})}</b><button aria-label="Next month" ${canFwd?'onclick="calMove(1)"':'disabled'}>›</button></div>
+ <div class="calgrid">${['M','T','W','T','F','S','S'].map(d=>`<i>${d}</i>`).join('')}${cells.join('')}</div><p>${active} active day${active===1?'':'s'} this month</p></div>`
+}
+function calMove(d){const now=new Date(),m=calMonth||new Date(now.getFullYear(),now.getMonth(),1);calMonth=new Date(m.getFullYear(),m.getMonth()+d,1);calDay=null;show(3)}
+function pickDay(k){calDay=calDay===k?null:k;show(3)}
+function historyList(){
+ let list=historyLog.slice().reverse()
+ if(calDay)list=list.filter(x=>day(new Date(x.date))===calDay)
+ const total=list.length;if(!calDay&&!histAll)list=list.slice(0,20)
+ if(!total)return '<p class="gnote">Completed sessions will appear here.</p>'
+ return `${sectionTitle(calDay?new Date(calDay).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'}):'Your sessions',calDay?'<button onclick="pickDay(calDay)">Show all</button>':'')}<div class="group hlist">${list.map(x=>`<div class="hrow">${sessionArt(x)}<span>${sessionName(x)}<small>${shortDate(x.date)} · ${new Date(x.date).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}${sessionSeconds(x)?' · '+Math.max(1,Math.round(sessionSeconds(x)/60))+' min':''}</small></span></div>`).join('')}</div>${total>list.length?`<button class="pill more" onclick="histAll=true;show(3)">Show all ${total} sessions</button>`:''}`
+}
 function activity(){
  const lengths=historyLog.map(x=>x.steps??(x.name?null:routines[x.id]?.[1].length))
- const mins=Math.round(historyLog.reduce((a,b)=>a+sessionSeconds(b),0)/6)/10
- const recent=historyLog.slice(-10).reverse()
- return `<div class="act"><div class="stats"><div><b>${streak()}</b>Day streak</div><div><b>${mins}</b>Minutes</div><div><b>${historyLog.length}</b>Sessions</div></div>
- ${lengths.includes(null)?'<p class="gnote">Minutes exclude older custom sessions without recorded durations.</p>':''}
- ${sectionTitle('Last 7 days')}${weekView()}
- ${flexSection()}
- ${sectionTitle('History')}${recent.length?'<div class="group">'+recent.map(x=>'<div class="hrow"><span>'+(x.name?safeText(x.name):routines[x.id]?.[0]||'Custom routine')+'</span><small>'+new Date(x.date).toLocaleDateString('en-GB',{day:'numeric',month:'short'})+(sessionSeconds(x)?' · '+Math.max(1,Math.round(sessionSeconds(x)/60))+' min':'')+'</small></div>').join('')+'</div>'+(historyLog.length>10?'<p class="gnote">Showing your last 10 of '+historyLog.length+' sessions.</p>':''):'<p class="gnote">Completed sessions will appear here.</p>'}
- ${achievements()}${settings()}</div>`
+ const body=actTab===0?`${scoreGauge()}${statTiles()}${lengths.includes(null)?'<p class="gnote">Minutes exclude older custom sessions without recorded durations.</p>':''}${flexSection()}${achievements()}`
+  :`${calendar()}${historyList()}`
+ return `<div class="act">${segments(['Stats','History'],actTab,'actView')}${body}${settings()}</div>`
 }
 // Settings that start off (v32); every other on/off setting starts on.
 const offByDefault=['silentbeep']

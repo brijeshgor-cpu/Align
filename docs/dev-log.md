@@ -315,3 +315,11 @@ Shared by ChatGPT (Codex) and Claude. Newest entries at the bottom. See `AGENTS.
 - The check-in can be re-run any time (Re-check; Check in now when due). A re-check on the same day replaces that day's.
 - A line says what happens next: on the due date Home and Activity ask the same four questions; if missed it stays due
   and the score keeps the last answers.
+
+## v47 — Activity: Stats and History tabs (Claude, 16 December 2026)
+- Owner's request, after Bend's dashboard. Activity opens with Stats | History (`actTab`, `actView()`); Settings stay below both.
+- Stats: an Align score gauge (240° arc, ⓘ explains the score; "Stretch today: +3" while consistency isn't full), six tiles
+  (current streak, longest streak `longestStreak()`, days stretched, last stretch, minutes, sessions), then the check-in and badges.
+- History: a month calendar (‹ › back to your first session; active days filled, today ringed; tap a day for its sessions),
+  then the session list with each routine's picture, date, time and length (20, then Show all).
+- The check-in and the Home score card switch to Stats. The Last 7 days strip stays on Home.
