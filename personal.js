@@ -1,15 +1,20 @@
-const releaseLabel='Align v22 · Updated <time datetime="2026-12-16">16 December 2026</time>'
+const releaseLabel='Align v23 · Updated <time datetime="2026-12-16">16 December 2026</time>'
 const prefs=JSON.parse(localStorage.getItem('align.preferences')||'{}')
 function preference(key,value){
  prefs[key]=value
  localStorage.setItem('align.preferences',JSON.stringify(prefs))
  applyAppearance()
 }
+// v23 brand: accents Terracotta (default), Sea, Sage, Sun; older accents map across. Theme Auto follows the phone.
+const tintMap={Lavender:'Terracotta',Peach:'Terracotta',Mint:'Sage',Sky:'Sea'}
+const darkMQ=matchMedia('(prefers-color-scheme: dark)')
 function applyAppearance(){
- document.body.classList.toggle('light',prefs.theme==='Light')
- document.body.dataset.tint=prefs.tint||'Lavender'
- document.querySelector('meta[name=theme-color]').content=prefs.theme==='Light'?'#f7f6fb':'#000000'
+ const t=prefs.theme||'Auto',light=t==='Light'||t==='Auto'&&!darkMQ.matches
+ document.body.classList.toggle('light',light)
+ document.body.dataset.tint=tintMap[prefs.tint]||prefs.tint||'Terracotta'
+ document.querySelector('meta[name=theme-color]').content=light?'#F5EEE4':'#0F1C1D'
 }
+darkMQ.addEventListener?.('change',()=>{if((prefs.theme||'Auto')==='Auto')applyAppearance()})
 const defaultSeconds=()=>prefs.seconds||30
 function timeText(seconds){
  const m=Math.floor(seconds/60),s=seconds%60
@@ -26,7 +31,7 @@ function settings(){
  ${group('You',`<label class="setting">Name<input type="text" maxlength="32" placeholder="Your name" value="${safeText(prefs.name||'').replaceAll('"','&quot;')}" onchange="preference('name',this.value.trim())"></label>${selectPref('Daily goal','goal',[2,5,10,15,20,30,45,60],10)}`)}
  ${group('Sessions',selectPref('Exercise length','seconds',[15,30,45,60],30)+selectPref('Rest','rest',[0,5,10,15,30],0)+toggle('prep','5 sec preparation')+toggle('holds','Smart hold times'),'Smart hold times give long holds more time and quick moves less.')}
  ${group('Sound & motion',toggle('sound','Timer sounds')+toggle('voice','Voice cues')+toggle('animation','Animations'),'Voice depends on your device. Reduced Motion also limits animation.')}
- ${group('Appearance',selectPref('Theme','theme',['Dark','Light'],'Dark')+selectPref('Accent','tint',['Lavender','Mint','Peach','Sky'],'Lavender'))}
+ ${group('Appearance',selectPref('Theme','theme',['Auto','Light','Dark'],'Auto')+selectPref('Accent','tint',['Terracotta','Sea','Sage','Sun'],tintMap[prefs.tint]||'Terracotta'))}
  <h4 class="gcap">Daily reminder</h4>${reminderPanel()}
  ${group('Backup & restore','<button class="setting" onclick="exportData()">Export backup<span>›</span></button><button class="setting" onclick="document.querySelector(\'#restore\').click()">Restore from file<span>›</span></button>','Saves your routines, favourites, history, challenges, check-ins and settings. Keep the file private.')}
  <input type="file" hidden id="restore" accept=".json,application/json" onchange="restoreData(this.files[0]);this.value=''">
@@ -97,7 +102,7 @@ function dashboard(){
  const last=readResume()
  return `<div class="today"><div><small>Good ${hour<12?'morning':hour<18?'afternoon':'evening'}${prefs.name?', '+safeText(prefs.name):''}</small>
  <button onclick="detail(${recommendation})">Today · ${routines[recommendation][0]} ›</button>${tightAreas().length?`<button class="tightnote" onclick="detail(${focusAreas[tightAreas()[0]][1]})">Still tight: ${tightAreas().map(a=>focusAreas[a][0]).join(', ')} ›</button>`:''}${flexDue()?'<button class="tightnote" onclick="checkIn()">Monthly flexibility check-in ›</button>':''}</div>
- <button class="goal" style="--done:${Math.min(360,done/goal*360)}deg" onclick="show(3)" aria-label="Daily goal"><b>${Math.round(done/6)/10}/${goal/60}<br>min</b></button></div>
+ <button class="goal" style="--done:${Math.min(360,done/goal*360)}deg;--pct:${Math.min(100,done/goal*100)}%" onclick="show(3)" aria-label="Daily goal"><b>${Math.round(done/6)/10}/${goal/60}<br>min</b></button></div>
  <div class="tools actions"><button onclick="quickForm()">✦ Quick Stretch</button><button onclick="bodyMap()">Body map</button></div>
  ${last?`<button class="resume" onclick="resumeLast()">Resume ${routines[last.id][0]} · ${last.index+1}/${last.steps.length} ›</button>`:''}`
 }

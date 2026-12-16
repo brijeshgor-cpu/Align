@@ -409,7 +409,7 @@ function tick(){
 function paintTimer(){
  const s=Math.ceil(remaining/1000)
  document.querySelector('#time').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')
- document.querySelector('.ring').style.setProperty('--progress',(1-remaining/total)*360+'deg')
+ {const r=document.querySelector('.ring');if(r)r.style.setProperty('--progress',(1-remaining/total)*360+'deg');if(r)r.style.setProperty('--pct',(1-remaining/total)*100+'%')}
 }
 // Exercises with illustrated motion frames (motion/{index}.webp, a 2x2 sprite) move by default;
 // the rest show their still card. The choice is remembered.

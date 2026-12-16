@@ -33,3 +33,13 @@ The owner is Brijesh. Both follow these rules so neither overwrites the other's 
 `worker/` is a Cloudflare Worker (align-push) on the owner's account. GitHub Pages doesn't run it: a change there only takes
 effect after `npx wrangler deploy` from `worker/` with Cloudflare access. If you can't deploy, change the app only and note
 the Worker change needed in `docs/dev-log.md`.
+
+## Brand ("Coast", from v23)
+Align must stay visibly distinct from other stretching apps (the owner may release it).
+- Colours come only from the tokens at the top of `index.html`'s CSS (`--bg --s1 --s2 --line --text --muted --accent
+  --accentText --ink --sea --track --shadow`), defined for Dusk (dark) and Sand (`body.light`) and the accents
+  Terracotta, Sea, Sage and Sun. Don't hard-code colours, and don't bring back lavender/purple.
+- Headings use Fraunces (`fonts/fraunces.woff2`, SIL OFL licence in `fonts/OFL.txt`); body text the system font.
+- Shapes: art, thumbnails and the timer are arches (round top, soft corners), not circles. Progress fills bottom-up
+  ("rising tide", `--pct`), not as a ring.
+- Logo: a figure stretching inside an arch (`logo.svg`, `icon.png`).

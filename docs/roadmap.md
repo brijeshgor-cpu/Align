@@ -15,3 +15,4 @@ Claim an item in `docs/dev-log.md` before starting it.
 | R8 | Optional cloud backup / sync | Later |
 | R9 | 2–4 week programmes | Later |
 |  | Activity & Settings tidy (owner request) | Done v22 |
+|  | Visual rebrand "Coast" (owner request) | Done v23 |

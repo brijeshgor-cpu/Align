@@ -91,3 +91,12 @@ Shared by ChatGPT (Codex) and Claude. Newest entries at the bottom. See `AGENTS.
 - Activity order: stats, last 7 days, check-in (rows in one card), History (last 10, with date and minutes), Challenges &
   badges (badge count in the header, badges as chips), Settings. Styles are scoped under `.act` (end of index.html's CSS).
 - IDs kept for code and checks: #settings, #alarm, #remDays, #remState, #restore, #flex.
+
+## v23 — Visual rebrand "Coast" (Claude, 16 December 2026)
+- Owner: make Align distinct from Bend; warm and coastal colours; visual rebrand first; may release it later.
+- Palette tokens for Dusk (dark teal-ink) and Sand (warm light); accents Terracotta (default), Sea, Sage, Sun; old
+  Lavender/Peach map to Terracotta, Mint to Sage, Sky to Sea. Theme gains Auto (follows the phone), now the default.
+- Fraunces headings (bundled, OFL). Arch-shaped art, thumbnails, timer and daily-goal badge; the timer and goal fill
+  bottom-up instead of a ring. Art is warmed with a light sepia filter (full art restyle would need new images).
+- New logo and app icon: a figure stretching inside an arch. Active tab shows a dot instead of a filled pill.
+- Brand rules added to AGENTS.md.
