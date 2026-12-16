@@ -1,4 +1,4 @@
-const releaseLabel='Align v52 · Updated <time datetime="2026-12-16">16 December 2026</time>'
+const releaseLabel='Align v53 · Updated <time datetime="2026-12-16">16 December 2026</time>'
 const prefs=JSON.parse(localStorage.getItem('align.preferences')||'{}')
 function preference(key,value){
  prefs[key]=value
@@ -104,7 +104,7 @@ function topPick(){
  const since=new Date();if(hour<4)since.setDate(since.getDate()-1);since.setHours(morning?4:evening?18:0,0,0,0)
  const doneId=id=>historyLog.some(x=>x.id===id&&x.date>=+since)
  const today=new Set(historyLog.filter(x=>day(new Date(x.date))===day(new Date())).map(x=>x.id))
- const next=deckOrder().find(id=>!today.has(id))
+ const [lead,...rest]=deckOrder(),next=[...rest,lead].find(id=>!today.has(id)) // the lead is already first in the carousel, so the top card suggests another
  if(evening)return doneId(SLEEP_ID)?{finished:true}:{id:SLEEP_ID,time:true}
  if(morning&&!doneId(WAKE_ID))return {id:WAKE_ID,time:true}
  return next==null?{finished:true}:{id:next,next:morning||today.size>0}

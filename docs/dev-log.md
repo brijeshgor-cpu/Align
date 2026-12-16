@@ -348,3 +348,10 @@ Shared by ChatGPT (Codex) and Claude. Newest entries at the bottom. See `AGENTS.
 - Owner's choice: once Wake Up (or the afternoon pick) is done, the top card shows the next routine in today's order not
   yet done ("Next · …", `topPick()`); once Sleep Ready is done, or everything is, a slim "Done for today ✓" line.
 - The carousel puts the top card's routine, then routines done today, at the end (`homeDeck()`).
+
+## v53 — Seven weekly leads (Claude, 16 December 2026)
+- Owner's request: seven lead routines (`LEADS`: Stand Tall, Head to Toe, Desk Stretch, Tech Neck, Lower Back Relief,
+  Tight Hips, Recovery), one per day, each once a week Monday–Sunday, in a new random order each week (`weekLeads(w)`,
+  seeded by the week; Monday never repeats the previous Sunday). The lead is always the carousel's first card; the rest
+  reshuffle daily and routines done today go last. First Light and Lights Out stay in the carousel (9 cards) but don't lead.
+- The afternoon/"Next" top card suggests from the rest of today's order, so it never duplicates the lead.

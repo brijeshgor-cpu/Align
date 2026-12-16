@@ -80,22 +80,25 @@ routines[DESK_ID]=['Desk Stretch',[17,3,31,15,51,47,101]]
 routines[NECK_ID]=['Tech Neck',[16,2,29,32,19,7]]
 routines[BACK_ID]=['Lower Back Relief',[22,10,76,11,25,68,12]]
 routines[HIPS_ID]=['Tight Hips',[100,101,13,9,117,113,11]]
-const deckIds=[0,1,DESK_ID,NECK_ID,BACK_ID,HIPS_ID,2,3]
-// v51: the Home carousel gets a new order each day (a shuffle seeded by the date, so it holds all day), and the lead
-// card never repeats yesterday's. In the afternoon the top card shows today's lead routine, so the carousel starts after it.
-function deckOrder(d=new Date()){
- const shuffle=n=>{let a=n*2654435761>>>0;const r=()=>(a=a+0x6D2B79F5>>>0,((a^a>>>15)*(a|1)>>>0)/4294967296),l=[...deckIds];for(let i=l.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[l[i],l[j]]=[l[j],l[i]]}return l}
- const num=x=>Math.floor((x-new Date(x).getTimezoneOffset()*6e4)/864e5)
- const n=num(+d),today=shuffle(n),prev=shuffle(n-1)
- if(today[0]===prev[0])today.push(today.shift())
- // First Light leads only before noon, Lights Out only from 6pm: otherwise the next card leads.
- const h=d.getHours(),odd=id=>id===1&&h>=12||id===3&&h<18&&h>=4
- while(odd(today[0]))today.push(today.shift())
- return today
+// v53 (owner): seven lead routines, one per day, each once a week (Monday to Sunday) in a new random order every week;
+// the lead is always the carousel's first card. First Light and Lights Out stay in the carousel but don't lead (their
+// times are covered by Wake Up and Sleep Ready). The rest of the carousel is reshuffled daily; routines done today go last.
+const LEADS=[0,2,DESK_ID,NECK_ID,BACK_ID,HIPS_ID,2002]
+const deckIds=[...LEADS,1,3]
+function seededShuffle(list,seed){let a=seed*2654435761>>>0;const r=()=>(a=a+0x6D2B79F5>>>0,((a^a>>>15)*(a|1)>>>0)/4294967296),l=[...list];for(let i=l.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[l[i],l[j]]=[l[j],l[i]]}return l}
+const dayNum=d=>Math.floor((+d-d.getTimezoneOffset()*6e4)/864e5) // local days since 1 Jan 1970 (a Thursday)
+function weekLeads(w){ // Monday … Sunday of week w; Monday never repeats the previous Sunday
+ const l=seededShuffle(LEADS,w*7919+17),prev=seededShuffle(LEADS,(w-1)*7919+17)
+ if(l[0]===prev[6])[l[0],l[1]]=[l[1],l[0]]
+ return l
 }
-function homeDeck(){ // routines done today, then the top card's, go to the end
- const o=deckOrder(),t=topPick(),done=new Set(historyLog.filter(x=>day(new Date(x.date))===day(new Date())).map(x=>x.id)),late=id=>id===t.id?1:done.has(id)?2:0
- return [...o.filter(i=>!late(i)),...o.filter(i=>late(i)===1),...o.filter(i=>late(i)===2)]
+function deckOrder(d=new Date()){
+ const n=dayNum(d),lead=weekLeads(Math.floor((n+3)/7))[(n+3)%7]
+ return [lead,...seededShuffle(deckIds.filter(i=>i!==lead),n)]
+}
+function homeDeck(){ // the lead stays first; routines done today go to the end
+ const [lead,...o]=deckOrder(),done=new Set(historyLog.filter(x=>day(new Date(x.date))===day(new Date())).map(x=>x.id))
+ return [lead,...o.filter(i=>!done.has(i)),...o.filter(i=>done.has(i))]
 }
 const read=k=>JSON.parse(localStorage.getItem('align.'+k)||'[]')
 let saved=read('saved'),historyLog=read('sessions'),page=0,current=0,slide=0
