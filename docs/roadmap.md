@@ -14,3 +14,4 @@ Claim an item in `docs/dev-log.md` before starting it.
 | R7 | Monthly flexibility check-ins with a progress chart | **Done v20** |
 | R8 | Optional cloud backup / sync | Later |
 | R9 | 2–4 week programmes | Later |
+|  | Activity & Settings tidy (owner request) | Done v22 |

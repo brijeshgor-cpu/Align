@@ -82,3 +82,12 @@ Shared by ChatGPT (Codex) and Claude. Newest entries at the bottom. See `AGENTS.
   Send a test now says why it failed (status, or not subscribed).
 - Fix (same day): a reminder set for a new time didn't fire if one had already been marked sent that day (the
   morning's empty push set `last`). `/subscribe` now clears `last` when the time, time zone or days change.
+
+## v22 — Cleaner Activity and Settings (Claude, 16 December 2026)
+- Owner: "the UI looks messy, make it look cleaner".
+- Settings are iOS-style grouped lists: You, Sessions, Sound & motion, Appearance, Daily reminder, Backup & restore,
+  About. Rows share one card with hairline dividers; on/off settings are switches; dropdowns show a plain value with ›.
+  Backup moved inside Settings; the version line is an About row ("Appearance" dropdown is now "Theme").
+- Activity order: stats, last 7 days, check-in (rows in one card), History (last 10, with date and minutes), Challenges &
+  badges (badge count in the header, badges as chips), Settings. Styles are scoped under `.act` (end of index.html's CSS).
+- IDs kept for code and checks: #settings, #alarm, #remDays, #remState, #restore, #flex.

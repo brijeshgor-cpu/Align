@@ -153,10 +153,57 @@ body.light{color:#252233;background:#f6f5fa;--muted:#635f73}
 .light .qs{background:linear-gradient(135deg,#efe8ff,#fff);border-color:#cdbdf2}.light .sportpick button{background:#ececf1;color:#222}.light .hint{color:#555}.art.frames b{position:absolute;inset:0;background-size:200% 200%;background-repeat:no-repeat}
 .light dialog .tools{background:white}
 footer{text-align:center;color:var(--muted);font-size:12px;padding:28px 0 4px;line-height:1.5}
+
+/* Activity and Settings, grouped lists (v22) */
+.act details{background:none;padding:0;margin:22px 0 0;border-radius:0}
+.act details[open]{padding-bottom:4px}
+.act summary{font-size:19px;font-weight:700;letter-spacing:-.4px;padding:14px 16px;background:#1c1c20;border-radius:16px}
+.act summary small{margin-left:auto;font-size:13px;font-weight:500;color:#9e99a8}.act summary small+*{margin-left:0}
+.act details[open] summary{margin-bottom:4px}
+.act .gcap{margin:20px 16px 7px;font-size:12px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;color:#8e8a97}
+.act .group{background:#1c1c20;border-radius:16px;overflow:hidden;margin:0}
+.act .group>*{border-radius:0;margin:0;background:none;box-shadow:none}
+.act .group>*+*{border-top:.5px solid #2e2e33}
+.act .gnote{margin:7px 16px 0;font-size:13px;line-height:1.4;color:#8e8a97}
+.act .setting{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:50px;padding:6px 16px;color:#ece9f1;font-size:16px;text-align:left}
+.act .setting select,.act .setting input:not([type=checkbox]){width:auto;max-width:55%;margin:0;padding:6px 0;border:none;background:none;color:#9e99a8;font-size:16px;text-align:right;text-align-last:right;-webkit-appearance:none;appearance:none}
+.act .setting select{padding-right:16px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 16'%3E%3Cpath d='M2 2l6 6-6 6' fill='none' stroke='%238e8a97' stroke-width='2'/%3E%3C/svg%3E") right center/7px no-repeat}
+.act .setting input[type=text]::placeholder{color:#6d6976}
+.act .setting input[type=time]{color:var(--accent,#dfcbff);font-weight:600}
+.act .setting input[type=time]::-webkit-calendar-picker-indicator{display:none}
+.act button.setting span{color:#8e8a97;font-size:15px}
+.act button.setting.accent{color:var(--accent,#dfcbff);font-weight:600;justify-content:center}
+.act button.setting.danger{color:#ff6b6b;justify-content:center}
+.act .switch{-webkit-appearance:none;appearance:none;width:51px!important;height:31px!important;flex:none;border-radius:31px;background:#39393f;position:relative;transition:background .2s;cursor:pointer;margin:0}
+.act .switch:before{content:'';position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px #0004;transition:transform .2s}
+.act .switch:checked{background:var(--accent,#cdadff)}.act .switch:checked:before{transform:translateX(20px)}
+.act .mini{display:flex;background:#2a2a2f;border-radius:9px;padding:2px}
+.act .mini button{padding:6px 11px;border-radius:7px;font-size:14px;color:#ccc}
+.act .mini [aria-pressed=true]{background:var(--accent,#dfcbff);color:var(--ink,#16141b);font-weight:600}
+.act .hrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 16px;font-size:15px}
+.act .hrow small{color:#8e8a97;white-space:nowrap;text-transform:none;letter-spacing:0;font-size:14px;font-weight:400}
+.act .setting .val{color:#8e8a97;font-size:15px}
+.act #flex .group{margin-top:0}.act .flexrow{padding:11px 16px;border-top:none}
+.act .flexsum{margin:0 0 8px;border-radius:16px}
+.act #flex .tightnote{margin:10px 16px 0}
+.act .plan{padding:13px 16px;border-bottom:none;flex-wrap:nowrap}.act .plan p{order:0;width:auto;margin:3px 0 0;font-size:13px;color:#8e8a97}.act .plan strong{display:block}
+.act .plan>strong{flex:1}
+.act .badges{display:flex;flex-wrap:wrap;gap:7px;margin:0 4px}
+.act .badges span{padding:7px 12px;border-radius:99px;background:#1c1c20;font-size:13px;color:#8e8a97}
+.act .badges .won{color:var(--accent,#dfcbff);font-weight:600}
+.light .act summary,.light .act .group,.light .act .badges span{background:#fff;box-shadow:0 1px 5px #2b165510}
+.light .act .group>*{background:none;box-shadow:none}
+.light .act .group>*+*{border-color:#e6e3ee}
+.light .act .setting{color:#282332}
+.light .act .switch{background:#e3e1e8}.light .act .switch:checked{background:var(--accent,#9b7ad6)}
+.light .act .mini{background:#ececf1}.light .act .mini button{color:#444}
+.light .act .setting input[type=time],.light .act .badges .won,.light .act .link,.light .act #flex .tightnote{color:#594185}
+.act summary small{text-transform:none;letter-spacing:0}
+.light .act .flexsum{background:#fff;box-shadow:0 1px 5px #2b165510}
 </style>
 <main></main>
-<script src="library.js?v=21"></script>
-<script src="motion.js?v=21"></script>
-<script src="custom.js?v=21"></script>
-<script src="guide.js?v=21"></script><script src="personal.js?v=21"></script>
-<script src="app.js?v=21"></script></html>
+<script src="library.js?v=22"></script>
+<script src="motion.js?v=22"></script>
+<script src="custom.js?v=22"></script>
+<script src="guide.js?v=22"></script><script src="personal.js?v=22"></script>
+<script src="app.js?v=22"></script></html>

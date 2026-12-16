@@ -210,12 +210,13 @@ function weekView(){
 function activity(){
  const lengths=historyLog.map(x=>x.steps??(x.name?null:routines[x.id]?.[1].length))
  const mins=Math.round(historyLog.reduce((a,b)=>a+sessionSeconds(b),0)/6)/10
- return `<div class="stats"><div><b>${streak()}</b>Day streak</div><div><b>${mins}</b>Minutes</div><div><b>${historyLog.length}</b>Sessions</div></div>
- ${lengths.includes(null)?'<p>Minutes exclude older custom sessions without recorded durations.</p>':''}
+ const recent=historyLog.slice(-10).reverse()
+ return `<div class="act"><div class="stats"><div><b>${streak()}</b>Day streak</div><div><b>${mins}</b>Minutes</div><div><b>${historyLog.length}</b>Sessions</div></div>
+ ${lengths.includes(null)?'<p class="gnote">Minutes exclude older custom sessions without recorded durations.</p>':''}
  ${sectionTitle('Last 7 days')}${weekView()}
  ${flexSection()}
- ${settings()}${achievements()}
- ${sectionTitle('History')}${historyLog.slice().reverse().map(x=>'<div class="bar">'+(x.name?safeText(x.name):routines[x.id]?.[0]||'Custom routine')+'<small>'+new Date(x.date).toLocaleDateString()+'</small></div>').join('')||'<p>Completed sessions will appear here.</p>'}`
+ ${sectionTitle('History')}${recent.length?'<div class="group">'+recent.map(x=>'<div class="hrow"><span>'+(x.name?safeText(x.name):routines[x.id]?.[0]||'Custom routine')+'</span><small>'+new Date(x.date).toLocaleDateString('en-GB',{day:'numeric',month:'short'})+(sessionSeconds(x)?' · '+Math.max(1,Math.round(sessionSeconds(x)/60))+' min':'')+'</small></div>').join('')+'</div>'+(historyLog.length>10?'<p class="gnote">Showing your last 10 of '+historyLog.length+' sessions.</p>':''):'<p class="gnote">Completed sessions will appear here.</p>'}
+ ${achievements()}${settings()}</div>`
 }
 function enabled(key){return localStorage.getItem('align.'+key)!=='false'}
 function show(i=page){

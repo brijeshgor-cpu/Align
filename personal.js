@@ -1,4 +1,4 @@
-const releaseLabel='Align v21 · Updated <time datetime="2026-12-16">16 December 2026</time>'
+const releaseLabel='Align v22 · Updated <time datetime="2026-12-16">16 December 2026</time>'
 const prefs=JSON.parse(localStorage.getItem('align.preferences')||'{}')
 function preference(key,value){
  prefs[key]=value
@@ -18,21 +18,20 @@ function timeText(seconds){
 function selectPref(label,key,values,fallback){
  return `<label class="setting">${label}<select onchange="preference('${key}',${typeof fallback==='number'?'+':''}this.value);show(3);document.querySelector('#settings').open=true">${values.map(v=>`<option value="${v}" ${v===(prefs[key]??fallback)?'selected':''}>${v}${['seconds','rest'].includes(key)?' sec':key==='goal'?' min':''}</option>`).join('')}</select></label>`
 }
+// Settings as grouped lists (v22): one card per group, rows divided by hairlines, toggles for on/off settings.
+const toggle=(key,label)=>`<label class="setting">${label}<input type="checkbox" role="switch" class="switch" ${(key==='voice'?prefs.voice:enabled(key))?'checked':''} onchange="${key==='voice'?"preference('voice',this.checked)":"localStorage.setItem('align."+key+"',this.checked)"}"></label>`
+const group=(title,rows,note='')=>`<h4 class="gcap">${title}</h4><div class="group">${rows}</div>${note?`<p class="gnote">${note}</p>`:''}`
 function settings(){
  return `<details id="settings"><summary>Settings</summary>
- <label class="setting">Name<input type="text" maxlength="32" placeholder="Your name" value="${safeText(prefs.name||'').replaceAll('"','&quot;')}" onchange="preference('name',this.value.trim())"></label>
- ${selectPref('Daily goal','goal',[2,5,10,15,20,30,45,60],10)}
- ${selectPref('Exercise length','seconds',[15,30,45,60],30)}
- ${selectPref('Rest','rest',[0,5,10,15,30],0)}
- ${selectPref('Appearance','theme',['Dark','Light'],'Dark')}
- ${selectPref('Accent','tint',['Lavender','Mint','Peach','Sky'],'Lavender')}
- ${[['sound','Timer sounds'],['animation','Animations'],['voice','Voice cues'],['prep','5 sec preparation'],['holds','Smart hold times']].map(([key,label])=>`<label class="setting">${label}<input type="checkbox" ${(key==='voice'?prefs.voice:enabled(key))?'checked':''} onchange="${key==='voice'?"preference('voice',this.checked)":"localStorage.setItem('align."+key+"',this.checked)"}"></label>`).join('')}
- <p>Voice availability depends on your device. Reduced Motion also limits animation.</p>
- <h3>Daily reminder</h3>${reminderPanel()}
- <h3>${releaseLabel}</h3><button class="pill" onclick="checkUpdate(this)">Check for updates</button></details>
- <details><summary>Backup & restore</summary><p>Back up your routines, favourites, history, challenges and settings. Keep the file private. Restore it on another device to transfer your data.</p>
- <div class="tools"><button onclick="exportData()">Export backup</button><button onclick="document.querySelector('#restore').click()">Restore file</button></div>
- <input type="file" hidden id="restore" accept=".json,application/json" onchange="restoreData(this.files[0]);this.value=''"></details>`
+ ${group('You',`<label class="setting">Name<input type="text" maxlength="32" placeholder="Your name" value="${safeText(prefs.name||'').replaceAll('"','&quot;')}" onchange="preference('name',this.value.trim())"></label>${selectPref('Daily goal','goal',[2,5,10,15,20,30,45,60],10)}`)}
+ ${group('Sessions',selectPref('Exercise length','seconds',[15,30,45,60],30)+selectPref('Rest','rest',[0,5,10,15,30],0)+toggle('prep','5 sec preparation')+toggle('holds','Smart hold times'),'Smart hold times give long holds more time and quick moves less.')}
+ ${group('Sound & motion',toggle('sound','Timer sounds')+toggle('voice','Voice cues')+toggle('animation','Animations'),'Voice depends on your device. Reduced Motion also limits animation.')}
+ ${group('Appearance',selectPref('Theme','theme',['Dark','Light'],'Dark')+selectPref('Accent','tint',['Lavender','Mint','Peach','Sky'],'Lavender'))}
+ <h4 class="gcap">Daily reminder</h4>${reminderPanel()}
+ ${group('Backup & restore','<button class="setting" onclick="exportData()">Export backup<span>›</span></button><button class="setting" onclick="document.querySelector(\'#restore\').click()">Restore from file<span>›</span></button>','Saves your routines, favourites, history, challenges, check-ins and settings. Keep the file private.')}
+ <input type="file" hidden id="restore" accept=".json,application/json" onchange="restoreData(this.files[0]);this.value=''">
+ ${group('About',`<div class="setting">Version<span class="val">${releaseLabel.replace(/^Align /,'').replace(' · Updated',' ·')}</span></div><button class="setting" onclick="checkUpdate(this.querySelector('span'))">Check for updates<span>›</span></button>`)}
+ </details>`
 }
 async function checkUpdate(b){
  try{
@@ -87,7 +86,7 @@ function joinPlan(number,id){
 }
 function achievements(){
  const badges=[[historyLog.length>=1,'First session'],[historyLog.length>=10,'10 sessions'],[historyLog.length>=50,'50 sessions'],[streak()>=7,'7-day streak'],[custom.length>0,'Routine creator']]
- return `<details><summary>Challenges & badges</summary><p>Finish a programme routine on separate days. Rest days won’t erase progress.</p>${challengeCards()}<h3>Badges</h3>${badges.map(([won,title])=>`<p>${won?'★':'○'} ${title}</p>`).join('')}</details>`
+ return `<details class="card-d"><summary>Challenges & badges<small>${badges.filter(b=>b[0]).length}/${badges.length} badges</small></summary><p class="gnote">Finish a programme routine on separate days. Rest days won’t erase progress.</p><div class="group">${challengeCards()}</div><h4 class="gcap">Badges</h4><div class="badges">${badges.map(([won,title])=>`<span class="${won?'won':''}">${won?'★':'○'} ${title}</span>`).join('')}</div></details>`
 }
 function sessionSeconds(x){return x.seconds??(x.steps??(x.name?0:routines[x.id]?.[1].length||0))*30}
 function dashboard(){
@@ -178,12 +177,12 @@ const reminder=()=>JSON.parse(localStorage.getItem('align.reminder')||'{"on":fal
 function reminderPanel(){
  const r=reminder(),supported='serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window
  const ios=/iPhone|iPad/.test(navigator.userAgent),home=navigator.standalone||matchMedia('(display-mode: standalone)').matches
- const time=`<label class="setting">Time<input type="time" id="alarm" value="${r.time}"></label>
- <div class="segments" id="remDays">${[['all','Every day'],['week','Weekdays']].map(([k,l])=>`<button aria-pressed="${r.days===k}" onclick="this.parentNode.querySelectorAll('button').forEach(b=>b.ariaPressed=b===this)" data-k="${k}">${l}</button>`).join('')}</div>`
- const calendar=`<p>Or <button class="link" onclick="calendarFile()">add a daily event to your calendar</button>.</p>`
- if(!supported||ios&&!home)return time+`<p>${ios?'To get notifications, add Align to your Home Screen (Share → Add to Home Screen) and open it from there.':'This browser can’t show notifications.'}</p>`+calendar
- return time+`<p id="remState">${r.on?'Reminders are on at '+r.time+(r.days==='week'?' on weekdays':' every day')+'.':'Get a notification at this time to stretch.'}</p>
- <div class="tools">${r.on?'<button onclick="setReminder(true)">Save time</button><button onclick="testReminder(this)">Send a test</button><button onclick="setReminder(false)">Turn off</button>':'<button onclick="setReminder(true)">Turn on reminders</button>'}</div>`+calendar
+ const rows=`<label class="setting">Time<input type="time" id="alarm" value="${r.time}"></label>
+ <div class="setting">Repeat<div class="mini" id="remDays">${[['all','Every day'],['week','Weekdays']].map(([k,l])=>`<button aria-pressed="${r.days===k}" onclick="this.parentNode.querySelectorAll('button').forEach(b=>b.ariaPressed=b===this)" data-k="${k}">${l}</button>`).join('')}</div></div>`
+ const calendar=`<p class="gnote">Or <button class="link" onclick="calendarFile()">add a daily event to your calendar</button>.</p>`
+ if(!supported||ios&&!home)return `<div class="group">${rows}</div><p class="gnote">${ios?'To get notifications, add Align to your Home Screen (Share → Add to Home Screen) and open it from there.':'This browser can’t show notifications.'}</p>`+calendar
+ return `<div class="group">${rows}${r.on?'<button class="setting" onclick="setReminder(true)">Save time<span>›</span></button><button class="setting" onclick="testReminder(this.querySelector(\'span\'))">Send a test<span>›</span></button><button class="setting danger" onclick="setReminder(false)">Turn off reminders</button>':'<button class="setting accent" onclick="setReminder(true)">Turn on reminders</button>'}</div>
+ <p class="gnote" id="remState">${r.on?'On at '+r.time+(r.days==='week'?' on weekdays':' every day')+'. It can arrive a few minutes after the time.':'Get a notification at this time to stretch.'}</p>`+calendar
 }
 async function setReminder(on){
  const state=document.querySelector('#remState'),say=t=>{if(state)state.textContent=t}
@@ -256,6 +255,6 @@ function flexSection(){
  const weakest=last.s.indexOf(Math.min(...last.s))
  return `<div id="flex">${sectionTitle('Flexibility check-in',flexDue()?'<button onclick="checkIn()">Check in now</button>':'')}
  <div class="flexsum"><b>${total(last)}/20</b><span>${c.length>1?(total(last)-total(first)>=0?'+':'')+(total(last)-total(first))+' since your first check-in':'Your starting point'}<br><small>${flexDue()?'Due now':'Next check-in '+next.toLocaleDateString('en-GB',{day:'numeric',month:'short'})}</small></span></div>
- ${flexTests.map(([name,,,levels],i)=>`<div class="flexrow"><span>${name}<small>${levels[last.s[i]-1]}</small></span>${spark(i)}<b>${last.s[i]}/5</b></div>`).join('')}
+ <div class="group">${flexTests.map(([name,,,levels],i)=>`<div class="flexrow"><span>${name}<small>${levels[last.s[i]-1]}</small></span>${spark(i)}<b>${last.s[i]}/5</b></div>`).join('')}</div>
  <button class="tightnote" onclick="detail(${flexTests[weakest][4]})">Work on ${flexTests[weakest][0].toLowerCase()}: ${routines[flexTests[weakest][4]][0]} routine ›</button></div>`
 }
