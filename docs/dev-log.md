@@ -326,3 +326,7 @@ Shared by ChatGPT (Codex) and Claude. Newest entries at the bottom. See `AGENTS.
 
 ## v48 — Home without Last 7 days (Claude, 16 December 2026)
 - Owner's request: the Last 7 days strip is gone from Home (`weekView()` removed); Activity → History's calendar replaces it.
+
+## v49 — Tagline (Claude, 16 December 2026)
+- Owner chose "Move well. Feel aligned." beside the name on Home (option C of three mock-ups): `.brand .tagline`, two
+  small grey lines after a thin divider. Fits at 320px.
