@@ -77,7 +77,7 @@ routines[SLEEP_ID]=['Sleep Ready',[2,90,84,13,11,12]]
 // Hips added for desk days). Each runs standing → seated → floor.
 const DESK_ID=2006,NECK_ID=2007,BACK_ID=2008,HIPS_ID=2009
 // v68: one line on the day's lead card saying why it's worth doing
-const leadWhy={0:'Good for posture after sitting',2:'A full-body reset, top to bottom',2006:'Good after a day at a desk',2007:'Eases a stiff neck from screens',2008:'Gentle relief for a tight lower back',2009:'Opens hips that sit all day',2010:'Every move done in your chair',2011:'Builds steadiness and helps prevent falls',2012:'Undoes the hunch from screens and sitting',2013:'Eases wrists after typing and phone use',2014:'A flowing yoga start to the day',2015:'Calm moves you can do on the bed or floor',2016:'Keeps legs strong, all from a chair',2020:'Two minutes without leaving your chair',2021:'Two minutes on your feet',2022:'Two minutes on the floor or bed',2023:'Two minutes for a screen-tired neck and wrists',2024:'Two minutes to wake up your body',2025:'Two minutes while the kettle boils',2002:'Helps you recover after exercise',2001:'Gets you ready before a workout',2003:'A slow wind-down for the evening'}
+const leadWhy={0:'Good for posture after sitting',2:'A full-body reset, top to bottom',2006:'Good after a day at a desk',2007:'Eases a stiff neck from screens',2008:'Gentle relief for a tight lower back',2009:'Opens hips that sit all day',2010:'Every move done in your chair',2011:'Builds steadiness and helps prevent falls',2012:'Undoes the hunch from screens and sitting',2013:'Eases wrists after typing and phone use',2014:'A flowing yoga start to the day',2015:'Calm moves you can do on the bed or floor',2016:'Keeps legs strong, all from a chair',2020:'Two minutes without leaving your chair',2021:'Two minutes on your feet',2022:'Two minutes on the floor or bed',2023:'Two minutes for a screen-tired neck and wrists',2024:'Two minutes to wake up your body',2025:'Two minutes while the kettle boils',2026:'Two minutes before you get up',2027:'Two minutes to open your hips',2028:'Two minutes for a stiff back',2002:'Helps you recover after exercise',2001:'Gets you ready before a workout',2003:'A slow wind-down for the evening'}
 routines[DESK_ID]=['Desk Stretch',[17,3,135,31,15,144,51,47,101]]
 routines[NECK_ID]=['Tech Neck',[128,16,130,2,132,29,32,19,7]]
 routines[BACK_ID]=['Lower Back Relief',[22,10,76,11,25,68,129,12]]
@@ -102,12 +102,15 @@ routines[CHAIRSTR_ID]=['Chair Strength',[46,45,162,161,149,44,48,49,142]]
 // v93 (owner): the app's niche is short bursts in a busy day. 2-minute breaks, each done in one place (chair, standing, floor),
 // on Home ("Got 2 minutes?") and first in Explore. Four moves at 30 s = 2 min.
 const BREAKS=[[2020,'Chair Break','At my desk',[128,118,119,101]],[2021,'Standing Break','Standing',[0,7,4,22]],[2022,'Floor Break','On the floor',[10,11,129,12]],
- [2023,'Screen Break','Neck & wrists',[16,2,144,145]],[2024,'Energy Boost','Need energy',[6,18,156,62]],[2025,'Kitchen Counter','Kettle’s on',[52,14,100,157]]]
+ [2023,'Screen Break','Neck & wrists',[16,2,144,145]],[2024,'Energy Boost','Need energy',[6,18,156,62]],[2025,'Kitchen Counter','Kettle’s on',[52,14,100,157]],
+ // v95 (owner): more floor-only breaks; in Explore and the Where are you? filter, not Home's chips (it keeps six)
+ [2026,'Wake Up in Bed','In bed',[133,26,12,129]],[2027,'Floor Hips','Hips on the floor',[13,113,127,147]],[2028,'Floor Back','Back on the floor',[81,76,25,68]]]
+const HOME_BREAKS=BREAKS.slice(0,6)
 BREAKS.forEach(([id,name,,list])=>{routines[id]=[name,list]})
 // v94 (owner): one break suggested for the time of day (Assumption: mornings want energy, working hours a chair, evenings the floor;
 // weekends standing), and a different one offered when a break finishes so short bursts can add up.
 function breakNow(d=new Date()){const h=d.getHours(),wk=d.getDay()%6===0;return h>=5&&h<11?2024:h>=17||h<5?2022:wk?2021:h>=14?2023:2020}
-const BREAK_NEXT={2020:2023,2023:2020,2021:2025,2025:2024,2024:2021,2022:2021}
+const BREAK_NEXT={2020:2023,2023:2020,2021:2025,2025:2024,2024:2021,2022:2027,2027:2028,2028:2022,2026:2022}
 // v94: where a routine is done, for the Explore filter
 const POS_OPTS=[['Any',''],['Chair',' · In a chair'],['Standing',' · Standing'],['Floor',' · On the floor']]
 let posPick=+localStorage.getItem('align.pos')||0
@@ -182,7 +185,7 @@ function streak(){
 }
 // v93: say where a routine is done when every move fits one place (seated moves can also be done standing, so chair wins)
 function posTag(list){const P=choices.Position,all=k=>list.length&&list.every(m=>P[k].includes(m));return all('Seated')?' · In a chair':all('Standing')?' · Standing':all('Floor')?' · On the floor':''}
-const covers={2020:118,2021:7,2022:129,2023:144,2024:156,2025:52,2016:46,2015:138,2014:154,2013:144,2012:135,2011:160,2010:118,2004:1,2005:11,2006:51,2007:16,2008:10,2009:117,0:0,1:1,2:5,3:12,4:18,5:14,6:16,7:8,1009:44,2000:6,2001:21,2002:11,2003:84}
+const covers={2026:133,2027:127,2028:81,2020:118,2021:7,2022:129,2023:144,2024:156,2025:52,2016:46,2015:138,2014:154,2013:144,2012:135,2011:160,2010:118,2004:1,2005:11,2006:51,2007:16,2008:10,2009:117,0:0,1:1,2:5,3:12,4:18,5:14,6:16,7:8,1009:44,2000:6,2001:21,2002:11,2003:84}
 function rows(list,exercise=false,play=false){
  return list.map((i,k)=>{
  const [name,data]=exercise?moves[i]:routines[i]
@@ -257,7 +260,7 @@ function homeSections(){
  const tight=new Set(typeof tightAreas==='function'?tightAreas().map(a=>focusAreas[a][1]):[])
  const now=breakNow()
  return quickHTML()+sectionTitle('Got 2 minutes?','<button onclick="breaksAll()">See all ›</button>')+rows([now],false,true)+
-  '<div class="tightchips breaks">'+BREAKS.filter(b=>b[0]!==now).map(([id,,label])=>`<button onclick="track('tap','break:${id}');detail(${id})">${label}</button>`).join('')+'</div>'+
+  '<div class="tightchips breaks">'+HOME_BREAKS.filter(b=>b[0]!==now).map(([id,,label])=>`<button onclick="track('tap','break:${id}');detail(${id})">${label}</button>`).join('')+'</div>'+
   sectionTitle('What feels tight?','<button onclick="show(4)">See all ›</button>')+
   '<div class="tightchips">'+[[8,'Neck'],[9,'Shoulders'],[10,'Lower back'],[11,'Hips'],[12,'Hamstrings'],[13,'Calves']].map(([id,n])=>`<button class="${tight.has(id)?'on':''}" onclick="track('tap','tight:${n}');detail(${id})">${n}</button>`).join('')+'</div>'
 }

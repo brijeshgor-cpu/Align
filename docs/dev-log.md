@@ -595,3 +595,10 @@ Shared by ChatGPT (Codex) and Claude. Newest entries at the bottom. See `AGENTS.
   Counter → Energy Boost → Standing, Floor → Standing); Done stays below it. Tracked as `again2`.
 - Explore → Routines: "Where are you?" Any | Chair | Standing | Floor (`posPick`, store `align.pos`) shows only routines done in
   that place (`posTag`), sports included; Programmes are hidden while a place is picked.
+
+## v95 — Three more floor breaks (Claude, 16 December 2026)
+- Owner approved: the Floor filter only had Floor Break and Bedtime Floor.
+- Wake Up in Bed (2026: Lying Chin Tucks, Heel Slides, Knees to Chest, Lying Spinal Twist), Floor Hips (2027: Butterfly, 90/90 Hip
+  Switch, Pigeon, Frog) and Floor Back (2028: Sphinx, Quadruped Rock Backs, Glute Bridges, Single Knee Hug), 2 min each.
+- In Explore's Got 2 minutes? group and the Floor filter; Home keeps its six chips (`HOME_BREAKS`). Another 2 minutes? chains the
+  floor breaks: Floor Break → Floor Hips → Floor Back → Floor Break; Wake Up in Bed → Floor Break.

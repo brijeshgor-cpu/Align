@@ -382,11 +382,11 @@ const server = http.createServer((req, res) => {
     await page.locator('.cta').first().click()
     for (let n = 0; n < 60; n++) { if (await page.evaluate(() => { if (!document.querySelector('.player')) return true; end = Date.now(); return false })) break; await page.waitForTimeout(120) }
     const again = await page.evaluate(() => document.querySelector('.again2')?.textContent || '')
-    if (!/Another 2 minutes\? Standing Break/.test(again)) throw Error('again: ' + again)
+    if (!/Another 2 minutes\? Floor Hips/.test(again)) throw Error('again: ' + again)
     await page.click('.again2'); await page.waitForTimeout(300)
-    const playing = await page.evaluate(() => current === 2021 && !!document.querySelector('.player'))
+    const playing = await page.evaluate(() => current === 2027 && !!document.querySelector('.player'))
     await page.evaluate(() => { clearInterval(interval); show(0) })
-    if (!playing) throw Error('Another 2 minutes did not start Standing Break')
+    if (!playing) throw Error('Another 2 minutes did not start Floor Hips')
     const f = await page.evaluate(() => {
       show(1); posSet(3); const floor = [...document.querySelectorAll('#results .row span')].map(x => x.textContent)
       const ok = floor.length >= 2 && floor.every(x => /On the floor/.test(x)), prog = /Programmes/.test(document.querySelector('#results').innerText), sports = !!document.querySelector('#sports')
