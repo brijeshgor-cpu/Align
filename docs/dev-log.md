@@ -395,3 +395,8 @@ Shared by ChatGPT (Codex) and Claude. Newest entries at the bottom. See `AGENTS.
 ## v63 — Just one beep (Claude, 16 December 2026)
 - Owner: no start chime after the countdown: one beep at 1, then the change is silent (flash only, `goCue()`). Parts too
   short for a countdown (or with it off) still chime, so every change has one sound. Test sound plays one beep.
+
+## v64 — Ask for a name (Claude, 16 December 2026)
+- Owner: new users get a "Welcome to Align · What should we call you?" card first in the top swipe (`nameCard()`), until
+  they save or skip (`align.nameAsked`); the name (Settings → You) greets them: "Good morning, Bobby". The greeting now
+  stays on the "next" card too. The top swipe takes any number of cards: name, score invite, routine.

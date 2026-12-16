@@ -1,4 +1,4 @@
-const releaseLabel='Align v63 · Updated <time datetime="2026-12-16">16 December 2026</time>'
+const releaseLabel='Align v64 · Updated <time datetime="2026-12-16">16 December 2026</time>'
 const prefs=JSON.parse(localStorage.getItem('align.preferences')||'{}')
 function preference(key,value){
  prefs[key]=value
@@ -115,9 +115,15 @@ const scoreInvite=()=>!flexChecks().length&&Date.now()-(+localStorage.getItem('a
 function scoreLater(){localStorage.setItem('align.scoreLater',Date.now());show(0)}
 // v59 (owner): while the invite shows, it shares the top spot with the routine card as a swipe (invite first, the
 // routine card peeking at the side, dots under).
+// v64: the top spot is a swipe when there's something to set up: a name card (until a name is saved or skipped,
+// 'align.nameAsked'), the score invite (until the first check-in), then the routine card.
+const nameInvite=()=>!prefs.name&&!localStorage.getItem('align.nameAsked')
+function nameCard(){return `<form class="wake am invite name" onsubmit="event.preventDefault();saveName(this.n.value)"><span><small>Welcome to Align</small><b>What should we call you?</b><input name="n" type="text" maxlength="32" placeholder="Your first name" autocomplete="given-name" enterkeyhint="done"></span><div class="ibtn"><button class="pill">Save</button><button type="button" class="later" onclick="saveName('')">Skip</button></div></form>`}
+function saveName(v){v=v.trim();if(v)preference('name',v);localStorage.setItem('align.nameAsked','1');show(0)}
 function wakeCard(){
- if(!scoreInvite())return routineCard()
- return `<div class="topswipe" onscroll="const k=Math.round(this.scrollLeft/(this.firstElementChild.offsetWidth+10));this.nextElementSibling.querySelectorAll('i').forEach((d,n)=>d.classList.toggle('on',n===k))">${inviteCard()}${routineCard()}</div><div class="tdots"><i class="on"></i><i></i></div>`
+ const cards=[...(nameInvite()?[nameCard()]:[]),...(scoreInvite()?[inviteCard()]:[]),routineCard()]
+ if(cards.length===1)return cards[0]
+ return `<div class="topswipe" onscroll="const k=Math.round(this.scrollLeft/(this.firstElementChild.offsetWidth+10));this.nextElementSibling.querySelectorAll('i').forEach((d,n)=>d.classList.toggle('on',n===k))">${cards.join('')}</div><div class="tdots">${cards.map((_,k)=>`<i${k?'':' class="on"'}></i>`).join('')}</div>`
 }
 function inviteCard(){return `<div class="wake am invite"><span><small>Get your Align score</small><b>2 minutes, 4 questions</b>Then watch your flexibility improve.</span><div class="ibtn"><button class="pill" onclick="checkIn()">Start</button><button class="later" onclick="scoreLater()">Not now</button></div></div>`}
 function routineCard(){
@@ -126,7 +132,7 @@ function routineCard(){
  if(t.finished)return `<div class="wake done-day"><span><small>${greet}</small><b>Done for today ✓</b>${evening?'See you tomorrow.':'Nice work.'}</span></div>`
  const id=t.id,cover=id===WAKE_ID?1:id===SLEEP_ID?11:covers[id]
  const sub=id===WAKE_ID?'6 standing moves, no mat':id===SLEEP_ID?'6 slow moves, on the bed is fine':routines[id][1].length+' moves · today’s pick'
- return `<div class="wake am${evening?' pm':''}"><button class="wtap" onclick="detail(${id})">${art(cover)}<span><small>${t.next?'Next':greet}</small><b>${routines[id][0]} · ${duration(routines[id][1].length)}</b>${sub}</span></button><button class="pill" onclick="detail(${id});start()">Start</button></div>`
+ return `<div class="wake am${evening?' pm':''}"><button class="wtap" onclick="detail(${id})">${art(cover)}<span><small>${greet}${t.next?' · next':''}</small><b>${routines[id][0]} · ${duration(routines[id][1].length)}</b>${sub}</span></button><button class="pill" onclick="detail(${id});start()">Start</button></div>`
 }
 // v50: the header's status pill: streak, then the Align score; the ring around it fills with today's minutes.
 function statusPill(){

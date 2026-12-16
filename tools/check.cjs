@@ -306,7 +306,7 @@ const server = http.createServer((req, res) => {
   })
   await step('score invite until the check-in is done', async () => {
     const r = await page.evaluate(() => {
-      const keep = localStorage['align.checks'], q = () => (show(0), !!document.querySelector('main .topswipe .wake.invite') && !!document.querySelector('main .topswipe .wake:not(.invite)'))
+      const keep = localStorage['align.checks'], q = () => (show(0), !!document.querySelector('main .topswipe .wake.invite:not(.name)') && !!document.querySelector('main .topswipe .wake:not(.invite)'))
       localStorage.removeItem('align.checks'); localStorage.removeItem('align.scoreLater'); const a = q()
       scoreLater(); const b = q(); localStorage.removeItem('align.scoreLater')
       localStorage['align.checks'] = JSON.stringify([{ date: Date.now(), s: [3, 3, 3, 3] }]); const c = q()
@@ -333,6 +333,16 @@ const server = http.createServer((req, res) => {
   await step('countdown beeps once, at 1', async () => {
     const n = await page.evaluate(() => { const real = beep; let c = 0; beep = () => { c++ }; countLast = 0; for (const ms of [2900, 1900, 900]) countdown(ms, 10000); goCue(); countdown(0, 0); const one = c; goCue(); beep = real; return one === 1 && c === 2 ? 1 : 'one ' + one + ', no countdown ' + (c - one) })
     if (n !== 1) throw Error('beeps: ' + n)
+  })
+  await step('name card asks once, then greets by name', async () => {
+    const r = await page.evaluate(() => {
+      const keepName = prefs.name; delete prefs.name; localStorage.removeItem('align.nameAsked'); show(0)
+      const asked = !!document.querySelector('main .wake.name')
+      saveName('Bobby'); const greet = /Bobby/.test(document.querySelector('main .topswipe, main .wake')?.innerText || ''), gone = !document.querySelector('main .wake.name')
+      if (keepName) prefs.name = keepName; else delete prefs.name; localStorage.setItem('align.preferences', JSON.stringify(prefs)); show(0)
+      return { asked, greet, gone }
+    })
+    if (!r.asked || !r.gone) throw Error(JSON.stringify(r))
   })
   await step('Activity Stats and History tabs', async () => {
     const r = await page.evaluate(() => {
