@@ -1,7 +1,7 @@
 // v1.00 (owner, 16 December 2026): the version people see is APP_VERSION (v1.00, then v1.01, v1.02 … one step a
 // release unless the owner names a bigger one). BUILD is the internal release number that ?v=, the service worker's
 // cache and the anonymous usage stats use; it still goes up by one every release.
-const BUILD='115',APP_VERSION='1.00'
+const BUILD='116',APP_VERSION='1.00'
 const releaseLabel='Align v'+APP_VERSION+' · Updated <time datetime="2026-12-16">16 December 2026</time>'
 const prefs=JSON.parse(localStorage.getItem('align.preferences')||'{}')
 function preference(key,value){
@@ -318,7 +318,7 @@ const appVersion=BUILD
 function routineKey(id){return custom.some(r=>r.id===id)?'custom':id===9000?'quick':id===PROG_ID?'prog:'+(readProg()?.g??'-'):id>=singleStart&&id<singleStart+moves.length?'ex:'+(id-singleStart):'r:'+id}
 function track(e,item='',n=0,secs=0){
  try{
-  if(!enabled('usage')||devMode()||!/\.github\.io$/.test(location.hostname)||!navigator.sendBeacon)return
+  if(!enabled('usage')||devMode()||!/(\.github\.io|(^|\.)aligntoday\.uk)$/.test(location.hostname)||!navigator.sendBeacon)return
   const ios=/iPhone|iPad/.test(navigator.userAgent)||/Macintosh/.test(navigator.userAgent)&&'ontouchend' in document,android=/Android/.test(navigator.userAgent)
   const pl=ios?(standalone()?'ios-app':'ios-web'):android?(standalone()?'android-app':'android-web'):'desktop'
   navigator.sendBeacon(PUSH_API+'/u',JSON.stringify({e,i:String(item).slice(0,40),n:Math.round(n)||0,s:Math.round(secs)||0,v:appVersion,pl}))

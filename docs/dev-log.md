@@ -778,3 +778,10 @@ Owner chose Option A, next to the streak, a personal target, and celebrations wi
 - Owner: new Help section "Getting started", after "What Align is". It explains the welcome screen (iPhone Safari, Home
   Screen app, Android, built-in browsers) with two screenshots: help/welcome.webp (install steps in Safari) and
   help/welcome2.webp (name, ✓ installed, Open Align in the Home Screen app).
+
+## v1.00 (build 116) — Ready for aligntoday.uk (Claude, 16 December 2026)
+
+- Owner bought **aligntoday.uk** (Cloudflare Registrar) and added DNS records pointing it at GitHub Pages: A records
+  185.199.108–111.153 on `@`, and CNAME `www` → brijeshgor-cpu.github.io, all DNS only.
+- Worker: `ORIGINS` adds https://aligntoday.uk and https://www.aligntoday.uk (redeployed; CORS checked). Usage events
+  are now also sent from aligntoday.uk (`track()` host check). The github.io origin stays allowed for anyone still on it.
