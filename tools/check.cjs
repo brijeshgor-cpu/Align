@@ -344,15 +344,19 @@ const server = http.createServer((req, res) => {
   })
   await step('Quick Stretch shows only areas that match the position and equipment', async () => {
     const r = await page.evaluate(() => {
-      quick = { minutes: 5, position: 'Any', free: false, areas: [4] }; quickForm(); const d = document.querySelector('dialog[open]')
+      quick = { minutes: 5, position: 'Any', free: false, areas: [5] }; quickForm(); const d = document.querySelector('dialog[open]')
       const all = d.querySelectorAll('.qareas button').length
-      quickSet('position', 'Seated'); quickSet('free', true)
-      const names = [...d.querySelectorAll('.qareas button')].map(b => b.childNodes[0].textContent), dropped = /Lower back taken off/.test(d.innerText)
+      quickSet('free', true); quickSet('position', 'Seated')
+      const names = [...d.querySelectorAll('.qareas button')].map(b => b.childNodes[0].textContent), dropped = /Core taken off/.test(d.innerText)
       const every = quickAreas().every(([i]) => focusAreas[i][2].some(m => moves[m] && quickMatch(m)))
       d.querySelector('.cta').click(); const built = routines[9000][1].length === 10 && routines[9000][1].every(quickMatch)
       show(0); quick = null; return { all, names, dropped, every, built }
     })
-    if (r.all < 15 || r.names.includes('Lower back') || !r.names.includes('Neck') || !r.dropped || !r.every || !r.built) throw Error(JSON.stringify(r))
+    if (r.all < 15 || r.names.includes('Core') || !r.names.includes('Lower back') || !r.names.includes('Hips') || !r.names.includes('Neck') || !r.dropped || !r.every || !r.built) throw Error(JSON.stringify(r))
+  })
+  await step('every exercise has a target area', async () => {
+    const none = await page.evaluate(() => moves.map((_, m) => m).filter(m => !focusAreas.some(a => a[2].includes(m))))
+    if (none.length) throw Error('no area: ' + none.join(','))
   })
   await step('score invite until the check-in is done', async () => {
     const r = await page.evaluate(() => {

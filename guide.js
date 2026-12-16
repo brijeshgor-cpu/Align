@@ -26,24 +26,25 @@ function modal(title,content){
  d.showModal()
  return d
 }
+// v77: the 18 exercises added in v44 (100–117) had no target areas, so Quick Stretch and the Body map never used them.
 const focusAreas=[
  ['Neck',8,[2,16,28,29,0,17],'Neck and upper trapezius','Gentle neck control','Keep the shoulders down and avoid forcing end range.','Use a smaller nod with back support.'],
- ['Shoulders',9,[0,1,3,17,18,19,31,32,33,34,42,78,88,89,90],'Deltoids, triceps and shoulder stabilisers','Shoulder and arm mobility','Avoid flaring your ribs or shrugging toward your ears.','Lower the elbows and shorten the reach.'],
- ['Chest',14,[7,30,35,43,56,73,91],'Pectorals and front shoulders','Control through the upper body','Avoid arching your lower back.','Reduce the arm travel and keep elbows soft.'],
- ['Upper back',1000,[30,32,51,57,76,81,10],'Upper back and shoulder blades','Upper spine mobility','Avoid pulling on the neck.','Stay more upright and shorten the movement.'],
- ['Lower back',10,[10,11,12,50,68,76,81,26,4,22],'Spinal stabilisers and hips','Gentle lumbar and hip movement','Avoid pushing through pain or locking your breath.','Use a smaller range with a cushion for support.'],
- ['Core',1007,[4,66,67,71,72,74,75,77,84,86],'Abdominals, obliques and spinal stabilisers','Trunk control','Avoid twisting suddenly or holding your breath.','Shorten the lever by bending your limbs.'],
+ ['Shoulders',9,[0,1,3,17,18,19,31,32,33,34,42,78,88,89,90,116],'Deltoids, triceps and shoulder stabilisers','Shoulder and arm mobility','Avoid flaring your ribs or shrugging toward your ears.','Lower the elbows and shorten the reach.'],
+ ['Chest',14,[7,30,35,43,56,73,91,115],'Pectorals and front shoulders','Control through the upper body','Avoid arching your lower back.','Reduce the arm travel and keep elbows soft.'],
+ ['Upper back',1000,[30,32,51,57,76,81,10,114,115,116],'Upper back and shoulder blades','Upper spine mobility','Avoid pulling on the neck.','Stay more upright and shorten the movement.'],
+ ['Lower back',10,[10,11,12,50,68,76,81,26,4,22,100,102],'Spinal stabilisers and hips','Gentle lumbar and hip movement','Avoid pushing through pain or locking your breath.','Use a smaller range with a cushion for support.'],
+ ['Core',1007,[4,66,67,71,72,74,75,77,84,86,102,108],'Abdominals, obliques and spinal stabilisers','Trunk control','Avoid twisting suddenly or holding your breath.','Shorten the lever by bending your limbs.'],
  ['Arms',1008,[3,31,42,56,15,27],'Biceps, triceps and forearms','Arm mobility and control','Avoid locking the elbows.','Reduce the reach.'],
  ['Hands',1006,[36,37,38,39,40,41,43],'Finger and forearm muscles','Finger coordination','Avoid squeezing hard.','Rest your forearm and move slowly.'],
  ['Wrists',15,[15,27,36,37,38,39,40,41,43],'Wrist flexors and extensors','Wrist mobility','Avoid forcing the wrist with your other hand.','Support your forearm on a table.'],
- ['Hips',11,[9,13,22,53,54,60,64,65,68,76,80,85,87],'Hip flexors and gluteal muscles','Hip mobility and balance','Keep the pelvis steady.','Shorten your range and use stable support.'],
- ['Inner thighs',1002,[5,13,63,85,86,87],'Hip adductors','Inner thigh mobility','Avoid pressing the knees outward.','Narrow your stance or soften your knees.'],
- ['Glutes',1003,[21,22,25,46,54,58,60,63,74,79,80,83],'Gluteals and hip stabilisers','Hip stability','Avoid arching the back to gain height.','Reduce the lift or bend.'],
- ['Quads',1001,[21,44,46,52,58,63,70,82],'Quadriceps','Control at the front of the thigh','Keep the knees aligned without forcing a bend.','Use a shallower bend or a smaller lift.'],
- ['Knees',1004,[21,26,44,45,46,52,58,70,82,99],'Quadriceps and hamstrings','Knee mobility','Avoid snapping the knee straight.','Move through a smaller arc.'],
- ['Hamstrings',12,[8,22,23,47,53,69,70,82,85],'Hamstrings','Back-of-thigh mobility','Avoid rounding your back to reach further.','Bend your knee slightly more.'],
- ['Calves',13,[14,20,24,48,49,55,59,98],'Calf and shin muscles','Ankle mobility and calf control','Avoid bouncing at the end of a stretch.','Reduce the heel or toe lift.'],
- ['Feet & ankles',1005,[24,48,49,55,59,92,93,94,95,96,97,98],'Foot and lower-leg muscles','Foot coordination and ankle movement','Keep movements small without gripping hard.','Sit down and move one foot at a time.'],
+ ['Hips',11,[9,13,22,53,54,60,64,65,68,76,80,85,87,100,101,107,112,113,114,117],'Hip flexors and gluteal muscles','Hip mobility and balance','Keep the pelvis steady.','Shorten your range and use stable support.'],
+ ['Inner thighs',1002,[5,13,63,85,86,87,104,112],'Hip adductors','Inner thigh mobility','Avoid pressing the knees outward.','Narrow your stance or soften your knees.'],
+ ['Glutes',1003,[21,22,25,46,54,58,60,63,74,79,80,83,100,101,103,104,107,109,110,111,113],'Gluteals and hip stabilisers','Hip stability','Avoid arching the back to gain height.','Reduce the lift or bend.'],
+ ['Quads',1001,[21,44,46,52,58,63,70,82,103,104,111,112,117],'Quadriceps','Control at the front of the thigh','Keep the knees aligned without forcing a bend.','Use a shallower bend or a smaller lift.'],
+ ['Knees',1004,[21,26,44,45,46,52,58,70,82,99,103,111],'Quadriceps and hamstrings','Knee mobility','Avoid snapping the knee straight.','Move through a smaller arc.'],
+ ['Hamstrings',12,[8,22,23,47,53,69,70,82,85,109,110,114],'Hamstrings','Back-of-thigh mobility','Avoid rounding your back to reach further.','Bend your knee slightly more.'],
+ ['Calves',13,[14,20,24,48,49,55,59,98,105,106],'Calf and shin muscles','Ankle mobility and calf control','Avoid bouncing at the end of a stretch.','Reduce the heel or toe lift.'],
+ ['Feet & ankles',1005,[24,48,49,55,59,92,93,94,95,96,97,98,105,106],'Foot and lower-leg muscles','Foot coordination and ankle movement','Keep movements small without gripping hard.','Sit down and move one foot at a time.'],
  ['Whole body',2,[6,45,61,62,67],'Hips, legs and trunk','General warm-up','Avoid rushing or landing heavily.','Slow down and take smaller steps.']
 ]
 function info(m){
@@ -74,8 +75,9 @@ let quick
 // v76 (owner): Quick Stretch filters as you choose. Position is a row of buttons; only areas with matching moves for
 // that position and equipment show (each with its count); an area that drops out is unselected; a live line says what
 // you'll get, and the button can't build an empty routine. "Active minutes" is now "How long have you got?".
+// v77: with Seated, sitting on a chair doesn't count as equipment, so No equipment keeps the chair moves.
 const quickMatch=m=>{const P=choices.Position
- return (!quick.free||!supportMoves.includes(m))&&(quick.position==='Any'||(quick.position==='No floor'?!P.Floor.includes(m):P[quick.position].includes(m)))&&!(quick.position==='Seated'&&P.Floor.includes(m))}
+ return (!quick.free||!supportMoves.includes(m)||quick.position==='Seated'&&P.Seated.includes(m))&&(quick.position==='Any'||(quick.position==='No floor'?!P.Floor.includes(m):P[quick.position].includes(m)))&&!(quick.position==='Seated'&&P.Floor.includes(m))}
 const quickAreas=()=>focusAreas.slice(0,-1).map(([name,,list],i)=>[i,name,[...new Set(list)].filter(m=>moves[m]&&quickMatch(m)).length]).filter(a=>a[2]>0)
 function quickBody(){
  const areas=quickAreas(),open=new Set(areas.map(a=>a[0]))
@@ -88,7 +90,7 @@ function quickBody(){
  const gone=dropped.length?`<p class="qnote bad">${dropped.join(', ')} taken off: no ${quick.position==='Any'?'':quick.position.toLowerCase()+' '}moves${quick.free?' without equipment':''}.</p>`:''
  return `<small>How long have you got?</small><div class="segments">${[2,5,10,15,20].map(m=>`<button aria-pressed="${quick.minutes===m}" onclick="quickSet('minutes',${m})">${m} min</button>`).join('')}</div>
  <small>Position</small><div class="chips qpos">${pos.map(p=>`<button aria-pressed="${quick.position===p}" onclick="quickSet('position','${p}')">${p}</button>`).join('')}</div>
- <label class="setting">No equipment or support<input type="checkbox" ${quick.free?'checked':''} onchange="quickSet('free',this.checked)"></label>
+ <label class="setting">${quick.position==='Seated'?'No equipment (a chair is fine)':'No equipment or support'}<input type="checkbox" ${quick.free?'checked':''} onchange="quickSet('free',this.checked)"></label>
  <h3>Target areas</h3><p class="gnote">Leave blank for a mix. The number is how many moves match. Showing areas with ${quick.position==='Any'?'':quick.position.toLowerCase()+' '}moves${quick.free?' that need no equipment':''}.</p>
  <div class="chips qareas">${areas.map(([i,name,c])=>`<button aria-pressed="${quick.areas.includes(i)}" onclick="quickArea(${i})">${name}<i>${c}</i></button>`).join('')}</div>${gone}
  <p class="qnote${none||tooMany?' bad':''}" id="issue" role="status">${note}</p><button class="cta" onclick="generateQuick()" ${none||tooMany?'disabled':''}>Build ${quick.minutes}-minute routine</button>`

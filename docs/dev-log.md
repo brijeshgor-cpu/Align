@@ -471,3 +471,9 @@ Shared by ChatGPT (Codex) and Claude. Newest entries at the bottom. See `AGENTS.
   its count; an area that drops out is taken off with a note saying why. A live line says what you'll get (moves,
   areas, repeats), and Build is disabled when nothing matches or there are too many areas for the time.
 - Shared filter `quickMatch(m)` used by the form and `generateQuick()`.
+
+## v77 — Exercise tags fixed: new moves have areas, Seated keeps chair moves (Claude, 16 December 2026)
+- The 18 exercises added in v44 (100–117) had no target areas (`focusAreas`), so Quick Stretch, the Body map and the
+  exercise guide's form check never used them. Each now has its areas; a check makes sure every exercise has one.
+- With Seated, No equipment no longer removes chair moves (the chair isn't equipment); the box reads "No equipment
+  (a chair is fine)". Seated + no equipment now offers 15 areas, including Lower back, Hips, Glutes and Hamstrings.
