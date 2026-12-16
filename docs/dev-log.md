@@ -517,3 +517,11 @@ Shared by ChatGPT (Codex) and Claude. Newest entries at the bottom. See `AGENTS.
   quick-build, tight chips, solo, install, prog-start, area length) to the Worker's `/u` → Analytics Engine
   `align_usage`. Custom routines are only "custom"; no name, ID or IP. Not sent locally or in dev mode.
 - Worker deployed with the `USAGE` binding; checked a test event is stored and other origins are refused.
+
+## v85 — 10 new exercises: seated moves, Downward Dog and Pigeon (Claude, 16 December 2026)
+- New exercises 118–127, each with a clay video, a muscle picture and a sprite thumbnail (`video/thumbs.webp` now 10x13; motion.js `EXERCISES=128, ROWS=13`):
+  Seated Twist, Seated Cat-Cow, Seated Side Bend, Seated Hip Flexor Stretch, Seated Knee to Chest, Seated Hip Hinge, Seated Lean-Backs, Seated Neck to Armpit Stretch, Downward Dog, Pigeon Pose.
+- Tagged in Type, Position (8 seated, 2 floor), library groups, `focusAreas`, `switches`, `longHolds` and `supportMoves` (chair moves, allowed when Seated). Spec in `tools/new-exercises-v85.json`; frames, video and muscle specs extended.
+- Seated + no equipment now covers Core and Upper back; Travel's In Your Seat uses the new seated moves.
+- Test: the Quick Stretch dropped-area check now uses Inner thighs (Core has seated moves now). check.cjs counts 128 videos and pictures.
+- Composio cost: 10 videos × $0.3475 + 10 images ≈ $0.48, total ≈ $3.96. No retries needed.

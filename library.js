@@ -98,21 +98,31 @@ const additions=[
  ['World’s Greatest Stretch','From a low lunge, place the inside hand down. Rotate and reach the other arm to the ceiling, then back.'],
  ['Thoracic Open Book','Lie on your side, knees bent, arms together. Open the top arm over to the other side, following it with your eyes.'],
  ['Thread the Needle','On all fours, reach one arm up to the ceiling, then thread it under your body, resting the shoulder down.'],
- ['Couch Stretch','Kneel with your back foot up on a sofa or bench behind you. Step the other foot forward and lift your chest.']
+ ['Couch Stretch','Kneel with your back foot up on a sofa or bench behind you. Step the other foot forward and lift your chest.'],
+ ["Seated Twist", "Sit tall near the front of the chair, feet flat. Turn your chest to one side, one hand on the opposite knee and the other on the chair back. Grow taller as you breathe in, turn a little further as you breathe out."],
+ ["Seated Cat-Cow", "Sit tall with hands on your knees. Breathe in, lift your chest and arch the back. Breathe out, round the back and drop the chin. Flow slowly between the two."],
+ ["Seated Side Bend", "Sit tall, feet wide and flat. Reach one arm overhead and lean gently to the other side, letting the other hand rest on the chair. Keep both hips down."],
+ ["Seated Hip Flexor Stretch", "Sit sideways on the edge of the chair. Let the outer leg slide back with the knee pointing down and the toes on the floor. Sit tall and tuck the pelvis under until the front of the hip stretches."],
+ ["Seated Knee to Chest", "Sit tall near the front of the chair. Lift one knee and hug it towards your chest with both hands. Keep the back long and the other foot flat."],
+ ["Seated Hip Hinge", "Sit near the front of the chair with feet wide. With a long, flat back, hinge forward from the hips, hands sliding down the thighs. Feel the back of the thighs, then rise slowly."],
+ ["Seated Lean-Backs", "Sit tall near the front of the chair, arms crossed on your chest. With a long back, lean back slowly a little way, hold, then return to upright."],
+ ["Seated Neck to Armpit Stretch", "Sit tall and hold the chair seat with one hand. Turn your nose towards the opposite armpit and let the head drop forward. Rest the free hand lightly on the back of the head."],
+ ["Downward Dog", "From hands and knees, tuck the toes and lift the hips up and back into an upside-down V. Press the floor away, lengthen the spine and let the heels sink towards the floor."],
+ ["Pigeon Pose", "From hands and knees, bring one knee forward behind the wrist with the shin angled across. Slide the other leg straight back. Square the hips and lower the chest as far as is comfortable."]
 ]
-const switches=[2,3,4,9,14,15,23,26,31,44,47,52,53,54,55,58,60,64,65,68,69,70,75,77,78,79,80,82,83,84,86,90,92,93,96,97,99,100,101,102,103,105,106,107,108,109,110,111,114,115,116,117]
+const switches=[2,3,4,9,14,15,23,26,31,44,47,52,53,54,55,58,60,64,65,68,69,70,75,77,78,79,80,82,83,84,86,90,92,93,96,97,99,100,101,102,103,105,106,107,108,109,110,111,114,115,116,117,118,120,121,122,125,127]
 const groups=[
- ['Neck & posture',[2,16,28,29,17,0,32,51]],
- ['Shoulders & arms',[0,1,3,17,18,19,31,33,34,42,56,57,78,116]],
+ ['Neck & posture',[2,16,28,29,17,0,32,51,125]],
+ ['Shoulders & arms',[0,1,3,17,18,19,31,33,34,42,56,57,78,116,126]],
  ['Hands & wrists',[15,27,36,37,38,39,40,41,43]],
- ['Chest & upper back',[7,30,32,35,51,56,57,73,88,90,91,114,115,116]],
- ['Back & core',[4,10,11,12,25,50,66,68,71,72,75,76,77,81,84,89,102,108,115]],
- ['Hips & glutes',[5,9,13,22,25,26,53,54,60,63,74,79,80,83,85,86,87,100,101,103,104,107,108,109,110,112,113,114,117]],
- ['Knees & quads',[20,21,26,44,45,46,52,58,70,82,99,103,104,111,112,117]],
- ['Hamstrings',[8,22,23,47,53,69,82,85,109,110,114]],
- ['Calves & feet',[14,20,24,48,49,55,59,92,93,94,95,96,97,98,105,106]],
+ ['Chest & upper back',[7,30,32,35,51,56,57,73,88,90,91,114,115,116,118]],
+ ['Back & core',[4,10,11,12,25,50,66,68,71,72,75,76,77,81,84,89,102,108,115,118,119,120,122,123,124]],
+ ['Hips & glutes',[5,9,13,22,25,26,53,54,60,63,74,79,80,83,85,86,87,100,101,103,104,107,108,109,110,112,113,114,117,121,122,127]],
+ ['Knees & quads',[20,21,26,44,45,46,52,58,70,82,99,103,104,111,112,117,121]],
+ ['Hamstrings',[8,22,23,47,53,69,82,85,109,110,114,123,126]],
+ ['Calves & feet',[14,20,24,48,49,55,59,92,93,94,95,96,97,98,105,106,126]],
  ['Standing warm-ups',[6,18,21,33,34,53,61,62,64,65,66,67,100,111]],
- ['Chair exercises',[44,45,46,47,48,49,50,51,98,99,101]]
+ ['Chair exercises',[44,45,46,47,48,49,50,51,98,99,101,118,119,120,121,122,123,124,125]]
 ]
 const extraSessions=[
  ['Upper Back',[0,30,32,35,51,57]],

@@ -119,7 +119,17 @@ const guidance=[
  ["Opens the hip flexors, hamstrings and upper back in one move, a classic warm-up.", "Put the back knee down.", "Hold the top for a breath, then straighten the front leg."],
  ["Restores upper-back rotation, which helps posture, pressing and arm swing.", "Open only as far as the arm drops comfortably.", "Breathe out and pause in the open position."],
  ["Mobilises the upper back and stretches the back of the shoulder.", "Make smaller movements and keep the shoulder off the mat.", "Pause and breathe in each end position."],
- ["A deep stretch for the front of the hip and thigh, which tighten with sitting, running and cycling.", "Keep your hands on the front knee and lean forward a little.", "Squeeze the glute of the back leg and lift the chest taller."]
+ ["A deep stretch for the front of the hip and thigh, which tighten with sitting, running and cycling.", "Keep your hands on the front knee and lean forward a little.", "Squeeze the glute of the back leg and lift the chest taller."],
+ ["Restores rotation in the mid and upper back, which stiffens with long sitting.", "Turn less and keep both hands on your thighs.", "Breathe out and add a small extra turn each breath, keeping the hips still."],
+ ["Moves the whole spine and eases stiffness from sitting.", "Make the movement smaller.", "Pause for a breath at each end."],
+ ["Stretches the side of the trunk and the back muscles beside the spine.", "Keep the hand on your head instead of reaching.", "Reach longer and breathe into the stretched side."],
+ ["Opens the front of the hip, which shortens with long sitting.", "Slide the leg back less.", "Squeeze the glute of the back leg and reach that arm up."],
+ ["Eases the lower back and the glute of the lifted leg.", "Hold behind the thigh and lift the knee less.", "Gently draw the knee towards the opposite shoulder."],
+ ["Stretches the hamstrings and lower back and practises a safe forward bend.", "Hinge less and keep hands on the thighs.", "Straighten one leg forward with the heel down and hinge over it."],
+ ["Strengthens the deep core from a chair, which supports the lower back.", "Lean back less, with hands on thighs.", "Lean further and hold for three breaths."],
+ ["Stretches the muscle from the neck to the shoulder blade (levator scapulae), a common source of neck tension.", "Skip the hand and let the head's weight do the work.", "Reach the holding hand lower down the chair leg."],
+ ["Stretches the hamstrings, calves and shoulders and lengthens the back.", "Keep the knees bent and the heels high.", "Pedal the feet, or lift one leg high behind you."],
+ ["A deep stretch for the glute and outer hip of the front leg, and the hip flexor of the back leg.", "Keep the chest up on straight arms, or put a cushion under the hip.", "Walk the hands forward and rest the forehead down."]
 ]
 const levelNames=['Easier','Standard','Harder']
 const readLevels=()=>JSON.parse(localStorage.getItem('align.levels')||'{}')
@@ -248,5 +258,15 @@ const muscleText=[
 "Hip flexors, hamstrings, glutes and upper back",
 "Upper back (thoracic spine), chest and obliques",
 "Upper back, rear shoulder and the muscles between the shoulder blades",
-"Hip flexors and quadriceps of the back leg"
+"Hip flexors and quadriceps of the back leg",
+"Obliques, upper back (thoracic spine) and the muscles along the spine",
+"Muscles along the spine, abdominals and the upper back",
+"Obliques, the side of the back (quadratus lumborum) and latissimus dorsi",
+"Hip flexors (iliopsoas) and the front of the thigh (rectus femoris)",
+"Glutes, the lower back and the back of the hip",
+"Hamstrings, glutes and the lower back",
+"Abdominals (rectus abdominis), deep core and hip flexors",
+"Levator scapulae, upper trapezius and the back of the neck",
+"Hamstrings, calves, shoulders (latissimus dorsi) and the back",
+"Glutes, piriformis and the deep hip rotators of the front leg; hip flexors of the back leg"
 ]

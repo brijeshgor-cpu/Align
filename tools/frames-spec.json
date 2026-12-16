@@ -2004,5 +2004,155 @@
 "hips easing forward",
 "torso upright, hips pressed forward, front of the left hip and thigh stretched"
 ]
+},
+{
+"i": 118,
+"n": "Seated Twist",
+"t": "Sit tall near the front of the chair, feet flat. Turn your chest to one side, one hand on the opposite knee and the other on the chair back. Grow taller as you breathe in, turn a little further as you breathe out.",
+"v": "front three-quarter, full body, seated on chair",
+"p": "sitting on a simple wooden chair",
+"mode": "hold",
+"man": false,
+"f": [
+"sitting tall, hands on thighs",
+"starting to turn chest to the right",
+"turning right, left hand reaching to right knee",
+"chest turned to the right, left hand on right knee, right hand on chair back, sitting tall"
+]
+},
+{
+"i": 119,
+"n": "Seated Cat-Cow",
+"t": "Sit tall with hands on your knees. Breathe in, lift your chest and arch the back. Breathe out, round the back and drop the chin. Flow slowly between the two.",
+"v": "side, full body, seated on chair",
+"p": "sitting on a simple wooden chair",
+"mode": "cycle",
+"man": true,
+"f": [
+"sitting tall, hands on knees",
+"chest lifting forward, back arching, looking slightly up",
+"returning to tall",
+"back rounding, chin tucked, shoulders forward"
+]
+},
+{
+"i": 120,
+"n": "Seated Side Bend",
+"t": "Sit tall, feet wide and flat. Reach one arm overhead and lean gently to the other side, letting the other hand rest on the chair. Keep both hips down.",
+"v": "front, full body, seated on chair",
+"p": "sitting on a simple wooden chair",
+"mode": "hold",
+"man": false,
+"f": [
+"sitting tall, arms down",
+"right arm rising overhead",
+"right arm overhead, beginning to lean left",
+"leaning left, right arm reaching up and over, left hand on the chair seat, both hips down"
+]
+},
+{
+"i": 121,
+"n": "Seated Hip Flexor Stretch",
+"t": "Sit sideways on the edge of the chair. Let the outer leg slide back with the knee pointing down and the toes on the floor. Sit tall and tuck the pelvis under until the front of the hip stretches.",
+"v": "side, full body, seated sideways on chair",
+"p": "sitting sideways on the edge of a simple wooden chair",
+"mode": "hold",
+"man": true,
+"f": [
+"sitting sideways on the chair edge",
+"outer leg starting to slide back",
+"outer leg back, knee pointing down, toes on floor",
+"sitting tall sideways on chair edge, back leg extended behind with toes on floor, pelvis tucked, hands on chair"
+]
+},
+{
+"i": 122,
+"n": "Seated Knee to Chest",
+"t": "Sit tall near the front of the chair. Lift one knee and hug it towards your chest with both hands. Keep the back long and the other foot flat.",
+"v": "side, full body, seated on chair",
+"p": "sitting on a simple wooden chair",
+"mode": "hold",
+"man": false,
+"f": [
+"sitting tall, feet flat",
+"right knee lifting",
+"right knee rising, hands reaching for it",
+"right knee hugged to chest with both hands, sitting tall, left foot flat"
+]
+},
+{
+"i": 123,
+"n": "Seated Hip Hinge",
+"t": "Sit near the front of the chair with feet wide. With a long, flat back, hinge forward from the hips, hands sliding down the thighs. Feel the back of the thighs, then rise slowly.",
+"v": "side, full body, seated on chair",
+"p": "sitting on a simple wooden chair",
+"mode": "hold",
+"man": true,
+"f": [
+"sitting tall, feet wide, hands on thighs",
+"starting to hinge forward from hips with a flat back",
+"hinging further, hands sliding down the thighs",
+"hinged forward with a long flat back, chest towards thighs, hands on shins"
+]
+},
+{
+"i": 124,
+"n": "Seated Lean-Backs",
+"t": "Sit tall near the front of the chair, arms crossed on your chest. With a long back, lean back slowly a little way, hold, then return to upright.",
+"v": "side, full body, seated on chair",
+"p": "sitting near the front of a simple wooden chair, not touching the backrest",
+"mode": "cycle",
+"man": false,
+"f": [
+"sitting tall, arms crossed on chest",
+"leaning back slightly with a long back",
+"leaning back further, core braced, not touching backrest",
+"returning to tall"
+]
+},
+{
+"i": 125,
+"n": "Seated Neck to Armpit Stretch",
+"t": "Sit tall and hold the chair seat with one hand. Turn your nose towards the opposite armpit and let the head drop forward. Rest the free hand lightly on the back of the head.",
+"v": "front three-quarter, upper body, seated on chair",
+"p": "sitting on a simple wooden chair",
+"mode": "hold",
+"man": true,
+"f": [
+"sitting tall, looking ahead",
+"right hand holding chair seat, head turning left",
+"nose towards left armpit, head dropping forward",
+"nose towards left armpit, head dropped forward, left hand resting lightly on back of head, right hand holding chair seat"
+]
+},
+{
+"i": 126,
+"n": "Downward Dog",
+"t": "From hands and knees, tuck the toes and lift the hips up and back into an upside-down V. Press the floor away, lengthen the spine and let the heels sink towards the floor.",
+"v": "side, full body on mat",
+"p": "on a grey yoga mat",
+"mode": "hold",
+"man": false,
+"f": [
+"on hands and knees on mat",
+"toes tucked, knees lifting",
+"hips rising up and back",
+"inverted V shape, hips high, arms and back long, heels sinking towards mat"
+]
+},
+{
+"i": 127,
+"n": "Pigeon Pose",
+"t": "From hands and knees, bring one knee forward behind the wrist with the shin angled across. Slide the other leg straight back. Square the hips and lower the chest as far as is comfortable.",
+"v": "side, full body on mat",
+"p": "on a grey yoga mat",
+"mode": "hold",
+"man": true,
+"f": [
+"on hands and knees on mat",
+"right knee coming forward behind right wrist",
+"right shin across the mat, left leg sliding back",
+"right shin across the front of the mat, left leg straight back, hips square, chest lowered over the front leg, forearms on mat"
+]
 }
 ]
