@@ -274,3 +274,8 @@ Shared by ChatGPT (Codex) and Claude. Newest entries at the bottom. See `AGENTS.
 - Sessions: Sports → Running → Runner Strength; Sports → Gym → Before Legs, Before Upper Body, After Legs, After Upper
   Body (new sessions appended so existing sport ids keep their history).
 - Composio cost: 21 videos x $0.3475 = $7.30 (3 retries) + 18 muscle pictures $0.87 = about $8.17.
+
+## v41 — Add a shared routine by pasting its link (Claude, 16 December 2026)
+- Owner saved the "My Running" link but couldn't find it: on iPhone the link opened in Safari, whose storage is
+  separate from the Home Screen app. Custom → My routines → **Add a shared routine** (`pasteRoutine()`) takes a pasted
+  link and runs the same import (`importLink(hash)` now takes the hash). Dialog text boxes are styled.

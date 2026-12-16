@@ -1,4 +1,4 @@
-const releaseLabel='Align v40 · Updated <time datetime="2026-12-16">16 December 2026</time>'
+const releaseLabel='Align v41 · Updated <time datetime="2026-12-16">16 December 2026</time>'
 const prefs=JSON.parse(localStorage.getItem('align.preferences')||'{}')
 function preference(key,value){
  prefs[key]=value
@@ -136,10 +136,20 @@ const validSeconds=n=>[15,30,45,60].includes(n)
 function validRoutine(r){
  return r&&typeof r.name==='string'&&r.name.trim()&&r.name.length<=48&&Array.isArray(r.steps)&&r.steps.length>0&&r.steps.length<=500&&r.steps.every(n=>Number.isInteger(n)&&n>=0&&n<moves.length)&&(!('seconds' in r)||validSeconds(r.seconds))&&(!('times' in r)||Array.isArray(r.times)&&r.times.length===r.steps.length&&r.times.every(t=>Number.isInteger(t)&&t>=10&&t<=600))
 }
-function importLink(){
- if(!location.hash.startsWith('#routine='))return
+// v41: on iPhone a link opens in Safari, whose storage is separate from the Home Screen app, so the app also takes a
+// pasted link (Custom → Add a shared routine).
+function pasteRoutine(){
+ const d=modal('Add a shared routine',`<p>Paste an Align routine link. On iPhone, links open in Safari, which keeps its own copy of Align, so paste them here to save them in this app.</p><textarea id="routineLink" placeholder="https://…#routine=…"></textarea><button class="cta" id="addLink">Add routine</button>`)
+ d.querySelector('#addLink').onclick=()=>{
+  const t=d.querySelector('#routineLink').value.trim(),k=t.indexOf('#routine=')
+  if(k<0){alert('That isn’t an Align routine link.');return}
+  d.close();importLink(t.slice(k))
+ }
+}
+function importLink(hash=location.hash){
+ if(!hash.startsWith('#routine='))return
  try{
-  const item=JSON.parse(decodeURIComponent(location.hash.slice(9)))
+  const item=JSON.parse(decodeURIComponent(hash.slice(9)))
   if(!validRoutine(item))throw Error()
   const d=modal('Shared routine',`<h3>${safeText(item.name)}</h3><p>${item.steps.length} exercises · ${timeText(item.times?item.times.reduce((a,b)=>a+b,0):item.steps.length*(item.seconds||30))}</p><button id="import" class="cta">Save a copy</button>${item.steps.map(i=>`<div class="row"><div class="thumb">${art(i)}</div>${moves[i][0]}</div>`).join('')}`)
   d.querySelector('#import').onclick=()=>{
