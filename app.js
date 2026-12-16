@@ -408,7 +408,23 @@ function byPosition(list){
 }
 function timing(n){
  return `<div class="bar"><small>Seconds per exercise</small><b id="length">${timeText(routineSeconds(sequence()))}</b></div>
- <div class="segments">${[15,30,45,60].map(s=>`<button aria-pressed="${s===chosen}" onclick="setTiming(${s})">${s}s</button>`).join('')}</div>`
+ <div class="segments">${[15,30,45,60].map(s=>`<button aria-pressed="${s===chosen}" onclick="setTiming(${s})">${s}s</button>`).join('')}</div>${routineLevel()}`
+}
+// v38: one difficulty for the whole routine. It sets the Easier / Standard / Harder level of every exercise in it
+// (levels are remembered per exercise, so they carry to other routines too); the switch in the player still changes
+// one exercise. Shows "Mixed" when the routine's exercises are at different levels.
+function routineLevel(){
+ const ms=[...new Set(sequence())].filter(m=>guidance[m])
+ if(!ms.length)return ''
+ const ls=new Set(ms.map(levelOf)),one=ls.size===1?[...ls][0]:-1
+ return `<div class="bar"><small>Difficulty</small><b>${one<0?'Mixed':levelNames[one]}</b></div>
+ <div class="segments" id="rlevel">${levelNames.map((n,i)=>`<button aria-pressed="${i===one}" onclick="setRoutineLevel(${i})">${n}</button>`).join('')}</div>`
+}
+function setRoutineLevel(l){
+ const all=readLevels()
+ for(const m of sequence())if(guidance[m]){if(l===1)delete all[m];else all[m]=l}
+ localStorage.setItem('align.levels',JSON.stringify(all))
+ setTiming(chosen)
 }
 function setTiming(value){
  chosen=value

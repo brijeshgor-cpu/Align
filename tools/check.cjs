@@ -196,6 +196,20 @@ const server = http.createServer((req, res) => {
     })
     if (!r.text) throw Error(JSON.stringify(r))
   })
+  await step('routine difficulty sets every exercise', async () => {
+    const r = await page.evaluate(() => {
+      localStorage.removeItem('align.levels'); detail(WAKE_ID)
+      const before = document.querySelectorAll('#timing .bar')[1]?.querySelector('b').textContent
+      setRoutineLevel(2)
+      const all = sequence().filter(m => guidance[m]).every(m => levelOf(m) === 2)
+      const after = document.querySelector('#timing').textContent.includes('Harder')
+      setLevel(sequence()[0], 1, document.createElement('div').appendChild(Object.assign(document.createElement('div'), { className: 'levels' })).appendChild(document.createElement('button')))
+      detail(WAKE_ID); const mixed = document.querySelector('#timing').textContent.includes('Mixed')
+      setRoutineLevel(1); const reset = Object.keys(readLevels()).length === 0
+      return { before, all, after, mixed, reset }
+    })
+    if (r.before !== 'Standard' || !r.all || !r.after || !r.mixed || !r.reset) throw Error(JSON.stringify(r))
+  })
   await step('programme starts, adapts to feedback and records', async () => {
     const r = await page.evaluate(() => {
       localStorage.removeItem('align.programme'); historyLog = historyLog.filter(x => x.id !== PROG_ID)

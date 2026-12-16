@@ -245,3 +245,9 @@ Shared by ChatGPT (Codex) and Claude. Newest entries at the bottom. See `AGENTS.
 - Owner chose option A of four mock-ups: the header logo in Sand colours (sand gradient, terracotta `#C65A3E` arch,
   sea `#23877B` figure, figure scaled to sit inside the arch). `icon.png` (512px) is rendered from `tools/icon.svg`.
 - iOS keeps the old Home Screen icon until the app is removed and added again.
+
+## v38 — Routine difficulty (Claude, 16 December 2026)
+- Owner asked to set Easier / Standard / Harder once for a whole routine. The routine page now has a Difficulty
+  switch under Seconds per exercise (`routineLevel()`, `setRoutineLevel()` in app.js). It sets the level of every
+  exercise in the routine that has easier/harder guidance (`align.levels`, per exercise, so it carries to other
+  routines with the same exercises). It reads "Mixed" when they differ; the player's switch still changes one exercise.
