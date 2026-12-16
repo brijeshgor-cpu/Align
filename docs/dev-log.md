@@ -737,3 +737,10 @@ Owner chose Option A, next to the streak, a personal target, and celebrations wi
 - The shown version stays v1.00 until the testers start (owner). `tools/check.cjs` sets `align.welcomed` for the other
   tests and has its own welcome test.
 - After the welcome, Home's install card waits a day (it just showed the steps).
+
+## v1.00 (build 111) — Testing tools back, with Show welcome again (Claude, 16 December 2026)
+
+- Owner: needs to test the welcome screen. The hidden testing tools are back: tap the Home footer (version line) 5 times
+  within 3 seconds, or open with `?dev=1`. When on, Settings shows a **Testing** group with Show welcome screen again
+  (`replayWelcome()`, keeps sessions and the name), Reset score and Turn testing tools off; Activity shows Reset score
+  (testing) as before. Off by default, so testers won't see it; usage isn't counted while on.

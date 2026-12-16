@@ -1,7 +1,7 @@
 // v1.00 (owner, 16 December 2026): the version people see is APP_VERSION (v1.00, then v1.01, v1.02 … one step a
 // release unless the owner names a bigger one). BUILD is the internal release number that ?v=, the service worker's
 // cache and the anonymous usage stats use; it still goes up by one every release.
-const BUILD='110',APP_VERSION='1.00'
+const BUILD='111',APP_VERSION='1.00'
 const releaseLabel='Align v'+APP_VERSION+' · Updated <time datetime="2026-12-16">16 December 2026</time>'
 const prefs=JSON.parse(localStorage.getItem('align.preferences')||'{}')
 function preference(key,value){
@@ -40,6 +40,7 @@ function settings(){
  ${group('Backup & sync',syncRows()+'<button class="setting" onclick="exportData()">Export backup file<span>›</span></button><button class="setting" onclick="document.querySelector(\'#restore\').click()">Restore from file<span>›</span></button>','Cloud backup is end-to-end encrypted with your sync code and works across your devices. A backup file saves the same data on this device; keep it private.')}
  <input type="file" hidden id="restore" accept=".json,application/json" onchange="restoreData(this.files[0]);this.value=''">
  ${group('About',`<button class="setting" onclick="helpGuide()">How Align works<span>›</span></button><button class="setting" onclick="privacy()">Privacy<span>›</span></button>`+toggle('usage','Share anonymous usage')+`<div class="setting">Version<span class="val">${releaseLabel.replace(/^Align /,'').replace(' · Updated',' ·')}</span></div><button class="setting" onclick="checkUpdate(this.querySelector('span'))">Check for updates<span>›</span></button>`)}
+ ${devMode()?group('Testing',`<button class="setting" onclick="replayWelcome()">Show welcome screen again<span>›</span></button><button class="setting" onclick="resetScore()">Reset score<span>›</span></button><button class="setting" onclick="localStorage.setItem('align.dev','0');show()">Turn testing tools off<span>›</span></button>`):''}
  </details>`
 }
 async function checkUpdate(b){
@@ -384,8 +385,14 @@ const flexTests=[
 ]
 // v46: routines that work on each test (built-in Neck 8, Shoulders 9, Hips 11, Hamstrings 12 and the v43 short ones).
 const flexHelp=[[12,2008],[9,2006],[11,2009],[8,2007]]
-// v60: Reset score (removed in build 108) set 'align.checksReset'; check-ins from before it are still ignored (and dropped
-// by cloud sync), so a device that used it keeps its fresh start.
+// v60: Reset score sets 'align.checksReset'; check-ins from before it are ignored (and dropped by cloud sync).
+function resetScore(){
+ if(!confirm('Reset your Align score? Your check-in answers are cleared and you start again with the 4 questions. Sessions and streaks are kept.'))return
+ localStorage.setItem('align.checksReset',Date.now());localStorage.setItem('align.checks','[]');localStorage.removeItem('align.scoreLater')
+ if(typeof syncQuietly==="function")syncQuietly();show(0)
+}
+// Testing: show the welcome screen again (the name is kept unless a new one is typed; sessions are kept).
+function replayWelcome(){localStorage.removeItem('align.welcomed');localStorage.removeItem('align.installLater');show(0);showWelcome()}
 const flexChecks=()=>{const r=+localStorage.getItem('align.checksReset')||0;return JSON.parse(localStorage.getItem('align.checks')||'[]').filter(x=>x.date>r)}
 // Align score (v24), 0–100 as of a moment: flexibility up to 70 (latest check-in total, 4 tests × 1–5, ÷ 20) plus
 // consistency up to 30 (days with a session in the 14 days before, 10 or more scores full). Needs a check-in.
@@ -437,7 +444,7 @@ function flexSection(){
  <p class="gnote" style="margin:0 0 8px">Your Align score is ${alignScore()?.total??'–'}/100: this check-in gives up to 70, and stretching on 10 of the last 14 days gives the other 30.</p><div class="flexsum"><b>${total(last)}/20</b><span>${c.length>1?(total(last)-total(first)>=0?'+':'')+(total(last)-total(first))+' since your first check-in':'Your starting point'}<br><small>${flexDue()?'Due now':'Next check-in '+next.toLocaleDateString('en-GB',{day:'numeric',month:'short'})}</small></span></div>
  <div class="group">${flexTests.map(([name,,,levels],i)=>`<div class="flexrow"><span>${name}<small>${levels[last.s[i]-1]}</small></span>${spark(i)}<b>${last.s[i]}/5</b></div>`).join('')}</div>
  ${flexImprove(last)}
- <p class="gnote flexnext">${flexDue()?'Your check-in is due: the same four questions again, about 2 minutes. Nothing is lost if you leave it; your score keeps your last answers until you do it.':`On ${next.toLocaleDateString('en-GB',{day:'numeric',month:'long'})} Home and this page ask you the same four questions again. If you miss it, it stays due until you do it, and your score keeps your last answers. You can re-check any time with Re-check.`}</p></div>`
+ <p class="gnote flexnext">${devMode()?'<button class="linkbtn" onclick="resetScore()">Reset score (testing)</button> · ':''}${flexDue()?'Your check-in is due: the same four questions again, about 2 minutes. Nothing is lost if you leave it; your score keeps your last answers until you do it.':`On ${next.toLocaleDateString('en-GB',{day:'numeric',month:'long'})} Home and this page ask you the same four questions again. If you miss it, it stays due until you do it, and your score keeps your last answers. You can re-check any time with Re-check.`}</p></div>`
 }
 // v104 (owner): Movement points, a weekly target to reach and beat, in the header pill next to the streak (the Align
 // score moved out of the pill; it stays in Activity). Points reward short, frequent bursts: 1 a minute, +5 a session,

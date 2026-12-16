@@ -162,10 +162,13 @@ function deckOrder(d=new Date()){
 }
 // v57 (owner): the date back above the header, e.g. "Wednesday 16th December".
 function longDate(d=new Date()){const n=d.getDate(),o=n%100>10&&n%100<14?'th':['th','st','nd','rd'][n%10]||'th';return d.toLocaleDateString('en-GB',{weekday:'long'})+' '+n+o+' '+d.toLocaleDateString('en-GB',{month:'long'})}
-// v61 testing tools (5 taps on the version line, Reset score) removed before the first testers (v1.00, build 108). ?dev=1 still
-// marks the owner's own device so its usage isn't counted in the anonymous stats (?dev=0 undoes it); nothing visible.
+// v61: owner-only testing tools stay hidden unless turned on: tap the version line 5 times within 3 s (or open the site
+// with ?dev=1; ?dev=0 turns them off). Stored in 'align.dev' on this device only; never synced, and usage isn't counted
+// while on. Removed in build 108, back in build 111 (owner, to test the welcome screen): Reset score, Show welcome again.
 const devMode=()=>localStorage.getItem('align.dev')==='1'
 {const q=new URLSearchParams(location.search).get('dev');if(q!==null)localStorage.setItem('align.dev',q==='1'?'1':'0')}
+let devTaps=[]
+function devTap(){const t=Date.now();devTaps=[...devTaps.filter(x=>t-x<3000),t];if(devTaps.length<5)return;devTaps=[];localStorage.setItem('align.dev',devMode()?'0':'1');alert('Testing tools '+(devMode()?'on':'off'));show()}
 // v67 (owner): the logo's figure does a side stretch (reach up, bend left, centre, bend right, rest; 3.5 s): once when
 // the app opens (or comes back after a minute away) and on a tap. Off with Animations off or Reduce Motion (animate()).
 function logoPose(t){
@@ -431,7 +434,7 @@ function show(i=page){
  if(i===3)html+=activity()
  if(i===6)html+=customSection()
  const nav=[0,1,6,2,3].map(j=>`<button aria-label="${routes[j]}" class="${active===j?'active':''}" onclick="show(${j})">${icon(routes[j])}<span>${routes[j]}</span></button>`).join('')
- main.innerHTML=html+'<footer>'+releaseLabel+'<br>Developed by BG27</footer><nav>'+nav+'</nav>'
+ main.innerHTML=html+'<footer onclick="devTap()">'+releaseLabel+'<br>Developed by BG27</footer><nav>'+nav+'</nav>'
  if(i===0){logoOnOpen();setTimeout(celebrate,900)}
  if(active===1){document.querySelector('input').value=query;results()}
  if(i===6)customCards()

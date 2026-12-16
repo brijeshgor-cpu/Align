@@ -521,18 +521,19 @@ const server = http.createServer((req, res) => {
     })
     if (!r.a || r.b || r.c) throw Error(JSON.stringify(r))
   })
-  await step('build 108: no testing tools (no Reset score, no 5-tap footer), and an old reset still keeps check-ins cleared in sync', async () => {
+  await step('testing tools: hidden by default, on with 5 taps on the footer; Reset score, Show welcome again', async () => {
     const r = await page.evaluate(() => {
-      const keep = { c: localStorage['align.checks'], r: localStorage['align.checksReset'], d: localStorage['align.dev'] }
-      localStorage['align.dev'] = '1'; actTab = 0; show(3); const hidden = !/Reset score/.test(document.querySelector('main').innerText)
-      show(0); const foot = document.querySelector('footer'), noTap = !foot.getAttribute('onclick'), gone = typeof resetScore === 'undefined' && typeof devTap === 'undefined'
-      localStorage['align.checksReset'] = Date.now(); localStorage['align.checks'] = '[]'
-      const merged = mergeData(localData(), { checks: JSON.stringify([{ date: Date.now() - 1000, s: [3, 3, 3, 3] }]) })
-      for (const [k, v] of [['checks', keep.c], ['checksReset', keep.r], ['dev', keep.d]]) if (v) localStorage['align.' + k] = v; else localStorage.removeItem('align.' + k)
-      show(0)
-      return { hidden, noTap, gone, merged: JSON.parse(merged.checks || '[]').length }
+      const keep = { c: localStorage['align.checks'], r: localStorage['align.checksReset'], d: localStorage['align.dev'], w: localStorage['align.welcomed'], i: localStorage['align.installLater'] }
+      localStorage.removeItem('align.dev'); actTab = 0; show(3); const hidden = !/Reset score|Show welcome/.test(document.querySelector('main').innerText)
+      show(0); const f = () => document.querySelector('footer'); window.alert = () => {}; for (let k = 0; k < 5; k++) f().click()
+      const on = devMode(); actTab = 0; show(3); const shown = /Reset score \(testing\)/.test(document.querySelector('main').innerText) && !!document.querySelector('main [onclick="replayWelcome()"]')
+      localStorage['align.checks'] = JSON.stringify([{ date: Date.now() - 1000, s: [3, 3, 3, 3] }]); window.confirm = () => true; resetScore(); const cleared = flexChecks().length === 0
+      const merged = JSON.parse(mergeData(localData(), { checks: JSON.stringify([{ date: Date.now() - 1000, s: [3, 3, 3, 3] }]) }).checks || '[]').length
+      replayWelcome(); const wl = !!document.getElementById('welcome'); document.getElementById('welcome')?.remove(); document.body.classList.remove('wlopen')
+      for (const [k, v] of [['checks', keep.c], ['checksReset', keep.r], ['dev', keep.d], ['welcomed', keep.w], ['installLater', keep.i]]) if (v) localStorage['align.' + k] = v; else localStorage.removeItem('align.' + k)
+      show(0); return { hidden, on, shown, cleared, merged, wl }
     })
-    if (!r.hidden || !r.noTap || !r.gone || r.merged !== 0) throw Error(JSON.stringify(r))
+    if (!r.hidden || !r.on || !r.shown || !r.cleared || r.merged !== 0 || !r.wl) throw Error(JSON.stringify(r))
   })
   await step('countdown beeps once, at 1', async () => {
     const n = await page.evaluate(() => { const real = beep; let c = 0; beep = () => { c++ }; countLast = 0; for (const ms of [2900, 1900, 900]) countdown(ms, 10000); goCue(); countdown(0, 0); const one = c; goCue(); beep = real; return one === 1 && c === 2 ? 1 : 'one ' + one + ', no countdown ' + (c - one) })
