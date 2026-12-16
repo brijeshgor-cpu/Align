@@ -361,19 +361,11 @@ function testSound(button){
  },1600)
 }
 const chime=()=>{beep(880,.45,.36);nudge(true)}
-// v32: silent alerts. iPhones mute web sounds on silent and web pages can't vibrate them, so: a vibration where the
-// phone allows it (Android), the iOS switch-toggle haptic as an experiment (may only fire on a tap), and a screen flash.
+// v32: silent alerts: a screen flash at 3-2-1 and at each new part. (Vibration was removed in v36: iPhones don't let
+// web apps vibrate, and the switch-toggle haptic trick didn't fire from a timer on the owner's iPhone.)
 // 'Beep in silent mode' asks Safari to play the session's sound like media (audioSession 'playback'), off by default
 // because it can pause other audio.
 function nudge(go){
- if(enabled('buzz')){
-  try{navigator.vibrate?.(go?[90,60,90]:40)}catch{}
-  if(!navigator.vibrate){
-   let h=document.querySelector('#hap')
-   if(!h){h=document.createElement('label');h.id='hap';h.setAttribute('aria-hidden','true');h.innerHTML='<input type="checkbox" switch tabindex="-1">';document.body.append(h)}
-   h.click()
-  }
- }
  if(enabled('flash')){
   let f=document.querySelector('#flash')
   if(!f){f=document.createElement('i');f.id='flash';f.setAttribute('aria-hidden','true');document.body.append(f)}

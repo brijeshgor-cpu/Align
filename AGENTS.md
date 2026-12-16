@@ -66,4 +66,5 @@ Align must stay visibly distinct from other stretching apps (the owner may relea
 - Any new sound must be unlocked inside a tap. Settings → Test sound checks the phone; `?sounddebug` logs each beep.
 - Beep in silent mode (`navigator.audioSession.type = 'playback'` plus a looping silent track) is off by default;
   confirmed on the owner's iPhone with the ringer on silent (v35).
-  iPhones can't vibrate from a web app; Screen flash is the silent cue.
+  Vibration was removed in v36 (iPhones can't vibrate from a web app; the haptic trick didn't fire). Screen flash is
+  the silent cue.

@@ -173,9 +173,8 @@ const server = http.createServer((req, res) => {
     })
     if (!/123/.test(seen)) throw Error('countdown showed: ' + JSON.stringify(seen))
   })
-  await step('silent alerts: vibration, flash and silent-mode audio', async () => {
+  await step('silent alerts: flash and silent-mode audio', async () => {
     const r = await page.evaluate(async () => {
-      const buzzes = []; navigator.vibrate = p => { buzzes.push(p); return true }
       navigator.audioSession = { type: 'auto' }
       localStorage.setItem('align.silentbeep', 'true')
       detail(routines.findIndex(r => r && r[0] === 'Chest Opener')); start()
@@ -184,9 +183,9 @@ const server = http.createServer((req, res) => {
       await new Promise(r => setTimeout(r, 3800))
       const flash = !!document.querySelector('#flash')
       exitSession(); localStorage.removeItem('align.silentbeep')
-      return { buzzes: buzzes.length, flash, during, after: navigator.audioSession.type, off: enabled('silentbeep') }
+      return { flash, during, after: navigator.audioSession.type, off: enabled('silentbeep') }
     })
-    if (r.buzzes < 4 || !r.flash || r.during !== 'playback' || r.after !== 'auto' || r.off) throw Error(JSON.stringify(r))
+    if (!r.flash || r.during !== 'playback' || r.after !== 'auto' || r.off) throw Error(JSON.stringify(r))
   })
   await step('Test sound plays and reports', async () => {
     const r = await page.evaluate(async () => {

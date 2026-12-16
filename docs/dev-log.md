@@ -234,3 +234,9 @@ Shared by ChatGPT (Codex) and Claude. Newest entries at the bottom. See `AGENTS.
 - `beep()` now plays two short WAV files made in the page (`beepWav`: 520 Hz tick, 880 Hz go), unlocked on the Start
   tap (`unlockBeepFiles()`, played muted once). Web Audio is the fallback if a file can't play.
 - `?sounddebug` shows the last 7 sound events (route used, audio state, errors) in a box; `?sounddebug=0` turns it off.
+
+## v36 — Vibration setting removed (Claude, 16 December 2026)
+- Owner confirmed on iPhone: beeps work between exercises (v35) and in silent mode with Beep in silent mode on, but
+  no buzz. iPhones don't let web apps vibrate and the switch-toggle haptic didn't fire from a timer, so the Vibration
+  setting (`align.buzz`) and its code are gone. Screen flash stays as the silent cue. Old backups with `buzz` still
+  restore (the key is ignored).
