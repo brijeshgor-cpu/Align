@@ -100,3 +100,16 @@ Shared by ChatGPT (Codex) and Claude. Newest entries at the bottom. See `AGENTS.
   bottom-up instead of a ring. Art is warmed with a light sepia filter (full art restyle would need new images).
 - New logo and app icon: a figure stretching inside an arch. Active tab shows a dot instead of a filled pill.
 - Brand rules added to AGENTS.md.
+
+## v24 — Align's own content (Claude, 16 December 2026)
+- Owner: step 2 of making Align distinct from Bend (content).
+- Routines renamed: Posture Reset → Stand Tall, Wake Up → First Light, Full Body → Head to Toe, Sleep → Lights Out,
+  Pre-Workout → Ready to Move, Post-Workout → Cool Down, Desk Break → Desk Undo, Deep Stretch → Slow Tide. Ids are
+  unchanged, so saved routines and history keep working.
+- `content.js`: `guidance[i]` = [why this helps, easier, harder] for all 100 exercises (append only, exercise order).
+  The exercise guide (ⓘ) shows Why this helps, Make it easier and Make it harder. The player has an Easier / Standard /
+  Harder switch; the choice is remembered per exercise (`align.levels`, in backups) and adds the variation under the
+  instruction.
+- Align score on Home (`alignScore()`, `scoreCard()`): flexibility up to 70 from the latest check-in plus consistency up
+  to 30 (days with a session in the last 14; 10 days = full), with the change over 7 days. Without a check-in it invites
+  one. Explained in Activity's check-in section.

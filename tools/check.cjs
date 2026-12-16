@@ -109,7 +109,7 @@ const server = http.createServer((req, res) => {
     if (bad.length) throw Error('out of order: ' + bad.join(', '))
   })
   await step('a routine plays to the end and is recorded', async () => {
-    await page.evaluate(() => { localStorage['align.prep'] = 'true'; detail(routines.findIndex(r => r && r[0] === 'Posture Reset')) })
+    await page.evaluate(() => { localStorage['align.prep'] = 'true'; detail(routines.findIndex(r => r && r[0] === 'Stand Tall')) })
     const before = await page.evaluate(() => historyLog.length)
     await page.locator('.cta').first().click()
     for (let n = 0; n < 60; n++) {
@@ -130,7 +130,7 @@ const server = http.createServer((req, res) => {
     if (last.feel !== 'easy' || !(last.tight || []).includes(9)) throw Error('not saved: ' + JSON.stringify(last))
     await page.evaluate(() => show(0))
     if (!await page.evaluate(() => /Still tight: Hips/.test(document.querySelector('main').innerText))) throw Error('no Still tight link on Home')
-    await page.evaluate(() => detail(routines.findIndex(r => r && r[0] === 'Posture Reset')))
+    await page.evaluate(() => detail(routines.findIndex(r => r && r[0] === 'Stand Tall')))
     if (!await page.evaluate(() => /felt too easy/.test(document.querySelector('main').innerText))) throw Error('no timing hint')
     await page.evaluate(() => { quick = undefined; quickForm() })
     if (!await page.evaluate(() => quick.areas.includes(9))) throw Error('Quick Stretch did not preselect Hips')

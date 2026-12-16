@@ -32,14 +32,14 @@ moves.push(
 )
 moves.push(...additions)
 const routines=[
-['Posture Reset',[0,2,3,1,4,7,15,16]],
-['Wake Up',[6,0,1,4,7,5,20,3,17,18]],
-['Full Body',[6,0,7,1,4,5,21,22,14,3,15,2,9,10,11,10,9,13,8,12,25,26,24,1]],
-['Sleep',[0,2,3,4,1,13,8,13,10,11,10,11,8,13,24,8,11,26,12,12]],
-['Pre-Workout',[6,0,7,1,4,18,5,21,23,22,20,6]],
-['Post-Workout',[0,3,2,4,14,9,10,11,13,8]],
-['Desk Break',[16,2,17,15,27,19]],
-['Deep Stretch',[6,6,0,7,4,5,14,3,2,15,9,10,11,10,9,13,8,13,8,12,12,10,11,11,13,8,13,8,12,12]],
+['Stand Tall',[0,2,3,1,4,7,15,16]],
+['First Light',[6,0,1,4,7,5,20,3,17,18]],
+['Head to Toe',[6,0,7,1,4,5,21,22,14,3,15,2,9,10,11,10,9,13,8,12,25,26,24,1]],
+['Lights Out',[0,2,3,4,1,13,8,13,10,11,10,11,8,13,24,8,11,26,12,12]],
+['Ready to Move',[6,0,7,1,4,18,5,21,23,22,20,6]],
+['Cool Down',[0,3,2,4,14,9,10,11,13,8]],
+['Desk Undo',[16,2,17,15,27,19]],
+['Slow Tide',[6,6,0,7,4,5,14,3,2,15,9,10,11,10,9,13,8,13,8,12,12,10,11,11,13,8,13,8,12,12]],
 ['Neck',[2,0,16,2]],['Shoulders',[3,0,1,7,18,17]],['Lower Back',[10,11,26,25,12,12]],['Hips',[9,13,25,26,12,12]],['Hamstrings',[22,23,8,24]],['Calves',[14,6,20,24]],['Chest',[7,0,19,1]],['Wrists',[15,27,15,27]]]
 const icons={
 Explore:'M12 2a10 10 0 1 0 .01 0M16 8l-2.5 5.5L8 16l2.5-5.5Z',
@@ -360,7 +360,7 @@ function step(i,mode='Move'){
  main.innerHTML=`<div class="player"><header>${btn('Close','exitSession()')}<b>${i+1} of ${sequence().length}</b>
  <button class="round" aria-label="Exercise information" onclick="info(${m})">ⓘ</button>
  ${hasFrames(m)?(cardMode()?'<button class="round" aria-label="Show movement" onclick="toggleArt(this)">▶</button>':'<button class="round" aria-label="Show still picture" onclick="toggleArt(this)">▧</button>'):''}</header>
- <div class="ring">${playerArt(m)}</div><div><small>${moving?'':mode+' · Up next'}</small><h2>${moves[m][0]}</h2><p>${moves[m][1]}</p><b id="side" aria-live="polite"></b></div>
+ <div class="ring">${playerArt(m)}</div><div><small>${moving?'':mode+' · Up next'}</small><h2>${moves[m][0]}</h2><p id="moveText">${moveText(m)}</p>${levelSwitch(m)}<b id="side" aria-live="polite"></b></div>
  <div><div id="time"></div>${moving?'<button class="pill" onclick="extend()">+10 sec</button>':'<button class="pill" onclick="step(index)">Start now</button>'}</div>
  <div class="controls">${btn('Back','step(Math.max(0,index-1))')}<button class="round" id="toggle" onclick="toggleTimer()"></button>${btn('Next',moving?'step(index+1)':'step(index)')}</div>
  ${moving&&next!==undefined?`<div class="nextMove">${art(next)}<div><small>Up next</small><br>${moves[next][0]}</div></div>`:''}</div>`

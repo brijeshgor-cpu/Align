@@ -51,8 +51,8 @@ function info(m){
  const [, , ,muscles,benefit,mistake,easier]=focusAreas.find(a=>a[2].includes(m))||focusAreas.at(-1)
  const level=[5,9,21,25,46,52,53,56,58,60,62,63,65,67,72,74,75,77,80].includes(m)?'Moderate':'Gentle'
  modal(moves[m][0],`<div class="guide">${art(m)}<small>${level} · 30 sec ${switches.includes(m)?'· 15 per side':''}</small>
- <p>${moves[m][1]}</p><h3>Target muscles</h3><p>${muscles}</p><h3>Focus</h3><p>${benefit}</p>
- <h3>Form check</h3><p>${mistake}</p><h3>Easier option</h3><p>${easier}</p>
+ <p>${moves[m][1]}</p>${guidance[m]?`<h3>Why this helps</h3><p>${guidance[m][0]}</p>`:''}<h3>Target muscles</h3><p>${muscles}</p>
+ <h3>Form check</h3><p>${mistake}</p>${guidance[m]?`<h3>Make it easier</h3><p>${guidance[m][1]}</p><h3>Make it harder</h3><p>${guidance[m][2]}</p>`:`<h3>Easier option</h3><p>${easier}</p>`}
  <h3>Safety</h3><p>Move gently and breathe normally. Stop for pain, numbness or dizziness. Use sturdy support for balance.</p></div>`)
 }
 function bodyMap(back=false){

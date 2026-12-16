@@ -1,0 +1,122 @@
+// Align's own exercise guidance (v24). One entry per exercise, in exercise order (append only, like `moves`):
+// [why this helps, easier version, harder version]. Shown in the exercise guide (ⓘ) and by the player's
+// Easier / Standard / Harder switch, which is remembered per exercise in 'align.levels'.
+const guidance=[
+ ['Eases tension that builds in the upper traps when you sit or carry stress.','Make smaller circles, one shoulder at a time.','Make bigger, slower circles and pause at the top of each.'],
+ ['Lengthens the sides of the trunk and wakes up your breathing.','Reach to shoulder height only, or one arm at a time.','Interlace your fingers, press your palms up and rise onto your toes.'],
+ ['Releases the side of the neck that tightens with phone and screen use.','Tilt only a little, with your eyes looking straight ahead.','Rest your hand lightly on your head, with no pulling, and hold longer.'],
+ ['Stretches the back of the shoulder, which gets stiff from reaching forward.','Hold the arm lower, closer to your body.','Draw the arm closer and turn your head gently away from it.'],
+ ['Opens the side body and the muscles between your ribs.','Keep your hand on your hip and lean only slightly.','Cross the outside leg behind you and reach further over.'],
+ ['Loosens the inner thighs and hips and warms up the legs.','Use a narrower stance and bend the knee less.','Sink deeper and pause in each lunge.'],
+ ['Raises your heart rate gently and gets blood moving to the legs.','Lift your knees lower and slow the pace.','Lift your knees to hip height and pump your arms.'],
+ ['Counters rounded shoulders by opening the front of the chest.','Keep your hands at waist height and open less.','Pause for two seconds with your arms wide and shoulder blades drawn back.'],
+ ['Stretches the hamstrings and back of the body.','Bend your knees more and rest your hands on your shins.','Straighten your legs a little more and reach towards your feet.'],
+ ['Opens the hip flexors, which shorten when you sit for long periods.','Keep your hands on your front knee and lean forward less.','Raise the arm on the back-leg side overhead.'],
+ ['Moves the spine through flexion and extension to ease a stiff back.','Make the movement smaller and slower.','Add a gentle dip of the belly and lift of the chest between rounds.'],
+ ['Gently decompresses the lower back and calms your breathing.','Put a cushion between your heels and seat.','Walk your hands to one side to stretch the side body.'],
+ ['Eases the lower back and the glutes.','Hug one knee at a time.','Rock gently side to side as you hold.'],
+ ['Opens the inner thighs and the front of the hips.','Move your feet further away from your body.','Draw your heels closer and hinge forward with a long spine.'],
+ ['Stretches the calves, which tighten from walking, running and heels.','Shorten your stance.','Lengthen your stance or bend the back knee to reach the lower calf.'],
+ ['Relieves forearms and wrists that do a lot of typing.','Keep your elbow bent.','Straighten the elbow fully and turn the palm up and down in turn.'],
+ ['Retrains the head-over-shoulders position that screens pull forward.','Do it lying down with your head on a pillow.','Hold each tuck for 5 seconds.'],
+ ['Releases tension held in the top of the shoulders.','Lift your shoulders only halfway.','Hold at the top for 3 seconds, then lower very slowly.'],
+ ['Warms up the shoulder joint in every direction.','Keep your arms lower and make the circles smaller.','Make bigger circles and change direction every few turns.'],
+ ['Strengthens the upper back muscles that hold good posture.','Do it with your back against a wall.','Move slower and keep your elbows level with your shoulders.'],
+ ['Strengthens the calves and helps ankle stability.','Hold the support with both hands.','Lower slowly over three seconds, or use one leg at a time.'],
+ ['Builds leg strength for getting up, climbing stairs and walking.','Lower only a little, holding a support.','Squat lower and pause at the bottom.'],
+ ['Teaches the hip-hinge movement that protects your back when you lift.','Hinge only a little, with your hands on your thighs.','Hinge further, with your arms reaching forward.'],
+ ['Strengthens the hamstrings at the back of the thigh.','Lift the heel only halfway.','Pause with the heel up, then lower slowly.'],
+ ['Gets blood flowing in the lower legs and loosens the ankles.','Move one foot at a time.','Point and flex fully, and hold each end position.'],
+ ['Strengthens the glutes, which support the lower back and hips.','Lift your hips only a little.','Hold at the top for 3 seconds, or lift with your feet closer together.'],
+ ['Gently mobilises the hip and knee without load.','Make the slides shorter.','Slide slowly all the way out, keeping your back still.'],
+ ['Keeps wrists supple for typing and phone use.','Move one wrist at a time.','Make the full range of the movement and hold each end.'],
+ ['Gently mobilises the top of the neck.','Make smaller nods.','Pause at each end and follow the movement with your eyes.'],
+ ['Keeps neck rotation, which you use when driving and checking around you.','Turn only partway.','Pause at each side and look slightly downward.'],
+ ['Stretches the upper back between the shoulder blades.','Hug only loosely.','Reach further around and breathe into your upper back.'],
+ ['Stretches the triceps and the side of the shoulder.','Keep your elbow lower, with your hand on your shoulder.','Hold longer and lean a little to the opposite side.'],
+ ['Strengthens the muscles that pull your shoulders back.','Squeeze only lightly.','Hold each squeeze for 3 seconds.'],
+ ['Moves the shoulders through their full overhead range.','Keep your arms lower.','Do it with your back against a wall.'],
+ ['Lengthens each side of the body in turn.','Reach to head height only.','Rise onto your toes as you reach.'],
+ ['Opens and closes the shoulders to ease upper-body stiffness.','Keep your arms lower.','Move slower and pause with your elbows open.'],
+ ['Keeps finger joints supple and eases a stiff grip.','Spread only partway.','Hold the spread for 3 seconds each time.'],
+ ['Keeps fine finger control and thumb movement.','Go slower and touch only the first two fingers.','Press each fingertip firmly and speed up a little.'],
+ ['Gets blood moving in the hands and eases stiffness.','Make a looser fist.','Open as wide as you can and squeeze firmly.'],
+ ['Moves the small finger joints that stiffen with typing.','Do one hand at a time.','Hold the hook position for 3 seconds.'],
+ ['Moves the wrist side to side, a range that typing rarely uses.','Make smaller glides.','Hold at each side for 2 seconds.'],
+ ['Keeps the whole wrist moving smoothly.','Make smaller circles.','Make bigger circles and change direction.'],
+ ['Moves the elbows fully and keeps them supple.','Do one arm at a time.','Move slower and squeeze at the top.'],
+ ['Gently loads the chest and shoulders and opens the wrists.','Press very lightly.','Press firmly for 3 seconds as you lower.'],
+ ['Strengthens the quads, which support your knees.','Straighten the knee only partway.','Hold the straight leg for 3 seconds.'],
+ ['Strengthens the hip flexors while seated.','Lift the knees only a little.','Lift higher and hold each knee up for 2 seconds.'],
+ ['Builds leg strength for everyday standing up.','Use your hands on your thighs to help.','Cross your arms and lower slowly.'],
+ ['Stretches the hamstrings in a supported seated position.','Bend the extended knee slightly.','Lean a little further with a long spine.'],
+ ['Strengthens the calves while seated.','Lift your heels only a little.','Lift one heel at a time and hold.'],
+ ['Strengthens the shins and helps your balance.','Lift only a little.','Hold the toes up for 3 seconds.'],
+ ['Gently stretches the back while seated.','Hinge forward only a little.','Let your arms hang towards the floor.'],
+ ['Stretches the upper back and shoulder blades.','Make the round smaller.','Reach further forward and breathe into your back.'],
+ ['Stretches the front of the thigh.','Use a strap or towel around your ankle.','Gently tuck your pelvis under to deepen the stretch.'],
+ ['Warms up the hips dynamically before activity.','Make smaller swings.','Make bigger controlled swings.'],
+ ['Strengthens the glutes and stretches the front of the hip.','Make a smaller movement.','Hold the leg back for 2 seconds.'],
+ ['Improves ankle bend, which squatting and walking downhill need.','Stand closer to the wall.','Move your foot further back.'],
+ ['Strengthens the chest, shoulders and arms.','Stand closer to the wall.','Step further back, or lower more slowly.'],
+ ['Stretches the lats down the sides of the back.','Hinge less.','Lower your chest further and gently shift side to side.'],
+ ['Builds strength in each leg separately.','Make a smaller bend.','Bend deeper and slow down.'],
+ ['Strengthens the front of the shins.','Hold the support with both hands.','Hold the lift for 3 seconds.'],
+ ['Strengthens the outer hip, which helps with balance.','Make a smaller lift.','Hold at the top for 2 seconds.'],
+ ['Gentle cardio that warms up the whole body.','Make smaller steps.','Take wider steps and add arm swings.'],
+ ['Raises your heart rate without jumping.','Move slower.','Move faster and reach your arms fully overhead.'],
+ ['Strengthens the inner thighs and glutes.','Make a smaller squat.','Squat deeper and pause.'],
+ ['Works balance and hip control.','Hold a support.','Tap further out without a support.'],
+ ['Trains balance for steadier walking.','Keep a fingertip on the support.','Let go of the support, or close your eyes briefly.'],
+ ['Works the obliques at the sides of the trunk.','Make a smaller bend.','Move slower and squeeze at the side.'],
+ ['Builds coordination and works the core.','Move slower and lift less.','Lift higher and twist a little more.'],
+ ['Eases one side of the lower back and the hip.','Hold the knee loosely.','Draw the knee towards the opposite shoulder.'],
+ ['Stretches the hamstring with your back supported.','Keep the knee bent more.','Straighten the knee further and flex your toes towards you.'],
+ ['Strengthens the hip flexors and quads.','Lift only a little.','Hold the lift for 3 seconds.'],
+ ['Builds core control while lying down.','Lift your feet only a little.','Move slower and keep your pelvis completely still.'],
+ ['Strengthens the deep core.','Tap less far out.','Lower slower and tap further out.'],
+ ['Opens the shoulders overhead while your back is supported.','Make a smaller arc.','Move slower and keep your ribs down.'],
+ ['Builds glute and hamstring endurance.','Lift your heels one at a time.','Lift your hips higher and hold.'],
+ ['Strengthens the core and hip flexors.','Extend the leg less far.','Extend further, slowly.'],
+ ['Gently mobilises the hips and spine.','Make a smaller rock.','Rock further, slowly, and pause.'],
+ ['Builds core stability and back strength.','Reach the arm only, or the leg only.','Hold each reach for 3 seconds.'],
+ ['Builds shoulder and core stability.','Make a smaller reach.','Hold the reach for 3 seconds.'],
+ ['Strengthens the glutes and the back of the body.','Make a smaller lift.','Hold for 2 seconds at the top.'],
+ ['Strengthens the glutes.','Make a smaller lift.','Pulse gently at the top.'],
+ ['Gently extends the spine to counter sitting.','Keep your elbows further forward.','Breathe deeply and hold longer.'],
+ ['Moves the knee and stretches the front of the thigh.','Bend the knee only partway.','Hold the bend for 2 seconds.'],
+ ['Strengthens the glutes and lower back.','Lift only a little.','Hold for 2 seconds.'],
+ ['Stretches the side body while seated.','Make a smaller lean.','Reach further and breathe into your side.'],
+ ['Stretches the inner thighs and hamstrings.','Use a narrower stance and sit on a cushion.','Walk your hands further forward.'],
+ ['Stretches the inner thighs and side body together.','Make a smaller lean.','Lean further and reach over.'],
+ ['Gently opens the hips.','Move your feet further from your body.','Draw your feet closer.'],
+ ['Strengthens the upper back and lats.','Make a smaller movement.','Hold with your elbows down for 2 seconds.'],
+ ['Opens the shoulders diagonally.','Make a smaller reach.','Reach further and follow your hand with your eyes.'],
+ ['Stretches the upper back and the backs of the shoulders.','Simply hug your shoulders.','Lift your elbows higher.'],
+ ['Opens the chest while seated.','Make a smaller movement.','Hold the opening and breathe in deeply.'],
+ ['Keeps the ankles moving smoothly in every direction.','Make smaller circles.','Make bigger circles and change direction.'],
+ ['Helps ankle stability for uneven ground.','Make a smaller movement.','Hold at each end for 2 seconds.'],
+ ['Strengthens the small muscles that support the arch of the foot.','Spread a little.','Hold the spread for 3 seconds.'],
+ ['Strengthens the arch of the foot.','Curl only gently.','Curl firmly and hold.'],
+ ['Builds control of the big toe, which helps balance and walking.','Lift it a little and help with your fingers if needed.','Hold the lift for 3 seconds.'],
+ ['Builds control of the smaller toes.','Lift them a little.','Hold the lift for 3 seconds.'],
+ ['Moves the ankles fully and helps circulation.','Make a smaller rock.','Rock slower and pause at each end.'],
+ ['Gently mobilises the knee while seated.','Make shorter slides.','Slide slower and further.']
+]
+const levelNames=['Easier','Standard','Harder']
+const readLevels=()=>JSON.parse(localStorage.getItem('align.levels')||'{}')
+const levelOf=m=>readLevels()[m]??1
+// The instruction to show for exercise m at its chosen level.
+function moveText(m){
+ const l=levelOf(m),g=guidance[m]
+ return l===1||!g?moves[m][1]:moves[m][1]+' <em class="lvl">'+levelNames[l]+': '+g[l===0?1:2]+'</em>'
+}
+function setLevel(m,l,el){
+ const all=readLevels()
+ if(l===1)delete all[m];else all[m]=l
+ localStorage.setItem('align.levels',JSON.stringify(all))
+ const box=el.closest('.levels')
+ box.querySelectorAll('button').forEach((b,i)=>b.ariaPressed=i===l)
+ const p=document.querySelector('#moveText');if(p)p.innerHTML=moveText(m)
+}
+const levelSwitch=m=>guidance[m]?`<div class="levels" role="group" aria-label="Difficulty">${levelNames.map((n,i)=>`<button aria-pressed="${levelOf(m)===i}" onclick="setLevel(${m},${i},this)">${n}</button>`).join('')}</div>`:''

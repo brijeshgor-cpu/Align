@@ -234,10 +234,23 @@ header{border-color:var(--line)}
 body nav .active,body.light nav .active{background:none;color:var(--accentText);position:relative}
 nav .active:after{content:'';position:absolute;bottom:3px;width:5px;height:5px;border-radius:50%;background:var(--accent)}
 .art{filter:sepia(.28) saturate(.92)}
+
+/* v24 content: difficulty switch, Align score */
+.levels{display:inline-flex;margin:10px auto 0;background:var(--s1);border-radius:99px;padding:3px;gap:2px}
+.levels button{padding:6px 12px;border-radius:99px;font-size:13px;font-weight:600;color:var(--muted)}
+.levels [aria-pressed=true]{background:var(--accent);color:var(--ink)}
+em.lvl{display:block;font-style:normal;color:var(--accentText);margin-top:6px;font-weight:600}
+.score{display:flex;align-items:center;gap:16px;width:100%;text-align:left;background:var(--s1);border-radius:20px;padding:14px 16px;margin:0 0 14px}
+.score .sv{font-family:Fraunces,Georgia,serif;font-size:38px;font-weight:650;color:var(--accentText);min-width:64px;text-align:center;line-height:1}
+.score .sv small{display:block;font-family:-apple-system,sans-serif;font-size:10px;letter-spacing:.6px;color:var(--muted);margin-top:4px}
+.score span{flex:1;font-size:14px;color:var(--muted);line-height:1.4}.score b{color:var(--text);font-size:16px;display:block}
+.score i{font-style:normal;color:var(--sea);font-weight:600}
+.light .score{box-shadow:0 1px 5px var(--shadow)}
+.guide h3{font-family:Fraunces,Georgia,serif}
 </style>
 <main></main>
-<script src="library.js?v=23"></script>
-<script src="motion.js?v=23"></script>
-<script src="custom.js?v=23"></script>
-<script src="guide.js?v=23"></script><script src="personal.js?v=23"></script>
-<script src="app.js?v=23"></script></html>
+<script src="library.js?v=24"></script>
+<script src="motion.js?v=24"></script>
+<script src="custom.js?v=24"></script>
+<script src="guide.js?v=24"></script><script src="personal.js?v=24"></script>
+<script src="content.js?v=24"></script><script src="app.js?v=24"></script></html>

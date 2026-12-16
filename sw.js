@@ -1,11 +1,11 @@
-const version='align-v23'
-const assets=['index.html','app.js','motion.js','library.js','custom.js','guide.js','personal.js','poses.webp',...Array.from({length:7},(_,i)=>'poses-'+i+'.webp'),'neck.webp','motion/thumbs.webp','logo.svg','fonts/fraunces.woff2','icon.png','app.webmanifest']
+const version='align-v24'
+const assets=['index.html','app.js','motion.js','library.js','custom.js','guide.js','content.js','personal.js','poses.webp',...Array.from({length:7},(_,i)=>'poses-'+i+'.webp'),'neck.webp','motion/thumbs.webp','logo.svg','fonts/fraunces.woff2','icon.png','app.webmanifest']
 const scope=self.registration.scope
 self.oninstall=event=>event.waitUntil((async()=>{
  const cache=await caches.open(version)
  await Promise.all(assets.map(async file=>{
   const url=new URL(file,scope)
-  const response=await fetch(url.href+'?v=23',{cache:'reload'})
+  const response=await fetch(url.href+'?v=24',{cache:'reload'})
   if(!response.ok)throw Error(file)
   await cache.put(url.href,response)
  }))
@@ -14,7 +14,7 @@ self.oninstall=event=>event.waitUntil((async()=>{
 self.onactivate=event=>event.waitUntil((async()=>{
  await self.clients.claim()
  for(const key of await caches.keys()){
-  if(/^align-v([1-9]|10|11|12|13|14|15|16|17|18|19|20|21|22)$/.test(key))await caches.delete(key)
+  if(/^align-v([1-9]|10|11|12|13|14|15|16|17|18|19|20|21|22|23)$/.test(key))await caches.delete(key)
  }
 })())
 // The page asks for this once it has loaded: store every motion sprite in the background (about 1.8 MB once),
@@ -66,7 +66,7 @@ self.onpush=event=>{
  let d={}
  try{d=event.data?.json()||{}}catch{}
  const hour=new Date().getHours()
- const pick=hour<11?'Wake Up':hour<16?'Posture Reset':hour<20?'Full Body':'Sleep'
+ const pick=hour<11?'First Light':hour<16?'Stand Tall':hour<20?'Head to Toe':'Lights Out'
  event.waitUntil(self.registration.showNotification(d.title||'Time to stretch',{body:d.body||'Today: '+pick+'. A few minutes makes a difference.',icon:'icon.png',badge:'icon.png',tag:'align-reminder'}))
 }
 self.onnotificationclick=event=>{

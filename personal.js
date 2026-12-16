@@ -1,4 +1,4 @@
-const releaseLabel='Align v23 · Updated <time datetime="2026-12-16">16 December 2026</time>'
+const releaseLabel='Align v24 · Updated <time datetime="2026-12-16">16 December 2026</time>'
 const prefs=JSON.parse(localStorage.getItem('align.preferences')||'{}')
 function preference(key,value){
  prefs[key]=value
@@ -103,7 +103,7 @@ function dashboard(){
  return `<div class="today"><div><small>Good ${hour<12?'morning':hour<18?'afternoon':'evening'}${prefs.name?', '+safeText(prefs.name):''}</small>
  <button onclick="detail(${recommendation})">Today · ${routines[recommendation][0]} ›</button>${tightAreas().length?`<button class="tightnote" onclick="detail(${focusAreas[tightAreas()[0]][1]})">Still tight: ${tightAreas().map(a=>focusAreas[a][0]).join(', ')} ›</button>`:''}${flexDue()?'<button class="tightnote" onclick="checkIn()">Monthly flexibility check-in ›</button>':''}</div>
  <button class="goal" style="--done:${Math.min(360,done/goal*360)}deg;--pct:${Math.min(100,done/goal*100)}%" onclick="show(3)" aria-label="Daily goal"><b>${Math.round(done/6)/10}/${goal/60}<br>min</b></button></div>
- <div class="tools actions"><button onclick="quickForm()">✦ Quick Stretch</button><button onclick="bodyMap()">Body map</button></div>
+ ${scoreCard()}<div class="tools actions"><button onclick="quickForm()">✦ Quick Stretch</button><button onclick="bodyMap()">Body map</button></div>
  ${last?`<button class="resume" onclick="resumeLast()">Resume ${routines[last.id][0]} · ${last.index+1}/${last.steps.length} ›</button>`:''}`
 }
 function appURL(){return location.origin+location.pathname}
@@ -138,7 +138,7 @@ function importLink(){
  }catch{alert('This Align link is incomplete or invalid.')}
  history.replaceState(null,'',location.pathname+location.search)
 }
-const backupKeys=['saved','sessions','custom','preferences','animation','sound','prep','checks']
+const backupKeys=['saved','sessions','custom','preferences','animation','sound','prep','checks','levels']
 function snapshot(){return Object.fromEntries(backupKeys.map(k=>[k,localStorage.getItem('align.'+k)]))}
 function exportData(){
  download('Align-backup.json','application/json',JSON.stringify({align:1,data:snapshot()}))
@@ -159,6 +159,7 @@ async function restoreData(file){
   const profile=JSON.parse(data.preferences||'{}')
   if(align!==1||!backupKeys.every(k=>data[k]==null||typeof data[k]==='string')||
    !list('checks').every(x=>validId(x.date)&&Array.isArray(x.s)&&x.s.length===flexTests.length&&x.s.every(n=>Number.isInteger(n)&&n>=1&&n<=5))||
+   !(()=>{try{const v=JSON.parse(data.levels||'{}');return v&&typeof v==='object'&&!Array.isArray(v)&&Object.entries(v).every(([k,l])=>guidance[k]&&[0,2].includes(l))}catch{return false}})()||
    !list('custom').every(r=>validRoutine(r)&&validId(r.id)&&r.id>1e10)||
    !list('saved').every(validId)||!list('sessions').every(x=>validId(x.id)&&validId(x.date)&&(!x.steps||validId(x.steps))&&(!x.seconds||validId(x.seconds))&&(!x.name||typeof x.name==='string'))||
    !profile||typeof profile!=='object'||Array.isArray(profile)||
@@ -237,6 +238,22 @@ const flexTests=[
  ['Neck turn',29,'Sit tall and turn your head as far as is comfortable. Where does your chin reach? Score the tighter side.',['Barely turns','Halfway','Nearly to shoulder','Over shoulder','Past shoulder'],8]
 ]
 const flexChecks=()=>JSON.parse(localStorage.getItem('align.checks')||'[]')
+// Align score (v24), 0–100 as of a moment: flexibility up to 70 (latest check-in total, 4 tests × 1–5, ÷ 20) plus
+// consistency up to 30 (days with a session in the 14 days before, 10 or more scores full). Needs a check-in.
+function alignScore(at=Date.now()){
+ const c=flexChecks().filter(x=>x.date<=at).at(-1)
+ if(!c)return null
+ const flex=Math.round(c.s.reduce((a,b)=>a+b,0)/20*70)
+ const days=new Set(historyLog.filter(x=>x.date<=at&&x.date>at-14*864e5).map(x=>day(new Date(x.date)))).size
+ const cons=Math.round(Math.min(days,10)/10*30)
+ return {total:flex+cons,flex,cons,days}
+}
+function scoreCard(){
+ const now=alignScore()
+ if(!now)return `<button class="score" onclick="checkIn()"><div class="sv">–<small>ALIGN</small></div><span><b>Get your Align score</b>A 2-minute flexibility check-in, then it tracks your progress.</span></button>`
+ const before=alignScore(Date.now()-7*864e5),d=before?now.total-before.total:null
+ return `<button class="score" onclick="show(3);setTimeout(()=>document.querySelector('#flex')?.scrollIntoView({block:'start'}),50)"><div class="sv">${now.total}<small>ALIGN</small></div><span><b>Align score${d?` <i>${d>0?'▲ '+d:'▼ '+-d} this week</i>`:''}</b>Flexibility ${now.flex}/70 · Consistency ${now.cons}/30 (${now.days} active day${now.days===1?'':'s'} in 14)</span></button>`
+}
 const flexDue=()=>{const c=flexChecks();return c.length?Date.now()-c.at(-1).date>28*864e5:historyLog.length>=3}
 function checkIn(k=0,answers=[]){
  document.querySelector('dialog[open]')?.close()
@@ -259,7 +276,7 @@ function flexSection(){
  const spark=i=>{const v=c.slice(-6).map(x=>x.s[i]);if(v.length<2)return '';const w=60,h=18;return `<svg class="spark" viewBox="0 0 ${w} ${h}" aria-hidden="true"><polyline fill="none" stroke="currentColor" stroke-width="2" points="${v.map((n,j)=>(j*w/(v.length-1)).toFixed(1)+','+(h-2-(n-1)*(h-4)/4).toFixed(1)).join(' ')}"/></svg>`}
  const weakest=last.s.indexOf(Math.min(...last.s))
  return `<div id="flex">${sectionTitle('Flexibility check-in',flexDue()?'<button onclick="checkIn()">Check in now</button>':'')}
- <div class="flexsum"><b>${total(last)}/20</b><span>${c.length>1?(total(last)-total(first)>=0?'+':'')+(total(last)-total(first))+' since your first check-in':'Your starting point'}<br><small>${flexDue()?'Due now':'Next check-in '+next.toLocaleDateString('en-GB',{day:'numeric',month:'short'})}</small></span></div>
+ <p class="gnote" style="margin:0 0 8px">Your Align score is ${alignScore()?.total??'–'}/100: this check-in gives up to 70, and stretching on 10 of the last 14 days gives the other 30.</p><div class="flexsum"><b>${total(last)}/20</b><span>${c.length>1?(total(last)-total(first)>=0?'+':'')+(total(last)-total(first))+' since your first check-in':'Your starting point'}<br><small>${flexDue()?'Due now':'Next check-in '+next.toLocaleDateString('en-GB',{day:'numeric',month:'short'})}</small></span></div>
  <div class="group">${flexTests.map(([name,,,levels],i)=>`<div class="flexrow"><span>${name}<small>${levels[last.s[i]-1]}</small></span>${spark(i)}<b>${last.s[i]}/5</b></div>`).join('')}</div>
  <button class="tightnote" onclick="detail(${flexTests[weakest][4]})">Work on ${flexTests[weakest][0].toLowerCase()}: ${routines[flexTests[weakest][4]][0]} routine ›</button></div>`
 }
