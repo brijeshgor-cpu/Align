@@ -644,3 +644,11 @@ Shared by ChatGPT (Codex) and Claude. Newest entries at the bottom. See `AGENTS.
 - Routines: Tech Neck and Desk Undo are now fully seated (In a chair); Seated Stretch gains Shoulder Rolls, Chest Opener and Back
   Extension; In Your Seat gains Shoulder Rolls; Shoulders, Chest, Upper Back, Arms and Chair Mobility area routines gain them too.
 - EXERCISES 171, thumbs sprite 18 rows.
+
+## v101 — Three breaks a day to swipe, and "Developed by BG27" (Claude, 16 December 2026)
+- Owner: "Developed by BG27" under the version line at the bottom of Home.
+- Owner: Got 2 minutes? suggests three breaks a day the user can swipe between. `breakPicks()`: the time-of-day break first
+  (Right now), then two others shuffled with a date seed, so they stay the same all day and change the next (Assumption: keeping
+  the time-of-day pick first is still useful). Wake Up in Bed only appears before 11am. Cards (`.bdeck`/`.bcard`, scroll-snap, next
+  card peeks) with picture, place tag, why line, Start, and dots. The six place chips stay below ("Or pick by where you are").
+  Tracked as `bcard:{id}` and `bstart:{id}`. Help text and Home screenshots updated.

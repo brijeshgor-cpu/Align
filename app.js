@@ -110,6 +110,20 @@ BREAKS.forEach(([id,name,,list])=>{routines[id]=[name,list]})
 // v94 (owner): one break suggested for the time of day (Assumption: mornings want energy, working hours a chair, evenings the floor;
 // weekends standing), and a different one offered when a break finishes so short bursts can add up.
 function breakNow(d=new Date()){const h=d.getHours(),wk=d.getDay()%6===0;return h>=5&&h<11?2024:h>=17||h<5?2022:wk?2021:h>=14?2023:2020}
+// v101 (owner): three breaks a day to swipe between: the one for the time of day first, then two others picked at random
+// but fixed for the day (seeded by the date, so they don't reshuffle on every visit).
+function breakPicks(d=new Date()){
+ const now=breakNow(d),rest=BREAKS.map(b=>b[0]).filter(id=>id!==now&&!(id===2026&&d.getHours()>=11)) // Wake Up in Bed only in the morning
+ let h=d.getFullYear()*372+d.getMonth()*31+d.getDate();const rnd=()=>(h=(h*1103515245+12345)%2147483648)/2147483648
+ for(let i=rest.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[rest[i],rest[j]]=[rest[j],rest[i]]}
+ return [now,rest[0],rest[1]]
+}
+function breakCards(){
+ const picks=breakPicks()
+ return '<div class="bdeck" onscroll="bdot(this)">'+picks.map((id,k)=>`<article class="bcard" onclick="track('tap','bcard:${id}');detail(${id})"><div class="thumb">${art(covers[id])}</div><div><small>${k?'Also today':'Right now'}</small><b>${routines[id][0]}</b><span>2 min${posTag(routines[id][1])} </span><p>${leadWhy[id]||''}</p><button class="rplay" onclick="event.stopPropagation();track('tap','bstart:${id}');detail(${id});start()">Start</button></div></article>`).join('')+
+  '</div><div class="bdots">'+picks.map((_,k)=>`<i class="${k?'':'on'}"></i>`).join('')+'</div>'
+}
+function bdot(el){const k=Math.round(el.scrollLeft/(el.firstChild.offsetWidth+12));el.nextElementSibling.querySelectorAll('i').forEach((d,i)=>d.classList.toggle('on',i===k))}
 const BREAK_NEXT={2020:2023,2023:2020,2021:2025,2025:2024,2024:2021,2022:2027,2027:2028,2028:2022,2026:2022}
 // v94: where a routine is done, for the Explore filter
 const POS_OPTS=[['Any',''],['Chair',' · In a chair'],['Standing',' · Standing'],['Floor',' · On the floor']]
@@ -258,9 +272,8 @@ function quickTabAt(i){quickTab(quickTabs()[i][0])}
 function quickTab(name){localStorage.setItem('align.qsTab2',name);const box=document.getElementById('quickbox');if(box)box.outerHTML=quickHTML();else show(0)}
 function homeSections(){
  const tight=new Set(typeof tightAreas==='function'?tightAreas().map(a=>focusAreas[a][1]):[])
- const now=breakNow()
- return quickHTML()+sectionTitle('Got 2 minutes?','<button onclick="breaksAll()">See all ›</button>')+rows([now],false,true)+
-  '<div class="tightchips breaks">'+HOME_BREAKS.filter(b=>b[0]!==now).map(([id,,label])=>`<button onclick="track('tap','break:${id}');detail(${id})">${label}</button>`).join('')+'</div>'+
+ return quickHTML()+sectionTitle('Got 2 minutes?','<button onclick="breaksAll()">See all ›</button>')+breakCards()+
+  '<p class="bpick">Or pick by where you are</p><div class="tightchips breaks">'+HOME_BREAKS.map(([id,,label])=>`<button onclick="track('tap','break:${id}');detail(${id})">${label}</button>`).join('')+'</div>'+
   sectionTitle('What feels tight?','<button onclick="show(4)">See all ›</button>')+
   '<div class="tightchips">'+[[8,'Neck'],[9,'Shoulders'],[10,'Lower back'],[11,'Hips'],[12,'Hamstrings'],[13,'Calves']].map(([id,n])=>`<button class="${tight.has(id)?'on':''}" onclick="track('tap','tight:${n}');detail(${id})">${n}</button>`).join('')+'</div>'
 }
@@ -405,7 +418,7 @@ function show(i=page){
  if(i===3)html+=activity()
  if(i===6)html+=customSection()
  const nav=[0,1,6,2,3].map(j=>`<button aria-label="${routes[j]}" class="${active===j?'active':''}" onclick="show(${j})">${icon(routes[j])}<span>${routes[j]}</span></button>`).join('')
- main.innerHTML=html+'<footer onclick="devTap()">'+releaseLabel+'</footer><nav>'+nav+'</nav>'
+ main.innerHTML=html+'<footer onclick="devTap()">'+releaseLabel+'<br>Developed by BG27</footer><nav>'+nav+'</nav>'
  if(i===0){logoOnOpen();setTimeout(celebrate,900)}
  if(active===1){document.querySelector('input').value=query;results()}
  if(i===6)customCards()

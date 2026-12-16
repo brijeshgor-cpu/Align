@@ -366,7 +366,7 @@ const server = http.createServer((req, res) => {
   })
   await step('Got 2 minutes: six one-place breaks of 2 min on Home and in Explore', async () => {
     const r = await page.evaluate(() => {
-      show(0); const chips = document.querySelectorAll('.tightchips.breaks button').length + 1
+      show(0); const chips = document.querySelectorAll('.tightchips.breaks button').length
       const two = BREAKS.every(([id]) => Math.abs(routineSeconds(routines[id][1], 30) - 120) <= 10), tags = BREAKS.every(([id]) => posTag(routines[id][1]))
       breaksAll(); const ex = [...document.querySelectorAll('main h3')].some(h => h.textContent === 'Got 2 minutes?'); show(0)
       return { chips, two, tags, ex }
@@ -376,8 +376,12 @@ const server = http.createServer((req, res) => {
   await step('v94: break for the time of day, Another 2 minutes, Explore position filter', async () => {
     const t = await page.evaluate(() => [8, 12, 15, 20, 23].map(h => breakNow(new Date(2026, 11, 16, h))).join(',') + '|' + breakNow(new Date(2026, 11, 19, 12)))
     if (t !== '2024,2020,2023,2022,2022|2021') throw Error('breakNow: ' + t)
-    const h = await page.evaluate(() => { show(0); const box = [...document.querySelectorAll('main h3')].find(x => x.textContent === 'Got 2 minutes?').closest('.bar').nextElementSibling; return { row: box.textContent.includes(routines[breakNow()][0]), chips: document.querySelectorAll('.tightchips.breaks button').length } })
-    if (!h.row || h.chips !== 5) throw Error(JSON.stringify(h))
+    const h = await page.evaluate(() => {
+      show(0); const cards = [...document.querySelectorAll('.bdeck .bcard b')].map(b => b.textContent), picks = breakPicks()
+      const days = Array.from({ length: 14 }, (_, k) => breakPicks(new Date(2026, 11, 1 + k, 15)).join()), evening = Array.from({ length: 30 }, (_, k) => breakPicks(new Date(2026, 11, 1 + k, 20))).flat()
+      return { three: cards.length === 3 && new Set(picks).size === 3, first: picks[0] === breakNow() && cards[0] === routines[breakNow()][0], same: breakPicks().join() === picks.join(), vary: new Set(days).size > 4, noBed: !evening.includes(2026), dots: document.querySelectorAll('.bdots i').length === 3, chips: document.querySelectorAll('.tightchips.breaks button').length, footer: /Developed by BG27/.test(document.querySelector('footer').textContent) }
+    })
+    if (!h.three || !h.first || !h.same || !h.vary || !h.noBed || !h.dots || h.chips !== 6 || !h.footer) throw Error(JSON.stringify(h))
     await page.evaluate(() => { localStorage['align.prep'] = 'true'; detail(2022) })
     await page.locator('.cta').first().click()
     for (let n = 0; n < 60; n++) { if (await page.evaluate(() => { if (!document.querySelector('.player')) return true; end = Date.now(); return false })) break; await page.waitForTimeout(120) }
