@@ -240,3 +240,8 @@ Shared by ChatGPT (Codex) and Claude. Newest entries at the bottom. See `AGENTS.
   no buzz. iPhones don't let web apps vibrate and the switch-toggle haptic didn't fire from a timer, so the Vibration
   setting (`align.buzz`) and its code are gone. Screen flash stays as the silent cue. Old backups with `buzz` still
   restore (the key is ignored).
+
+## v37 — New app icon (Claude, 16 December 2026)
+- Owner chose option A of four mock-ups: the header logo in Sand colours (sand gradient, terracotta `#C65A3E` arch,
+  sea `#23877B` figure, figure scaled to sit inside the arch). `icon.png` (512px) is rendered from `tools/icon.svg`.
+- iOS keeps the old Home Screen icon until the app is removed and added again.

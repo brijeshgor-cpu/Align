@@ -42,7 +42,8 @@ Align must stay visibly distinct from other stretching apps (the owner may relea
 - Headings use Fraunces (`fonts/fraunces.woff2`, SIL OFL licence in `fonts/OFL.txt`); body text the system font.
 - Shapes: art, thumbnails and the timer are arches (round top, soft corners), not circles. Progress fills bottom-up
   ("rising tide", `--pct`), not as a ring.
-- Logo: a figure stretching inside an arch (`logo.svg`, `icon.png`).
+- Logo: a figure stretching inside an arch (`logo.svg`). App icon (v37, owner's pick "A"): sand background, terracotta
+  arch, sea-green figure (`icon.png` 512px, source `tools/icon.svg`).
 - Exercise art (v25): one 5-second looping clay video per exercise (`video/{i}.mp4`, 720px square, H.264, no audio)
   and its still in `video/thumbs.webp` (10x10, 240px tiles, index order). Style and cast are in `tools/video_spec.py`
   (soft matte 3D clay, four characters in Coast colours, sand studio with a cream arch); a new exercise needs a clip in
