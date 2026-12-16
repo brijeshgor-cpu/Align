@@ -711,3 +711,10 @@ Owner chose Option A, next to the streak, a personal target, and celebrations wi
 - `APP_VERSION` ('1.00', shown) and `BUILD` ('107', internal: `?v=`, the service worker cache, usage stats) are separate in
   personal.js. From now on BUILD goes up by one each release and APP_VERSION by 0.01 (v1.01, v1.02 …) unless the owner
   names a bigger step. AGENTS.md's release steps and `tools/check.cjs` (checks BUILD) are updated.
+
+## v1.01 (build 108) — Testing tools removed (Claude, 16 December 2026)
+
+- Owner: removed before the first testers. Gone: the 5-tap switch on the Home footer (`devTap`) and the Reset score
+  button (`resetScore`). `?dev=1` stays as an invisible switch so the owner's own device isn't counted in the anonymous
+  usage stats. A reset made earlier is still respected (`align.checksReset`), including by cloud sync.
+- Test replaced: no Reset score even with `align.dev` set, no footer tap handler, and the old reset still holds in sync.

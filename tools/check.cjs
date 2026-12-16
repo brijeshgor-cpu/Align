@@ -499,20 +499,18 @@ const server = http.createServer((req, res) => {
     })
     if (!r.a || r.b || r.c) throw Error(JSON.stringify(r))
   })
-  await step('Reset score clears check-ins, and sync keeps them cleared', async () => {
+  await step('v1.01: no testing tools (no Reset score, no 5-tap footer), and an old reset still keeps check-ins cleared in sync', async () => {
     const r = await page.evaluate(() => {
-      const keep = { c: localStorage['align.checks'], r: localStorage['align.checksReset'] }
-      localStorage['align.checks'] = JSON.stringify([{ date: Date.now() - 1000, s: [3, 3, 3, 3] }])
-      localStorage.removeItem('align.dev'); actTab = 0; show(3); const hidden = !/Reset score/.test(document.querySelector('main').innerText); localStorage['align.dev'] = '1'; show(3); const shown = /Reset score/.test(document.querySelector('main').innerText); localStorage.removeItem('align.dev')
-      const before = flexChecks().length; window.confirm = () => true; resetScore()
-      const after = flexChecks().length, invite = !!document.querySelector('main .wake.invite')
-      const cloud = { checks: JSON.stringify([{ date: Date.now() - 1000, s: [3, 3, 3, 3] }]) }
-      const merged = mergeData(localData(), cloud)
-      if (keep.c) localStorage['align.checks'] = keep.c; else localStorage.removeItem('align.checks')
-      if (keep.r) localStorage['align.checksReset'] = keep.r; else localStorage.removeItem('align.checksReset')
-      return { hidden, shown, before, after, invite, merged: JSON.parse(merged.checks || '[]').length }
+      const keep = { c: localStorage['align.checks'], r: localStorage['align.checksReset'], d: localStorage['align.dev'] }
+      localStorage['align.dev'] = '1'; actTab = 0; show(3); const hidden = !/Reset score/.test(document.querySelector('main').innerText)
+      show(0); const foot = document.querySelector('footer'), noTap = !foot.getAttribute('onclick'), gone = typeof resetScore === 'undefined' && typeof devTap === 'undefined'
+      localStorage['align.checksReset'] = Date.now(); localStorage['align.checks'] = '[]'
+      const merged = mergeData(localData(), { checks: JSON.stringify([{ date: Date.now() - 1000, s: [3, 3, 3, 3] }]) })
+      for (const [k, v] of [['checks', keep.c], ['checksReset', keep.r], ['dev', keep.d]]) if (v) localStorage['align.' + k] = v; else localStorage.removeItem('align.' + k)
+      show(0)
+      return { hidden, noTap, gone, merged: JSON.parse(merged.checks || '[]').length }
     })
-    if (!r.hidden || !r.shown || r.before !== 1 || r.after !== 0 || !r.invite || r.merged !== 0) throw Error(JSON.stringify(r))
+    if (!r.hidden || !r.noTap || !r.gone || r.merged !== 0) throw Error(JSON.stringify(r))
   })
   await step('countdown beeps once, at 1', async () => {
     const n = await page.evaluate(() => { const real = beep; let c = 0; beep = () => { c++ }; countLast = 0; for (const ms of [2900, 1900, 900]) countdown(ms, 10000); goCue(); countdown(0, 0); const one = c; goCue(); beep = real; return one === 1 && c === 2 ? 1 : 'one ' + one + ', no countdown ' + (c - one) })
