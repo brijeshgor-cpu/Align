@@ -410,3 +410,9 @@ Shared by ChatGPT (Codex) and Claude. Newest entries at the bottom. See `AGENTS.
   is, Home, routines and exercises, a session, exercise details, the Align score, history, creating and sharing routines,
   every setting, and good-to-know (Home Screen, backup, safety). Seven screenshots from the app (`help/*.webp`, 19–28 KB each,
   cached after first view like the muscle pictures). Refresh them when a screen changes a lot.
+
+## v67 — The logo stretches (Claude, 16 December 2026)
+- Owner: the Home logo is inline SVG (`logoSvg()`), and its figure does a side stretch (`logoPose(t)`: reach up, bend
+  left, centre, bend right, rest; 3.5 s, `stretchLogo()`) once when the app opens or returns after a minute away
+  (`logoOnOpen()`), and on a tap. Off with Animations off or Reduce Motion (`animate()`). Inline styles, because the
+  global svg rule overrides presentation attributes.

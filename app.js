@@ -108,6 +108,33 @@ const devMode=()=>localStorage.getItem('align.dev')==='1'
 {const q=new URLSearchParams(location.search).get('dev');if(q!==null)localStorage.setItem('align.dev',q==='1'?'1':'0')}
 let devTaps=[]
 function devTap(){const t=Date.now();devTaps=[...devTaps.filter(x=>t-x<3000),t];if(devTaps.length<5)return;devTaps=[];localStorage.setItem('align.dev',devMode()?'0':'1');alert('Testing tools '+(devMode()?'on':'off'));show()}
+// v67 (owner): the logo's figure does a side stretch (reach up, bend left, centre, bend right, rest; 3.5 s): once when
+// the app opens (or comes back after a minute away) and on a tap. Off with Animations off or Reduce Motion (animate()).
+function logoPose(t){
+ const ease=x=>.5-.5*Math.cos(Math.PI*Math.min(1,Math.max(0,x))),seg=(a,b)=>ease((t-a)/(b-a))
+ const up=seg(.05,.2)-seg(.84,.98),bend=-15*(seg(.22,.37)-seg(.41,.53))+15*(seg(.53,.67)-seg(.71,.83))
+ const spread=44-18*up,lift=1.2*up,r=d=>d*Math.PI/180,wy=50-lift*.4,f=n=>n.toFixed(2)
+ const along=(len,ang)=>[32+len*Math.sin(r(ang)),wy-len*Math.cos(r(ang))]
+ const [sx,sy]=along(9+lift,bend),[cx,cy]=along(9+lift+19.5,bend*1.15),arm=a=>[sx+16.6*Math.sin(r(a)),sy-16.6*Math.cos(r(a))]
+ const [lx,ly]=arm(bend*1.5-spread),[rx,ry]=arm(bend*1.5+spread)
+ return {cx:f(cx),cy:f(cy),d:`M32 60L32 ${f(wy)}L${f(sx)} ${f(sy)}M${f(sx)} ${f(sy)}L${f(lx)} ${f(ly)}M${f(sx)} ${f(sy)}L${f(rx)} ${f(ry)}`}
+}
+function logoSvg(){const p=logoPose(0);return `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M9 60V31a23 23 0 0 1 46 0v29" style="fill:none;stroke:#E07A5F;stroke-width:6.5;stroke-linecap:round"/><circle class="lh" cx="${p.cx}" cy="${p.cy}" r="5.5" style="fill:#3BA99B;stroke:none"/><path class="lb" d="${p.d}" style="fill:none;stroke:#3BA99B;stroke-width:5.5;stroke-linecap:round;stroke-linejoin:round"/></svg>`}
+let logoRun=0,logoPlayed=false,hiddenAt=0
+function stretchLogo(){
+ if(typeof animate==='function'&&!animate())return
+ const run=++logoRun,t0=performance.now()
+ const frame=now=>{
+  if(run!==logoRun)return
+  const svg=document.querySelector('.brand .logo svg');if(!svg)return
+  const t=Math.min(1,(now-t0)/3500),p=logoPose(t)
+  const h=svg.querySelector('.lh'),b=svg.querySelector('.lb');h.setAttribute('cx',p.cx);h.setAttribute('cy',p.cy);b.setAttribute('d',p.d)
+  if(t<1)requestAnimationFrame(frame)
+ }
+ requestAnimationFrame(frame)
+}
+function logoOnOpen(){if(!logoPlayed&&document.querySelector('.brand .logo')){logoPlayed=true;setTimeout(stretchLogo,350)}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)hiddenAt=Date.now();else if(hiddenAt&&Date.now()-hiddenAt>6e4){logoPlayed=false;if(page===0)logoOnOpen()}})
 function homeDeck(){ // the lead stays first; routines done today go to the end
  const [lead,...o]=deckOrder(),done=new Set(historyLog.filter(x=>day(new Date(x.date))===day(new Date())).map(x=>x.id))
  return [lead,...o.filter(i=>!done.has(i)),...o.filter(i=>done.has(i))]
@@ -134,7 +161,7 @@ function homeAreas(){
  return '<div class="grid mini">'+[11,10,8,9,12,13].map(i=>'<button class="tile" onclick="detail('+i+')">'+art(routines[i][1][0])+routines[i][0]+'</button>').join('')+'</div>'
 }
 function home(){
- return '<p class="hdate"><span>'+longDate()+'</span><button class="qhelp" aria-label="How Align works" onclick="helpGuide()">?</button></p><header class="home"><h1 class="brand"><img src="logo.svg" alt="">Align<span class="tagline">Move well.<br>Feel aligned.</span></h1>'+statusPill()+'</header>'+dashboard()+'<div class="deck">'+homeDeck().map(i=>{
+ return '<p class="hdate"><span>'+longDate()+'</span><button class="qhelp" aria-label="How Align works" onclick="helpGuide()">?</button></p><header class="home"><h1 class="brand"><button class="logo" aria-label="Align logo" onclick="stretchLogo()">'+logoSvg()+'</button>Align<span class="tagline">Move well.<br>Feel aligned.</span></h1>'+statusPill()+'</header>'+dashboard()+'<div class="deck">'+homeDeck().map(i=>{
  const [name,data]=routines[i]
  const a=[...new Set(data)].slice(0,8)
  return '<button class="card" onclick="detail('+i+')"><small>'+duration(data.length)+'</small><h1>'+name+'</h1>'+[a.slice(0,3),a.slice(3,6),a.slice(6)].map(g=>'<div class="cluster">'+g.map(art).join('')+'</div>').join('')+'</button>'
@@ -318,6 +345,7 @@ function show(i=page){
  if(i===6)html+=customSection()
  const nav=[0,1,6,2,3].map(j=>`<button aria-label="${routes[j]}" class="${active===j?'active':''}" onclick="show(${j})">${icon(routes[j])}<span>${routes[j]}</span></button>`).join('')
  main.innerHTML=html+'<footer onclick="devTap()">'+releaseLabel+'</footer><nav>'+nav+'</nav>'
+ if(i===0)logoOnOpen()
  if(active===1){document.querySelector('input').value=query;results()}
  if(i===6)customCards()
  if(i===0)go(slide)

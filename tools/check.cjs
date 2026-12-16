@@ -352,6 +352,16 @@ const server = http.createServer((req, res) => {
     if (!r.open || r.sections < 8 || r.imgs.length < 6) throw Error(JSON.stringify(r))
     for (const src of r.imgs) if (!fs.existsSync(path.join(root, src))) throw Error('missing ' + src)
   })
+  await step('logo stretches on tap, and not with Animations off', async () => {
+    const r = await page.evaluate(async () => {
+      show(0); const d = () => document.querySelector('.brand .lb').getAttribute('d'), rest = logoPose(0).d
+      stretchLogo(); await new Promise(r => setTimeout(r, 1400)); const moved = d() !== rest
+      await new Promise(r => setTimeout(r, 2400)); const back = d() === rest
+      localStorage['align.animation'] = 'false'; stretchLogo(); await new Promise(r => setTimeout(r, 1400)); const off = d() === rest; localStorage.removeItem('align.animation')
+      return { moved, back, off }
+    })
+    if (!r.moved || !r.back || !r.off) throw Error(JSON.stringify(r))
+  })
   await step('Activity Stats and History tabs', async () => {
     const r = await page.evaluate(() => {
       const now = Date.now(); historyLog = [3, 2, 1, 0].map(d => ({ id: 0, date: now - d * 864e5, seconds: 300, steps: 6 })).concat([{ id: 2009, date: now - 10 * 864e5, seconds: 120, steps: 7 }])
