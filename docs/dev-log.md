@@ -811,3 +811,4 @@ Owner chose Option A, next to the streak, a personal target, and celebrations wi
 - Build 121: Help has a section "The about page" (help/about.webp and about2.webp: the top of the page and the Get
   started card) and Settings → About in Help names About Align. The about page's logo now shows in full with Reduced
   Motion (its arch and body stayed at opacity 0 when the animation was turned off).
+- Build 122: Help's Home screenshot (help/home.webp) retaken with the backup prompt, and the Home section explains it.
