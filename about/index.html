@@ -18,7 +18,7 @@ body{font-family:Inter,system-ui,-apple-system,sans-serif;-webkit-font-smoothing
 a{color:inherit}
 .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
 section{position:relative;overflow:hidden}
-.hero{background:radial-gradient(120% 80% at 50% 0%,#FBF4EA 0%,#F1E6D6 60%,#E9D9C3 100%);padding:calc(28px + env(safe-area-inset-top)) 0 28px}
+.hero{background:radial-gradient(120% 80% at 50% 0%,#FBF4EA 0%,#F1E6D6 60%,#E9D9C3 100%);padding:calc(28px + env(safe-area-inset-top)) 0 40px}
 .blob{position:absolute;border-radius:50%;filter:blur(2px);pointer-events:none}
 .hero .a{width:420px;height:420px;background:#E07A5F22;right:-140px;top:-120px}
 .hero .b{width:300px;height:300px;background:#3BA99B1c;left:-120px;bottom:60px}
@@ -38,30 +38,20 @@ h2{font-size:clamp(38px,6.5vw,72px)}
 .arch img{width:100%;display:block;aspect-ratio:1/1.12;object-fit:cover}
 .tile b{display:block;font-weight:700;font-size:clamp(14px,2.3vw,22px);margin-top:12px}
 .tile span{display:block;color:#A94A31;font-weight:700;letter-spacing:.6px;text-transform:uppercase;font-size:clamp(11px,1.6vw,15px);margin-top:2px}
-.cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;margin-top:44px;position:relative}
-.cta{background:#C65A3E;color:#fff;border-radius:99px;font-weight:700;font-size:18px;padding:16px 30px;text-decoration:none;box-shadow:0 8px 20px #c65a3e40}
+.cta-row{display:flex;justify-content:center;margin-top:28px;position:relative}
+.hero .pills{margin-top:32px;position:relative}
+.cta{min-width:260px;text-align:center;background:#C65A3E;color:#fff;border-radius:99px;font-weight:700;font-size:18px;padding:16px 30px;text-decoration:none;box-shadow:0 8px 20px #c65a3e40}
 .cta:active{transform:scale(.98)}
-.facts{color:#5E625C;font-size:16px}.facts b{color:#1D2B2D}
 .pills{display:flex;justify-content:center;flex-wrap:wrap;gap:10px}
 .pills i{font-style:normal;background:#FFFBF6;border-radius:99px;font-weight:600;padding:10px 20px;font-size:16px;box-shadow:0 2px 8px #6b4a2a14}
 
-.where{background:linear-gradient(#E9D9C3,#F1E6D6 40%,#FBF4EA);padding:28px 0 64px;text-align:center}
-.where .a{width:600px;height:600px;background:#E07A5F1f;right:-300px;top:120px}
-.where .b{width:500px;height:500px;background:#3BA99B1a;left:-280px;bottom:-80px}
-.where .sub{margin:18px auto 0}
-.stage{position:relative;max-width:760px;margin:48px auto 0;min-height:560px}
+.stage{position:relative;margin:44px auto 0}
 .phone{position:relative;z-index:1;width:min(320px,70vw);margin:0 auto;border:10px solid #1D2B2D;border-radius:44px;overflow:hidden;box-shadow:0 40px 80px #6b4a2a40;background:#F5EEE4;transform:rotate(-3deg)}
 .phone img{width:100%;display:block}
 .abar{background:#EFE5D8;padding:14px 12px 8px}
 .abar span{display:block;background:#FFFBF6;border-radius:10px;padding:7px 10px;font-size:13px;font-weight:600;text-align:center;white-space:nowrap}
-.side{position:absolute;width:170px;z-index:2}
-.side .arch img{aspect-ratio:1/1.15}
-.side b{font-size:17px}
-.l{left:0;top:150px;transform:rotate(-5deg)}
-.r{right:0;top:330px;transform:rotate(5deg)}
-.url{display:inline-block;color:#A94A31;font-weight:600;font-size:22px;margin:44px 0 18px;text-decoration:none}
 
-.how{background:#FBF4EA;padding:24px 0 72px}
+.how{background:linear-gradient(#E9D9C3,#FBF4EA 160px);padding:8px 0 48px}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:8px}
 .card{background:#FFFBF6;border-radius:22px;padding:24px;box-shadow:0 6px 20px #6b4a2a14}
 .card h3{font-family:Fraunces,serif;font-weight:620;font-size:24px;letter-spacing:-.4px}
@@ -73,8 +63,7 @@ footer a{color:#A94A31;font-weight:600;text-decoration:none}
 
 @media (max-width:700px){
  .tag{display:none}
- .stage{min-height:0}
- .side{display:none}
+
  .cards{grid-template-columns:1fr}
  .cta{width:100%;text-align:center}
 }
@@ -96,24 +85,9 @@ footer a{color:#A94A31;font-weight:600;text-decoration:none}
    <div class="tile"><div class="arch"><img src="stand.webp" alt="Standing stretch"></div><b>In the kitchen</b><span>Standing</span></div>
    <div class="tile"><div class="arch"><img src="floor.webp" alt="Floor stretch"></div><b>Before bed</b><span>On the floor</span></div>
   </div>
-  <div class="cta-row">
-   <a class="cta" href="../">Open Align</a>
-   <span class="facts"><b>Free</b> · No sign-up · iPhone &amp; Android</span>
-  </div>
- </div>
-</section>
-
-<section class="where">
- <div class="blob a"></div><div class="blob b"></div>
- <div class="wrap">
-  <h2>Stretch in <em>2&nbsp;minutes,</em><br>wherever you are.</h2>
-  <p class="sub">Guided stretch breaks for busy days. No mat, no account, no 20-minute session.</p>
   <div class="stage">
-   <div class="tile side l"><div class="arch"><img src="desk.webp" alt=""></div><b>At your desk</b></div>
    <div class="phone"><div class="abar"><span>🔒 aligntoday.uk</span></div><img src="home.webp" alt="Align's home screen"></div>
-   <div class="tile side r"><div class="arch"><img src="floor.webp" alt=""></div><b>Before bed</b></div>
   </div>
-  <a class="url" href="../">aligntoday.uk</a>
   <div class="pills"><i>✓ Free</i><i>✓ No sign-up</i><i>✓ iPhone &amp; Android</i></div>
  </div>
 </section>
@@ -125,6 +99,7 @@ footer a{color:#A94A31;font-weight:600;text-decoration:none}
    <div class="card"><h3>Follow along</h3><p>Every move has a short video and simple cues, so you don't need to know any stretches.</p></div>
    <div class="card"><h3>Add it to your Home Screen</h3><ol><li>Open <b>aligntoday.uk</b></li><li>iPhone: Share → Add to Home Screen</li><li>Android: Install app (or ⋮ → Add to Home screen)</li></ol></div>
   </div>
+  <div class="cta-row"><a class="cta" href="../">Open Align</a></div>
  </div>
 </section>
 
