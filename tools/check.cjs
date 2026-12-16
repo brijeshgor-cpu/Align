@@ -499,7 +499,7 @@ const server = http.createServer((req, res) => {
     })
     if (!r.a || r.b || r.c) throw Error(JSON.stringify(r))
   })
-  await step('v1.01: no testing tools (no Reset score, no 5-tap footer), and an old reset still keeps check-ins cleared in sync', async () => {
+  await step('build 108: no testing tools (no Reset score, no 5-tap footer), and an old reset still keeps check-ins cleared in sync', async () => {
     const r = await page.evaluate(() => {
       const keep = { c: localStorage['align.checks'], r: localStorage['align.checksReset'], d: localStorage['align.dev'] }
       localStorage['align.dev'] = '1'; actTab = 0; show(3); const hidden = !/Reset score/.test(document.querySelector('main').innerText)

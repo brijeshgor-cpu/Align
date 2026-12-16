@@ -162,7 +162,7 @@ function deckOrder(d=new Date()){
 }
 // v57 (owner): the date back above the header, e.g. "Wednesday 16th December".
 function longDate(d=new Date()){const n=d.getDate(),o=n%100>10&&n%100<14?'th':['th','st','nd','rd'][n%10]||'th';return d.toLocaleDateString('en-GB',{weekday:'long'})+' '+n+o+' '+d.toLocaleDateString('en-GB',{month:'long'})}
-// v61 testing tools (5 taps on the version line, Reset score) removed in v1.01 for the first testers. ?dev=1 still
+// v61 testing tools (5 taps on the version line, Reset score) removed before the first testers (v1.00, build 108). ?dev=1 still
 // marks the owner's own device so its usage isn't counted in the anonymous stats (?dev=0 undoes it); nothing visible.
 const devMode=()=>localStorage.getItem('align.dev')==='1'
 {const q=new URLSearchParams(location.search).get('dev');if(q!==null)localStorage.setItem('align.dev',q==='1'?'1':'0')}

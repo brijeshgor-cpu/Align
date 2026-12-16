@@ -1,7 +1,7 @@
 // v1.00 (owner, 16 December 2026): the version people see is APP_VERSION (v1.00, then v1.01, v1.02 … one step a
 // release unless the owner names a bigger one). BUILD is the internal release number that ?v=, the service worker's
 // cache and the anonymous usage stats use; it still goes up by one every release.
-const BUILD='108',APP_VERSION='1.01'
+const BUILD='109',APP_VERSION='1.00'
 const releaseLabel='Align v'+APP_VERSION+' · Updated <time datetime="2026-12-16">16 December 2026</time>'
 const prefs=JSON.parse(localStorage.getItem('align.preferences')||'{}')
 function preference(key,value){
@@ -384,7 +384,7 @@ const flexTests=[
 ]
 // v46: routines that work on each test (built-in Neck 8, Shoulders 9, Hips 11, Hamstrings 12 and the v43 short ones).
 const flexHelp=[[12,2008],[9,2006],[11,2009],[8,2007]]
-// v60: Reset score (removed in v1.01) set 'align.checksReset'; check-ins from before it are still ignored (and dropped
+// v60: Reset score (removed in build 108) set 'align.checksReset'; check-ins from before it are still ignored (and dropped
 // by cloud sync), so a device that used it keeps its fresh start.
 const flexChecks=()=>{const r=+localStorage.getItem('align.checksReset')||0;return JSON.parse(localStorage.getItem('align.checks')||'[]').filter(x=>x.date>r)}
 // Align score (v24), 0–100 as of a moment: flexibility up to 70 (latest check-in total, 4 tests × 1–5, ÷ 20) plus

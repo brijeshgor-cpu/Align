@@ -718,3 +718,8 @@ Owner chose Option A, next to the streak, a personal target, and celebrations wi
   button (`resetScore`). `?dev=1` stays as an invisible switch so the owner's own device isn't counted in the anonymous
   usage stats. A reset made earlier is still respected (`align.checksReset`), including by cloud sync.
 - Test replaced: no Reset score even with `align.dev` set, no footer tap handler, and the old reset still holds in sync.
+
+## v1.00 (build 109) — Version shown back to v1.00 (Claude, 16 December 2026)
+
+- Owner: testers start on **v1.00**, so the shown version is v1.00 again; it includes the testing-tool removal (build 108).
+  Later releases go v1.01, v1.02 … as AGENTS.md says.
