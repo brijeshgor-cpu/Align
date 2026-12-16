@@ -123,22 +123,12 @@ const guidance=[
 ]
 const levelNames=['Easier','Standard','Harder']
 const readLevels=()=>JSON.parse(localStorage.getItem('align.levels')||'{}')
-const levelOf=m=>readLevels()[m]??1
+const levelOf=m=>1 // v82: difficulty removed; saved levels are ignored, so every move shows its standard text
 // The instruction to show for exercise m at its chosen level.
 function moveText(m){
  const l=levelOf(m),g=guidance[m]
  return l===1||!g?moves[m][1]:moves[m][1]+' <em class="lvl">'+levelNames[l]+': '+g[l===0?1:2]+'</em>'
 }
-function setLevel(m,l,el){
- const all=readLevels()
- if(l===1)delete all[m];else all[m]=l
- localStorage.setItem('align.levels',JSON.stringify(all))
- const box=el.closest('.levels')
- box.querySelectorAll('button').forEach((b,i)=>b.ariaPressed=i===l)
- const p=document.querySelector('#moveText');if(p)p.innerHTML=moveText(m)
-}
-const levelSwitch=m=>guidance[m]?`<div class="levels" role="group" aria-label="Difficulty">${levelNames.map((n,i)=>`<button aria-pressed="${levelOf(m)===i}" onclick="setLevel(${m},${i},this)">${n}</button>`).join('')}</div>`:''
-
 // v26: the muscles each exercise works, in exercise order (shown with its muscle picture, muscles/{index}.webp).
 const muscleText=[
 "Upper trapezius, levator scapulae, rhomboids",

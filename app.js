@@ -570,29 +570,14 @@ function setAreaLen(t){
 function timing(n){
  const own=custom.find(r=>r.id===current)?.times
  if(own?.length===sequence().length)return `<div class="bar"><small>Your exercise times</small><b id="length">${timeText(routineSeconds(sequence()))}</b></div>
- <div class="tools"><button onclick="buildRoutine(current)">Change times</button></div>${routineLevel()}`
+ <div class="tools"><button onclick="buildRoutine(current)">Change times</button></div>`
  if(isArea(current)){const pick=areaPick[current]??areaOptions(current)[0],n=sequence().length
   return `<div class="bar"><small>${askLong()}</small><b id="length">${timeText(routineSeconds(sequence()))}</b></div>
- <div class="segments">${areaOptions(current).map(t=>`<button aria-pressed="${t===pick}" onclick="setAreaLen(${t})">${timeText(t)}</button>`).join('')}</div><p class="gnote alen">${n} moves · about ${chosen} sec each${pick>areaOptions(current)[0]?' · more moves for this area added':''}</p>${routineLevel()}`}
+ <div class="segments">${areaOptions(current).map(t=>`<button aria-pressed="${t===pick}" onclick="setAreaLen(${t})">${timeText(t)}</button>`).join('')}</div><p class="gnote alen">${n} moves · about ${chosen} sec each${pick>areaOptions(current)[0]?' · more moves for this area added':''}</p>`}
  return `<div class="bar"><small>${singles.includes(current)?'How long':'Seconds per exercise'}</small><b id="length">${timeText(routineSeconds(sequence()))}</b></div>
- <div class="segments">${(singles.includes(current)?[30,45,60,90,120]:[15,30,45,60]).map(s=>`<button aria-pressed="${s===chosen}" onclick="setTiming(${s})">${s<90?s+'s':s===90?'90s':'2 min'}</button>`).join('')}</div>${routineLevel()}`
+ <div class="segments">${(singles.includes(current)?[30,45,60,90,120]:[15,30,45,60]).map(s=>`<button aria-pressed="${s===chosen}" onclick="setTiming(${s})">${s<90?s+'s':s===90?'90s':'2 min'}</button>`).join('')}</div>`
 }
-// v38: one difficulty for the whole routine. It sets the Easier / Standard / Harder level of every exercise in it
-// (levels are remembered per exercise, so they carry to other routines too); the switch in the player still changes
-// one exercise. Shows "Mixed" when the routine's exercises are at different levels.
-function routineLevel(){
- const ms=[...new Set(sequence())].filter(m=>guidance[m])
- if(!ms.length)return ''
- const ls=new Set(ms.map(levelOf)),one=ls.size===1?[...ls][0]:-1
- return `<div class="bar"><small>Difficulty</small><b>${one<0?'Mixed':levelNames[one]}</b></div>
- <div class="segments" id="rlevel">${levelNames.map((n,i)=>`<button aria-pressed="${i===one}" onclick="setRoutineLevel(${i})">${n}</button>`).join('')}</div>`
-}
-function setRoutineLevel(l){
- const all=readLevels()
- for(const m of sequence())if(guidance[m]){if(l===1)delete all[m];else all[m]=l}
- localStorage.setItem('align.levels',JSON.stringify(all))
- setTiming(chosen)
-}
+// v82 (owner): the Easier / Standard / Harder difficulty was removed: following the videos, it added nothing.
 function setTiming(value){
  chosen=value
  document.querySelector('#timing').innerHTML=timing(sequence().length)
@@ -663,7 +648,7 @@ function step(i,mode='Move'){
  main.innerHTML=`<div class="player"><header>${btn('Close','exitSession()')}<b>${i+1} of ${sequence().length}</b>
  <button class="round" aria-label="Exercise information" onclick="info(${m})">ⓘ</button>
  ${hasVideo(m)?(cardMode()?'<button class="round" aria-label="Show movement" onclick="toggleArt(this)">▶</button>':'<button class="round" aria-label="Show still picture" onclick="toggleArt(this)">▧</button>'):''}</header>
- <div class="ring">${playerArt(m)}<div id="breath" hidden aria-hidden="true"><i></i><span></span></div></div><div><small>${moving?'':mode+' · Up next'}</small><h2>${moves[m][0]}</h2><p id="moveText">${moveText(m)}</p>${levelSwitch(m)}<b id="side" aria-live="polite"></b></div>
+ <div class="ring">${playerArt(m)}<div id="breath" hidden aria-hidden="true"><i></i><span></span></div></div><div><small>${moving?'':mode+' · Up next'}</small><h2>${moves[m][0]}</h2><p id="moveText">${moveText(m)}</p><b id="side" aria-live="polite"></b></div>
  <div><div id="time"></div>${moving?'<button class="pill" onclick="extend()">+10 sec</button>':'<button class="pill" onclick="step(index)">Start now</button>'}</div>
  <div class="controls">${btn('Back','step(Math.max(0,index-1))')}<button class="round" id="toggle" onclick="toggleTimer()"></button>${btn('Next',moving?'step(index+1)':'step(index)')}</div>
  ${moving&&next!==undefined?`<div class="nextMove">${art(next)}<div><small>Up next</small><br>${moves[next][0]}</div></div>`:''}</div>`

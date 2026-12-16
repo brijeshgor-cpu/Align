@@ -497,3 +497,8 @@ Shared by ChatGPT (Codex) and Claude. Newest entries at the bottom. See `AGENTS.
 ## v81 — "How long have you got, Bobby?" (Claude, 16 December 2026)
 - Owner: area routines' length label is now "How long have you got, {name}?" (no name: "How long have you got?").
   Quick Stretch uses the same question (`askLong()`). Help text updated.
+
+## v82 — Difficulty removed (Claude, 16 December 2026)
+- Owner: Easier / Standard / Harder added nothing when following the videos. Removed from routine pages and the player;
+  saved levels (`align.levels`) are ignored, so every move shows its standard text. The exercise guide keeps its
+  "Make it easier / harder" tips. Help text and `help/routine.webp`, `help/player.webp` updated.
