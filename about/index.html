@@ -66,11 +66,30 @@ h2{font-size:clamp(38px,6.5vw,72px)}
 footer{background:#FBF4EA;color:#6A6F69;font-size:14px;text-align:center;padding:0 24px calc(32px + env(safe-area-inset-bottom))}
 footer a{color:#A94A31;font-weight:600;text-decoration:none}
 
+.nw{white-space:nowrap}
 @media (max-width:700px){
+ .wrap{padding:0 18px}
+ .hero{padding-top:calc(18px + env(safe-area-inset-top));padding-bottom:28px}
  .tag{display:none}
-
- .cards,.benefits{grid-template-columns:1fr}
- .benefits{gap:8px}
+ .brand{font-size:26px}
+ h1{font-size:min(9.4vw,46px);margin-top:24px;letter-spacing:-.035em}
+ .sub{font-size:17px;margin-top:10px}
+ .benefits{grid-template-columns:1fr;gap:0;margin-top:18px;background:#FFFBF6cc;border-radius:16px;box-shadow:0 2px 10px #6b4a2a12;padding:4px 14px}
+ .benefits div{background:none;box-shadow:none;border-radius:0;padding:10px 0}
+ .benefits div+div{border-top:1px solid #6b4a2a14}
+ .benefits b{font-size:15px}
+ .benefits span{font-size:14px;margin-top:1px}
+ .helps{font-size:15.5px;margin-top:14px}
+ .tiles{margin-top:22px;gap:10px}
+ .stage{margin-top:28px}
+ .phone{width:min(270px,68vw);border-width:8px;border-radius:36px}
+ .hero .pills{margin-top:22px}
+ .pills{gap:8px}.pills i{font-size:14px;padding:8px 14px}
+ .how{padding-bottom:32px}
+ .cards{grid-template-columns:1fr;gap:12px}
+ .card{padding:18px}
+ .card h3{font-size:21px}
+ .card p,.card ol{font-size:15px}
  .cta{width:100%;text-align:center}
 }
 </style>
@@ -84,7 +103,7 @@ footer a{color:#A94A31;font-weight:600;text-decoration:none}
    <a class="brand" href="../"><img src="../logo.svg" alt="">Align<small class="by">by BG27</small></a>
    <div class="tag">2-minute stretch breaks</div>
   </div>
-  <h1>Busy day?<br>Stretch in <em>2&nbsp;minutes.</em></h1>
+  <h1>Busy day?<br><span class="nw">Stretch in <em>2&nbsp;minutes.</em></span></h1>
   <p class="sub">Short, guided stretches you can do anywhere, between everything else.</p>
   <div class="benefits">
    <div><b>Ease stiffness</b><span>Loosen a tight back, neck and hips after hours of sitting.</span></div>
