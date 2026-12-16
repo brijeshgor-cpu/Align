@@ -296,6 +296,11 @@ const server = http.createServer((req, res) => {
     const r = await page.evaluate(() => { show(0); const m = document.querySelector('main'); return { pill: !!m.querySelector('header .status .sc'), wake: m.querySelectorAll('.wake:not(.invite)').length, score: !!m.querySelector('button.score'), goal: !!m.querySelector('.goal'), tools: [...m.querySelectorAll('.deck~.actions button')].map(b => b.textContent).join('|') } })
     if (!r.pill || r.wake !== 1 || r.score || r.goal || !/Quick Stretch\|Body map/.test(r.tools)) throw Error(JSON.stringify(r))
   })
+  await step('v103: the greeting has its own line under the logo, above the first card, and the card no longer repeats it', async () => {
+    const r = await page.evaluate(() => { show(0); const g = document.querySelector('main header.home + .greet'), w = document.querySelector('main .wake:not(.invite):not(.name) small')
+      return { g: g?.innerText || '', w: w?.innerText || '', c: g && getComputedStyle(g).color, t: getComputedStyle(document.querySelector('main .brand')).color } })
+    if (!/^Good (morning|afternoon|evening)/.test(r.g) || /Good/.test(r.w) || r.c !== r.t) throw new Error(JSON.stringify(r))
+  })
   await step('v102: themed days: the day theme leads and comes first, the lead rotates weekly, Unwind only in the evening', async () => {
     const r = await page.evaluate(() => {
       let ok = true; const byDay = Array.from({ length: 7 }, () => new Set())
@@ -496,7 +501,7 @@ const server = http.createServer((req, res) => {
     const r = await page.evaluate(() => {
       const keepName = prefs.name; delete prefs.name; localStorage.removeItem('align.nameAsked'); show(0)
       const asked = !!document.querySelector('main .wake.name')
-      saveName('Bobby'); const greet = /Bobby/.test(document.querySelector('main .topswipe, main .wake')?.innerText || ''), gone = !document.querySelector('main .wake.name')
+      saveName('Bobby'); const greet = /Bobby/.test(document.querySelector('main .greet')?.innerText || ''), gone = !document.querySelector('main .wake.name')
       if (keepName) prefs.name = keepName; else delete prefs.name; localStorage.setItem('align.preferences', JSON.stringify(prefs)); show(0)
       return { asked, greet, gone }
     })

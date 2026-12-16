@@ -1,4 +1,4 @@
-const releaseLabel='Align v102 · Updated <time datetime="2026-12-16">16 December 2026</time>'
+const releaseLabel='Align v103 · Updated <time datetime="2026-12-16">16 December 2026</time>'
 const prefs=JSON.parse(localStorage.getItem('align.preferences')||'{}')
 function preference(key,value){
  prefs[key]=value
@@ -176,15 +176,20 @@ function wakeCard(){
  return `<div class="topswipe" onscroll="const k=Math.round(this.scrollLeft/(this.firstElementChild.offsetWidth+10));this.nextElementSibling.querySelectorAll('i').forEach((d,n)=>d.classList.toggle('on',n===k))">${cards.join('')}</div><div class="tdots">${cards.map((_,k)=>`<i${k?'':' class="on"'}></i>`).join('')}</div>`
 }
 function inviteCard(){return `<div class="wake am invite score"><span><small>Get your Align score</small><b>2 minutes, 4 questions</b>Then watch your flexibility improve.</span><div class="ibtn"><button class="pill" onclick="checkIn()">Start</button><button class="later" onclick="scoreLater()">Not now</button></div></div>`}
+// v103: the greeting on its own line under the logo, above the first card.
+function greetLine(){
+ const h=new Date().getHours()
+ return `<p class="greet">Good ${h>=4&&h<12||h<4?'morning':h>=18?'evening':'afternoon'}${prefs.name?', '+safeText(prefs.name):''}</p>`
+}
 function routineCard(){
  const hour=new Date().getHours(),morning=hour>=4&&hour<12,evening=hour>=18||hour<4,t=topPick()
- const greet=`Good ${morning||hour<4?'morning':evening?'evening':'afternoon'}${prefs.name?', '+safeText(prefs.name):''}`
- if(t.finished)return `<div class="wake done-day"><span><small>${greet}</small><b>Done for today ✓</b>${evening?'See you tomorrow.':'Nice work.'}</span></div>`
+ const greet=morning||hour<4?'This morning':evening?'Tonight':'This afternoon' // v103: the greeting has its own line (greetLine)
+ if(t.finished)return `<div class="wake done-day"><span><small>Today</small><b>Done for today ✓</b>${evening?'See you tomorrow.':'Nice work.'}</span></div>`
  const id=t.id,cover=id===WAKE_ID?1:id===SLEEP_ID?11:covers[id]??routines[id][1][0] // v102 fix: routines without a cover (area routines) showed a blank picture
  const st=streak(),stretched=historyLog.some(x=>day(new Date(x.date))===day(new Date()))
  // v68: in the evening, a streak at risk is the reason to stretch
  const sub=evening&&!stretched&&st>0?`Keep your ${st}-day streak: 3 minutes is enough`:id===WAKE_ID?'6 standing moves, no mat':id===SLEEP_ID?'6 slow moves, on the bed is fine':t.weekend?routines[id][1].length+' moves · a longer one for the weekend':routines[id][1].length+' moves · today’s pick'
- return `<div class="wake am${evening?' pm':''}"><button class="wtap" onclick="detail(${id})">${art(cover)}<span><small>${greet}${t.next?' · next':''}</small><b>${routines[id][0]} · ${duration(routines[id][1].length)}</b>${sub}</span></button><button class="pill" onclick="detail(${id});start()">Start</button></div>`
+ return `<div class="wake am${evening?' pm':''}"><button class="wtap" onclick="detail(${id})">${art(cover)}<span><small>${t.next?'Up next':greet}</small><b>${routines[id][0]} · ${duration(routines[id][1].length)}</b>${sub}</span></button><button class="pill" onclick="detail(${id});start()">Start</button></div>`
 }
 // v50: the header's status pill: streak, then the Align score; the ring around it fills with today's minutes.
 function statusPill(){

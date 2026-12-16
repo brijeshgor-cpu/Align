@@ -664,3 +664,11 @@ Shared by ChatGPT (Codex) and Claude. Newest entries at the bottom. See `AGENTS.
 - check.cjs: the weekly-leads test is replaced by a themed-days test (8 weeks).
 - Also: the top "next" card skips Morning Flow after noon and Unwind in the day (`offHours`), and a routine without a cover
   picture (e.g. the Lower Back area routine) now shows its first exercise there instead of a blank arch (fixed bug).
+
+## v103 — Greeting on its own line (Claude, 16 December 2026)
+
+- Owner's request: "Good evening, Bobby" moves out of the first card onto its own line, under the logo and above the
+  first card (`greetLine()` in personal.js, `.greet` in the heading font). Owner chose Option A (greeting only) from a mock-up.
+- The routine card's small label now reads This morning / This afternoon / Tonight, or Up next; the done-for-today card reads Today.
+- Test: the greeting sits right after the header and the card doesn't repeat it; the name test reads `.greet`.
+- Help screenshots home.webp and home2.webp retaken.
