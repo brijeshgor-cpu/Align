@@ -122,6 +122,8 @@ footer a{color:#A94A31;font-weight:600;text-decoration:none}
 @keyframes lgLift{0%,55%,100%{transform:none}20%,35%{transform:translateY(-2.5px)}}
 @media (prefers-reduced-motion:reduce){.lg *{animation:none!important;stroke-dashoffset:0!important;transform:none!important;opacity:1!important}}
 
+.arch video::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none}
+.arch video::-webkit-media-controls{display:none!important}
 .arch video{width:100%;display:block;aspect-ratio:1/1.12;object-fit:cover;background:#E8D8C2}
 .sx{display:inline-block;transform-origin:0 50%;animation:sx 5s cubic-bezier(.45,0,.3,1) 2.2s infinite}
 @keyframes sx{0%,40%,100%{transform:none;margin-right:0}14%,22%{transform:scaleX(1.28);margin-right:.95em}32%{transform:scaleX(.97);margin-right:-.1em}}
@@ -148,9 +150,9 @@ footer a{color:#A94A31;font-weight:600;text-decoration:none}
   </div>
   <p class="helps">Align makes it a habit: pick a <b>2-minute break</b> when you have a moment, follow the short videos, and watch your streak and movement points grow.</p>
   <div class="tiles">
-   <div class="tile"><div class="arch"><video src="../video/167.mp4" poster="desk.webp" autoplay muted loop playsinline preload="auto" aria-label="Seated stretch at a desk"></video></div><b>At your desk</b><span>In a chair</span></div>
-   <div class="tile"><div class="arch"><video src="../video/4.mp4" poster="stand.webp" autoplay muted loop playsinline preload="auto" aria-label="Standing stretch"></video></div><b>In the kitchen</b><span>Standing</span></div>
-   <div class="tile"><div class="arch"><video src="../video/13.mp4" poster="floor.webp" autoplay muted loop playsinline preload="auto" aria-label="Floor stretch"></video></div><b>Before bed</b><span>On the floor</span></div>
+   <div class="tile"><div class="arch"><video src="../video/167.mp4" poster="desk.webp" autoplay muted loop playsinline preload="auto" disablepictureinpicture disableremoteplayback aria-label="Seated stretch at a desk"></video></div><b>At your desk</b><span>In a chair</span></div>
+   <div class="tile"><div class="arch"><video src="../video/4.mp4" poster="stand.webp" autoplay muted loop playsinline preload="auto" disablepictureinpicture disableremoteplayback aria-label="Standing stretch"></video></div><b>In the kitchen</b><span>Standing</span></div>
+   <div class="tile"><div class="arch"><video src="../video/13.mp4" poster="floor.webp" autoplay muted loop playsinline preload="auto" disablepictureinpicture disableremoteplayback aria-label="Floor stretch"></video></div><b>Before bed</b><span>On the floor</span></div>
   </div>
   <div class="stage">
    <div class="phone"><div class="abar"><span>🔒 aligntoday.uk</span></div><img src="home.webp" alt="Align's home screen"></div>
@@ -176,6 +178,16 @@ footer a{color:#A94A31;font-weight:600;text-decoration:none}
 </section>
 
 <footer>Align · Developed by BG27</footer>
-<script>if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('video').forEach(v=>{v.autoplay=false;v.pause();v.currentTime=0})</script>
+<script>
+// The three clips: autoplay, muted and looping. iPhones in Low Power Mode block autoplay and show a play button, so
+// the button is hidden (the still picture shows instead) and the clips start on the first tap or scroll. Reduced
+// Motion keeps them still.
+(()=>{const vids=[...document.querySelectorAll('.arch video')]
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){vids.forEach(v=>{v.autoplay=false;v.pause();v.currentTime=0});return}
+const go=()=>vids.forEach(v=>{if(v.paused)v.play().catch(()=>{})})
+vids.forEach(v=>v.addEventListener('click',go))
+for(const e of ['touchstart','pointerdown','scroll','keydown'])addEventListener(e,go,{once:true,passive:true})
+go()})()
+</script>
 </body>
 </html>
