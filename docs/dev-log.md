@@ -80,3 +80,5 @@ Shared by ChatGPT (Codex) and Claude. Newest entries at the bottom. See `AGENTS.
 - App: re-sends the subscription with its keys once per load while reminders are on (`syncReminder`), so the
   existing subscription upgrades without re-tapping. The service worker shows the payload's title and text.
   Send a test now says why it failed (status, or not subscribed).
+- Fix (same day): a reminder set for a new time didn't fire if one had already been marked sent that day (the
+  morning's empty push set `last`). `/subscribe` now clears `last` when the time, time zone or days change.

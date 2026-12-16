@@ -89,7 +89,9 @@ export default {
       const old = await env.SUBS.get(key, 'json')
       const k = body?.subscription?.keys
       const keys = k && typeof k.p256dh === 'string' && typeof k.auth === 'string' && k.p256dh.length < 200 && k.auth.length < 50 ? { p256dh: k.p256dh, auth: k.auth } : old?.keys
-      await env.SUBS.put(key, JSON.stringify({ endpoint, keys, time, tz, days, last: old?.last || '' }))
+      // A new time or days clears today's "sent" mark, so a reminder set for later today still fires (v21 fix).
+      const same = old && old.time === time && old.tz === tz && String(old.days) === String(days)
+      await env.SUBS.put(key, JSON.stringify({ endpoint, keys, time, tz, days, last: same ? old.last || '' : '' }))
       return json(req, { ok: true, time, tz, days })
     }
     if (path === '/unsubscribe') { await env.SUBS.delete(key); return json(req, { ok: true }) }
