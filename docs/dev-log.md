@@ -542,3 +542,18 @@ Shared by ChatGPT (Codex) and Claude. Newest entries at the bottom. See `AGENTS.
 - Tagged Static, Yoga, Floor, sided, long hold; Back & core, Hips & glutes; areas Lower back, Upper back, Hips, Glutes.
 - Lower Back Relief now ends Lying Spinal Twist → Child's Pose (8 moves).
 - Composio cost: $0.3475 video + $0.049 image = $0.40.
+
+## v89 — 33 new exercises: every area strong (Claude, 16 December 2026)
+- Exercises 130–162 (spec `tools/new-exercises-v89.json`), each with a clay video, muscle picture and thumbnail (sprite 10x17; motion.js `EXERCISES=163, ROWS=17`):
+  - Neck: Neck Isometrics, Scalene Stretch, Hand-Assisted Neck Stretch, Lying Chin Tucks, Prone Head Lift.
+  - Chest: Doorway Chest Stretch, Single-Arm Wall Chest Stretch, Hands-Clasped Chest Stretch, Lying Chest Opener, Box Push-ups.
+  - Arms, hands and wrists: Wall Biceps Stretch, Seated Biceps Stretch, Chair Triceps Dips, Forearm Turns, Prayer Stretch, Wrist Extensor Stretch, All-Fours Wrist Rocks.
+  - Inner thighs: Frog Stretch, Side-Lying Inner Thigh Lift, Seated Pillow Squeeze, Chair Wide-Leg Stretch.
+  - Shins and calves: Kneeling Shin Stretch, Tibialis Raises, Towel Calf Stretch.
+  - Whole body: Half Sun Salutation, Inchworm, Squat to Reach, Standing Cat-Cow.
+  - Balance: Heel-to-Toe Walk, Tandem Stance, Balance Star Reach. Seated: Seated Glute Squeeze, Seated Quad Squeeze.
+- Retakes: Reverse Prayer drew an ordinary prayer twice, so 145 is Wrist Extensor Stretch (same muscles); Frog re-shot from the front (the side view drew a lunge); 139 drew push-ups from all fours, so it is named Box Push-ups.
+- Stock take after: every area 10+ (Neck 13, Chest 15, Arms 13, Hands 11, Wrists 13, Inner thighs 12, Whole body 10); Balance 9 → 12; every area now has moves for every position and equipment setting in Quick Stretch.
+- Routines: Desk Stretch + Doorway Chest Stretch and Prayer Stretch; Tech Neck + Neck Isometrics and Hand-Assisted Neck Stretch; Running Post-run + Kneeling Shin Stretch.
+- Test: the Quick Stretch dropped-area check now simulates an area with only a floor move (no real area is dropped any more).
+- Composio cost: 36 videos (33 + 3 retakes) × $0.3475 = $12.51, 34 pictures ≈ $1.67; total ≈ $14.18.

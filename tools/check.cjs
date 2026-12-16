@@ -30,12 +30,12 @@ if (!assetList) fail('could not read the service worker asset list')
 else for (const name of new Function('return ' + assetList[1])()) {
   if (!fs.existsSync(path.join(root, name))) fail('service worker asset missing: ' + name)
 }
-const missing = Array.from({ length: 130 }, (_, i) => i).filter(i => !fs.existsSync(path.join(root, `video/${i}.mp4`)))
+const missing = Array.from({ length: 163 }, (_, i) => i).filter(i => !fs.existsSync(path.join(root, `video/${i}.mp4`)))
 if (missing.length) fail('exercise videos missing: ' + missing.join(', '))
 if (!fs.existsSync(path.join(root, 'video/thumbs.webp'))) fail('video/thumbs.webp missing')
-const noMuscle = Array.from({ length: 130 }, (_, i) => i).filter(i => !fs.existsSync(path.join(root, `muscles/${i}.webp`)))
+const noMuscle = Array.from({ length: 163 }, (_, i) => i).filter(i => !fs.existsSync(path.join(root, `muscles/${i}.webp`)))
 if (noMuscle.length) fail('muscle pictures missing: ' + noMuscle.join(', '))
-if (!fails.length) ok(`static: ${scripts.length} scripts, version v${v} consistent, ${130 - missing.length} exercise videos and ${130 - noMuscle.length} muscle pictures present`)
+if (!fails.length) ok(`static: ${scripts.length} scripts, version v${v} consistent, ${163 - missing.length} exercise videos and ${163 - noMuscle.length} muscle pictures present`)
 
 // 2. Browser checks on a phone-sized screen, served locally.
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.webp': 'image/webp', '.png': 'image/png', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json', '.json': 'application/json', '.mp4': 'video/mp4' }
@@ -353,13 +353,14 @@ const server = http.createServer((req, res) => {
   })
   await step('Quick Stretch shows only areas that match the position and equipment', async () => {
     const r = await page.evaluate(() => {
+      const keepIT = focusAreas[10][2]; focusAreas[10][2] = [148] // v89: every area now has seated moves, so simulate one that has none (a floor-only move)
       quick = { minutes: 5, position: 'Any', free: false, areas: [10] }; quickForm(); const d = document.querySelector('dialog[open]')
       const all = d.querySelectorAll('.qareas button').length
       quickSet('free', true); quickSet('position', 'Seated')
       const names = [...d.querySelectorAll('.qareas button')].map(b => b.childNodes[0].textContent), dropped = /Inner thighs taken off/.test(d.innerText)
       const every = quickAreas().every(([i]) => focusAreas[i][2].some(m => moves[m] && quickMatch(m)))
       d.querySelector('.cta').click(); const built = routines[9000][1].length === 10 && routines[9000][1].every(quickMatch)
-      show(0); quick = null; return { all, names, dropped, every, built }
+      focusAreas[10][2] = keepIT; show(0); quick = null; return { all, names, dropped, every, built }
     })
     if (r.all < 15 || r.names.includes('Inner thighs') || !r.names.includes('Core') || !r.names.includes('Lower back') || !r.names.includes('Hips') || !r.names.includes('Neck') || !r.dropped || !r.every || !r.built) throw Error(JSON.stringify(r))
   })

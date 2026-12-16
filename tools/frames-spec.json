@@ -2184,5 +2184,500 @@
 "knees lowered right, shoulders down",
 "both knees lowered to the right, arms in a T, shoulders flat, head turned left"
 ]
+},
+{
+"i": 130,
+"n": "Neck Isometrics",
+"t": "Sit tall. Place a palm on your forehead and press your head gently into it without letting it move. Hold, then do the same with the hand at the side of your head.",
+"v": "front three-quarter, upper body, seated on chair",
+"p": "sitting on a simple wooden chair",
+"mode": "hold",
+"man": false,
+"f": [
+"sitting tall",
+"right palm rising to forehead",
+"palm resting on forehead",
+"right palm on forehead, head pressing gently into it, neck long and perfectly still"
+]
+},
+{
+"i": 131,
+"n": "Scalene Stretch",
+"t": "Sit tall holding the chair seat with one hand. Tip the other ear towards its shoulder, then turn the chin slightly up until you feel the front of the side of the neck.",
+"v": "front three-quarter, upper body, seated on chair",
+"p": "sitting on a simple wooden chair",
+"mode": "hold",
+"man": true,
+"f": [
+"sitting tall",
+"right hand holding chair seat",
+"left ear tipping towards left shoulder",
+"left ear tipped towards left shoulder, chin turned slightly up, right hand holding the chair seat, shoulders low"
+]
+},
+{
+"i": 132,
+"n": "Hand-Assisted Neck Stretch",
+"t": "Sit tall holding the chair seat with one hand. Tip the other ear towards its shoulder and rest that hand lightly on your head, letting its weight add a gentle stretch.",
+"v": "front three-quarter, upper body, seated on chair",
+"p": "sitting on a simple wooden chair",
+"mode": "hold",
+"man": false,
+"f": [
+"sitting tall",
+"right hand holding chair seat",
+"left ear tipping towards left shoulder",
+"left ear towards left shoulder, left hand resting lightly over the head, right hand holding the chair seat, right shoulder low"
+]
+},
+{
+"i": 133,
+"n": "Lying Chin Tucks",
+"t": "Lie on your back, knees bent, head resting on the mat. Nod the chin gently in and press the back of the neck lightly towards the floor, then release.",
+"v": "side, full body lying on back on mat",
+"p": "on a grey yoga mat",
+"mode": "cycle",
+"man": true,
+"f": [
+"lying on back, knees bent, head resting",
+"chin nodding gently in",
+"chin tucked, back of neck pressing lightly down",
+"releasing back to rest"
+]
+},
+{
+"i": 134,
+"n": "Prone Head Lift",
+"t": "Lie face down with your forehead on the backs of your hands. Tuck the chin slightly and lift the head a few centimetres, eyes on the floor. Lower slowly.",
+"v": "side, full body lying face down on mat",
+"p": "on a grey yoga mat",
+"mode": "cycle",
+"man": false,
+"f": [
+"lying face down, forehead on stacked hands",
+"chin tucking slightly",
+"head lifting a few centimetres, eyes down",
+"head lowering back to the hands"
+]
+},
+{
+"i": 135,
+"n": "Doorway Chest Stretch",
+"t": "Stand in a doorway with your forearms on the frame, elbows at shoulder height. Step one foot through and lean gently forward until the chest opens.",
+"v": "side, full body",
+"p": "standing in the large rounded cream arch doorway, forearms on its sides",
+"mode": "hold",
+"man": true,
+"f": [
+"standing in the doorway",
+"forearms raised onto the door frame",
+"forearms on the frame, one foot stepping through",
+"forearms on the door frame at shoulder height, one foot forward, leaning gently through with chest open"
+]
+},
+{
+"i": 136,
+"n": "Single-Arm Wall Chest Stretch",
+"t": "Stand side-on to a wall and place your forearm on it, elbow at shoulder height. Turn your body gently away until you feel the chest and front shoulder.",
+"v": "front three-quarter, full body",
+"p": "standing beside a tall plain cream wall",
+"mode": "hold",
+"man": false,
+"f": [
+"standing side-on to the wall",
+"right forearm rising onto the wall",
+"right forearm on the wall, elbow at shoulder height",
+"right forearm on the wall at shoulder height, body turned gently away from the wall, chest open"
+]
+},
+{
+"i": 137,
+"n": "Hands-Clasped Chest Stretch",
+"t": "Stand tall and clasp your hands behind your back. Straighten the arms, draw the shoulder blades together and lift the chest.",
+"v": "side, full body",
+"p": "",
+"mode": "hold",
+"man": true,
+"f": [
+"standing tall",
+"hands moving behind the back",
+"hands clasped behind the back",
+"hands clasped behind the back, arms straight and lifted slightly, shoulder blades together, chest lifted"
+]
+},
+{
+"i": 138,
+"n": "Lying Chest Opener",
+"t": "Lie on your back along a rolled towel under your spine, knees bent. Let your arms fall open to the sides, palms up, and relax.",
+"v": "from above, full body lying on back on mat",
+"p": "lying on a rolled towel along the spine on a grey yoga mat",
+"mode": "hold",
+"man": false,
+"f": [
+"lying on the towel, arms by the sides",
+"arms lifting",
+"arms opening out",
+"lying along a rolled towel, knees bent, arms open wide to the sides with palms up, chest open"
+]
+},
+{
+"i": 139,
+"n": "Box Push-ups",
+"t": "On hands and knees, hands a little wider than your shoulders. Bend the elbows to lower your chest towards the floor, then press back up.",
+"v": "side, full body on hands and knees on mat",
+"p": "on a grey yoga mat",
+"mode": "cycle",
+"man": true,
+"f": [
+"in a kneeling plank, body straight from knees to head",
+"lowering the chest",
+"chest close to the floor, elbows bent",
+"pressing back up to the kneeling plank"
+]
+},
+{
+"i": 140,
+"n": "Wall Biceps Stretch",
+"t": "Stand side-on to a wall and place your palm on it behind you at shoulder height, fingers pointing back, arm straight. Turn your body gently away.",
+"v": "front three-quarter, full body",
+"p": "standing beside a tall plain cream wall",
+"mode": "hold",
+"man": false,
+"f": [
+"standing side-on to the wall",
+"right arm reaching back to the wall",
+"right palm flat on the wall behind, arm straight",
+"right palm on the wall behind at shoulder height, fingers back, arm straight, body turned gently away"
+]
+},
+{
+"i": 141,
+"n": "Seated Biceps Stretch",
+"t": "Sit on the floor, knees bent, feet flat. Place your hands behind you, fingers pointing away from your body. Slide your bottom gently forward until you feel the fronts of the arms.",
+"v": "side, full body sitting on mat",
+"p": "on a grey yoga mat",
+"mode": "hold",
+"man": true,
+"f": [
+"sitting on the mat, knees bent",
+"hands placed behind, fingers pointing back",
+"arms straight behind, starting to slide forward",
+"sitting with knees bent, hands behind with fingers pointing back, arms straight, bottom slid forward, chest lifted"
+]
+},
+{
+"i": 142,
+"n": "Chair Triceps Dips",
+"t": "Sit on the edge of a sturdy chair, hands beside your hips. Slide forward off the seat and bend the elbows to lower a little, then press back up.",
+"v": "side, full body",
+"p": "in front of a sturdy simple wooden chair, hands on its seat edge",
+"mode": "cycle",
+"man": false,
+"f": [
+"hands on the chair edge, hips just in front of the seat",
+"elbows bending, lowering a little",
+"lowered with elbows bent back",
+"pressing back up, arms straight"
+]
+},
+{
+"i": 143,
+"n": "Forearm Turns",
+"t": "Sit with your elbows bent at your sides. Slowly turn the palms up to the ceiling, then down to the floor.",
+"v": "front, upper body, seated on chair",
+"p": "sitting on a simple wooden chair",
+"mode": "cycle",
+"man": true,
+"f": [
+"elbows bent at sides, palms facing in",
+"palms turning up",
+"palms facing the ceiling",
+"palms turning down to face the floor"
+]
+},
+{
+"i": 144,
+"n": "Prayer Stretch",
+"t": "Press your palms together in front of your chest, fingers up. Slowly lower the hands towards your waist, palms together, until the wrists stretch.",
+"v": "front, upper body, seated on chair",
+"p": "sitting on a simple wooden chair",
+"mode": "hold",
+"man": false,
+"f": [
+"palms together at chest",
+"hands lowering",
+"hands lower, palms pressed together",
+"palms pressed together, fingers up, hands lowered to the bottom of the ribs, elbows out"
+]
+},
+{
+"i": 145,
+"n": "Wrist Extensor Stretch",
+"t": "Hold one arm straight out in front, palm down. With the other hand, gently bend the wrist so the fingers point to the floor.",
+"v": "front, upper body, seated on chair",
+"p": "sitting on a simple wooden chair",
+"mode": "hold",
+"man": true,
+"f": [
+"hands in front of the chest",
+"backs of the hands meeting, fingers down",
+"backs of the hands pressed together",
+"backs of the hands pressed together in front of the chest, fingers pointing down, elbows lifted"
+]
+},
+{
+"i": 146,
+"n": "All-Fours Wrist Rocks",
+"t": "On hands and knees, hands under shoulders and fingers forward. Rock your body slowly forward over the hands, then back.",
+"v": "side, full body on hands and knees on mat",
+"p": "on a grey yoga mat",
+"mode": "cycle",
+"man": false,
+"f": [
+"on hands and knees, hands under shoulders",
+"rocking forward over the hands",
+"shoulders forward of the wrists",
+"rocking back with hips towards heels"
+]
+},
+{
+"i": 147,
+"n": "Frog Stretch",
+"t": "On hands and knees, slide the knees wide apart with the feet turned out in line with them. Ease the hips back and rest on the forearms.",
+"v": "side, full body on hands and knees on mat",
+"p": "on a grey yoga mat with a cushion under each knee",
+"mode": "hold",
+"man": true,
+"f": [
+"on hands and knees",
+"knees sliding wide apart",
+"knees wide, forearms coming down",
+"knees wide apart, shins parallel out to the sides, resting on forearms, hips eased back"
+]
+},
+{
+"i": 148,
+"n": "Side-Lying Inner Thigh Lift",
+"t": "Lie on one side. Cross the top leg over and rest that foot in front of you. Lift the straight bottom leg a few centimetres, then lower slowly.",
+"v": "front, full body lying on side on mat",
+"p": "on a grey yoga mat",
+"mode": "cycle",
+"man": false,
+"f": [
+"lying on right side, top foot in front",
+"bottom leg straight on the mat",
+"bottom leg lifting a few centimetres",
+"bottom leg lowering slowly"
+]
+},
+{
+"i": 149,
+"n": "Seated Pillow Squeeze",
+"t": "Sit tall with a cushion between your knees. Squeeze the knees together for a few seconds, then release slowly.",
+"v": "front, full body, seated on chair",
+"p": "sitting on a simple wooden chair with a cushion between the knees",
+"mode": "cycle",
+"man": true,
+"f": [
+"sitting tall, cushion between knees",
+"knees squeezing the cushion",
+"cushion squeezed firmly",
+"knees relaxing"
+]
+},
+{
+"i": 150,
+"n": "Chair Wide-Leg Stretch",
+"t": "Sit near the front of the chair, feet wide and toes out. Rest your hands on your knees and lean forward with a long back, easing the knees gently out.",
+"v": "front, full body, seated on chair",
+"p": "sitting on a simple wooden chair",
+"mode": "hold",
+"man": false,
+"f": [
+"sitting near the front, feet wide",
+"hands on knees",
+"leaning forward with a long back",
+"feet wide and toes out, hands on knees, leaning forward with a long back, knees eased out"
+]
+},
+{
+"i": 151,
+"n": "Kneeling Shin Stretch",
+"t": "Kneel with the tops of your feet flat on the mat. Sit back gently towards your heels, hands beside you, until you feel the fronts of the shins and ankles.",
+"v": "side, full body kneeling on mat",
+"p": "on a grey yoga mat",
+"mode": "hold",
+"man": true,
+"f": [
+"kneeling upright",
+"tops of the feet flat",
+"sitting back towards heels",
+"sitting back on heels, tops of the feet flat on the mat, hands on the mat beside the hips, chest tall"
+]
+},
+{
+"i": 152,
+"n": "Tibialis Raises",
+"t": "Lean your back against a wall with your heels a foot away. Lift your toes and the fronts of your feet towards your shins, then lower slowly.",
+"v": "side, full body",
+"p": "leaning back against a tall plain cream wall",
+"mode": "cycle",
+"man": false,
+"f": [
+"leaning back on the wall, feet forward",
+"toes lifting",
+"toes and fronts of feet lifted high",
+"lowering the feet slowly"
+]
+},
+{
+"i": 153,
+"n": "Towel Calf Stretch",
+"t": "Sit with one leg straight. Loop a towel round the ball of the foot and gently draw the toes towards you, keeping the knee straight.",
+"v": "side, full body sitting on mat",
+"p": "sitting on a grey yoga mat holding a towel",
+"mode": "hold",
+"man": true,
+"f": [
+"sitting tall, right leg straight",
+"towel looped round the ball of the right foot",
+"drawing the towel gently",
+"sitting tall, right leg straight, towel round the ball of the foot drawing the toes towards the body, left knee bent"
+]
+},
+{
+"i": 154,
+"n": "Half Sun Salutation",
+"t": "Reach the arms overhead, fold forward with soft knees, lift halfway with a flat back, fold again, then rise to stand.",
+"v": "side, full body",
+"p": "",
+"mode": "cycle",
+"man": false,
+"f": [
+"standing, arms reaching overhead",
+"folding forward, hands to shins",
+"halfway lift, flat back, hands on shins",
+"rising back up to standing, arms overhead"
+]
+},
+{
+"i": 155,
+"n": "Inchworm",
+"t": "Stand tall. Fold forward, place your hands down and walk them out to a plank. Walk them back to your feet and roll up to standing.",
+"v": "side, full body",
+"p": "on a grey yoga mat",
+"mode": "cycle",
+"man": true,
+"f": [
+"standing tall at the end of the mat",
+"folding forward, hands to the floor",
+"walking the hands out to a straight plank",
+"walking the hands back to the feet"
+]
+},
+{
+"i": 156,
+"n": "Squat to Reach",
+"t": "Sit back into a squat with your arms forward. Stand up and reach both arms overhead, rising onto your toes.",
+"v": "front three-quarter, full body",
+"p": "",
+"mode": "cycle",
+"man": false,
+"f": [
+"standing tall",
+"sitting back into a squat, arms forward",
+"deep in the squat, arms forward",
+"standing and reaching both arms overhead, up on the toes"
+]
+},
+{
+"i": 157,
+"n": "Standing Cat-Cow",
+"t": "Stand with knees soft and hands on your thighs. Round the back and tuck the chin, then lift the chest and arch gently. Flow between the two.",
+"v": "side, full body",
+"p": "",
+"mode": "cycle",
+"man": true,
+"f": [
+"standing, knees soft, hands on thighs, back flat",
+"back rounding, chin tucked",
+"returning to flat",
+"chest lifting forward, back gently arched"
+]
+},
+{
+"i": 158,
+"n": "Heel-to-Toe Walk",
+"t": "Walk slowly in a straight line, placing the heel of each foot just in front of the toes of the other. Arms out for balance, eyes ahead.",
+"v": "side, full body",
+"p": "walking slowly along a straight line on the floor",
+"mode": "cycle",
+"man": false,
+"f": [
+"standing, one foot in front of the other",
+"stepping forward, heel placed just in front of toes",
+"balancing, arms slightly out",
+"next step, heel to toe"
+]
+},
+{
+"i": 159,
+"n": "Tandem Stance",
+"t": "Stand with one foot directly in front of the other, heel touching toes. Hold steady, near a support if needed, then switch feet.",
+"v": "front three-quarter, full body",
+"p": "",
+"mode": "hold",
+"man": true,
+"f": [
+"standing tall",
+"right foot stepping in front of left",
+"right heel touching left toes",
+"standing tall with right heel touching left toes, arms relaxed, steady"
+]
+},
+{
+"i": 160,
+"n": "Balance Star Reach",
+"t": "Stand on one leg with a soft knee. Lightly tap the other foot to the front, the side and behind you, returning to centre each time.",
+"v": "front three-quarter, full body",
+"p": "",
+"mode": "cycle",
+"man": false,
+"f": [
+"standing on left leg, right foot lifted",
+"right foot tapping forward",
+"right foot tapping to the side",
+"right foot tapping behind"
+]
+},
+{
+"i": 161,
+"n": "Seated Glute Squeeze",
+"t": "Sit tall with feet flat. Squeeze your buttocks firmly so you rise slightly in the chair, hold, then relax.",
+"v": "front three-quarter, full body, seated on chair",
+"p": "sitting on a simple wooden chair",
+"mode": "cycle",
+"man": true,
+"f": [
+"sitting tall, feet flat",
+"glutes squeezing, rising slightly",
+"held, sitting a little taller",
+"relaxing back down"
+]
+},
+{
+"i": 162,
+"n": "Seated Quad Squeeze",
+"t": "Sit tall and straighten one leg out in front, heel on the floor. Tighten the front of the thigh to press the knee down, hold, then relax.",
+"v": "side, full body, seated on chair",
+"p": "sitting on a simple wooden chair",
+"mode": "cycle",
+"man": false,
+"f": [
+"sitting tall, right leg straight out, heel on floor",
+"thigh tightening",
+"knee pressed down, thigh firm",
+"relaxing"
+]
 }
 ]

@@ -1,6 +1,6 @@
 // Stable IDs keep sports sessions addressable in local history.
 const sports = [
- ['Running', [['Pre-run',[6,20,55,53,23,61,67,6]],['Post-run',[6,14,52,47,9,13]],['Long Run Recovery',[48,49,47,26,68,24,12,11]],['Runner Strength',[105,110,111,103,109,107,108,102]]]],
+ ['Running', [['Pre-run',[6,20,55,53,23,61,67,6]],['Post-run',[6,14,151,52,47,9,13]],['Long Run Recovery',[48,49,47,26,68,24,12,11]],['Runner Strength',[105,110,111,103,109,107,108,102]]]],
  ['Football',[['Match Warm-up',[6,61,64,53,5,21,67,62]],['Groin & Hip Mobility',[64,5,9,13,87,85]]]],
  ['Cycling',[['Hip Flexors',[6,54,58,9,25,68]],['Lower Back Recovery',[10,76,11,26,68,12]],['Pre-ride',[6,22,53,5,0,34,21,67]],['Post-ride',[52,54,14,106,9,117,11,12]],['Neck & Shoulders',[16,2,29,0,32,7]]]],
  ['Gym',[['Upper Body',[0,18,32,19,7,56]],['Lower Body',[6,20,22,21,58,23]],['Full Body Warm-up',[6,18,34,21,22,5,56,67]],['Before Legs',[6,53,55,22,21,112,111,114,113]],['Before Upper Body',[18,0,19,33,34,56,32,116,115]],['After Legs',[52,106,14,101,13,117,9,69,11,12]],['After Upper Body',[7,3,31,57,116,81,11]]]],
@@ -30,24 +30,24 @@ function modal(title,content){
 }
 // v77: the 18 exercises added in v44 (100–117) had no target areas, so Quick Stretch and the Body map never used them.
 const focusAreas=[
- ['Neck',8,[2,16,28,29,0,17,125,128],'Neck and upper trapezius','Gentle neck control','Keep the shoulders down and avoid forcing end range.','Use a smaller nod with back support.'],
- ['Shoulders',9,[0,1,3,17,18,19,31,32,33,34,42,78,88,89,90,116,126],'Deltoids, triceps and shoulder stabilisers','Shoulder and arm mobility','Avoid flaring your ribs or shrugging toward your ears.','Lower the elbows and shorten the reach.'],
- ['Chest',14,[7,30,35,43,56,73,91,115],'Pectorals and front shoulders','Control through the upper body','Avoid arching your lower back.','Reduce the arm travel and keep elbows soft.'],
- ['Upper back',1000,[30,32,51,57,76,81,10,114,115,116,118,119,129],'Upper back and shoulder blades','Upper spine mobility','Avoid pulling on the neck.','Stay more upright and shorten the movement.'],
- ['Lower back',10,[10,11,12,50,68,76,81,26,4,22,100,102,119,120,122,123,129],'Spinal stabilisers and hips','Gentle lumbar and hip movement','Avoid pushing through pain or locking your breath.','Use a smaller range with a cushion for support.'],
- ['Core',1007,[4,66,67,71,72,74,75,77,84,86,102,108,118,120,124],'Abdominals, obliques and spinal stabilisers','Trunk control','Avoid twisting suddenly or holding your breath.','Shorten the lever by bending your limbs.'],
- ['Arms',1008,[3,31,42,56,15,27],'Biceps, triceps and forearms','Arm mobility and control','Avoid locking the elbows.','Reduce the reach.'],
- ['Hands',1006,[36,37,38,39,40,41,43],'Finger and forearm muscles','Finger coordination','Avoid squeezing hard.','Rest your forearm and move slowly.'],
- ['Wrists',15,[15,27,36,37,38,39,40,41,43],'Wrist flexors and extensors','Wrist mobility','Avoid forcing the wrist with your other hand.','Support your forearm on a table.'],
- ['Hips',11,[9,13,22,53,54,60,64,65,68,76,80,85,87,100,101,107,112,113,114,117,121,122,127,129],'Hip flexors and gluteal muscles','Hip mobility and balance','Keep the pelvis steady.','Shorten your range and use stable support.'],
- ['Inner thighs',1002,[5,13,63,85,86,87,104,112],'Hip adductors','Inner thigh mobility','Avoid pressing the knees outward.','Narrow your stance or soften your knees.'],
- ['Glutes',1003,[21,22,25,46,54,58,60,63,74,79,80,83,100,101,103,104,107,109,110,111,113,122,127,129],'Gluteals and hip stabilisers','Hip stability','Avoid arching the back to gain height.','Reduce the lift or bend.'],
- ['Quads',1001,[21,44,46,52,58,63,70,82,103,104,111,112,117,121],'Quadriceps','Control at the front of the thigh','Keep the knees aligned without forcing a bend.','Use a shallower bend or a smaller lift.'],
- ['Knees',1004,[21,26,44,45,46,52,58,70,82,99,103,111],'Quadriceps and hamstrings','Knee mobility','Avoid snapping the knee straight.','Move through a smaller arc.'],
- ['Hamstrings',12,[8,22,23,47,53,69,70,82,85,109,110,114,123,126],'Hamstrings','Back-of-thigh mobility','Avoid rounding your back to reach further.','Bend your knee slightly more.'],
- ['Calves',13,[14,20,24,48,49,55,59,98,105,106,126],'Calf and shin muscles','Ankle mobility and calf control','Avoid bouncing at the end of a stretch.','Reduce the heel or toe lift.'],
- ['Feet & ankles',1005,[24,48,49,55,59,92,93,94,95,96,97,98,105,106],'Foot and lower-leg muscles','Foot coordination and ankle movement','Keep movements small without gripping hard.','Sit down and move one foot at a time.'],
- ['Whole body',2,[6,45,61,62,67],'Hips, legs and trunk','General warm-up','Avoid rushing or landing heavily.','Slow down and take smaller steps.']
+ ['Neck',8,[2,16,28,29,0,17,125,128,130,131,132,133,134],'Neck and upper trapezius','Gentle neck control','Keep the shoulders down and avoid forcing end range.','Use a smaller nod with back support.'],
+ ['Shoulders',9,[0,1,3,17,18,19,31,32,33,34,42,78,88,89,90,116,126,132,135,136,137,139,141,142,146,154,155,156],'Deltoids, triceps and shoulder stabilisers','Shoulder and arm mobility','Avoid flaring your ribs or shrugging toward your ears.','Lower the elbows and shorten the reach.'],
+ ['Chest',14,[7,30,35,43,56,73,91,115,135,136,137,138,139,140,141],'Pectorals and front shoulders','Control through the upper body','Avoid arching your lower back.','Reduce the arm travel and keep elbows soft.'],
+ ['Upper back',1000,[30,32,51,57,76,81,10,114,115,116,118,119,129,134,137,138,157],'Upper back and shoulder blades','Upper spine mobility','Avoid pulling on the neck.','Stay more upright and shorten the movement.'],
+ ['Lower back',10,[10,11,12,50,68,76,81,26,4,22,100,102,119,120,122,123,129,157],'Spinal stabilisers and hips','Gentle lumbar and hip movement','Avoid pushing through pain or locking your breath.','Use a smaller range with a cushion for support.'],
+ ['Core',1007,[4,66,67,71,72,74,75,77,84,86,102,108,118,120,124,139,155],'Abdominals, obliques and spinal stabilisers','Trunk control','Avoid twisting suddenly or holding your breath.','Shorten the lever by bending your limbs.'],
+ ['Arms',1008,[3,31,42,56,15,27,139,140,141,142,143,144,145],'Biceps, triceps and forearms','Arm mobility and control','Avoid locking the elbows.','Reduce the reach.'],
+ ['Hands',1006,[36,37,38,39,40,41,43,143,144,145,146],'Finger and forearm muscles','Finger coordination','Avoid squeezing hard.','Rest your forearm and move slowly.'],
+ ['Wrists',15,[15,27,36,37,38,39,40,41,43,143,144,145,146],'Wrist flexors and extensors','Wrist mobility','Avoid forcing the wrist with your other hand.','Support your forearm on a table.'],
+ ['Hips',11,[9,13,22,53,54,60,64,65,68,76,80,85,87,100,101,107,112,113,114,117,121,122,127,129,147,148,150,158,159,160],'Hip flexors and gluteal muscles','Hip mobility and balance','Keep the pelvis steady.','Shorten your range and use stable support.'],
+ ['Inner thighs',1002,[5,13,63,85,86,87,104,112,147,148,149,150],'Hip adductors','Inner thigh mobility','Avoid pressing the knees outward.','Narrow your stance or soften your knees.'],
+ ['Glutes',1003,[21,22,25,46,54,58,60,63,74,79,80,83,100,101,103,104,107,109,110,111,113,122,127,129,156,160,161],'Gluteals and hip stabilisers','Hip stability','Avoid arching the back to gain height.','Reduce the lift or bend.'],
+ ['Quads',1001,[21,44,46,52,58,63,70,82,103,104,111,112,117,121,156,162],'Quadriceps','Control at the front of the thigh','Keep the knees aligned without forcing a bend.','Use a shallower bend or a smaller lift.'],
+ ['Knees',1004,[21,26,44,45,46,52,58,70,82,99,103,111,149,162],'Quadriceps and hamstrings','Knee mobility','Avoid snapping the knee straight.','Move through a smaller arc.'],
+ ['Hamstrings',12,[8,22,23,47,53,69,70,82,85,109,110,114,123,126,153,154,155],'Hamstrings','Back-of-thigh mobility','Avoid rounding your back to reach further.','Bend your knee slightly more.'],
+ ['Calves',13,[14,20,24,48,49,55,59,98,105,106,126,151,152,153],'Calf and shin muscles','Ankle mobility and calf control','Avoid bouncing at the end of a stretch.','Reduce the heel or toe lift.'],
+ ['Feet & ankles',1005,[24,48,49,55,59,92,93,94,95,96,97,98,105,106,151,152,153,158,159,160],'Foot and lower-leg muscles','Foot coordination and ankle movement','Keep movements small without gripping hard.','Sit down and move one foot at a time.'],
+ ['Whole body',2,[6,45,61,62,67,154,155,156,157,158],'Hips, legs and trunk','General warm-up','Avoid rushing or landing heavily.','Slow down and take smaller steps.']
 ]
 function info(m){
  if(document.querySelector('.player')&&!paused)toggleTimer()
@@ -75,7 +75,7 @@ function pickArea(i){
  document.querySelector('dialog[open]').close()
  modal(label,rows([id])+sectionTitle('Exercises')+exerciseTiles(list.map(m=>m+singleStart)))
 }
-const supportMoves=[9,14,20,23,36,37,38,39,40,41,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,64,65,84,92,93,94,95,96,97,98,99,118,119,120,121,122,123,124,125]
+const supportMoves=[9,14,20,23,36,37,38,39,40,41,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,64,65,84,92,93,94,95,96,97,98,99,118,119,120,121,122,123,124,125,135,136,138,140,142,147,149,150,152,153,161,162]
 let quick
 // v76 (owner): Quick Stretch filters as you choose. Position is a row of buttons; only areas with matching moves for
 // that position and equipment show (each with its count); an area that drops out is unselected; a live line says what
