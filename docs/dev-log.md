@@ -362,3 +362,7 @@ Shared by ChatGPT (Codex) and Claude. Newest entries at the bottom. See `AGENTS.
 ## v55 — Nine lead routines (Claude, 16 December 2026)
 - Owner: Strength Warm Up (2001) and Unwind (2003) join `LEADS`. Each week takes 7 of the 9 in a random order (still
   once each a week, Monday never repeating Sunday); the carousel now has 11 cards.
+
+## v56 — Unwind leads only in the evening (Claude, 16 December 2026)
+- Owner: on Unwind's day the lead is one of the week's spare routines (not otherwise used that week) until 6pm, then
+  Unwind from 6pm to 4am (`deckOrder()`).

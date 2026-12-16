@@ -289,7 +289,7 @@ const server = http.createServer((req, res) => {
   await step('seven weekly leads, each once a week, new order each week', async () => {
     const r = await page.evaluate(() => {
       const res = []; let prevSun = null, okBoundary = true
-      for (let w = 0; w < 8; w++) { const leads = []; for (let k = 0; k < 7; k++) { const d = new Date(2027, 0, 4 + 7 * w + k, 9); leads.push(deckOrder(d)[0]); if (deckOrder(d).length !== deckIds.length || deckOrder(new Date(2027, 0, 4 + 7 * w + k, 21))[0] !== leads[k]) okBoundary = false }
+      for (let w = 0; w < 8; w++) { const leads = []; for (let k = 0; k < 7; k++) { const d = new Date(2027, 0, 4 + 7 * w + k, 9); leads.push(deckOrder(d)[0]); const eve = deckOrder(new Date(2027, 0, 4 + 7 * w + k, 21))[0]; if (deckOrder(d).length !== deckIds.length || leads[k] === 2003 || (eve !== leads[k] && eve !== 2003)) okBoundary = false }
         if (prevSun === leads[0]) okBoundary = false; prevSun = leads[6]; res.push(leads.join()) }
       return { unique: res.every(x => new Set(x.split(',')).size === 7), varied: new Set(res).size, okBoundary }
     })

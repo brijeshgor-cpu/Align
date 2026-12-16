@@ -88,12 +88,16 @@ const deckIds=[...LEADS,1,3]
 function seededShuffle(list,seed){let a=seed*2654435761>>>0;const r=()=>(a=a+0x6D2B79F5>>>0,((a^a>>>15)*(a|1)>>>0)/4294967296),l=[...list];for(let i=l.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[l[i],l[j]]=[l[j],l[i]]}return l}
 const dayNum=d=>Math.floor((+d-d.getTimezoneOffset()*6e4)/864e5) // local days since 1 Jan 1970 (a Thursday)
 function weekLeads(w){ // Monday … Sunday of week w; Monday never repeats the previous Sunday
- const l=seededShuffle(LEADS,w*7919+17).slice(0,7),prev=seededShuffle(LEADS,(w-1)*7919+17)
+ const l=seededShuffle(LEADS,w*7919+17),prev=seededShuffle(LEADS,(w-1)*7919+17)
  if(l[0]===prev[6])[l[0],l[1]]=[l[1],l[0]]
- return l
+ return l // [0..6] Monday … Sunday, [7] and [8] the week's spares
 }
+const UNWIND_ID=2003
 function deckOrder(d=new Date()){
- const n=dayNum(d),lead=weekLeads(Math.floor((n+3)/7))[(n+3)%7]
+ const n=dayNum(d),w=Math.floor((n+3)/7),wd=(n+3)%7,full=weekLeads(w),h=d.getHours()
+ let lead=full[wd]
+ // v56 (owner): Unwind leads only in the evening (6pm–4am); before that its day is led by one of the week's spares.
+ if(lead===UNWIND_ID&&h>=4&&h<18)lead=wd===0&&full[7]===weekLeads(w-1)[6]?full[8]:full[7]
  return [lead,...seededShuffle(deckIds.filter(i=>i!==lead),n)]
 }
 function homeDeck(){ // the lead stays first; routines done today go to the end
