@@ -757,3 +757,18 @@ Owner chose Option A, next to the streak, a personal target, and celebrations wi
   "SamsungBrowser"), the welcome screen's step 2 shows "Samsung Internet: ≡ → Add page to → Home screen" first, with
   "Using Chrome?" second, and the Add to Home Screen guide (`installHow()`) puts a Samsung Internet section first. The
   Install Align button still replaces them when the browser offers its own install. Test added.
+
+## v1.00 (build 114) — Welcome: install first, then Open Align (Claude, 16 December 2026)
+
+- Owner approved the recommendation: Open Align only appears once the name is in and Align is installed, so testers use
+  the Home Screen app. `welcomeMode()`:
+  - `ios`: iPhone/iPad browser shows only the install steps. The Home Screen app has its own storage, so the name is asked there.
+  - `app`: name, step 2 ✓, and Open Align once a name is typed.
+  - `android` (Chrome or Samsung Internet):
+    - the name is saved as it's typed, then Install Align (or written steps), with "Install Align to continue";
+    - `appinstalled` shows ✓ Installed and Open Align;
+    - the installed app opens straight to Home, because the name is shared (`welcomeDue()` sets `align.welcomed`).
+  - `inapp` (WhatsApp, Instagram, Facebook, Messenger, LinkedIn, the Google app, Snapchat, TikTok, X, LINE):
+    "Open this link in Safari/Chrome" with Copy link.
+  - `other` (computer, other browsers): name, install steps, and "Can't install? Continue in the browser".
+- Step 1 ticks itself once a name is typed (`wlUpdate()`). Test rewritten for all modes.

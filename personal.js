@@ -1,7 +1,7 @@
 // v1.00 (owner, 16 December 2026): the version people see is APP_VERSION (v1.00, then v1.01, v1.02 … one step a
 // release unless the owner names a bigger one). BUILD is the internal release number that ?v=, the service worker's
 // cache and the anonymous usage stats use; it still goes up by one every release.
-const BUILD='113',APP_VERSION='1.00'
+const BUILD='114',APP_VERSION='1.00'
 const releaseLabel='Align v'+APP_VERSION+' · Updated <time datetime="2026-12-16">16 December 2026</time>'
 const prefs=JSON.parse(localStorage.getItem('align.preferences')||'{}')
 function preference(key,value){
@@ -153,9 +153,10 @@ let installEvent=null
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvent=e;wlInstall()})
 // Chrome offers its install prompt a moment after the page loads, usually after the welcome screen is up: swap the
 // written steps for the Install Align button then, and say so once it's installed.
-function wlInstall(done){const el=document.querySelector('#welcome .wlos, #welcome .wlinst');if(!el)return
- if(done){el.outerHTML='<p class="wlok">✓ Installed. Next time, open Align from your Home Screen.</p>';return}
- if(installEvent&&el.classList.contains('wlos'))el.outerHTML='<button class="pill wlinst" onclick="installHow()">Install Align</button>'}
+function wlInstall(done){const w=document.getElementById('welcome');if(!w)return
+ const el=w.querySelector('.wlos, .wlinst');
+ if(done){if(el)el.outerHTML='<p class="wlok">✓ Installed. Open Align from your Home Screen: your name is saved.</p>';w.dataset.inst='1';wlUpdate();return}
+ if(installEvent&&el?.classList.contains('wlos'))el.outerHTML='<button class="pill wlinst" onclick="installHow()">Install Align</button>'}
 addEventListener('appinstalled',()=>{installEvent=null;wlInstall(true)})
 function installCard(){return `<div class="wake am invite install"><span><small>Add to Home Screen</small><b>Use Align like an app</b>Reminders, offline use and full screen.</span><div class="ibtn"><button class="pill" onclick="installHow()">${installEvent?'Install':'Show me'}</button><button class="later" onclick="installLater()">Not now</button></div></div>`}
 function installLater(){localStorage.setItem('align.installLater',Date.now());show(0)}
@@ -538,27 +539,66 @@ function pointsCard(){
  ${ws.length>1?`<div class="ptsweeks">${ws.map(w=>{const p=d.P[w]||0,t=d.T[w];return `<div title="${p} of ${t}"><span style="height:${p/mx*100}%" class="${p>=t?'won':''}${w===d.week?' now':''}"></span><i style="bottom:${t/mx*100}%"></i></div>`}).join('')}</div><div class="ptslabels">${ws.map(w=>`<span${w===d.week?' class="now"':''}>${w===d.week?'Now':new Date(1970,0,1+w*7-3).toLocaleDateString('en-GB',{day:'numeric',month:'short'})}</span>`).join('')}</div><p class="gnote">Weeks starting Monday · line = target${d.run>1?' · '+d.run+' weeks in a row beaten':''}</p>`:''}
  <details class="ptshow"><summary>How points work</summary><dl class="ptsrules"><dt>Each minute moved</dt><dd>+1</dd><dt>Each session you finish</dt><dd>+5</dd><dt>A session 2+ hours after your last one<small>Up to 3 a day</small></dt><dd>+5</dd><dt>Reaching your daily minutes goal</dt><dd>+10</dd><dt>Each move you’ve never done before<small>Up to 10 a session</small></dt><dd>+2</dd><dt>Today’s theme routine</dt><dd>+5</dd><dt>Most points in one day</dt><dd>60</dd></dl><p class="ptsnote"><b>Your target</b> is your last two weeks’ average plus 10%, so it grows with you. A quiet week only lowers it a little.</p></details></section>`
 }
-// Welcome screen (owner, 16 December 2026, before the first testers): shown once, over everything, the first time
-// someone opens Align. 1) their name, 2) add it to the Home Screen (already done when opened from there), 3) what to
-// try first. Open Align saves the name and closes it for good ('align.welcomed'). Anyone with a name or a session
-// already never sees it. On iPhone the Home Screen app has its own storage, so it shows once more there (step 2 then
-// says it's done).
-const welcomeDue=()=>!localStorage.getItem('align.welcomed')&&!prefs.name&&!historyLog.length&&!localStorage.getItem('align.nameAsked')
+// Welcome screen (owner, 16 December 2026, before the first testers): shown on first open; Open Align only once the name
+// is in and Align is installed, so testers use the Home Screen app. By where it's opened (welcomeMode()):
+// - 'ios' (iPhone/iPad browser): only the install steps. The Home Screen app has its own storage, so the name is asked there.
+// - 'app' (opened from the Home Screen): name, step 2 ✓, Open Align once a name is typed.
+// - 'android' (Chrome or Samsung Internet): name (saved as typed, so the installed app opens straight to Home), then
+//   Install Align (or the written steps); "Install Align to continue" until the install is reported.
+// - 'inapp' (WhatsApp, Instagram, Facebook… built-in browsers can't install): "Open this link in Safari/Chrome", Copy link.
+// - 'other' (computer, other browsers): name, install steps, and "Can't install? Continue in the browser".
+// Never shown once 'align.welcomed' is set, with any session, or to users asked for a name before (the old name card).
+const INAPP=[[/FBAN\/Messenger|FB_IAB\/MESSENGER|MessengerForiOS/,'Messenger'],[/WhatsApp/i,'WhatsApp'],[/Instagram/,'Instagram'],[/FBAN|FBAV|FB_IAB/,'Facebook'],[/LinkedInApp/,'LinkedIn'],[/GSA\//,'The Google app'],[/Snapchat/,'Snapchat'],[/musical_ly|TikTok|BytedanceWebview/,'TikTok'],[/Twitter/,'X'],[/Line\//,'LINE']]
+const inAppName=()=>(INAPP.find(([r])=>r.test(navigator.userAgent))||[])[1]
+const isIOS=()=>/iPhone|iPad|iPod/.test(navigator.userAgent)||/Macintosh/.test(navigator.userAgent)&&'ontouchend' in document
+function welcomeMode(){
+ if(standalone())return 'app'
+ if(inAppName())return 'inapp'
+ if(isIOS())return 'ios'
+ if(/Android/.test(navigator.userAgent)&&/Chrome|SamsungBrowser/.test(navigator.userAgent)&&!/Firefox|OPR|Opera|EdgA/.test(navigator.userAgent))return 'android'
+ return 'other'
+}
+function welcomeDue(){
+ if(localStorage.getItem('align.welcomed')||historyLog.length||localStorage.getItem('align.nameAsked'))return false
+ // Android: the name typed in the browser is shared with the installed app, which then goes straight to Home
+ if(standalone()&&prefs.name){localStorage.setItem('align.welcomed','1');localStorage.setItem('align.nameAsked','1');return false}
+ return true
+}
 function showWelcome(){
  if(document.getElementById('welcome'))return
- const ios=/iPhone|iPad|Macintosh/.test(navigator.userAgent)&&'ontouchend' in document,inApp=standalone()
- const steps=[['iPhone','Open in Safari, tap Share (the square with an arrow), then <b>Add to Home Screen</b>.'],['Android','Open in Chrome, tap the ⋮ menu, then <b>Install app</b>.']]
- if(!ios)steps.reverse()
- // Samsung Internet (the default browser on many Samsung phones): its menu is ≡ at the bottom; Chrome's steps second
- if(samsung())steps.splice(0,2,['Samsung Internet','Tap the ≡ menu at the bottom, then <b>Add page to</b> → <b>Home screen</b>.'],['Using Chrome?','Tap the ⋮ menu at the top, then <b>Install app</b>.'])
- const d=document.createElement('div');d.id='welcome';d.setAttribute('role','dialog');d.setAttribute('aria-label','Welcome to Align')
- d.innerHTML=`<div class="wl"><div class="wlbrand">${logoSvg()}Align</div><h1>Welcome to Align</h1><p class="wllead">Short, guided stretches you can do in 2 minutes, wherever you are.</p>
- <section class="wlstep"><i>1</i><div><b>What should we call you?</b><input id="wlName" type="text" maxlength="32" placeholder="Your first name" autocomplete="given-name" enterkeyhint="done"><small>Optional. It’s only used for your greeting and stays on this phone.</small></div></section>
- <section class="wlstep"><i>2</i><div><b>Add it to your Home Screen</b>${inApp?'<p class="wlok">✓ Done. You’re using the Home Screen app.</p>':`<p>It then works like an app: full screen, offline and with reminders.${ios?' Do it now: the Home Screen app keeps its own data, separate from Safari’s.':''}</p>${installEvent?'<button class="pill wlinst" onclick="installHow()">Install Align</button>':`<div class="wlos">${steps.map(s=>`<div><span class="wlh">${s[0]}</span>${s[1]}</div>`).join('')}</div>`}`}</div></section>
- <section class="wlstep"><i>3</i><div><b>Try these first</b><ul><li><b>Got 2 minutes?</b> on Home: a break for your desk, kitchen or floor</li><li><b>Today’s card:</b> a new theme each day</li><li><b>Your weekly target:</b> earn points for every break, beat it and collect badges</li></ul></div></section>
- <button class="cta wlgo" onclick="closeWelcome()">Open Align</button><p class="wlfine">No account needed. Your data stays on your phone.</p></div>`
+ const mode=welcomeMode(),ios=isIOS(),br=ios?'Safari':'Chrome'
+ const head=`<div class="wlbrand">${logoSvg()}Align</div><h1>Welcome to Align</h1><p class="wllead">Short, guided stretches you can do in 2 minutes, wherever you are.</p>`
+ const name=n=>`<section class="wlstep" id="wlS1"><i>${n}</i><div><b>What should we call you?</b><input id="wlName" type="text" maxlength="32" placeholder="Your first name" autocomplete="given-name" enterkeyhint="done" value="${safeText(prefs.name||'').replaceAll('"','&quot;')}"><small>Only used for your greeting. It stays on this phone.</small></div></section>`
+ const tries=n=>`<section class="wlstep"><i>${n}</i><div><b>Try these first</b><ul><li><b>Got 2 minutes?</b> on Home: a break for your desk, kitchen or floor</li><li><b>Today’s card:</b> a new theme each day</li><li><b>Your weekly target:</b> earn points for every break, beat it and collect badges</li></ul></div></section>`
+ const go=`<p class="wllock" id="wlLock"></p><button class="cta wlgo" id="wlGo" hidden onclick="closeWelcome()">Open Align</button>`
+ let body=''
+ if(mode==='inapp'){
+  const app=inAppName(),link=location.origin+location.pathname
+  body=`<section class="wlstep"><i>!</i><div><b>Open this link in ${br}</b><p>${app}’s built-in browser can’t add Align to your Home Screen.</p><ol class="wlbig"><li>Tap <b>•••</b> or the ${ios?'compass':'⋮'} icon</li><li>Choose <b>Open in ${br}</b>${ios?'':' (or Open in browser)'}</li></ol><button class="pill wlcopy" onclick="navigator.clipboard?.writeText('${link}').then(()=>{this.textContent='Link copied ✓'},()=>{this.textContent='${link.replace(/^https:\/\//,'')}'})">Copy link</button><p class="wlhint">Or copy the link and paste it into ${br}.</p></div></section>`
+ }else if(mode==='ios'){
+  body=`<section class="wlstep"><i>1</i><div><b>Add Align to your Home Screen</b><p>It works like an app: full screen, offline and with reminders.</p><ol class="wlbig"><li>Tap <b>Share</b> (the square with an arrow)${/CriOS|FxiOS|EdgiOS/.test(navigator.userAgent)?' in the address bar':' at the bottom (on some iPhones, tap ••• first)'}</li><li>Scroll down, tap <b>Add to Home Screen</b>, then <b>Add</b></li><li>Open <b>Align</b> from your Home Screen</li></ol><p class="wlhint">You’ll set your name there and start.</p></div></section>`
+ }else if(mode==='app'){
+  body=name(1)+`<section class="wlstep"><i class="ok">✓</i><div><b>Add it to your Home Screen</b><p class="wlok">✓ Done. You’re using the Home Screen app.</p></div></section>`+tries(3)+go
+ }else{
+  const steps=mode==='android'?(samsung()?[['Samsung Internet','Tap the ≡ menu at the bottom, then <b>Add page to</b> → <b>Home screen</b>.'],['Using Chrome?','Tap the ⋮ menu at the top, then <b>Install app</b>.']]:[['Chrome','Tap the ⋮ menu at the top, then <b>Install app</b> (or <b>Add to Home screen</b>).'],['Samsung Internet','Tap the ≡ menu at the bottom, then <b>Add page to</b> → <b>Home screen</b>.']])
+   :[['Chrome or Edge','Click the install icon ⊕ at the right of the address bar, then <b>Install</b>.'],['On a phone?','Open this link in Safari (iPhone) or Chrome (Android) to add it to your Home Screen.']]
+  body=name(1)+`<section class="wlstep"><i>2</i><div><b>${mode==='android'?'Add it to your Home Screen':'Install Align'}</b><p>It works like an app: full screen, offline and with reminders.</p>${installEvent?'<button class="pill wlinst" onclick="installHow()">Install Align</button>':`<div class="wlos">${steps.map(s=>`<div><span class="wlh">${s[0]}</span>${s[1]}</div>`).join('')}</div>`}${mode==='android'?'<p class="wlhint">Then open Align from your Home Screen. Your name is saved.</p>':''}</div></section>`+tries(3)+go+(mode==='other'?'<button class="wlskip" onclick="this.closest(\'#welcome\').dataset.inst=\'1\';this.remove();wlUpdate()">Can’t install? Continue in the browser</button>':'')
+ }
+ const d=document.createElement('div');d.id='welcome';d.dataset.mode=mode;d.setAttribute('role','dialog');d.setAttribute('aria-label','Welcome to Align')
+ d.innerHTML=`<div class="wl">${head}${body}<p class="wlfine">No account needed. Your data stays on your phone.</p></div>`
  document.body.append(d);document.body.classList.add('wlopen')
- d.querySelector('#wlName').addEventListener('keydown',e=>{if(e.key==='Enter')e.target.blur()})
+ const inp=d.querySelector('#wlName')
+ if(inp){inp.addEventListener('input',()=>{const v=inp.value.trim();if(mode==='android'&&v)preference('name',v);wlUpdate()});inp.addEventListener('keydown',e=>{if(e.key==='Enter')e.target.blur()})}
+ wlUpdate()
+}
+// Ticks step 1 once a name is typed; Open Align shows once the name is in and Align is installed (or the app is open).
+function wlUpdate(){
+ const w=document.getElementById('welcome');if(!w)return
+ const mode=w.dataset.mode,named=!!(w.querySelector('#wlName')?.value.trim()),inst=mode==='app'||w.dataset.inst==='1'
+ const i=w.querySelector('#wlS1>i');if(i){i.textContent=named?'✓':'1';i.classList.toggle('ok',named)}
+ const go=w.querySelector('#wlGo'),lock=w.querySelector('#wlLock');if(!go)return
+ go.hidden=!(named&&inst);lock.hidden=!go.hidden
+ lock.textContent=!named?'Type your name to continue':mode==='android'?'Install Align to continue':'Install Align to continue'
 }
 function closeWelcome(){
  const v=(document.getElementById('wlName')?.value||'').trim()

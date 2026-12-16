@@ -318,50 +318,57 @@ const server = http.createServer((req, res) => {
     // 2+5+8 new moves = 15; last week 7+12+12 = 31 (+ theme bonus if 2020 is in that day's theme: not, so 31)
     if (r.a !== 15 || r.b !== 31 || r.t1 !== 70 || r.t2 !== 60 || r.t3 !== 60 || r.now !== 60 || r.spread !== 2 || !/^60★$/.test(r.pill) || !r.card) throw new Error(JSON.stringify(r))
   })
-  await step('welcome screen: once on first open, saves the name, never for existing users', async () => {
+  await step('welcome: install first; Open Align only with a name and the app installed, by where it opens', async () => {
     const r = await page.evaluate(() => {
-      const keep = { w: localStorage['align.welcomed'], a: localStorage['align.nameAsked'], i: localStorage['align.installLater'], n: prefs.name, h: historyLog.slice() }
+      const keep = { w: localStorage['align.welcomed'], a: localStorage['align.nameAsked'], i: localStorage['align.installLater'], n: prefs.name, h: historyLog.slice(), ev: installEvent }
+      const UA = { ios: navigator.userAgent, and: 'Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/121.0 Mobile Safari/537.36',
+        sam: 'Mozilla/5.0 (Linux; Android 14; SM-S911B) AppleWebKit/537.36 (KHTML, like Gecko) SamsungBrowser/25.0 Chrome/121.0 Mobile Safari/537.36',
+        wa: 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 WhatsApp/2.24',
+        mac: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/121.0 Safari/537.36' }
+      const set = (ua, app) => { Object.defineProperty(navigator, 'userAgent', { configurable: true, get: () => ua }); Object.defineProperty(navigator, 'standalone', { configurable: true, get: () => app }) }
+      const tch = 'ontouchend' in document
+      const open = () => { document.getElementById('welcome')?.remove(); showWelcome(); return document.getElementById('welcome') }
+      const vis = w => !w.querySelector('#wlGo')?.hidden
+      const type = v => { const i = document.getElementById('wlName'); i.value = v; i.dispatchEvent(new Event('input')) }
       const out = {}
-      // an existing user (has sessions) never sees it
       localStorage.removeItem('align.welcomed'); out.existing = welcomeDue()
-      // a brand-new user does
-      historyLog.length = 0; localStorage.removeItem('align.nameAsked'); delete prefs.name
-      out.due = welcomeDue(); showWelcome(); const w = document.getElementById('welcome')
-      out.steps = w ? w.querySelectorAll('.wlstep').length : 0; out.blocks = w && getComputedStyle(w).position === 'fixed' && +getComputedStyle(w).zIndex > 4
-      out.noFeedback = w && !/feedback/i.test(w.innerText)
-      document.getElementById('wlName').value = 'Robin'; closeWelcome()
-      out.closed = !document.getElementById('welcome'); out.name = prefs.name; out.again = welcomeDue()
-      out.greet = document.querySelector('main .greet')?.innerText || ''
-      historyLog.push(...keep.h)
+      historyLog.length = 0; localStorage.removeItem('align.nameAsked'); delete prefs.name; installEvent = null
+      out.due = welcomeDue()
+      // iPhone Safari: install steps only, no name, no button
+      set(UA.ios, false); let w = open(); out.ios = [w.dataset.mode, !!w.querySelector('#wlName'), !!w.querySelector('#wlGo'), /Add to Home Screen/.test(w.innerText)].join()
+      // iPhone Home Screen app: button only once a name is typed; Open Align saves it
+      set(UA.ios, true); w = open(); out.app0 = vis(w); type('Robin'); out.app1 = vis(w) && w.querySelector('#wlS1>i').textContent === '✓'
+      closeWelcome(); out.closed = !document.getElementById('welcome') && prefs.name === 'Robin' && !welcomeDue() && /Robin/.test(document.querySelector('main .greet')?.innerText || '')
+      // Android Chrome: name saved as typed, locked until installed; the installed app then skips the welcome
+      localStorage.removeItem('align.welcomed'); localStorage.removeItem('align.nameAsked'); delete prefs.name
+      set(UA.and, false); w = open(); type('Kim'); out.and0 = [w.dataset.mode, prefs.name, vis(w), w.querySelector('#wlLock').innerText].join()
+      const ev = new Event('beforeinstallprompt'); ev.prompt = () => {}; ev.userChoice = Promise.resolve({}); dispatchEvent(ev)
+      out.btn = w.querySelector('.wlinst')?.innerText; dispatchEvent(new Event('appinstalled')); out.and1 = vis(w) && /Installed/.test(w.innerText)
+      w.remove(); set(UA.and, true); out.andApp = welcomeDue() === false && localStorage['align.welcomed'] === '1'
+      // Samsung Internet: its own steps first
+      localStorage.removeItem('align.welcomed'); localStorage.removeItem('align.nameAsked'); delete prefs.name; installEvent = null
+      set(UA.sam, false); w = open(); out.sam = [...w.querySelectorAll('.wlos .wlh')].map(x => x.innerText).join('|')
+      // WhatsApp's browser: open in Safari, copy link
+      set(UA.wa, false); w = open(); out.wa = [w.dataset.mode, /Open this link in Safari/.test(w.innerText), /WhatsApp/.test(w.innerText), !!w.querySelector('.wlcopy'), !!w.querySelector('#wlGo')].join()
+      // computer: can continue in the browser
+      set(UA.mac, false); w = open(); type('Lee'); out.mac0 = vis(w); w.querySelector('.wlskip').click(); out.mac1 = vis(w) && w.dataset.mode === 'other'
+      w.remove(); document.body.classList.remove('wlopen'); delete navigator.userAgent; delete navigator.standalone
+      historyLog.length = 0; historyLog.push(...keep.h); installEvent = keep.ev
       for (const [k, v] of [['welcomed', keep.w], ['nameAsked', keep.a], ['installLater', keep.i]]) if (v) localStorage['align.' + k] = v; else localStorage.removeItem('align.' + k)
       if (keep.n) preference('name', keep.n); else { delete prefs.name; localStorage['align.preferences'] = JSON.stringify(prefs) }
       show(0); return out
     })
-    if (r.existing || !r.due || r.steps !== 3 || !r.blocks || !r.noFeedback || !r.closed || r.name !== 'Robin' || r.again || !/Robin/.test(r.greet)) throw new Error(JSON.stringify(r))
+    const ok = !r.existing && r.due && r.ios === 'ios,false,false,true' && !r.app0 && r.app1 && r.closed && r.and0 === 'android,Kim,false,Install Align to continue' &&
+      r.btn === 'Install Align' && r.and1 && r.andApp && r.sam === 'Samsung Internet|Using Chrome?' && r.wa === 'inapp,true,true,true,false' && !r.mac0 && r.mac1
+    if (!ok) throw new Error(JSON.stringify(r))
   })
-  await step('welcome: Chrome\'s install offer after the screen opens swaps the steps for an Install Align button', async () => {
+  await step('Samsung Internet: the install guide shows its steps first', async () => {
     const r = await page.evaluate(() => {
-      const keepEv = installEvent; installEvent = null; showWelcome(); const before = !!document.querySelector('#welcome .wlos')
-      const ev = new Event('beforeinstallprompt'); ev.prompt = () => {}; ev.userChoice = Promise.resolve({}); dispatchEvent(ev)
-      const btn = document.querySelector('#welcome .wlinst')?.innerText || ''
-      dispatchEvent(new Event('appinstalled')); const done = /Installed/.test(document.querySelector('#welcome')?.innerText || '')
-      document.getElementById('welcome')?.remove(); document.body.classList.remove('wlopen'); installEvent = keepEv
-      return { before, btn, done }
-    })
-    if (!r.before || r.btn !== 'Install Align' || !r.done) throw new Error(JSON.stringify(r))
-  })
-  await step('Samsung Internet: the welcome screen and install guide show its own steps first', async () => {
-    const r = await page.evaluate(() => {
-      const ua = Object.getOwnPropertyDescriptor(Navigator.prototype, 'userAgent'), real = navigator.userAgent
       Object.defineProperty(navigator, 'userAgent', { configurable: true, get: () => 'Mozilla/5.0 (Linux; Android 14; SM-S911B) AppleWebKit/537.36 (KHTML, like Gecko) SamsungBrowser/25.0 Chrome/121.0 Mobile Safari/537.36' })
-      const keepEv = installEvent; installEvent = null; showWelcome()
-      const heads = [...document.querySelectorAll('#welcome .wlos .wlh')].map(x => x.innerText).join('|'), txt = document.querySelector('#welcome .wlos')?.innerText || ''
-      document.getElementById('welcome')?.remove(); document.body.classList.remove('wlopen')
-      installHow(); const dlg = document.querySelector('dialog[open]'), first = dlg?.querySelector('.ih')?.innerText || ''; dlg?.close()
-      delete navigator.userAgent; installEvent = keepEv
-      return { heads, sam: /Add page to/.test(txt) && /≡/.test(txt), first, back: navigator.userAgent === real }
+      const keepEv = installEvent; installEvent = null; installHow(); const dlg = document.querySelector('dialog[open]'), first = dlg?.querySelector('.ih')?.innerText || ''; dlg?.close()
+      delete navigator.userAgent; installEvent = keepEv; return first
     })
-    if (r.heads !== 'Samsung Internet|Using Chrome?' || !r.sam || r.first !== 'Samsung Internet' || !r.back) throw new Error(JSON.stringify(r))
+    if (r !== 'Samsung Internet') throw new Error(r)
   })
   await step('v103: the greeting has its own line under the logo, above the first card, and the card no longer repeats it', async () => {
     const r = await page.evaluate(() => { show(0); const g = document.querySelector('main header.home + .greet'), w = document.querySelector('main .wake:not(.invite):not(.name) small')
