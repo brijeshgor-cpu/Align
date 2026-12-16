@@ -454,3 +454,9 @@ Shared by ChatGPT (Codex) and Claude. Newest entries at the bottom. See `AGENTS.
 
 ## v73 — Help shows the Add to Home Screen steps (Claude, 16 December 2026)
 - Help → Good to know has a screenshot of the Add to Home Screen panel (Android and iPhone steps), `help/install.webp`.
+
+## v74 — Quick start: two tabs, no jump (Claude, 16 December 2026)
+- Owner: tapping a Quick start tab jumped to the top of Home (the whole page was redrawn). Now only the box redraws.
+- Owner: Mine and Favourites were essentially the same. Mine = routines you made plus ones you've hearted (up to 4,
+  recently used first); Do again leaves out anything in Mine. Tabs: Mine | Do again.
+- Help text and `help/home2.webp` updated; the service worker clears the old cached copy.

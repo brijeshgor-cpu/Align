@@ -205,21 +205,26 @@ const sectionTitle=(title,link='')=>`<div class="bar"><h3>${title}</h3>${link}</
 // v70: one "Quick start" with tabs (Mine, Do again, Favourites; empty ones left out; the last tab used is remembered on
 // this device) replaces the three lists, and "What feels tight?" chips replace the Browse by area tiles (areas you
 // marked tight after a session this week are highlighted).
+// v74 (owner): Mine and Favourites were much the same list, so Mine is now routines you made plus ones you've hearted
+// (up to 4, recently used first), and Do again leaves out anything already in Mine. Tapping a tab redraws only this
+// box (v70 redrew the page, which jumped to the top).
 function quickTabs(){
- const used=[...new Set(historyLog.slice().reverse().map(s=>s.id))],mine=custom.map(r=>r.id).filter(id=>routines[id])
- const own=[...used.filter(id=>mine.includes(id)),...mine.filter(id=>!used.includes(id)).reverse()].slice(0,3)
- const recent=used.filter(id=>id!==9000&&id!==PROG_ID&&routines[id]&&!singles.includes(id)&&!mine.includes(id)).slice(0,3)
- const favourites=saved.filter(id=>!singles.includes(id)&&routines[id]).slice(0,3)
- return [['Mine',own,'show(6)'],['Do again',recent,'actTab=1;show(3)'],['Favourites',favourites,'show(2);savedView(category('+favourites[0]+'))']].filter(t=>t[1].length)
+ const used=[...new Set(historyLog.slice().reverse().map(s=>s.id))],made=custom.map(r=>r.id).filter(id=>routines[id])
+ const favourites=saved.filter(id=>!singles.includes(id)&&routines[id]),pool=[...new Set([...made,...favourites])]
+ const mine=[...used.filter(id=>pool.includes(id)),...pool.filter(id=>!used.includes(id))].slice(0,4)
+ const recent=used.filter(id=>id!==9000&&id!==PROG_ID&&routines[id]&&!singles.includes(id)&&!pool.includes(id)).slice(0,3)
+ return [['Mine',mine,favourites.length?'show(2)':'show(6)'],['Do again',recent,'actTab=1;show(3)']].filter(t=>t[1].length)
+}
+function quickHTML(){
+ const tabs=quickTabs(),pick=tabs.find(t=>t[0]===localStorage.getItem('align.qsTab'))||tabs[0]
+ return '<div id="quickbox">'+(pick?sectionTitle(tabs.length>1?'Quick start':pick[0]==='Mine'?'Your routines':pick[0],'<button onclick="'+pick[2]+'">See all ›</button>')+
+  (tabs.length>1?'<div class="qtabs">'+segments(tabs.map(t=>t[0]),tabs.indexOf(pick),'quickTabAt')+'</div>':'')+rows(pick[1],false,true):'')+'</div>'
 }
 function quickTabAt(i){quickTab(quickTabs()[i][0])}
-function quickTab(name){localStorage.setItem('align.qsTab',name);show(0)}
+function quickTab(name){localStorage.setItem('align.qsTab',name);const box=document.getElementById('quickbox');if(box)box.outerHTML=quickHTML();else show(0)}
 function homeSections(){
- const tabs=quickTabs(),pick=tabs.find(t=>t[0]===localStorage.getItem('align.qsTab'))||tabs[0]
  const tight=new Set(typeof tightAreas==='function'?tightAreas().map(a=>focusAreas[a][1]):[])
- const quick=pick?sectionTitle(tabs.length>1?'Quick start':pick[0],'<button onclick="'+pick[2]+'">See all ›</button>')+
-  (tabs.length>1?'<div class="qtabs">'+segments(tabs.map(t=>t[0]),tabs.indexOf(pick),'quickTabAt')+'</div>':'')+rows(pick[1],false,true):''
- return quick+sectionTitle('What feels tight?','<button onclick="show(4)">See all ›</button>')+
+ return quickHTML()+sectionTitle('What feels tight?','<button onclick="show(4)">See all ›</button>')+
   '<div class="tightchips">'+[[8,'Neck'],[9,'Shoulders'],[10,'Lower back'],[11,'Hips'],[12,'Hamstrings'],[13,'Calves']].map(([id,n])=>`<button class="${tight.has(id)?'on':''}" onclick="detail(${id})">${n}</button>`).join('')+'</div>'
 }
 function segments(labels,active,action){

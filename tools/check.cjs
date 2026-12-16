@@ -315,7 +315,9 @@ const server = http.createServer((req, res) => {
       const doneLast = cards.length === 7 && cards.at(-1).classList.contains('isdone') && !!cards.at(-1).querySelector('.dtag')
       const line = m.querySelector('.goalline')?.innerText || ''
       const tabs = [...m.querySelectorAll('.qtabs .segments button')].map(b => b.innerText).join('|'), mine = /My Running/.test(m.innerText)
-      quickTab('Favourites'); m = document.querySelector('main'); const fav = /Lower Back Relief/.test(m.innerText) && !/My Running/.test(m.innerText) && m.querySelectorAll('.rplay').length === 1
+      const fav = /Lower Back Relief/.test(m.innerText) && /My Running/.test(m.innerText)
+      scrollTo(0, 600); const y0 = scrollY; quickTab('Do again'); m = document.querySelector('main'); const still = scrollY === y0 && y0 > 0
+      const again = !/My Running/.test(document.querySelector('#quickbox').innerText)
       show(0); const kept = document.querySelector('.qtabs .segments [aria-pressed=true]')?.innerText
       const chips = document.querySelectorAll('.tightchips button').length, noTiles = !/Browse by area/.test(document.querySelector('main').innerText)
       const install = !!document.querySelector('.wake.install'); installLater(); const install2 = !!document.querySelector('.wake.install'); localStorage.removeItem('align.installLater')
@@ -327,9 +329,9 @@ const server = http.createServer((req, res) => {
       const again2 = milestone()?.[0] !== ms
       historyLog = keepH; custom = keepC; saved = keepS; for (const k in routines) if (!(k in keepR)) delete routines[k]
       localStorage.removeItem('align.qsTab'); if (keepCel) localStorage['align.celebrated'] = keepCel; else localStorage.removeItem('align.celebrated'); show(0)
-      return { n: cards.length, tag, doneLast, line, tabs, mine, fav, kept, chips, noTiles, install, install2, st, recap: /3 days · 15 min/.test(recap) && /Best run 2 days/.test(recap), ms, dlg, again2 }
+      return { n: cards.length, tag, doneLast, line, tabs, mine, fav, still, again, kept, chips, noTiles, install, install2, st, recap: /3 days · 15 min/.test(recap) && /Best run 2 days/.test(recap), ms, dlg, again2 }
     })
-    if (r.n !== 7 || r.tag !== 1 || !r.doneLast || !/4 of 10 min/.test(r.line) || r.tabs !== 'Mine|Do again|Favourites' || !r.mine || !r.fav || r.kept !== 'Favourites' || r.chips !== 6 || !r.noTiles || !r.install || r.install2 || !r.recap || r.ms !== 'streak7' || !r.dlg || !r.again2) throw Error(JSON.stringify(r))
+    if (r.n !== 7 || r.tag !== 1 || !r.doneLast || !/4 of 10 min/.test(r.line) || r.tabs !== 'Mine|Do again' || !r.mine || !r.fav || !r.still || !r.again || r.kept !== 'Do again' || r.chips !== 6 || !r.noTiles || !r.install || r.install2 || !r.recap || r.ms !== 'streak7' || !r.dlg || !r.again2) throw Error(JSON.stringify(r))
   })
   await step('score invite until the check-in is done', async () => {
     const r = await page.evaluate(() => {
