@@ -6,7 +6,7 @@
 // entry, fields combined); favourites and personal routines follow the newest add or remove ('align.marks' keeps the
 // times, so a removal on one device sticks); per-exercise levels, settings and switches keep this device's values over
 // the other's; the programme with the later start or end wins. The code is kept in 'align.sync' (never in backups).
-const SYNC_KEYS=['saved','sessions','custom','preferences','animation','sound','prep','countdown','breath','silentbeep','flash','checks','levels','programme','marks']
+const SYNC_KEYS=['saved','sessions','custom','preferences','animation','sound','prep','countdown','breath','silentbeep','flash','checks','checksReset','levels','programme','marks']
 const CODE_ALPHABET='ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
 const syncInfo=()=>JSON.parse(localStorage.getItem('align.sync')||'null')
 const setSyncInfo=v=>v?localStorage.setItem('align.sync',JSON.stringify(v)):localStorage.removeItem('align.sync')
@@ -57,10 +57,12 @@ function mergeData(a,b){
  const out={...a}
  const A=k=>parsed(a[k],null),B=k=>parsed(b[k],null)
  // Sessions and check-ins: union by date; the same entry keeps every field (e.g. feedback added later).
+ const reset=Math.max(+A('checksReset')||0,+B('checksReset')||0);if(reset)out.checksReset=String(reset)
  for(const k of ['sessions','checks']){
   const map=new Map()
   for(const x of [...(B(k)||[]),...(A(k)||[])])if(x&&Number.isFinite(x.date))map.set(x.date,{...map.get(x.date),...x})
-  out[k]=map.size?JSON.stringify([...map.values()].sort((x,y)=>x.date-y.date)):a[k]??b[k]
+  if(k==='checks')for(const d of [...map.keys()])if(d<=reset)map.delete(d)
+  out[k]=map.size?JSON.stringify([...map.values()].sort((x,y)=>x.date-y.date)):k==='checks'&&reset?'[]':a[k]??b[k]
  }
  // Add/remove times for favourites and personal routines: newest wins.
  const ma=A('marks')||{},mb=B('marks')||{},marks={saved:{},custom:{}}

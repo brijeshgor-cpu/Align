@@ -1,4 +1,4 @@
-const releaseLabel='Align v59 · Updated <time datetime="2026-12-16">16 December 2026</time>'
+const releaseLabel='Align v60 · Updated <time datetime="2026-12-16">16 December 2026</time>'
 const prefs=JSON.parse(localStorage.getItem('align.preferences')||'{}')
 function preference(key,value){
  prefs[key]=value
@@ -186,7 +186,7 @@ function importLink(hash=location.hash){
  }catch{alert('This Align link is incomplete or invalid.')}
  history.replaceState(null,'',location.pathname+location.search)
 }
-const backupKeys=['saved','sessions','custom','preferences','animation','sound','prep','countdown','breath','silentbeep','flash','checks','levels','programme','marks']
+const backupKeys=['saved','sessions','custom','preferences','animation','sound','prep','countdown','breath','silentbeep','flash','checks','checksReset','levels','programme','marks']
 function snapshot(){return Object.fromEntries(backupKeys.map(k=>[k,localStorage.getItem('align.'+k)]))}
 function exportData(){
  download('Align-backup.json','application/json',JSON.stringify({align:1,data:snapshot()}))
@@ -289,7 +289,13 @@ const flexTests=[
 ]
 // v46: routines that work on each test (built-in Neck 8, Shoulders 9, Hips 11, Hamstrings 12 and the v43 short ones).
 const flexHelp=[[12,2008],[9,2006],[11,2009],[8,2007]]
-const flexChecks=()=>JSON.parse(localStorage.getItem('align.checks')||'[]')
+// v60: Reset score sets 'align.checksReset'; check-ins from before it are ignored (and dropped by cloud sync).
+const flexChecks=()=>{const r=+localStorage.getItem('align.checksReset')||0;return JSON.parse(localStorage.getItem('align.checks')||'[]').filter(x=>x.date>r)}
+function resetScore(){
+ if(!confirm('Reset your Align score? Your check-in answers are cleared and you start again with the 4 questions. Sessions and streaks are kept.'))return
+ localStorage.setItem('align.checksReset',Date.now());localStorage.setItem('align.checks','[]');localStorage.removeItem('align.scoreLater')
+ if(typeof syncQuietly==="function")syncQuietly();show(0)
+}
 // Align score (v24), 0–100 as of a moment: flexibility up to 70 (latest check-in total, 4 tests × 1–5, ÷ 20) plus
 // consistency up to 30 (days with a session in the 14 days before, 10 or more scores full). Needs a check-in.
 function alignScore(at=Date.now()){
@@ -340,5 +346,5 @@ function flexSection(){
  <p class="gnote" style="margin:0 0 8px">Your Align score is ${alignScore()?.total??'–'}/100: this check-in gives up to 70, and stretching on 10 of the last 14 days gives the other 30.</p><div class="flexsum"><b>${total(last)}/20</b><span>${c.length>1?(total(last)-total(first)>=0?'+':'')+(total(last)-total(first))+' since your first check-in':'Your starting point'}<br><small>${flexDue()?'Due now':'Next check-in '+next.toLocaleDateString('en-GB',{day:'numeric',month:'short'})}</small></span></div>
  <div class="group">${flexTests.map(([name,,,levels],i)=>`<div class="flexrow"><span>${name}<small>${levels[last.s[i]-1]}</small></span>${spark(i)}<b>${last.s[i]}/5</b></div>`).join('')}</div>
  ${flexImprove(last)}
- <p class="gnote flexnext">${flexDue()?'Your check-in is due: the same four questions again, about 2 minutes. Nothing is lost if you leave it; your score keeps your last answers until you do it.':`On ${next.toLocaleDateString('en-GB',{day:'numeric',month:'long'})} Home and this page ask you the same four questions again. If you miss it, it stays due until you do it, and your score keeps your last answers. You can re-check any time with Re-check.`}</p></div>`
+ <p class="gnote flexnext"><button class="linkbtn" onclick="resetScore()">Reset score</button> · ${flexDue()?'Your check-in is due: the same four questions again, about 2 minutes. Nothing is lost if you leave it; your score keeps your last answers until you do it.':`On ${next.toLocaleDateString('en-GB',{day:'numeric',month:'long'})} Home and this page ask you the same four questions again. If you miss it, it stays due until you do it, and your score keeps your last answers. You can re-check any time with Re-check.`}</p></div>`
 }

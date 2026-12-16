@@ -315,6 +315,20 @@ const server = http.createServer((req, res) => {
     })
     if (!r.a || r.b || r.c) throw Error(JSON.stringify(r))
   })
+  await step('Reset score clears check-ins, and sync keeps them cleared', async () => {
+    const r = await page.evaluate(() => {
+      const keep = { c: localStorage['align.checks'], r: localStorage['align.checksReset'] }
+      localStorage['align.checks'] = JSON.stringify([{ date: Date.now() - 1000, s: [3, 3, 3, 3] }])
+      const before = flexChecks().length; window.confirm = () => true; resetScore()
+      const after = flexChecks().length, invite = !!document.querySelector('main .wake.invite')
+      const cloud = { checks: JSON.stringify([{ date: Date.now() - 1000, s: [3, 3, 3, 3] }]) }
+      const merged = mergeData(localData(), cloud)
+      if (keep.c) localStorage['align.checks'] = keep.c; else localStorage.removeItem('align.checks')
+      if (keep.r) localStorage['align.checksReset'] = keep.r; else localStorage.removeItem('align.checksReset')
+      return { before, after, invite, merged: JSON.parse(merged.checks || '[]').length }
+    })
+    if (r.before !== 1 || r.after !== 0 || !r.invite || r.merged !== 0) throw Error(JSON.stringify(r))
+  })
   await step('Activity Stats and History tabs', async () => {
     const r = await page.evaluate(() => {
       const now = Date.now(); historyLog = [3, 2, 1, 0].map(d => ({ id: 0, date: now - d * 864e5, seconds: 300, steps: 6 })).concat([{ id: 2009, date: now - 10 * 864e5, seconds: 120, steps: 7 }])

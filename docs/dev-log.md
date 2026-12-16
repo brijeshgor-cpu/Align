@@ -378,3 +378,8 @@ Shared by ChatGPT (Codex) and Claude. Newest entries at the bottom. See `AGENTS.
 ## v59 — Score invite and routine card swipe (Claude, 16 December 2026)
 - Owner: while the score invite shows, it shares the top spot with the routine card (Wake Up, today's pick or Sleep
   Ready) as a swipe (`.topswipe`, invite first, the next card peeking, two dots). Without the invite, just the routine card.
+
+## v60 — Reset score (Claude, 16 December 2026)
+- Owner: "Reset score" under the check-in (Activity → Stats) clears the check-ins after a confirm; sessions and streaks stay.
+  It sets `align.checksReset` (synced and backed up): `flexChecks()` ignores earlier check-ins and the cloud merge drops them,
+  so a synced device can't bring the old score back. The score invite and swipe return on Home.
