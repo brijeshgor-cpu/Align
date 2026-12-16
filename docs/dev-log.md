@@ -723,3 +723,17 @@ Owner chose Option A, next to the streak, a personal target, and celebrations wi
 
 - Owner: testers start on **v1.00**, so the shown version is v1.00 again; it includes the testing-tool removal (build 108).
   Later releases go v1.01, v1.02 … as AGENTS.md says.
+
+## v1.00 (build 110) — Welcome screen on first open (Claude, 16 December 2026)
+
+- Owner: a one-time welcome screen the first time someone opens Align (`showWelcome()`/`closeWelcome()`, personal.js):
+  1. their name (optional);
+  2. add it to the Home Screen (their phone's steps first, an Install button where Chrome offers one, "✓ Done" when opened
+     from the Home Screen);
+  3. what to try first: Got 2 minutes?, today's card, the weekly target.
+  Open Align saves the name, sets `align.welcomed` and goes to Home. No feedback on it (owner).
+- Anyone with a name or a session never sees it (`welcomeDue()`). On iPhone the Home Screen app has its own storage, so a
+  tester who set it up in Safari sees it once more there.
+- The shown version stays v1.00 until the testers start (owner). `tools/check.cjs` sets `align.welcomed` for the other
+  tests and has its own welcome test.
+- After the welcome, Home's install card waits a day (it just showed the steps).

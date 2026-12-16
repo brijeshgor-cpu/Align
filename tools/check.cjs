@@ -52,6 +52,7 @@ const server = http.createServer((req, res) => {
   const url = `http://localhost:${server.address().port}/`
   const browser = await chromium.launch()
   const ctx = await browser.newContext({ ...devices['iPhone 14 Pro'], deviceScaleFactor: 1, serviceWorkers: 'block' })
+  await ctx.addInitScript(() => { if (!sessionStorage.getItem('wlTest')) localStorage.setItem('align.welcomed', '1') }) // the welcome screen has its own test
   const page = await ctx.newPage()
   const errors = []
   page.on('pageerror', e => errors.push('page error: ' + e.message))
@@ -317,6 +318,27 @@ const server = http.createServer((req, res) => {
     // 2+5+8 new moves = 15; last week 7+12+12 = 31 (+ theme bonus if 2020 is in that day's theme: not, so 31)
     if (r.a !== 15 || r.b !== 31 || r.t1 !== 70 || r.t2 !== 60 || r.t3 !== 60 || r.now !== 60 || r.spread !== 2 || !/^60★$/.test(r.pill) || !r.card) throw new Error(JSON.stringify(r))
   })
+  await step('welcome screen: once on first open, saves the name, never for existing users', async () => {
+    const r = await page.evaluate(() => {
+      const keep = { w: localStorage['align.welcomed'], a: localStorage['align.nameAsked'], i: localStorage['align.installLater'], n: prefs.name, h: historyLog.slice() }
+      const out = {}
+      // an existing user (has sessions) never sees it
+      localStorage.removeItem('align.welcomed'); out.existing = welcomeDue()
+      // a brand-new user does
+      historyLog.length = 0; localStorage.removeItem('align.nameAsked'); delete prefs.name
+      out.due = welcomeDue(); showWelcome(); const w = document.getElementById('welcome')
+      out.steps = w ? w.querySelectorAll('.wlstep').length : 0; out.blocks = w && getComputedStyle(w).position === 'fixed' && +getComputedStyle(w).zIndex > 4
+      out.noFeedback = w && !/feedback/i.test(w.innerText)
+      document.getElementById('wlName').value = 'Robin'; closeWelcome()
+      out.closed = !document.getElementById('welcome'); out.name = prefs.name; out.again = welcomeDue()
+      out.greet = document.querySelector('main .greet')?.innerText || ''
+      historyLog.push(...keep.h)
+      for (const [k, v] of [['welcomed', keep.w], ['nameAsked', keep.a], ['installLater', keep.i]]) if (v) localStorage['align.' + k] = v; else localStorage.removeItem('align.' + k)
+      if (keep.n) preference('name', keep.n); else { delete prefs.name; localStorage['align.preferences'] = JSON.stringify(prefs) }
+      show(0); return out
+    })
+    if (r.existing || !r.due || r.steps !== 3 || !r.blocks || !r.noFeedback || !r.closed || r.name !== 'Robin' || r.again || !/Robin/.test(r.greet)) throw new Error(JSON.stringify(r))
+  })
   await step('v103: the greeting has its own line under the logo, above the first card, and the card no longer repeats it', async () => {
     const r = await page.evaluate(() => { show(0); const g = document.querySelector('main header.home + .greet'), w = document.querySelector('main .wake:not(.invite):not(.name) small')
       return { g: g?.innerText || '', w: w?.innerText || '', c: g && getComputedStyle(g).color, t: getComputedStyle(document.querySelector('main .brand')).color } })
@@ -576,6 +598,7 @@ const server = http.createServer((req, res) => {
     if (!code || code.length !== 16) throw Error('no code: ' + code)
     if (Object.values(store).some(r => r.data.includes('Sync Check'))) throw Error('cloud copy is not encrypted')
     const ctx2 = await browser.newContext({ ...devices['iPhone 14 Pro'], deviceScaleFactor: 1, serviceWorkers: 'block' })
+    await ctx2.addInitScript(() => localStorage.setItem('align.welcomed', '1'))
     await ctx2.route('**/sync/*', mock)
     const b = await ctx2.newPage()
     await b.goto(url); await b.waitForFunction(() => typeof show === 'function')

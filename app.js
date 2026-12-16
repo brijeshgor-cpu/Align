@@ -832,6 +832,7 @@ restoreCustom()
 saved=saved.filter(id=>routines[id])
 const views={home:0,routines:1,explore:1,saved:2,activity:3,areas:4,exercises:5,custom:6}
 show(location.hash==='#exercises'?5:views[new URLSearchParams(location.search).get('view')]??0)
+if(welcomeDue())showWelcome() // first open only
 importLink()
 window.addEventListener('hashchange',()=>importLink())
 if('serviceWorker' in navigator && location.protocol!=='file:'){
