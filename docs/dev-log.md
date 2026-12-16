@@ -451,3 +451,6 @@ Shared by ChatGPT (Codex) and Claude. Newest entries at the bottom. See `AGENTS.
 - The install card's Show me lists both iPhone (Safari) and Android (Chrome, plus Samsung Internet), the reader's own
   phone first. It notes that the Android app shares history with the browser, and the iPhone app doesn't.
 - Help → Good to know gives both sets of steps.
+
+## v73 — Help shows the Add to Home Screen steps (Claude, 16 December 2026)
+- Help → Good to know has a screenshot of the Add to Home Screen panel (Android and iPhone steps), `help/install.webp`.
