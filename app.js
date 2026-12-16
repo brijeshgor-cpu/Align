@@ -104,6 +104,14 @@ routines[CHAIRSTR_ID]=['Chair Strength',[46,45,162,161,149,44,48,49,142]]
 const BREAKS=[[2020,'Chair Break','At my desk',[128,118,119,101]],[2021,'Standing Break','Standing',[0,7,4,22]],[2022,'Floor Break','On the floor',[10,11,129,12]],
  [2023,'Screen Break','Neck & wrists',[16,2,144,145]],[2024,'Energy Boost','Need energy',[6,18,156,62]],[2025,'Kitchen Counter','Kettle’s on',[52,14,100,157]]]
 BREAKS.forEach(([id,name,,list])=>{routines[id]=[name,list]})
+// v94 (owner): one break suggested for the time of day (Assumption: mornings want energy, working hours a chair, evenings the floor;
+// weekends standing), and a different one offered when a break finishes so short bursts can add up.
+function breakNow(d=new Date()){const h=d.getHours(),wk=d.getDay()%6===0;return h>=5&&h<11?2024:h>=17||h<5?2022:wk?2021:h>=14?2023:2020}
+const BREAK_NEXT={2020:2023,2023:2020,2021:2025,2025:2024,2024:2021,2022:2021}
+// v94: where a routine is done, for the Explore filter
+const POS_OPTS=[['Any',''],['Chair',' · In a chair'],['Standing',' · Standing'],['Floor',' · On the floor']]
+let posPick=+localStorage.getItem('align.pos')||0
+function posSet(i){posPick=i;localStorage.setItem('align.pos',i);track('tap','pos:'+POS_OPTS[i][0]);results()}
 const deckIds=[...LEADS,1,3,BAL_ID]
 function seededShuffle(list,seed){let a=seed*2654435761>>>0;const r=()=>(a=a+0x6D2B79F5>>>0,((a^a>>>15)*(a|1)>>>0)/4294967296),l=[...list];for(let i=l.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[l[i],l[j]]=[l[j],l[i]]}return l}
 const dayNum=d=>Math.floor((+d-d.getTimezoneOffset()*6e4)/864e5) // local days since 1 Jan 1970 (a Thursday)
@@ -247,8 +255,9 @@ function quickTabAt(i){quickTab(quickTabs()[i][0])}
 function quickTab(name){localStorage.setItem('align.qsTab2',name);const box=document.getElementById('quickbox');if(box)box.outerHTML=quickHTML();else show(0)}
 function homeSections(){
  const tight=new Set(typeof tightAreas==='function'?tightAreas().map(a=>focusAreas[a][1]):[])
- return quickHTML()+sectionTitle('Got 2 minutes?','<button onclick="breaksAll()">See all ›</button>')+
-  '<div class="tightchips breaks">'+BREAKS.map(([id,,label])=>`<button onclick="track('tap','break:${id}');detail(${id})">${label}</button>`).join('')+'</div>'+
+ const now=breakNow()
+ return quickHTML()+sectionTitle('Got 2 minutes?','<button onclick="breaksAll()">See all ›</button>')+rows([now],false,true)+
+  '<div class="tightchips breaks">'+BREAKS.filter(b=>b[0]!==now).map(([id,,label])=>`<button onclick="track('tap','break:${id}');detail(${id})">${label}</button>`).join('')+'</div>'+
   sectionTitle('What feels tight?','<button onclick="show(4)">See all ›</button>')+
   '<div class="tightchips">'+[[8,'Neck'],[9,'Shoulders'],[10,'Lower back'],[11,'Hips'],[12,'Hamstrings'],[13,'Calves']].map(([id,n])=>`<button class="${tight.has(id)?'on':''}" onclick="track('tap','tight:${n}');detail(${id})">${n}</button>`).join('')+'</div>'
 }
@@ -270,7 +279,8 @@ function exerciseTiles(list){
 }
 function results(){
  const q=query.trim().toLowerCase()
- const match=id=>routines[id][0].toLowerCase().includes(q)
+ const posOk=id=>page!==1||!posPick||posTag(routines[id][1])===POS_OPTS[posPick][1]
+ const match=id=>routines[id][0].toLowerCase().includes(q)&&posOk(id)
  let html=''
  if(page===5){
   const list=singles.filter(id=>match(id)&&matchesFilters(id-singleStart,filters.filters))
@@ -278,15 +288,16 @@ function results(){
   html=sectionTitle(list.length+' exercises',`<button class="pill" onclick="filterPanel(filters,results)">Filters${n?' · '+n:''}</button>`)+
    (list.length?exerciseTiles(list):'<p>No matches. Try another search or reset your filters.</p>')
  }else{
-  if(!q)html=page===4?'<button class="cta" onclick="bodyMap()">Open body map</button>':'<button class="qs" onclick="quickForm()"><b>✦ Quick Stretch</b><small>Choose minutes and areas: a routine in seconds</small></button>'+sectionTitle('Programmes · 2–4 weeks')+progRows()
+  if(!q)html=page===4?'<button class="cta" onclick="bodyMap()">Open body map</button>':'<button class="qs" onclick="quickForm()"><b>✦ Quick Stretch</b><small>Choose minutes and areas: a routine in seconds</small></button>'+(posPick?'':sectionTitle('Programmes · 2–4 weeks')+progRows())
+  if(page===1)html+='<div class="posfilter"><small>Where are you?</small>'+segments(POS_OPTS.map(o=>o[0]),posPick,'posSet')+'</div>'
   const sportNames=sports.map(([name])=>name)
   for(const [title,items] of page===4?regions:collections){
-   const list=items.filter(id=>match(id)||title.toLowerCase().includes(q))
-   if(!list.length)continue
+   const list=items.filter(id=>match(id)||posOk(id)&&title.toLowerCase().includes(q))
+   if(!list.length&&!(page===1&&!q&&title===sports[0][0]))continue
    if(page===1){
     if(!sportNames.includes(title))html+=sectionTitle(title)+rows(list)
     else if(q)html+=sectionTitle(title)+rows(list)
-    else if(title===sportNames[0])html+='<h3 id="sports">Sports</h3><div class="sportpick">'+sportNames.map(n=>`<button aria-pressed="${n===sportPick}" onclick="sportPick='${n}';localStorage.setItem('align.sport',sportPick);results()">${n}</button>`).join('')+'</div>'+rows(collections.find(([t])=>t===sportPick)[1])
+    else if(title===sportNames[0])html+='<h3 id="sports">Sports</h3><div class="sportpick">'+sportNames.map(n=>`<button aria-pressed="${n===sportPick}" onclick="sportPick='${n}';localStorage.setItem('align.sport',sportPick);results()">${n}</button>`).join('')+'</div>'+(()=>{const l=collections.find(([t])=>t===sportPick)[1].filter(match);return l.length?rows(l):'<p class="muted">No '+sportPick+' routines done only '+POS_OPTS[posPick][1].slice(3).toLowerCase()+'.</p>'})()
    }
    else html+=`<details ${q||opened.has(title)?'open':''}><summary>${title}<small>${list.length}</small></summary>
    <div class="grid mini">${list.map(id=>`<button class="tile" onclick="detail(${id})">${art(routines[id][1][0])}${routines[id][0]}</button>`).join('')}</div></details>`
@@ -660,7 +671,7 @@ function step(i,mode='Move'){
    localStorage['align.sessions']=JSON.stringify(historyLog)
    track('done',routineKey(current),i,seconds)
   }
-  main.innerHTML='<h1>'+(full?'Routine complete':'Session ended')+'</h1><p>'+completed.size+' of '+i+' exercises completed</p>'+(full&&current===PROG_ID&&readProg()?`<p class="pdone">${progDone(readProg())>=progTotal(readProg())?'Programme complete ★':'Day '+progDone(readProg())+' of '+progTotal(readProg())+' done.'} Your answers below shape the next session.</p>`:'')+(full?feelForm():'')+'<button class="cta" onclick="'+(full?'saveFeel();':'')+'show(0)">Done</button>'
+  main.innerHTML='<h1>'+(full?'Routine complete':'Session ended')+'</h1><p>'+completed.size+' of '+i+' exercises completed</p>'+(full&&current===PROG_ID&&readProg()?`<p class="pdone">${progDone(readProg())>=progTotal(readProg())?'Programme complete ★':'Day '+progDone(readProg())+' of '+progTotal(readProg())+' done.'} Your answers below shape the next session.</p>`:'')+(full?feelForm():'')+(full&&BREAK_NEXT[current]?'<button class="cta again2" onclick="track(\'tap\',\'again2\');saveFeel();detail('+BREAK_NEXT[current]+');start()">Another 2 minutes? '+routines[BREAK_NEXT[current]][0]+'</button>':'')+'<button class="'+(full&&BREAK_NEXT[current]?'cta quiet':'cta')+'" onclick="'+(full?'saveFeel();':'')+'show(0)">Done</button>'
   return
  }
  index=i

@@ -586,3 +586,12 @@ Shared by ChatGPT (Codex) and Claude. Newest entries at the bottom. See `AGENTS.
 - Home: "Got 2 minutes?" chips (At my desk, Standing, On the floor, Neck & wrists, Need energy, Kettle's on) above What feels tight;
   See all jumps to the same group, now the first collection in Explore.
 - Every routine row says where it's done when all its moves fit one place (`posTag`: In a chair, Standing, On the floor).
+
+## v94 — Break for the time of day, Another 2 minutes?, Where are you? filter (Claude, 16 December 2026)
+- Owner approved all three follow-ups to v93.
+- Home's "Got 2 minutes?" leads with one break as a Start row, picked by `breakNow()` (Assumption): 5–11 Energy Boost, weekdays 11–14
+  Chair Break and 14–17 Screen Break, weekends 11–17 Standing Break, 17–5 Floor Break. The other five stay as chips.
+- When a break finishes, "Another 2 minutes? {next}" starts a different one (`BREAK_NEXT`: Chair ↔ Screen, Standing → Kitchen
+  Counter → Energy Boost → Standing, Floor → Standing); Done stays below it. Tracked as `again2`.
+- Explore → Routines: "Where are you?" Any | Chair | Standing | Floor (`posPick`, store `align.pos`) shows only routines done in
+  that place (`posTag`), sports included; Programmes are hidden while a place is picked.

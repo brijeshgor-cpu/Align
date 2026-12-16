@@ -366,12 +366,35 @@ const server = http.createServer((req, res) => {
   })
   await step('Got 2 minutes: six one-place breaks of 2 min on Home and in Explore', async () => {
     const r = await page.evaluate(() => {
-      show(0); const chips = document.querySelectorAll('.tightchips.breaks button').length
+      show(0); const chips = document.querySelectorAll('.tightchips.breaks button').length + 1
       const two = BREAKS.every(([id]) => Math.abs(routineSeconds(routines[id][1], 30) - 120) <= 10), tags = BREAKS.every(([id]) => posTag(routines[id][1]))
       breaksAll(); const ex = [...document.querySelectorAll('main h3')].some(h => h.textContent === 'Got 2 minutes?'); show(0)
       return { chips, two, tags, ex }
     })
     if (r.chips !== 6 || !r.two || !r.tags || !r.ex) throw Error(JSON.stringify(r))
+  })
+  await step('v94: break for the time of day, Another 2 minutes, Explore position filter', async () => {
+    const t = await page.evaluate(() => [8, 12, 15, 20, 23].map(h => breakNow(new Date(2026, 11, 16, h))).join(',') + '|' + breakNow(new Date(2026, 11, 19, 12)))
+    if (t !== '2024,2020,2023,2022,2022|2021') throw Error('breakNow: ' + t)
+    const h = await page.evaluate(() => { show(0); const box = [...document.querySelectorAll('main h3')].find(x => x.textContent === 'Got 2 minutes?').closest('.bar').nextElementSibling; return { row: box.textContent.includes(routines[breakNow()][0]), chips: document.querySelectorAll('.tightchips.breaks button').length } })
+    if (!h.row || h.chips !== 5) throw Error(JSON.stringify(h))
+    await page.evaluate(() => { localStorage['align.prep'] = 'true'; detail(2022) })
+    await page.locator('.cta').first().click()
+    for (let n = 0; n < 60; n++) { if (await page.evaluate(() => { if (!document.querySelector('.player')) return true; end = Date.now(); return false })) break; await page.waitForTimeout(120) }
+    const again = await page.evaluate(() => document.querySelector('.again2')?.textContent || '')
+    if (!/Another 2 minutes\? Standing Break/.test(again)) throw Error('again: ' + again)
+    await page.click('.again2'); await page.waitForTimeout(300)
+    const playing = await page.evaluate(() => current === 2021 && !!document.querySelector('.player'))
+    await page.evaluate(() => { clearInterval(interval); show(0) })
+    if (!playing) throw Error('Another 2 minutes did not start Standing Break')
+    const f = await page.evaluate(() => {
+      show(1); posSet(3); const floor = [...document.querySelectorAll('#results .row span')].map(x => x.textContent)
+      const ok = floor.length >= 2 && floor.every(x => /On the floor/.test(x)), prog = /Programmes/.test(document.querySelector('#results').innerText), sports = !!document.querySelector('#sports')
+      posSet(1); const chair = /Chair Break/.test(document.querySelector('#results').innerText)
+      posSet(0); const back = /Programmes/.test(document.querySelector('#results').innerText); show(0)
+      return { ok, n: floor.length, prog, sports, chair, back }
+    })
+    if (!f.ok || f.prog || !f.sports || !f.chair || !f.back) throw Error(JSON.stringify(f))
   })
   await step('every exercise has a target area', async () => {
     const none = await page.evaluate(() => moves.map((_, m) => m).filter(m => !focusAreas.some(a => a[2].includes(m))))
