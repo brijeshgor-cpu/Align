@@ -67,9 +67,9 @@
  },
  {
   "i": 11,
-  "n": "Child\u2019s Pose",
+  "n": "Child’s Pose",
   "muscles": "Lower back, glutes and tops of the thighs",
-  "prompt": "Minimal single-weight continuous line drawing in dark green-black ink on warm cream paper, elegant and anatomically correct, like a modern physiotherapy illustration. It shows a man with short hair, in fitted athletic clothes and barefoot, doing the exercise \"Child\u2019s Pose\": Kneel and ease your hips toward your heels. Rest your forehead on a cushion if needed. Show the whole body in the clearest view for this pose. A soft terracotta watercolour wash highlights the target muscles: Lower back, glutes and tops of the thighs. Only those areas are coloured; everything else is outline only. Square composition, the figure centred with generous margins. No text, no labels, no arrows, no logo."
+  "prompt": "Minimal single-weight continuous line drawing in dark green-black ink on warm cream paper, elegant and anatomically correct, like a modern physiotherapy illustration. It shows a man with short hair, in fitted athletic clothes and barefoot, doing the exercise \"Child’s Pose\": Kneel and ease your hips toward your heels. Rest your forehead on a cushion if needed. Show the whole body in the clearest view for this pose. A soft terracotta watercolour wash highlights the target muscles: Lower back, glutes and tops of the thighs. Only those areas are coloured; everything else is outline only. Square composition, the figure centred with generous margins. No text, no labels, no arrows, no logo."
  },
  {
   "i": 12,
@@ -598,5 +598,113 @@
   "n": "Seated Heel Slides",
   "muscles": "Hamstrings and hip flexors",
   "prompt": "Minimal single-weight continuous line drawing in dark green-black ink on warm cream paper, elegant and anatomically correct, like a modern physiotherapy illustration. It shows a man with short hair, in fitted athletic clothes and barefoot, doing the exercise \"Seated Heel Slides\": Sit tall on a chair. Slide one foot forward along the floor and back under your knee. Show the whole body in the clearest view for this pose. A soft terracotta watercolour wash highlights the target muscles: Hamstrings and hip flexors. Only those areas are coloured; everything else is outline only. Square composition, the figure centred with generous margins. No text, no labels, no arrows, no logo."
+ },
+ {
+  "i": 100,
+  "n": "Standing Knee Hug",
+  "muscles": "Glutes and hip extensors of the lifted leg, balance in the standing ankle",
+  "prompt": "Minimal single-weight continuous line drawing in dark green-black ink on warm cream paper, elegant and anatomically correct, like a modern physiotherapy illustration. It shows a woman with her hair in a bun, in fitted athletic clothes and barefoot, doing the exercise \"Standing Knee Hug\": Stand tall. Draw one knee up to your chest and hug it in with both hands. Keep the standing leg long. Show the whole body in the clearest view for this pose. A soft terracotta watercolour wash highlights the target muscles: Glutes and hip extensors of the lifted leg, balance in the standing ankle. Only those areas are coloured; everything else is outline only. Square composition, the figure centred with generous margins. No text, no labels, no arrows, no logo."
+ },
+ {
+  "i": 101,
+  "n": "Chair Figure Four",
+  "muscles": "Glutes, piriformis and the deep hip rotators",
+  "prompt": "Minimal single-weight continuous line drawing in dark green-black ink on warm cream paper, elegant and anatomically correct, like a modern physiotherapy illustration. It shows a woman with her hair in a bun, in fitted athletic clothes and barefoot, doing the exercise \"Chair Figure Four\": Sit tall. Cross one ankle over the other knee. Hinge forward with a long back until you feel the outer hip. Show the whole body in the clearest view for this pose. A soft terracotta watercolour wash highlights the target muscles: Glutes, piriformis and the deep hip rotators. Only those areas are coloured; everything else is outline only. Square composition, the figure centred with generous margins. No text, no labels, no arrows, no logo."
+ },
+ {
+  "i": 102,
+  "n": "Bird Dog Hold",
+  "muscles": "Deep core, lower back, glutes and shoulder stabilisers",
+  "prompt": "Minimal single-weight continuous line drawing in dark green-black ink on warm cream paper, elegant and anatomically correct, like a modern physiotherapy illustration. It shows a man with short hair, in fitted athletic clothes and barefoot, doing the exercise \"Bird Dog Hold\": On all fours, reach one arm forward and the opposite leg back. Hold them level, hips square. Show the whole body in the clearest view for this pose. A soft terracotta watercolour wash highlights the target muscles: Deep core, lower back, glutes and shoulder stabilisers. Only those areas are coloured; everything else is outline only. Square composition, the figure centred with generous margins. No text, no labels, no arrows, no logo."
+ },
+ {
+  "i": 103,
+  "n": "Split Squat Hold",
+  "muscles": "Quadriceps, glutes and the hip flexor of the back leg",
+  "prompt": "Minimal single-weight continuous line drawing in dark green-black ink on warm cream paper, elegant and anatomically correct, like a modern physiotherapy illustration. It shows a woman with her hair in a bun, in fitted athletic clothes and barefoot, doing the exercise \"Split Squat Hold\": Step one foot forward. Lower until both knees bend near right angles and hold, torso tall. Show the whole body in the clearest view for this pose. A soft terracotta watercolour wash highlights the target muscles: Quadriceps, glutes and the hip flexor of the back leg. Only those areas are coloured; everything else is outline only. Square composition, the figure centred with generous margins. No text, no labels, no arrows, no logo."
+ },
+ {
+  "i": 104,
+  "n": "Sumo Squat Hold",
+  "muscles": "Inner thighs (adductors), quadriceps and glutes",
+  "prompt": "Minimal single-weight continuous line drawing in dark green-black ink on warm cream paper, elegant and anatomically correct, like a modern physiotherapy illustration. It shows a man with short hair, in fitted athletic clothes and barefoot, doing the exercise \"Sumo Squat Hold\": Take a wide stance, toes turned out. Sit down between your heels and hold, knees over toes. Show the whole body in the clearest view for this pose. A soft terracotta watercolour wash highlights the target muscles: Inner thighs (adductors), quadriceps and glutes. Only those areas are coloured; everything else is outline only. Square composition, the figure centred with generous margins. No text, no labels, no arrows, no logo."
+ },
+ {
+  "i": 105,
+  "n": "Single Leg Calf Raise",
+  "muscles": "Calves (gastrocnemius and soleus) and Achilles tendon",
+  "prompt": "Minimal single-weight continuous line drawing in dark green-black ink on warm cream paper, elegant and anatomically correct, like a modern physiotherapy illustration. It shows a man with short hair, in fitted athletic clothes and barefoot, doing the exercise \"Single Leg Calf Raise\": Stand on one foot with a hand on a support. Rise slowly onto the ball of the foot, then lower all the way. Show the whole body in the clearest view for this pose. A soft terracotta watercolour wash highlights the target muscles: Calves (gastrocnemius and soleus) and Achilles tendon. Only those areas are coloured; everything else is outline only. Square composition, the figure centred with generous margins. No text, no labels, no arrows, no logo."
+ },
+ {
+  "i": 106,
+  "n": "Bent Knee Calf Stretch",
+  "muscles": "Soleus (deep calf) and Achilles tendon",
+  "prompt": "Minimal single-weight continuous line drawing in dark green-black ink on warm cream paper, elegant and anatomically correct, like a modern physiotherapy illustration. It shows a woman with her hair in a bun, in fitted athletic clothes and barefoot, doing the exercise \"Bent Knee Calf Stretch\": Lean on a wall with one foot back. Keep the heel down and bend the back knee to feel the low calf. Show the whole body in the clearest view for this pose. A soft terracotta watercolour wash highlights the target muscles: Soleus (deep calf) and Achilles tendon. Only those areas are coloured; everything else is outline only. Square composition, the figure centred with generous margins. No text, no labels, no arrows, no logo."
+ },
+ {
+  "i": 107,
+  "n": "Clamshells",
+  "muscles": "Gluteus medius and the hip outward rotators",
+  "prompt": "Minimal single-weight continuous line drawing in dark green-black ink on warm cream paper, elegant and anatomically correct, like a modern physiotherapy illustration. It shows a woman with her hair in a bun, in fitted athletic clothes and barefoot, doing the exercise \"Clamshells\": Lie on your side, knees bent and heels together. Open the top knee like a clam, then close it slowly. Show the whole body in the clearest view for this pose. A soft terracotta watercolour wash highlights the target muscles: Gluteus medius and the hip outward rotators. Only those areas are coloured; everything else is outline only. Square composition, the figure centred with generous margins. No text, no labels, no arrows, no logo."
+ },
+ {
+  "i": 108,
+  "n": "Side Plank",
+  "muscles": "Obliques, deep core and the side of the hip (gluteus medius)",
+  "prompt": "Minimal single-weight continuous line drawing in dark green-black ink on warm cream paper, elegant and anatomically correct, like a modern physiotherapy illustration. It shows a man with short hair, in fitted athletic clothes and barefoot, doing the exercise \"Side Plank\": Lie on your side on one forearm, elbow under the shoulder. Lift your hips into a straight line and hold. Show the whole body in the clearest view for this pose. A soft terracotta watercolour wash highlights the target muscles: Obliques, deep core and the side of the hip (gluteus medius). Only those areas are coloured; everything else is outline only. Square composition, the figure centred with generous margins. No text, no labels, no arrows, no logo."
+ },
+ {
+  "i": 109,
+  "n": "Single Leg Bridge",
+  "muscles": "Glutes and hamstrings",
+  "prompt": "Minimal single-weight continuous line drawing in dark green-black ink on warm cream paper, elegant and anatomically correct, like a modern physiotherapy illustration. It shows a woman with her hair in a bun, in fitted athletic clothes and barefoot, doing the exercise \"Single Leg Bridge\": Lie on your back, knees bent. Straighten one leg and lift your hips with the other, then lower. Show the whole body in the clearest view for this pose. A soft terracotta watercolour wash highlights the target muscles: Glutes and hamstrings. Only those areas are coloured; everything else is outline only. Square composition, the figure centred with generous margins. No text, no labels, no arrows, no logo."
+ },
+ {
+  "i": 110,
+  "n": "Single Leg RDL",
+  "muscles": "Hamstrings, glutes and the ankle stabilisers",
+  "prompt": "Minimal single-weight continuous line drawing in dark green-black ink on warm cream paper, elegant and anatomically correct, like a modern physiotherapy illustration. It shows a man with short hair, in fitted athletic clothes and barefoot, doing the exercise \"Single Leg RDL\": Stand on one leg with a soft knee. Hinge forward as the other leg reaches back, back long, then stand up. Show the whole body in the clearest view for this pose. A soft terracotta watercolour wash highlights the target muscles: Hamstrings, glutes and the ankle stabilisers. Only those areas are coloured; everything else is outline only. Square composition, the figure centred with generous margins. No text, no labels, no arrows, no logo."
+ },
+ {
+  "i": 111,
+  "n": "Forward Lunges",
+  "muscles": "Quadriceps, glutes and hamstrings",
+  "prompt": "Minimal single-weight continuous line drawing in dark green-black ink on warm cream paper, elegant and anatomically correct, like a modern physiotherapy illustration. It shows a woman with her hair in a bun, in fitted athletic clothes and barefoot, doing the exercise \"Forward Lunges\": Step one foot forward and lower both knees. Push back up to standing. Keep your torso tall. Show the whole body in the clearest view for this pose. A soft terracotta watercolour wash highlights the target muscles: Quadriceps, glutes and hamstrings. Only those areas are coloured; everything else is outline only. Square composition, the figure centred with generous margins. No text, no labels, no arrows, no logo."
+ },
+ {
+  "i": 112,
+  "n": "Deep Squat Hold",
+  "muscles": "Hips, inner thighs, ankles and lower back",
+  "prompt": "Minimal single-weight continuous line drawing in dark green-black ink on warm cream paper, elegant and anatomically correct, like a modern physiotherapy illustration. It shows a man with short hair, in fitted athletic clothes and barefoot, doing the exercise \"Deep Squat Hold\": Feet a little wider than hips. Sit all the way down, heels down, elbows gently easing the knees out. Show the whole body in the clearest view for this pose. A soft terracotta watercolour wash highlights the target muscles: Hips, inner thighs, ankles and lower back. Only those areas are coloured; everything else is outline only. Square composition, the figure centred with generous margins. No text, no labels, no arrows, no logo."
+ },
+ {
+  "i": 113,
+  "n": "90/90 Hip Switch",
+  "muscles": "Hip rotators, glutes and the hip capsule",
+  "prompt": "Minimal single-weight continuous line drawing in dark green-black ink on warm cream paper, elegant and anatomically correct, like a modern physiotherapy illustration. It shows a woman with her hair in a bun, in fitted athletic clothes and barefoot, doing the exercise \"90/90 Hip Switch\": Sit with both knees bent to one side at right angles. Swing both knees over to the other side, then back. Show the whole body in the clearest view for this pose. A soft terracotta watercolour wash highlights the target muscles: Hip rotators, glutes and the hip capsule. Only those areas are coloured; everything else is outline only. Square composition, the figure centred with generous margins. No text, no labels, no arrows, no logo."
+ },
+ {
+  "i": 114,
+  "n": "World's Greatest Stretch",
+  "muscles": "Hip flexors, hamstrings, glutes and upper back",
+  "prompt": "Minimal single-weight continuous line drawing in dark green-black ink on warm cream paper, elegant and anatomically correct, like a modern physiotherapy illustration. It shows a man with short hair, in fitted athletic clothes and barefoot, doing the exercise \"World's Greatest Stretch\": From a low lunge, place the inside hand down. Rotate and reach the other arm to the ceiling, then back. Show the whole body in the clearest view for this pose. A soft terracotta watercolour wash highlights the target muscles: Hip flexors, hamstrings, glutes and upper back. Only those areas are coloured; everything else is outline only. Square composition, the figure centred with generous margins. No text, no labels, no arrows, no logo."
+ },
+ {
+  "i": 115,
+  "n": "Thoracic Open Book",
+  "muscles": "Upper back (thoracic spine), chest and obliques",
+  "prompt": "Minimal single-weight continuous line drawing in dark green-black ink on warm cream paper, elegant and anatomically correct, like a modern physiotherapy illustration. It shows a woman with her hair in a bun, in fitted athletic clothes and barefoot, doing the exercise \"Thoracic Open Book\": Lie on your side, knees bent, arms together. Open the top arm over to the other side, following it with your eyes. Show the whole body in the clearest view for this pose. A soft terracotta watercolour wash highlights the target muscles: Upper back (thoracic spine), chest and obliques. Only those areas are coloured; everything else is outline only. Square composition, the figure centred with generous margins. No text, no labels, no arrows, no logo."
+ },
+ {
+  "i": 116,
+  "n": "Thread the Needle",
+  "muscles": "Upper back, rear shoulder and the muscles between the shoulder blades",
+  "prompt": "Minimal single-weight continuous line drawing in dark green-black ink on warm cream paper, elegant and anatomically correct, like a modern physiotherapy illustration. It shows a man with short hair, in fitted athletic clothes and barefoot, doing the exercise \"Thread the Needle\": On all fours, reach one arm up to the ceiling, then thread it under your body, resting the shoulder down. Show the whole body in the clearest view for this pose. A soft terracotta watercolour wash highlights the target muscles: Upper back, rear shoulder and the muscles between the shoulder blades. Only those areas are coloured; everything else is outline only. Square composition, the figure centred with generous margins. No text, no labels, no arrows, no logo."
+ },
+ {
+  "i": 117,
+  "n": "Couch Stretch",
+  "muscles": "Hip flexors and quadriceps of the back leg",
+  "prompt": "Minimal single-weight continuous line drawing in dark green-black ink on warm cream paper, elegant and anatomically correct, like a modern physiotherapy illustration. It shows a woman with her hair in a bun, in fitted athletic clothes and barefoot, doing the exercise \"Couch Stretch\": Kneel with your back foot up on a sofa or bench behind you. Step the other foot forward and lift your chest. Show the whole body in the clearest view for this pose. A soft terracotta watercolour wash highlights the target muscles: Hip flexors and quadriceps of the back leg. Only those areas are coloured; everything else is outline only. Square composition, the figure centred with generous margins. No text, no labels, no arrows, no logo."
  }
 ]

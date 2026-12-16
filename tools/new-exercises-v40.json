@@ -1,0 +1,536 @@
+[
+ {
+  "i": 100,
+  "n": "Standing Knee Hug",
+  "t": "Stand tall. Draw one knee up to your chest and hug it in with both hands. Keep the standing leg long.",
+  "v": "front, full body",
+  "p": "",
+  "mode": "hold",
+  "man": false,
+  "f": [
+   "standing tall",
+   "right knee lifting",
+   "right knee drawn up, hands reaching for it",
+   "right knee hugged to chest with both hands, standing tall on left leg"
+  ],
+  "g": [
+   "Opens the hip and glute of the lifted leg and trains balance on the standing leg.",
+   "Hold a wall or chair with one hand and lift the knee less.",
+   "Rise onto the toes of the standing foot as you hug."
+  ],
+  "m": "Glutes and hip extensors of the lifted leg, balance in the standing ankle",
+  "type": [
+   "Static stretching",
+   "Balance"
+  ],
+  "pos": "Standing",
+  "groups": [
+   "Hips & glutes",
+   "Standing warm-ups"
+  ]
+ },
+ {
+  "i": 101,
+  "n": "Chair Figure Four",
+  "t": "Sit tall. Cross one ankle over the other knee. Hinge forward with a long back until you feel the outer hip.",
+  "v": "front, full body, seated on chair",
+  "p": "sitting on a simple wooden chair",
+  "mode": "hold",
+  "man": false,
+  "f": [
+   "sitting tall",
+   "right ankle lifting",
+   "right ankle resting on left knee, sitting tall",
+   "right ankle on left knee, hinging forward with a long back, hands on right shin"
+  ],
+  "g": [
+   "Stretches the deep glute and piriformis, which often tighten with running and sitting.",
+   "Stay upright and just let the knee relax down.",
+   "Hinge further forward and press gently on the crossed knee."
+  ],
+  "m": "Glutes, piriformis and the deep hip rotators",
+  "type": [
+   "Static stretching",
+   "Yoga"
+  ],
+  "pos": "Seated",
+  "groups": [
+   "Hips & glutes",
+   "Chair exercises"
+  ],
+  "long": true
+ },
+ {
+  "i": 102,
+  "n": "Bird Dog Hold",
+  "t": "On all fours, reach one arm forward and the opposite leg back. Hold them level, hips square.",
+  "v": "side, full body, hands and knees on mat",
+  "p": "on a grey yoga mat, barefoot",
+  "mode": "hold",
+  "man": true,
+  "f": [
+   "neutral all fours",
+   "right arm and left leg lifting",
+   "right arm forward, left leg back",
+   "right arm reaching forward and left leg reaching back, both level with the back, hips square"
+  ],
+  "g": [
+   "Builds a steady trunk that resists twisting, which protects the lower back.",
+   "Lift just the leg, or just the arm.",
+   "Make a small fist and squeeze, or reach further."
+  ],
+  "m": "Deep core, lower back, glutes and shoulder stabilisers",
+  "type": [
+   "Strength",
+   "Balance"
+  ],
+  "pos": "Floor",
+  "groups": [
+   "Back & core"
+  ]
+ },
+ {
+  "i": 103,
+  "n": "Split Squat Hold",
+  "t": "Step one foot forward. Lower until both knees bend near right angles and hold, torso tall.",
+  "v": "side, full body",
+  "p": "",
+  "mode": "hold",
+  "man": false,
+  "f": [
+   "split stance, standing tall",
+   "both knees bending",
+   "lowering, back heel lifted",
+   "held low: front thigh level, back knee just above the floor, torso upright"
+  ],
+  "g": [
+   "Strengthens each leg on its own, the way running loads them.",
+   "Hold less deep, or keep a hand on a chair.",
+   "Lower further or hold longer."
+  ],
+  "m": "Quadriceps, glutes and the hip flexor of the back leg",
+  "type": [
+   "Strength"
+  ],
+  "pos": "Standing",
+  "groups": [
+   "Knees & quads",
+   "Hips & glutes"
+  ]
+ },
+ {
+  "i": 104,
+  "n": "Sumo Squat Hold",
+  "t": "Take a wide stance, toes turned out. Sit down between your heels and hold, knees over toes.",
+  "v": "front, full body",
+  "p": "",
+  "mode": "hold",
+  "man": true,
+  "f": [
+   "wide stance, toes out, standing tall",
+   "knees bending outward",
+   "lowering into a wide squat",
+   "held in a wide low squat, knees over toes, hands together at chest, back upright"
+  ],
+  "g": [
+   "Strengthens the thighs and inner thighs and opens the hips.",
+   "Stay higher, with less bend.",
+   "Sink lower and lift the heels for a few seconds."
+  ],
+  "m": "Inner thighs (adductors), quadriceps and glutes",
+  "type": [
+   "Strength"
+  ],
+  "pos": "Standing",
+  "groups": [
+   "Knees & quads",
+   "Hips & glutes"
+  ]
+ },
+ {
+  "i": 105,
+  "n": "Single Leg Calf Raise",
+  "t": "Stand on one foot with a hand on a support. Rise slowly onto the ball of the foot, then lower all the way.",
+  "v": "side, full body, hand on chair",
+  "p": "one hand on the back of a sturdy chair for support",
+  "mode": "pingpong",
+  "man": true,
+  "f": [
+   "standing on left foot, right foot lifted behind, heel down",
+   "left heel lifting",
+   "rising onto the ball of the left foot",
+   "high on the ball of the left foot"
+  ],
+  "g": [
+   "Builds calf and Achilles strength for the load of every running stride.",
+   "Use both feet, or rise only halfway.",
+   "Lower slowly for three seconds, or stand with the heel off a step."
+  ],
+  "m": "Calves (gastrocnemius and soleus) and Achilles tendon",
+  "type": [
+   "Strength",
+   "Balance"
+  ],
+  "pos": "Standing",
+  "groups": [
+   "Calves & feet"
+  ]
+ },
+ {
+  "i": 106,
+  "n": "Bent Knee Calf Stretch",
+  "t": "Lean on a wall with one foot back. Keep the heel down and bend the back knee to feel the low calf.",
+  "v": "side, full body, hands on wall",
+  "p": "hands on a plain cream wall",
+  "mode": "hold",
+  "man": false,
+  "f": [
+   "standing facing the wall, hands on it",
+   "right foot stepping back",
+   "right heel down, both knees bending",
+   "leaning in with right heel down and right knee bent, low calf stretched"
+  ],
+  "g": [
+   "Stretches the soleus, the deep calf muscle that straight-leg stretches miss.",
+   "Take a shorter step back.",
+   "Bend the back knee further, keeping the heel down."
+  ],
+  "m": "Soleus (deep calf) and Achilles tendon",
+  "type": [
+   "Static stretching"
+  ],
+  "pos": "Standing",
+  "groups": [
+   "Calves & feet"
+  ],
+  "long": true
+ },
+ {
+  "i": 107,
+  "n": "Clamshells",
+  "t": "Lie on your side, knees bent and heels together. Open the top knee like a clam, then close it slowly.",
+  "v": "front, full body, lying on side on mat",
+  "p": "on a grey yoga mat, barefoot",
+  "mode": "pingpong",
+  "man": false,
+  "f": [
+   "lying on left side, knees bent, heels together, head on arm",
+   "top knee starting to open",
+   "top knee opening, heels still together",
+   "top knee open wide, pelvis still"
+  ],
+  "g": [
+   "Strengthens the side of the hip, which keeps the knee in line when you run.",
+   "Make a smaller opening.",
+   "Lift the heels off the floor too, or pause at the top."
+  ],
+  "m": "Gluteus medius and the hip outward rotators",
+  "type": [
+   "Strength"
+  ],
+  "pos": "Floor",
+  "groups": [
+   "Hips & glutes"
+  ]
+ },
+ {
+  "i": 108,
+  "n": "Side Plank",
+  "t": "Lie on your side on one forearm, elbow under the shoulder. Lift your hips into a straight line and hold.",
+  "v": "front, full body, side plank on mat",
+  "p": "on a grey yoga mat, barefoot",
+  "mode": "hold",
+  "man": true,
+  "f": [
+   "lying on right side on forearm, legs stacked",
+   "hips starting to lift",
+   "hips lifting",
+   "hips up in a straight line from head to feet, on right forearm, top hand on hip"
+  ],
+  "g": [
+   "Strengthens the side of the trunk and hip together, for a steady pelvis.",
+   "Keep your bottom knee on the floor.",
+   "Lift the top leg a little."
+  ],
+  "m": "Obliques, deep core and the side of the hip (gluteus medius)",
+  "type": [
+   "Strength"
+  ],
+  "pos": "Floor",
+  "groups": [
+   "Back & core",
+   "Hips & glutes"
+  ]
+ },
+ {
+  "i": 109,
+  "n": "Single Leg Bridge",
+  "t": "Lie on your back, knees bent. Straighten one leg and lift your hips with the other, then lower.",
+  "v": "side, full body, lying on back on mat",
+  "p": "on a grey yoga mat, barefoot",
+  "mode": "pingpong",
+  "man": false,
+  "f": [
+   "lying on back, left knee bent, right leg straight and raised, hips down",
+   "hips lifting",
+   "hips higher",
+   "hips lifted in a straight line, right leg extended"
+  ],
+  "g": [
+   "Builds glute and hamstring strength one side at a time.",
+   "Keep both feet down (a regular bridge).",
+   "Hold at the top for three seconds."
+  ],
+  "m": "Glutes and hamstrings",
+  "type": [
+   "Strength"
+  ],
+  "pos": "Floor",
+  "groups": [
+   "Hips & glutes",
+   "Hamstrings"
+  ]
+ },
+ {
+  "i": 110,
+  "n": "Single Leg RDL",
+  "t": "Stand on one leg with a soft knee. Hinge forward as the other leg reaches back, back long, then stand up.",
+  "v": "side, full body, hand on chair",
+  "p": "one hand lightly on the back of a sturdy chair",
+  "mode": "pingpong",
+  "man": true,
+  "f": [
+   "standing tall on left leg",
+   "hinging forward at the hips, right leg starting back",
+   "torso tilting forward, right leg lifting behind",
+   "torso and right leg in a long line nearly level with the floor, left knee soft"
+  ],
+  "g": [
+   "Strengthens the hamstrings and glutes and trains single-leg balance.",
+   "Hinge less, and keep a hand on the chair.",
+   "Let go of the support and reach further."
+  ],
+  "m": "Hamstrings, glutes and the ankle stabilisers",
+  "type": [
+   "Strength",
+   "Balance"
+  ],
+  "pos": "Standing",
+  "groups": [
+   "Hamstrings",
+   "Hips & glutes"
+  ]
+ },
+ {
+  "i": 111,
+  "n": "Forward Lunges",
+  "t": "Step one foot forward and lower both knees. Push back up to standing. Keep your torso tall.",
+  "v": "side, full body",
+  "p": "",
+  "mode": "pingpong",
+  "man": false,
+  "f": [
+   "standing tall, feet together",
+   "right foot stepping forward",
+   "both knees bending, lowering",
+   "low lunge, front thigh level, back knee near the floor, torso upright"
+  ],
+  "g": [
+   "Warms up and strengthens the legs in a running-like pattern.",
+   "Take a shorter step and lower less.",
+   "Lower slower, or step straight into the next lunge."
+  ],
+  "m": "Quadriceps, glutes and hamstrings",
+  "type": [
+   "Strength",
+   "Dynamic stretching"
+  ],
+  "pos": "Standing",
+  "groups": [
+   "Knees & quads",
+   "Standing warm-ups"
+  ]
+ },
+ {
+  "i": 112,
+  "n": "Deep Squat Hold",
+  "t": "Feet a little wider than hips. Sit all the way down, heels down, elbows gently easing the knees out.",
+  "v": "front, full body",
+  "p": "",
+  "mode": "hold",
+  "man": true,
+  "f": [
+   "standing, feet slightly wider than hips",
+   "squatting down",
+   "sinking low",
+   "held at the bottom of a deep squat, heels down, chest up, elbows inside knees, palms together"
+  ],
+  "g": [
+   "Opens the ankles, hips and lower back for squats and everyday bending.",
+   "Hold a support in front, or rest the heels on a folded towel.",
+   "Shift slowly side to side, or reach one arm up."
+  ],
+  "m": "Hips, inner thighs, ankles and lower back",
+  "type": [
+   "Static stretching",
+   "Mobility",
+   "Yoga"
+  ],
+  "pos": "Standing",
+  "groups": [
+   "Hips & glutes",
+   "Knees & quads"
+  ],
+  "long": true
+ },
+ {
+  "i": 113,
+  "n": "90/90 Hip Switch",
+  "t": "Sit with both knees bent to one side at right angles. Swing both knees over to the other side, then back.",
+  "v": "front, full body, seated on mat",
+  "p": "on a grey yoga mat, barefoot, hands on the mat behind",
+  "mode": "pingpong",
+  "man": false,
+  "f": [
+   "sitting, both knees bent at right angles pointing to the right",
+   "knees lifting",
+   "knees upright in the middle",
+   "both knees lowered to the left at right angles"
+  ],
+  "g": [
+   "Moves the hips through inward and outward rotation, which tightens with lifting and running.",
+   "Keep your hands behind you and move slowly.",
+   "Sit up tall without using your hands."
+  ],
+  "m": "Hip rotators, glutes and the hip capsule",
+  "type": [
+   "Mobility",
+   "Dynamic stretching"
+  ],
+  "pos": "Floor",
+  "groups": [
+   "Hips & glutes"
+  ]
+ },
+ {
+  "i": 114,
+  "n": "World's Greatest Stretch",
+  "t": "From a low lunge, place the inside hand down. Rotate and reach the other arm to the ceiling, then back.",
+  "v": "side, full body, lunge on mat",
+  "p": "on a grey yoga mat, barefoot",
+  "mode": "pingpong",
+  "man": true,
+  "f": [
+   "low lunge, right foot forward, both hands on the mat inside it",
+   "right arm starting to rise",
+   "chest turning right, arm rising",
+   "right arm reaching to the ceiling, chest open"
+  ],
+  "g": [
+   "Opens the hip flexors, hamstrings and upper back in one move, a classic warm-up.",
+   "Put the back knee down.",
+   "Hold the top for a breath, then straighten the front leg."
+  ],
+  "m": "Hip flexors, hamstrings, glutes and upper back",
+  "type": [
+   "Dynamic stretching",
+   "Mobility"
+  ],
+  "pos": "Floor",
+  "groups": [
+   "Hips & glutes",
+   "Hamstrings",
+   "Chest & upper back"
+  ]
+ },
+ {
+  "i": 115,
+  "n": "Thoracic Open Book",
+  "t": "Lie on your side, knees bent, arms together. Open the top arm over to the other side, following it with your eyes.",
+  "v": "front, full body, lying on side on mat",
+  "p": "on a grey yoga mat, barefoot",
+  "mode": "pingpong",
+  "man": false,
+  "f": [
+   "lying on left side, knees bent, arms out in front, palms together",
+   "top arm lifting",
+   "top arm above the chest",
+   "top arm open to the other side, chest facing up"
+  ],
+  "g": [
+   "Restores upper-back rotation, which helps posture, pressing and arm swing.",
+   "Open only as far as the arm drops comfortably.",
+   "Breathe out and pause in the open position."
+  ],
+  "m": "Upper back (thoracic spine), chest and obliques",
+  "type": [
+   "Mobility",
+   "Dynamic stretching"
+  ],
+  "pos": "Floor",
+  "groups": [
+   "Chest & upper back",
+   "Back & core"
+  ]
+ },
+ {
+  "i": 116,
+  "n": "Thread the Needle",
+  "t": "On all fours, reach one arm up to the ceiling, then thread it under your body, resting the shoulder down.",
+  "v": "front, full body, hands and knees on mat",
+  "p": "on a grey yoga mat, barefoot",
+  "mode": "pingpong",
+  "man": true,
+  "f": [
+   "neutral all fours",
+   "right arm reaching up to the ceiling, chest turning",
+   "right arm sweeping down",
+   "right arm threaded under the body, right shoulder and cheek resting on the mat"
+  ],
+  "g": [
+   "Mobilises the upper back and stretches the back of the shoulder.",
+   "Make smaller movements and keep the shoulder off the mat.",
+   "Pause and breathe in each end position."
+  ],
+  "m": "Upper back, rear shoulder and the muscles between the shoulder blades",
+  "type": [
+   "Mobility",
+   "Yoga"
+  ],
+  "pos": "Floor",
+  "groups": [
+   "Chest & upper back",
+   "Shoulders & arms"
+  ]
+ },
+ {
+  "i": 117,
+  "n": "Couch Stretch",
+  "t": "Kneel with your back foot up on a sofa or bench behind you. Step the other foot forward and lift your chest.",
+  "v": "side, full body, kneeling",
+  "p": "on a grey yoga mat, the left foot resting up on a low rounded cream sofa seat behind",
+  "mode": "hold",
+  "man": false,
+  "f": [
+   "kneeling, left shin up against the sofa, right foot forward",
+   "chest lifting",
+   "hips easing forward",
+   "torso upright, hips pressed forward, front of the left hip and thigh stretched"
+  ],
+  "g": [
+   "A deep stretch for the front of the hip and thigh, which tighten with sitting, running and cycling.",
+   "Keep your hands on the front knee and lean forward a little.",
+   "Squeeze the glute of the back leg and lift the chest taller."
+  ],
+  "m": "Hip flexors and quadriceps of the back leg",
+  "type": [
+   "Static stretching"
+  ],
+  "pos": "Floor",
+  "groups": [
+   "Knees & quads",
+   "Hips & glutes"
+  ],
+  "long": true
+ }
+]

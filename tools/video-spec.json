@@ -798,5 +798,149 @@
   "lying": false,
   "close": false,
   "prompt": "Soft matte 3D clay animation, smooth stylised character like premium claymation, gentle studio lighting, soft shadows. Landscape, static locked-off camera, no cuts. View: side, full body, seated on chair. Subject: a man with dark brown skin and close-cropped hair, wearing a terracotta t-shirt and charcoal joggers, sitting on a simple rounded wooden chair, barefoot. Exercise: Seated Heel Slides. Moves slowly from right foot under right knee, through right foot sliding forward and right foot further forward, leg straighter, to right foot back under knee, then slowly back to right foot under right knee. Calm, anatomically correct, safe form. Starts and ends in the same position so it loops seamlessly. Wide shot: the whole body stays inside the central square of the frame with empty space both sides. Background: plain warm sand studio with a large rounded cream arch doorway behind. No text, no logo."
+ },
+ {
+  "i": 100,
+  "n": "Standing Knee Hug",
+  "mode": "hold",
+  "lying": false,
+  "close": false,
+  "prompt": "Soft matte 3D clay animation, smooth stylised character like premium claymation, gentle studio lighting, soft shadows. Landscape, static locked-off camera, no cuts. View: front, full body. Subject: a woman with warm brown skin and dark hair in a bun, wearing a terracotta t-shirt and deep teal leggings, barefoot. Exercise: Standing Knee Hug. Already in the stretch: right knee hugged to chest with both hands, standing tall on left leg. Holds it still with slow calm breathing, easing very slightly deeper. Calm, anatomically correct, safe form. Starts and ends in the same position so it loops seamlessly. Wide shot: the whole body stays inside the central square of the frame with empty space both sides. Background: plain warm sand studio with a large rounded cream arch doorway behind. No text, no logo."
+ },
+ {
+  "i": 101,
+  "n": "Chair Figure Four",
+  "mode": "hold",
+  "lying": false,
+  "close": false,
+  "prompt": "Soft matte 3D clay animation, smooth stylised character like premium claymation, gentle studio lighting, soft shadows. Landscape, static locked-off camera, no cuts. View: front, full body, seated on chair. Subject: a woman with light olive skin and a short black bob, wearing a cream long-sleeve top and terracotta leggings, sitting on a simple rounded wooden chair, barefoot. Exercise: Chair Figure Four. Already in the stretch: right ankle on left knee, hinging forward with a long back, hands on right shin. Holds it still with slow calm breathing, easing very slightly deeper. Calm, anatomically correct, safe form. Starts and ends in the same position so it loops seamlessly. Wide shot: the whole body stays inside the central square of the frame with empty space both sides. Background: plain warm sand studio with a large rounded cream arch doorway behind. No text, no logo."
+ },
+ {
+  "i": 102,
+  "n": "Bird Dog Hold",
+  "mode": "hold",
+  "lying": true,
+  "close": false,
+  "prompt": "Soft matte 3D clay animation, smooth stylised character like premium claymation, gentle studio lighting, soft shadows. Landscape, static locked-off camera, no cuts. View: side, full body, hands and knees on mat. Subject: the hands of a man with light skin, short sandy hair and a short beard, wearing a sea-teal t-shirt and sand-coloured joggers, on a sand-coloured mat. Exercise: Bird Dog Hold. Already in the stretch: right arm reaching forward and left leg reaching back, both level with the back, hips square. Holds it still with slow calm breathing, easing very slightly deeper. Calm, anatomically correct, safe form. Starts and ends in the same position so it loops seamlessly. Camera pulled well back so the whole body, head to feet, fits inside the central square of the frame. Background: plain warm sand studio with a large rounded cream arch doorway behind. No text, no logo."
+ },
+ {
+  "i": 103,
+  "n": "Split Squat Hold",
+  "mode": "hold",
+  "lying": false,
+  "close": false,
+  "prompt": "Soft matte 3D clay animation, smooth stylised character like premium claymation, gentle studio lighting, soft shadows. Landscape, static locked-off camera, no cuts. View: side, full body. Subject: a woman with light olive skin and a short black bob, wearing a cream long-sleeve top and terracotta leggings, barefoot. Exercise: Split Squat Hold. Already in the stretch: held low: front thigh level, back knee just above the floor, torso upright. Holds it still with slow calm breathing, easing very slightly deeper. Calm, anatomically correct, safe form. Starts and ends in the same position so it loops seamlessly. Wide shot: the whole body stays inside the central square of the frame with empty space both sides. Background: plain warm sand studio with a large rounded cream arch doorway behind. No text, no logo."
+ },
+ {
+  "i": 104,
+  "n": "Sumo Squat Hold",
+  "mode": "hold",
+  "lying": false,
+  "close": false,
+  "prompt": "Soft matte 3D clay animation, smooth stylised character like premium claymation, gentle studio lighting, soft shadows. Landscape, static locked-off camera, no cuts. View: front, full body. Subject: a man with light skin, short sandy hair and a short beard, wearing a sea-teal t-shirt and sand-coloured joggers, barefoot. Exercise: Sumo Squat Hold. Already in the stretch: held in a wide low squat, knees over toes, hands together at chest, back upright. Holds it still with slow calm breathing, easing very slightly deeper. Calm, anatomically correct, safe form. Starts and ends in the same position so it loops seamlessly. Wide shot: the whole body stays inside the central square of the frame with empty space both sides. Background: plain warm sand studio with a large rounded cream arch doorway behind. No text, no logo."
+ },
+ {
+  "i": 105,
+  "n": "Single Leg Calf Raise",
+  "mode": "pingpong",
+  "lying": false,
+  "close": false,
+  "prompt": "Soft matte 3D clay animation, smooth stylised character like premium claymation, gentle studio lighting, soft shadows. Landscape, static locked-off camera, no cuts. View: side, full body, hand on chair. Subject: the hands of a man with dark brown skin and close-cropped hair, wearing a terracotta t-shirt and charcoal joggers, one hand on the back of a sturdy chair for support. Exercise: Single Leg Calf Raise. Moves slowly from standing on left foot, right foot lifted behind, heel down, through left heel lifting and rising onto the ball of the left foot, to high on the ball of the left foot, then slowly back to standing on left foot, right foot lifted behind, heel down. Calm, anatomically correct, safe form. Starts and ends in the same position so it loops seamlessly. Wide shot: the whole body stays inside the central square of the frame with empty space both sides. Background: plain warm sand studio with a large rounded cream arch doorway behind. No text, no logo."
+ },
+ {
+  "i": 106,
+  "n": "Bent Knee Calf Stretch",
+  "mode": "hold",
+  "lying": false,
+  "close": false,
+  "prompt": "Soft matte 3D clay animation, smooth stylised character like premium claymation, gentle studio lighting, soft shadows. Landscape, static locked-off camera, no cuts. View: side, full body, hands on wall. Subject: the hands of a woman with warm brown skin and dark hair in a bun, wearing a terracotta t-shirt and deep teal leggings, hands on a plain cream wall. Exercise: Bent Knee Calf Stretch. Already in the stretch: leaning in with right heel down and right knee bent, low calf stretched. Holds it still with slow calm breathing, easing very slightly deeper. Calm, anatomically correct, safe form. Starts and ends in the same position so it loops seamlessly. Wide shot: the whole body stays inside the central square of the frame with empty space both sides. Background: plain warm sand studio with a large rounded cream arch doorway behind. No text, no logo."
+ },
+ {
+  "i": 107,
+  "n": "Clamshells",
+  "mode": "pingpong",
+  "lying": true,
+  "close": false,
+  "prompt": "Soft matte 3D clay animation, smooth stylised character like premium claymation, gentle studio lighting, soft shadows. Landscape, static locked-off camera, no cuts. View: front, full body, lying on side on mat. Subject: a woman with light olive skin and a short black bob, wearing a cream long-sleeve top and terracotta leggings, on a sand-coloured mat, barefoot. Exercise: Clamshells. Moves slowly from lying on left side, knees bent, heels together, head on arm, through top knee starting to open and top knee opening, heels still together, to top knee open wide, pelvis still, then slowly back to lying on left side, knees bent, heels together, head on arm. Calm, anatomically correct, safe form. Starts and ends in the same position so it loops seamlessly. Camera pulled well back so the whole body, head to feet, fits inside the central square of the frame. Background: plain warm sand studio with a large rounded cream arch doorway behind. No text, no logo."
+ },
+ {
+  "i": 108,
+  "n": "Side Plank",
+  "mode": "hold",
+  "lying": false,
+  "close": false,
+  "prompt": "Soft matte 3D clay animation, smooth stylised character like premium claymation, gentle studio lighting, soft shadows. Landscape, static locked-off camera, no cuts. View: front, full body, side plank on mat. Subject: a man with light skin, short sandy hair and a short beard, wearing a sea-teal t-shirt and sand-coloured joggers, on a sand-coloured mat, barefoot. Exercise: Side Plank. Already in the stretch: hips up in a straight line from head to feet, on right forearm, top hand on hip. Holds it still with slow calm breathing, easing very slightly deeper. Calm, anatomically correct, safe form. Starts and ends in the same position so it loops seamlessly. Wide shot: the whole body stays inside the central square of the frame with empty space both sides. Background: plain warm sand studio with a large rounded cream arch doorway behind. No text, no logo."
+ },
+ {
+  "i": 109,
+  "n": "Single Leg Bridge",
+  "mode": "pingpong",
+  "lying": true,
+  "close": false,
+  "prompt": "Soft matte 3D clay animation, smooth stylised character like premium claymation, gentle studio lighting, soft shadows. Landscape, static locked-off camera, no cuts. View: side, full body, lying on back on mat. Subject: a woman with light olive skin and a short black bob, wearing a cream long-sleeve top and terracotta leggings, on a sand-coloured mat, barefoot. Exercise: Single Leg Bridge. Moves slowly from lying on back, left knee bent, right leg straight and raised, hips down, through hips lifting and hips higher, to hips lifted in a straight line, right leg extended, then slowly back to lying on back, left knee bent, right leg straight and raised, hips down. Calm, anatomically correct, safe form. Starts and ends in the same position so it loops seamlessly. Camera pulled well back so the whole body, head to feet, fits inside the central square of the frame. Background: plain warm sand studio with a large rounded cream arch doorway behind. No text, no logo."
+ },
+ {
+  "i": 110,
+  "n": "Single Leg RDL",
+  "mode": "pingpong",
+  "lying": false,
+  "close": false,
+  "prompt": "Soft matte 3D clay animation, smooth stylised character like premium claymation, gentle studio lighting, soft shadows. Landscape, static locked-off camera, no cuts. View: side, full body, hand on chair. Subject: the hands of a man with light skin, short sandy hair and a short beard, wearing a sea-teal t-shirt and sand-coloured joggers, one hand lightly on the back of a sturdy chair. Exercise: Single Leg RDL. Moves slowly from standing tall on left leg, through hinging forward at the hips, right leg starting back and torso tilting forward, right leg lifting behind, to torso and right leg in a long line nearly level with the floor, left knee soft, then slowly back to standing tall on left leg. Calm, safe form. Starts and ends in the same position so it loops seamlessly. Wide shot: the whole body stays inside the central square of the frame. Background: plain warm sand studio with a large rounded cream arch doorway behind. No text, no logo."
+ },
+ {
+  "i": 111,
+  "n": "Forward Lunges",
+  "mode": "pingpong",
+  "lying": false,
+  "close": false,
+  "prompt": "Soft matte 3D clay animation, smooth stylised character like premium claymation, gentle studio lighting, soft shadows. Landscape, static locked-off camera, no cuts. View: side, full body. Subject: a woman with light olive skin and a short black bob, wearing a cream long-sleeve top and terracotta leggings, barefoot. Exercise: Forward Lunges. Moves slowly from standing tall, feet together, through right foot stepping forward and both knees bending, lowering, to low lunge, front thigh level, back knee near the floor, torso upright, then slowly back to standing tall, feet together. Calm, anatomically correct, safe form. Starts and ends in the same position so it loops seamlessly. Wide shot: the whole body stays inside the central square of the frame with empty space both sides. Background: plain warm sand studio with a large rounded cream arch doorway behind. No text, no logo."
+ },
+ {
+  "i": 112,
+  "n": "Deep Squat Hold",
+  "mode": "hold",
+  "lying": false,
+  "close": false,
+  "prompt": "Soft matte 3D clay animation, smooth stylised character like premium claymation, gentle studio lighting, soft shadows. Landscape, static locked-off camera, no cuts. View: front, full body. Subject: a man with light skin, short sandy hair and a short beard, wearing a sea-teal t-shirt and sand-coloured joggers, barefoot. Exercise: Deep Squat Hold. Already in the stretch: held at the bottom of a deep squat, heels down, chest up, elbows inside knees, palms together. Holds it still with slow calm breathing, easing very slightly deeper. Calm, anatomically correct, safe form. Starts and ends in the same position so it loops seamlessly. Wide shot: the whole body stays inside the central square of the frame with empty space both sides. Background: plain warm sand studio with a large rounded cream arch doorway behind. No text, no logo."
+ },
+ {
+  "i": 113,
+  "n": "90/90 Hip Switch",
+  "mode": "pingpong",
+  "lying": false,
+  "close": false,
+  "prompt": "Soft matte 3D clay animation, smooth stylised character like premium claymation, gentle studio lighting, soft shadows. Landscape, static locked-off camera, no cuts. View: front, full body, seated on mat. Subject: a woman with light olive skin and a short black bob, wearing a cream long-sleeve top and terracotta leggings, on a sand-coloured mat, hands on the mat behind, barefoot. Exercise: 90/90 Hip Switch. Moves slowly from sitting, both knees bent at right angles pointing to the right, through knees lifting and knees upright in the middle, to both knees lowered to the left at right angles, then slowly back to sitting, both knees bent at right angles pointing to the right. Calm, anatomically correct, safe form. Starts and ends in the same position so it loops seamlessly. Wide shot: the whole body stays inside the central square of the frame with empty space both sides. Background: plain warm sand studio with a large rounded cream arch doorway behind. No text, no logo."
+ },
+ {
+  "i": 114,
+  "n": "World's Greatest Stretch",
+  "mode": "pingpong",
+  "lying": true,
+  "close": false,
+  "prompt": "Soft matte 3D clay animation, smooth stylised character like premium claymation, gentle studio lighting, soft shadows. Landscape, static locked-off camera, no cuts. View: side, full body, lunge on mat. Subject: a man with light skin, short sandy hair and a short beard, wearing a sea-teal t-shirt and sand-coloured joggers, on a sand-coloured mat, barefoot. Exercise: World's Greatest Stretch. Moves slowly from low lunge, right foot forward, both hands on the mat inside it, through right arm starting to rise and chest turning right, arm rising, to right arm reaching to the ceiling, chest open, then slowly back to low lunge, right foot forward, both hands on the mat inside it. Calm, anatomically correct, safe form. Starts and ends in the same position so it loops seamlessly. Camera pulled well back so the whole body, head to feet, fits inside the central square of the frame. Background: plain warm sand studio with a large rounded cream arch doorway behind. No text, no logo."
+ },
+ {
+  "i": 115,
+  "n": "Thoracic Open Book",
+  "mode": "pingpong",
+  "lying": true,
+  "close": false,
+  "prompt": "Soft matte 3D clay animation, smooth stylised character like premium claymation, gentle studio lighting, soft shadows. Landscape, static locked-off camera, no cuts. View: front, full body, lying on side on mat. Subject: a woman with light olive skin and a short black bob, wearing a cream long-sleeve top and terracotta leggings, on a sand-coloured mat, barefoot. Exercise: Thoracic Open Book. Moves slowly from lying on left side, knees bent, arms out in front, palms together, through top arm lifting and top arm above the chest, to top arm open to the other side, chest facing up, then slowly back to lying on left side, knees bent, arms out in front, palms together. Calm, anatomically correct, safe form. Starts and ends in the same position so it loops seamlessly. Camera pulled well back so the whole body, head to feet, fits inside the central square of the frame. Background: plain warm sand studio with a large rounded cream arch doorway behind. No text, no logo."
+ },
+ {
+  "i": 116,
+  "n": "Thread the Needle",
+  "mode": "pingpong",
+  "lying": true,
+  "close": false,
+  "prompt": "Soft matte 3D clay animation, smooth stylised character like premium claymation, gentle studio lighting, soft shadows. Landscape, static locked-off camera, no cuts. View: front, full body, hands and knees on mat. Subject: the hands of a man with light skin, short sandy hair and a short beard, wearing a sea-teal t-shirt and sand-coloured joggers, on a sand-coloured mat. Exercise: Thread the Needle. Moves slowly from neutral all fours, through right arm reaching up to the ceiling, chest turning and right arm sweeping down, to right arm threaded under the body, right shoulder and cheek resting on the mat, then slowly back to neutral all fours. Calm, anatomically correct, safe form. Starts and ends in the same position so it loops seamlessly. Camera pulled well back so the whole body, head to feet, fits inside the central square of the frame. Background: plain warm sand studio with a large rounded cream arch doorway behind. No text, no logo."
+ },
+ {
+  "i": 117,
+  "n": "Couch Stretch",
+  "mode": "hold",
+  "lying": false,
+  "close": false,
+  "prompt": "Soft matte 3D clay animation, smooth stylised character like premium claymation, gentle studio lighting, soft shadows. Landscape, static locked-off camera, no cuts. View: side, full body, kneeling. Subject: a woman with light olive skin and a short black bob, wearing a cream long-sleeve top and terracotta leggings, on a sand-coloured mat, the left foot resting up on a low rounded cream sofa seat behind, barefoot. Exercise: Couch Stretch. Already in the stretch: torso upright, hips pressed forward, front of the left hip and thigh stretched. Holds it still with slow calm breathing, easing very slightly deeper. Calm, anatomically correct, safe form. Starts and ends in the same position so it loops seamlessly. Wide shot: the whole body stays inside the central square of the frame with empty space both sides. Background: plain warm sand studio with a large rounded cream arch doorway behind. No text, no logo."
  }
 ]
