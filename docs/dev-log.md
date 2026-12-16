@@ -323,3 +323,6 @@ Shared by ChatGPT (Codex) and Claude. Newest entries at the bottom. See `AGENTS.
 - History: a month calendar (‹ › back to your first session; active days filled, today ringed; tap a day for its sessions),
   then the session list with each routine's picture, date, time and length (20, then Show all).
 - The check-in and the Home score card switch to Stats. The Last 7 days strip stays on Home.
+
+## v48 — Home without Last 7 days (Claude, 16 December 2026)
+- Owner's request: the Last 7 days strip is gone from Home (`weekView()` removed); Activity → History's calendar replaces it.

@@ -204,16 +204,6 @@ function savedSection(){
  if(!list.length)return tabs+`<div class="empty">${icon('Saved')}<h3>No saved ${['routines','exercises','custom routines'][savedTab]} yet</h3><p>Tap the heart on a ${['routine','movement','personal routine'][savedTab]} to keep it here.</p><button class="pill" onclick="show(${[1,5,6][savedTab]})">${['Explore routines','Browse exercises','Go to Custom'][savedTab]}</button></div>`
  return tabs+(savedTab===1?exerciseTiles(list):rows(list))
 }
-function weekView(){
- const days=new Set(historyLog.map(x=>day(new Date(x.date))))
- const week=Array.from({length:7},(_,i)=>{
-  const date=new Date()
-  date.setDate(date.getDate()-6+i)
-  const done=days.has(day(date))
-  return `<div aria-label="${day(date)} ${done?'completed':''}">${date.toLocaleDateString('en-GB',{weekday:'short'})}<b class="${done?'done':''}">${date.getDate()}</b></div>`
- }).join('')
- return '<div class="week">'+week+'</div>'
-}
 // v47: Activity in two tabs (owner's request, from Bend's dashboard): Stats (Align score gauge, six tiles, check-in,
 // badges) and History (a month calendar you can browse, tap a day for its sessions, then the session list).
 let actTab=0,calMonth=null,calDay=null,histAll=false
@@ -286,7 +276,7 @@ function show(i=page){
 }
  page=i
  const active=exploreTabs.includes(i)?1:i
- let html=i===0?home()+homeSections()+sectionTitle('Last 7 days')+weekView():'<header><h1>'+routes[active]+'</h1></header>'
+ let html=i===0?home()+homeSections():'<header><h1>'+routes[active]+'</h1></header>'
  if(active===1){
   const labels=['Routines','Body Areas','Exercises']
   html+=segments(labels,exploreTabs.indexOf(i),'explore')+
