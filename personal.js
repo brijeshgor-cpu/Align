@@ -1,7 +1,7 @@
 // v1.00 (owner, 16 December 2026): the version people see is APP_VERSION (v1.00, then v1.01, v1.02 … one step a
 // release unless the owner names a bigger one). BUILD is the internal release number that ?v=, the service worker's
 // cache and the anonymous usage stats use; it still goes up by one every release.
-const BUILD='112',APP_VERSION='1.00'
+const BUILD='113',APP_VERSION='1.00'
 const releaseLabel='Align v'+APP_VERSION+' · Updated <time datetime="2026-12-16">16 December 2026</time>'
 const prefs=JSON.parse(localStorage.getItem('align.preferences')||'{}')
 function preference(key,value){
@@ -146,6 +146,7 @@ function nameCard(){return `<form class="wake am invite name" onsubmit="event.pr
 function saveName(v){v=v.trim();if(v)preference('name',v);localStorage.setItem('align.nameAsked','1');show(0)}
 // v70: an install card for anyone using Align in the browser (first in the top swipe). On iPhone the Home Screen app
 // keeps its own history, separate from Safari's, so it says to add it now. Not now hides it for 14 days.
+const samsung=()=>/SamsungBrowser/.test(navigator.userAgent)
 const standalone=()=>navigator.standalone||matchMedia('(display-mode: standalone)').matches
 const installInvite=()=>!standalone()&&Date.now()-(+localStorage.getItem('align.installLater')||0)>14*864e5
 let installEvent=null
@@ -165,7 +166,8 @@ function installHow(){
  const ios=/iPhone|iPad|Macintosh/.test(navigator.userAgent)&&'ontouchend' in document
  const iphone=`<h3 class="ih">iPhone or iPad (Safari)</h3><ol class="steps"><li>Tap <b>Share</b> <span aria-hidden="true">⬆︎</span> in Safari’s toolbar (on newer iPhones, tap ••• first).</li><li>Scroll down and tap <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>, then open Align from your Home Screen.</li></ol><p class="gnote">The Home Screen app keeps its own history, separate from Safari’s, so start your routines there. Already stretched in Safari? Turn on Backup &amp; sync in Settings and restore it with your code in the app.</p>`
  const android=`<h3 class="ih">Android (Chrome)</h3><ol class="steps"><li>Tap the menu <b>⋮</b> at the top right.</li><li>Tap <b>Add to Home screen</b> (or <b>Install app</b>), then <b>Install</b>.</li><li>Open Align from your Home screen or app drawer.</li></ol><p class="gnote">Samsung Internet: tap the menu <b>≡</b> at the bottom, then <b>Add page to</b> → <b>Home screen</b>. On Android the app shares your history with the browser, so nothing is lost.</p>`
- modal('Add to Home Screen',ios?iphone+android:android+iphone)
+ const sam=`<h3 class="ih">Samsung Internet</h3><ol class="steps"><li>Tap the menu <b>≡</b> at the bottom right.</li><li>Tap <b>Add page to</b>, then <b>Home screen</b>, then <b>Add</b>.</li><li>Open Align from your Home screen or apps.</li></ol><p class="gnote">Or tap the install icon in the address bar if it shows. The app shares your history with Samsung Internet, so nothing is lost.</p>`
+ modal('Add to Home Screen',samsung()?sam+android:ios?iphone+android:android+iphone)
 }
 // v70: on Mondays a recap of last week (days, minutes, best run of days) leads the top swipe until you stretch or close it.
 function weekStats(w){
@@ -547,6 +549,8 @@ function showWelcome(){
  const ios=/iPhone|iPad|Macintosh/.test(navigator.userAgent)&&'ontouchend' in document,inApp=standalone()
  const steps=[['iPhone','Open in Safari, tap Share (the square with an arrow), then <b>Add to Home Screen</b>.'],['Android','Open in Chrome, tap the ⋮ menu, then <b>Install app</b>.']]
  if(!ios)steps.reverse()
+ // Samsung Internet (the default browser on many Samsung phones): its menu is ≡ at the bottom; Chrome's steps second
+ if(samsung())steps.splice(0,2,['Samsung Internet','Tap the ≡ menu at the bottom, then <b>Add page to</b> → <b>Home screen</b>.'],['Using Chrome?','Tap the ⋮ menu at the top, then <b>Install app</b>.'])
  const d=document.createElement('div');d.id='welcome';d.setAttribute('role','dialog');d.setAttribute('aria-label','Welcome to Align')
  d.innerHTML=`<div class="wl"><div class="wlbrand">${logoSvg()}Align</div><h1>Welcome to Align</h1><p class="wllead">Short, guided stretches you can do in 2 minutes, wherever you are.</p>
  <section class="wlstep"><i>1</i><div><b>What should we call you?</b><input id="wlName" type="text" maxlength="32" placeholder="Your first name" autocomplete="given-name" enterkeyhint="done"><small>Optional. It’s only used for your greeting and stays on this phone.</small></div></section>

@@ -350,6 +350,19 @@ const server = http.createServer((req, res) => {
     })
     if (!r.before || r.btn !== 'Install Align' || !r.done) throw new Error(JSON.stringify(r))
   })
+  await step('Samsung Internet: the welcome screen and install guide show its own steps first', async () => {
+    const r = await page.evaluate(() => {
+      const ua = Object.getOwnPropertyDescriptor(Navigator.prototype, 'userAgent'), real = navigator.userAgent
+      Object.defineProperty(navigator, 'userAgent', { configurable: true, get: () => 'Mozilla/5.0 (Linux; Android 14; SM-S911B) AppleWebKit/537.36 (KHTML, like Gecko) SamsungBrowser/25.0 Chrome/121.0 Mobile Safari/537.36' })
+      const keepEv = installEvent; installEvent = null; showWelcome()
+      const heads = [...document.querySelectorAll('#welcome .wlos .wlh')].map(x => x.innerText).join('|'), txt = document.querySelector('#welcome .wlos')?.innerText || ''
+      document.getElementById('welcome')?.remove(); document.body.classList.remove('wlopen')
+      installHow(); const dlg = document.querySelector('dialog[open]'), first = dlg?.querySelector('.ih')?.innerText || ''; dlg?.close()
+      delete navigator.userAgent; installEvent = keepEv
+      return { heads, sam: /Add page to/.test(txt) && /≡/.test(txt), first, back: navigator.userAgent === real }
+    })
+    if (r.heads !== 'Samsung Internet|Using Chrome?' || !r.sam || r.first !== 'Samsung Internet' || !r.back) throw new Error(JSON.stringify(r))
+  })
   await step('v103: the greeting has its own line under the logo, above the first card, and the card no longer repeats it', async () => {
     const r = await page.evaluate(() => { show(0); const g = document.querySelector('main header.home + .greet'), w = document.querySelector('main .wake:not(.invite):not(.name) small')
       return { g: g?.innerText || '', w: w?.innerText || '', c: g && getComputedStyle(g).color, t: getComputedStyle(document.querySelector('main .brand')).color } })

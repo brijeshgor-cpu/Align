@@ -750,3 +750,10 @@ Owner chose Option A, next to the streak, a personal target, and celebrations wi
 - Owner: on Android, Chrome's install offer (`beforeinstallprompt`) usually arrives after the welcome screen is up, so it
   showed the written ⋮ menu steps. `wlInstall()` now swaps them for the **Install Align** button when the offer arrives, and
   `appinstalled` turns step 2 into "✓ Installed. Next time, open Align from your Home Screen." Test added.
+
+## v1.00 (build 113) — Samsung Internet install steps (Claude, 16 December 2026)
+
+- Owner: Samsung phones often open links in Samsung Internet, whose menu is ≡ at the bottom. When `samsung()` (user agent
+  "SamsungBrowser"), the welcome screen's step 2 shows "Samsung Internet: ≡ → Add page to → Home screen" first, with
+  "Using Chrome?" second, and the Add to Home Screen guide (`installHow()`) puts a Samsung Internet section first. The
+  Install Align button still replaces them when the browser offers its own install. Test added.
