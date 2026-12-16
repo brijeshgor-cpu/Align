@@ -566,6 +566,22 @@ const server = http.createServer((req, res) => {
     })
     if (!r.hidden || !r.on || !r.shown || !r.cleared || r.merged !== 0 || !r.wl) throw Error(JSON.stringify(r))
   })
+  await step('backup prompt: after a 3-day streak or 3 sessions, Not now twice, gone when backup is on', async () => {
+    const r = await page.evaluate(() => {
+      const keep = { h: JSON.stringify(historyLog), n: localStorage['align.bkNudge'], s: localStorage['align.sync'], d: localStorage['align.dev'] }
+      localStorage.removeItem('align.dev'); localStorage.removeItem('align.sync'); localStorage.removeItem('align.bkNudge')
+      const vis = () => !!document.querySelector('main .bkp'), at = n => { historyLog.length = 0; for (let k = 0; k < n; k++) historyLog.push({ id: 0, date: Date.now() - k * 864e5 - 3600e3, seconds: 120, steps: 4 }); show(0); return vis() }
+      const two = at(2), three = at(3), text = document.querySelector('main .bkp b')?.textContent
+      window.track = window.track || (() => {}); backupNo(); const gone = !vis(); show(0); const later = vis()
+      localStorage['align.bkNudge'] = JSON.stringify({ n: 1, t: Date.now() - 8 * 864e5 }); show(0); const week = vis()
+      localStorage['align.bkNudge'] = JSON.stringify({ n: 2, t: 0 }); show(0); const never = vis()
+      localStorage.removeItem('align.bkNudge'); localStorage['align.sync'] = JSON.stringify({ code: 'ABCDEFGHJKLMNPQR', last: Date.now() }); show(0); const on = vis()
+      historyLog.length = 0; historyLog.push(...JSON.parse(keep.h))
+      for (const [k, v] of [['bkNudge', keep.n], ['sync', keep.s], ['dev', keep.d]]) if (v) localStorage['align.' + k] = v; else localStorage.removeItem('align.' + k)
+      show(0); return { two, three, text, gone, later, week, never, on }
+    })
+    if (r.two || !r.three || r.text !== 'Keep your 3-day streak safe' || !r.gone || r.later || !r.week || r.never || r.on) throw Error(JSON.stringify(r))
+  })
   await step('countdown beeps once, at 1', async () => {
     const n = await page.evaluate(() => { const real = beep; let c = 0; beep = () => { c++ }; countLast = 0; for (const ms of [2900, 1900, 900]) countdown(ms, 10000); goCue(); countdown(0, 0); const one = c; goCue(); beep = real; return one === 1 && c === 2 ? 1 : 'one ' + one + ', no countdown ' + (c - one) })
     if (n !== 1) throw Error('beeps: ' + n)

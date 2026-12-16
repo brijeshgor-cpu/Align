@@ -224,7 +224,7 @@ function rows(list,exercise=false,play=false){
  }).join('')
 }
 function home(){
- return '<p class="hdate"><span>'+longDate()+'</span><button class="qhelp" aria-label="How Align works" onclick="helpGuide()">?</button></p><header class="home"><h1 class="brand"><button class="logo" aria-label="Align logo" onclick="stretchLogo()">'+logoSvg()+'</button>Align<span class="tagline">Move well.<br>Feel aligned.</span></h1>'+statusPill()+'</header>'+greetLine()+dashboard()+'<div class="deck">'+homeDeck().map((i,k)=>{
+ return '<p class="hdate"><span>'+longDate()+'</span><button class="qhelp" aria-label="How Align works" onclick="helpGuide()">?</button></p><header class="home"><h1 class="brand"><button class="logo" aria-label="Align logo" onclick="stretchLogo()">'+logoSvg()+'</button>Align<span class="tagline">Move well.<br>Feel aligned.</span></h1>'+statusPill()+'</header>'+greetLine()+backupPrompt()+dashboard()+'<div class="deck">'+homeDeck().map((i,k)=>{
  const [name,data]=routines[i]
  const a=[...new Set(data)].slice(0,8)
  const dn=doneToday().has(i)

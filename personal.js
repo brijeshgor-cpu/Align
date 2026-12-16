@@ -1,7 +1,7 @@
 // v1.00 (owner, 16 December 2026): the version people see is APP_VERSION (v1.00, then v1.01, v1.02 … one step a
 // release unless the owner names a bigger one). BUILD is the internal release number that ?v=, the service worker's
 // cache and the anonymous usage stats use; it still goes up by one every release.
-const BUILD='117',APP_VERSION='1.00'
+const BUILD='118',APP_VERSION='1.00'
 const releaseLabel='Align v'+APP_VERSION+' · Updated <time datetime="2026-12-16">16 December 2026</time>'
 const prefs=JSON.parse(localStorage.getItem('align.preferences')||'{}')
 function preference(key,value){
@@ -196,6 +196,24 @@ function greetLine(){
  const h=new Date().getHours()
  return `<p class="greet">Good ${h>=4&&h<12||h<4?'morning':h>=18?'evening':'afternoon'}${prefs.name?', '+safeText(prefs.name):''}</p>`
 }
+// Backup prompt (build 118): on Home once someone has a 3-day streak or 3 sessions, while cloud backup is off.
+// Not now hides it for 7 days, then it asks once more; turning backup off later counts as one Not now.
+// State in 'align.bkNudge' ({n: times dismissed, t: when}). It never shows once backup is on.
+const BK_WEEK=7*864e5
+function bkNudge(){return JSON.parse(localStorage.getItem('align.bkNudge')||'{"n":0,"t":0}')}
+function backupDue(){
+ if(syncInfo()||devMode())return false
+ const n=bkNudge()
+ if(n.n>=2||n.n===1&&Date.now()-n.t<BK_WEEK)return false
+ return streak()>=3||historyLog.length>=3
+}
+function backupPrompt(){
+ if(!backupDue())return ''
+ const s=streak(),what=s>=3?s+'-day streak':historyLog.length+' sessions'
+ return `<div class="bkp" role="region" aria-label="Back up"><div class="bkic" aria-hidden="true">☁️</div><div><b>Keep your ${what} safe</b><p>Back up your history and points, encrypted. If you change phone or reinstall, one code brings it all back.</p><div class="bkrow"><button class="bkgo" onclick="backupYes()">Turn on backup</button><button class="bkno" onclick="backupNo()">Not now</button></div></div></div>`
+}
+async function backupYes(){track('tap','backup-yes');await syncStart();if(syncInfo())document.querySelector('.bkp')?.remove()}
+function backupNo(){const n=bkNudge();localStorage.setItem('align.bkNudge',JSON.stringify({n:n.n+1,t:Date.now()}));track('tap','backup-no');document.querySelector('.bkp')?.remove()}
 function routineCard(){
  const hour=new Date().getHours(),morning=hour>=4&&hour<12,evening=hour>=18||hour<4,t=topPick()
  const greet=morning||hour<4?'This morning':evening?'Tonight':'This afternoon' // v103: the greeting has its own line (greetLine)

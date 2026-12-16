@@ -797,3 +797,7 @@ Owner chose Option A, next to the streak, a personal target, and celebrations wi
 - About page animations (owner's request): the logo is an inline SVG that draws itself (arch, body, head, arms) and
   stretches every 6 s; "2 minutes." swells to 108% every 5 s; the three pictures are the app's looping clips (167, 4, 13,
   stills as posters); Open Align jiggles every 4 s. Reduced Motion turns all of it off (the clips pause on their first frame).
+- Build 118: backup prompt on Home (`backupPrompt()` under the greeting): "Keep your N-day streak safe" (or N sessions)
+  once someone has a 3-day streak or 3 sessions while cloud backup is off. Turn on backup runs `syncStart()` (shows the
+  code); Not now hides it for 7 days, then it asks once more (`align.bkNudge` {n, t}); turning backup off counts as one
+  Not now. Never in testing mode. Usage: tap backup-yes / backup-no.

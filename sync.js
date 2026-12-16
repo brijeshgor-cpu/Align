@@ -175,5 +175,6 @@ async function syncOff(){
   try{const {id,tok}=await syncKeys(s.code);await syncCall('del',{id,tok})}catch{alert('Couldn’t delete the cloud copy now. It stays encrypted.')}
  }
  setSyncInfo(null)
+ {const n=bkNudge();if(n.n<1)localStorage.setItem('align.bkNudge',JSON.stringify({n:1,t:Date.now()}))}
  show(3);document.querySelector('#settings').open=true
 }
