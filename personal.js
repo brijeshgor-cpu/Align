@@ -1,4 +1,8 @@
-const releaseLabel='Align v106 · Updated <time datetime="2026-12-16">16 December 2026</time>'
+// v1.00 (owner, 16 December 2026): the version people see is APP_VERSION (v1.00, then v1.01, v1.02 … one step a
+// release unless the owner names a bigger one). BUILD is the internal release number that ?v=, the service worker's
+// cache and the anonymous usage stats use; it still goes up by one every release.
+const BUILD='107',APP_VERSION='1.00'
+const releaseLabel='Align v'+APP_VERSION+' · Updated <time datetime="2026-12-16">16 December 2026</time>'
 const prefs=JSON.parse(localStorage.getItem('align.preferences')||'{}')
 function preference(key,value){
  prefs[key]=value
@@ -300,7 +304,7 @@ const PUSH_KEY='BKMRFZXM0NFoelyUbyUWNAosWgSxJCzednl59nnylahmzWmncULA5IulJMW2_45L
 // the Worker's /u (Workers Analytics Engine): event, a routine or page key (custom routines are just "custom"), the
 // app version and a phone type. No name, no ID, nothing stored on the device to link events. Off with Settings → About
 // → Share anonymous usage; not sent from dev mode or outside the live site.
-const appVersion=(releaseLabel.match(/v(\d+)/)||[])[1]||'0'
+const appVersion=BUILD
 function routineKey(id){return custom.some(r=>r.id===id)?'custom':id===9000?'quick':id===PROG_ID?'prog:'+(readProg()?.g??'-'):id>=singleStart&&id<singleStart+moves.length?'ex:'+(id-singleStart):'r:'+id}
 function track(e,item='',n=0,secs=0){
  try{

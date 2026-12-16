@@ -16,13 +16,13 @@ for (const [, f] of scripts) {
   catch (e) { fail(`syntax error in ${f}: ${String(e.stderr).split('\n').slice(0, 4).join(' ')}`) }
 }
 const versions = new Set(scripts.map(s => s[2]))
-const sw = read('sw.js'), label = read('personal.js').match(/Align v(\d+)/)
+const sw = read('sw.js'), label = read('personal.js').match(/const BUILD='(\d+)'/)
 const swVersion = sw.match(/const version='align-v(\d+)'/), swQuery = sw.match(/'\?v=(\d+)'/)
 const v = [...versions][0]
 if (versions.size !== 1) fail('index.html script versions differ: ' + [...versions].join(', '))
 if (!swVersion || swVersion[1] !== v) fail(`sw.js version (${swVersion && swVersion[1]}) differs from index.html (${v})`)
 if (!swQuery || swQuery[1] !== v) fail(`sw.js ?v= (${swQuery && swQuery[1]}) differs from index.html (${v})`)
-if (!label || label[1] !== v) fail(`releaseLabel in personal.js (v${label && label[1]}) differs from index.html (v${v})`)
+if (!label || label[1] !== v) fail(`BUILD in personal.js (${label && label[1]}) differs from index.html (v${v})`)
 const oldCaches = sw.match(/align-v\(([^)]*)\)\$/)
 if (oldCaches && !oldCaches[1].split('|').includes(String(v - 1))) fail(`sw.js doesn't delete the previous cache align-v${v - 1}`)
 const assetList = sw.match(/const assets=(\[.*\])\n/)

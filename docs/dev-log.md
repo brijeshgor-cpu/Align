@@ -704,3 +704,10 @@ Owner chose Option A, next to the streak, a personal target, and celebrations wi
 - Owner's request: each bar in Activity's Movement points chart is labelled with its week's Monday ("30 Nov"), the current
   week "Now" (`.ptslabels`). Caption: "Weeks starting Monday · line = target". On phones of 380px or less the labels and
   gaps shrink so 8 weeks fit. Help picture help/points.webp retaken.
+
+## v1.00 (build 107) — Version 1.00 for the first testers (Claude, 16 December 2026)
+
+- Owner: Align is shared with a few people from 17 December, so the version shown in the Home footer is now **Align v1.00**.
+- `APP_VERSION` ('1.00', shown) and `BUILD` ('107', internal: `?v=`, the service worker cache, usage stats) are separate in
+  personal.js. From now on BUILD goes up by one each release and APP_VERSION by 0.01 (v1.01, v1.02 …) unless the owner
+  names a bigger step. AGENTS.md's release steps and `tools/check.cjs` (checks BUILD) are updated.
