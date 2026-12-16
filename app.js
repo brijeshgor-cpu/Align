@@ -376,9 +376,11 @@ function show(i=page){
 function detail(i){
  if(main.querySelector('nav'))returnY=scrollY
  current=i
+ if(isArea(i))areaApply(i,areaPick[i]??areaOptions(i)[0])
  const [name,data]=routines[i]
  preloadVideos(data)
- chosen=i===9000||i===WAKE_ID||i===SLEEP_ID?30:i===PROG_ID?progSeconds:custom.find(r=>r.id===i)?.seconds||defaultSeconds()
+ chosen=isArea(i)?areaSecs:i===9000||i===WAKE_ID||i===SLEEP_ID?30:i===PROG_ID?progSeconds:custom.find(r=>r.id===i)?.seconds||defaultSeconds()
+ if(singles.includes(i))chosen=Math.max(30,chosen)
  main.innerHTML='<header>'+btn('Back','show()')+'<h1>'+name+'</h1>'+(i===9000||i===PROG_ID?'':btn('Saved','save()',saved.includes(i)?'round marked':'round'))+'</header>'+(i===PROG_ID?progWhy():'')+'<div id="timing">'+timing(data.length)+'</div>'+(i===PROG_ID?'':feelHint(i))+'<button class="cta" onclick="start()">Start</button><p>Move gently within a comfortable range. Stop if you feel pain or dizziness. Pause to change positions.</p>'+(data.length===1?'<div class="row"><div class="thumb">'+art(data[0])+'</div><span>'+moves[data[0]][1]+'</span></div>':rows(data,true))
  main.querySelector('.cta').insertAdjacentHTML('afterend',`<div class="tools">
  ${data.length===1?'<button onclick="info(sequence()[0])">Exercise guide</button>':''}
@@ -541,12 +543,37 @@ function byPosition(list){
  const P=choices.Position,rank=m=>P.Standing.includes(m)?0:P.Seated.includes(m)?1:2
  return list.map((m,k)=>[m,k]).sort((a,b)=>rank(a[0])-rank(b[0])||a[1]-b[1]).map(([m])=>m)
 }
+// v80 (owner): area routines (What feels tight?, Body map) choose a total length instead of seconds per exercise.
+// Longer adds more moves for that area (its own moves first, then the area's others, ordered standing → seated →
+// floor); only when the area runs out of moves does each hold get longer (lengths needing over 60 sec a hold aren't offered). Single exercises: 30 sec–2 min.
+const isArea=i=>focusAreas.some(a=>a[1]===i&&i!==2)
+const areaBase={},areaPick={}
+let areaSecs=30
+function areaOptions(i){
+ const b=(areaBase[i]??=routines[i][1].slice()).length*30
+ const area=focusAreas.find(a=>a[1]===i),pool=new Set([...areaBase[i],...area[2].filter(m=>moves[m])]).size
+ return (b>=300?[b,600,900]:[b,300,600]).filter((t,k)=>!k||t<=pool*60) // holds stay at 60 sec or less
+}
+function areaApply(i,t){
+ const base=areaBase[i]??=routines[i][1].slice()
+ if(t<=base.length*30){routines[i][1]=base.slice();areaSecs=30;return}
+ const area=focusAreas.find(a=>a[1]===i),pool=[...new Set([...base,...area[2].filter(m=>moves[m])])],n=Math.round(t/30)
+ const list=pool.length>=n?pool.slice(0,n):pool
+ routines[i][1]=byPosition(list)
+ areaSecs=pool.length>=n?30:Math.min(120,Math.round(t/pool.length/5)*5)
+}
+function setAreaLen(t){
+ areaPick[current]=t;const y=scrollY;detail(current);scrollTo(0,y)
+}
 function timing(n){
  const own=custom.find(r=>r.id===current)?.times
  if(own?.length===sequence().length)return `<div class="bar"><small>Your exercise times</small><b id="length">${timeText(routineSeconds(sequence()))}</b></div>
  <div class="tools"><button onclick="buildRoutine(current)">Change times</button></div>${routineLevel()}`
- return `<div class="bar"><small>Seconds per exercise</small><b id="length">${timeText(routineSeconds(sequence()))}</b></div>
- <div class="segments">${[15,30,45,60].map(s=>`<button aria-pressed="${s===chosen}" onclick="setTiming(${s})">${s}s</button>`).join('')}</div>${routineLevel()}`
+ if(isArea(current)){const pick=areaPick[current]??areaOptions(current)[0],n=sequence().length
+  return `<div class="bar"><small>Routine length</small><b id="length">${timeText(routineSeconds(sequence()))}</b></div>
+ <div class="segments">${areaOptions(current).map(t=>`<button aria-pressed="${t===pick}" onclick="setAreaLen(${t})">${timeText(t)}</button>`).join('')}</div><p class="gnote alen">${n} moves · about ${chosen} sec each${pick>areaOptions(current)[0]?' · more moves for this area added':''}</p>${routineLevel()}`}
+ return `<div class="bar"><small>${singles.includes(current)?'How long':'Seconds per exercise'}</small><b id="length">${timeText(routineSeconds(sequence()))}</b></div>
+ <div class="segments">${(singles.includes(current)?[30,45,60,90,120]:[15,30,45,60]).map(s=>`<button aria-pressed="${s===chosen}" onclick="setTiming(${s})">${s<90?s+'s':s===90?'90s':'2 min'}</button>`).join('')}</div>${routineLevel()}`
 }
 // v38: one difficulty for the whole routine. It sets the Easier / Standard / Harder level of every exercise in it
 // (levels are remembered per exercise, so they carry to other routines too); the switch in the player still changes
@@ -585,6 +612,7 @@ function readResume(){
  if(!data)return null
  if(data.id===9000)routines[9000]=['Quick Stretch',data.steps]
  if(data.id===PROG_ID)routines[PROG_ID]=[(programmes[readProg()?.g]?.name||'Programme')+' session',data.steps]
+ if(isArea(data.id)&&routines[data.id]){areaBase[data.id]??=routines[data.id][1].slice();routines[data.id][1]=data.steps;return data}
  if(JSON.stringify(data.steps)===JSON.stringify(routines[data.id]?.[1]))return data
  return null
 }

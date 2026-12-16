@@ -366,6 +366,18 @@ const server = http.createServer((req, res) => {
     })
     if (!r.ok || !r.hidden) throw Error(JSON.stringify(r))
   })
+  await step('area routines: longer adds moves for that area; single exercises 30 sec to 2 min', async () => {
+    const r = await page.evaluate(() => {
+      detail(10); const base = sequence().slice(), opts = [...document.querySelector('#timing .segments').querySelectorAll('button')].map(b => b.innerText).join('|')
+      setAreaLen(300); const five = sequence().slice(), lb = focusAreas.find(a => a[1] === 10)[2]
+      const more = five.length === 10 && base.every(m => five.includes(m)) && five.every(m => lb.includes(m) || base.includes(m)) && chosen === 30 && Math.abs(routineSeconds(five) - 300) <= 15
+      setAreaLen(areaOptions(10)[0]); const back = JSON.stringify(sequence()) === JSON.stringify(base)
+      const neck = areaOptions(8).every(t => { areaApply(8, t); return areaSecs <= 60 }); areaApply(8, areaOptions(8)[0])
+      detail(singleStart + 13); const single = [...document.querySelector('#timing .segments').querySelectorAll('button')].map(b => b.innerText).join('|'), sc = chosen
+      show(0); return { opts, more, back, neck, single, sc }
+    })
+    if (r.opts !== '3 min|5 min|10 min' || !r.more || !r.back || !r.neck || r.single !== '30s|45s|60s|90s|2 min' || r.sc < 30) throw Error(JSON.stringify(r))
+  })
   await step('score invite until the check-in is done', async () => {
     const r = await page.evaluate(() => {
       const keep = localStorage['align.checks'], q = () => (show(0), !!document.querySelector('main .topswipe .wake.invite.score') && !!document.querySelector('main .topswipe .wake:not(.invite)'))

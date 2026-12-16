@@ -486,3 +486,10 @@ Shared by ChatGPT (Codex) and Claude. Newest entries at the bottom. See `AGENTS.
 ## v79 — Quick start: Do again first (Claude, 16 December 2026)
 - Owner: Do again comes before Mine and opens by default. The remembered tab moved to `align.qsTab2`, so everyone
   starts on Do again once. Help text and `help/home2.webp` updated (already on the service worker's clear list).
+
+## v80 — Area routines pick a length and add moves; single exercises 30 sec–2 min (Claude, 16 December 2026)
+- Owner: in area routines (What feels tight?, Body map) a longer time should add relevant exercises, not stretch the
+  same ones. They now offer a routine length (e.g. Lower back 3, 5, 10 min). Longer keeps the routine's own moves and
+  adds the area's others (standing → seated → floor); holds only lengthen when the area runs out of moves, and a
+  length needing holds over 60 sec isn't offered (Neck: 2 or 5 min). Resume keeps the longer version.
+- A single exercise's page (from Do this one or Explore) offers 30s, 45s, 60s, 90s, 2 min ("How long").
