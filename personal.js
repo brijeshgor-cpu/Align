@@ -1,4 +1,4 @@
-const releaseLabel='Align v50 · Updated <time datetime="2026-12-16">16 December 2026</time>'
+const releaseLabel='Align v51 · Updated <time datetime="2026-12-16">16 December 2026</time>'
 const prefs=JSON.parse(localStorage.getItem('align.preferences')||'{}')
 function preference(key,value){
  prefs[key]=value
@@ -100,7 +100,7 @@ function achievements(){
 function wakeCard(){
  const hour=new Date().getHours(),morning=hour>=4&&hour<12,evening=hour>=18||hour<4
  const greet=`Good ${morning||hour<4?'morning':evening?'evening':'afternoon'}${prefs.name?', '+safeText(prefs.name):''}`
- const pick=hour<16?0:2
+ const pick=deckOrder()[0]
  const [id,cover,sub]=morning?[WAKE_ID,1,'6 standing moves, no mat']:evening?[SLEEP_ID,11,'6 slow moves, on the bed is fine']:[pick,covers[pick],routines[pick][1].length+' moves · today’s pick']
  const since=new Date();if(hour<4)since.setDate(since.getDate()-1);since.setHours(morning?4:evening?18:0,0,0,0)
  const done=historyLog.some(x=>x.id===id&&x.date>=+since)

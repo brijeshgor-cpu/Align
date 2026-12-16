@@ -338,3 +338,8 @@ Shared by ChatGPT (Codex) and Claude. Newest entries at the bottom. See `AGENTS.
 - One top card (`wakeCard()`): Wake Up in the morning, Sleep Ready in the evening, today's pick in the afternoon, headed
   with the greeting. An active programme keeps its card; Still tight and check-in due links stay as slim lines.
 - Quick Stretch, Body map and Programmes (when none is active) are one row under the carousel (`homeTools()`).
+
+## v51 — A different Home each day (Claude, 16 December 2026)
+- Owner's request: the Home carousel's order changes daily (`deckOrder()`: a shuffle seeded by the local date, stable all
+  day; the lead never repeats yesterday's; First Light leads only before noon, Lights Out only from 6pm). In the
+  afternoon the top card is today's lead and the carousel starts after it (`homeDeck()`).

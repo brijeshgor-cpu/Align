@@ -81,6 +81,19 @@ routines[NECK_ID]=['Tech Neck',[16,2,29,32,19,7]]
 routines[BACK_ID]=['Lower Back Relief',[22,10,76,11,25,68,12]]
 routines[HIPS_ID]=['Tight Hips',[100,101,13,9,117,113,11]]
 const deckIds=[0,1,DESK_ID,NECK_ID,BACK_ID,HIPS_ID,2,3]
+// v51: the Home carousel gets a new order each day (a shuffle seeded by the date, so it holds all day), and the lead
+// card never repeats yesterday's. In the afternoon the top card shows today's lead routine, so the carousel starts after it.
+function deckOrder(d=new Date()){
+ const shuffle=n=>{let a=n*2654435761>>>0;const r=()=>(a=a+0x6D2B79F5>>>0,((a^a>>>15)*(a|1)>>>0)/4294967296),l=[...deckIds];for(let i=l.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[l[i],l[j]]=[l[j],l[i]]}return l}
+ const num=x=>Math.floor((x-new Date(x).getTimezoneOffset()*6e4)/864e5)
+ const n=num(+d),today=shuffle(n),prev=shuffle(n-1)
+ if(today[0]===prev[0])today.push(today.shift())
+ // First Light leads only before noon, Lights Out only from 6pm: otherwise the next card leads.
+ const h=d.getHours(),odd=id=>id===1&&h>=12||id===3&&h<18&&h>=4
+ while(odd(today[0]))today.push(today.shift())
+ return today
+}
+function homeDeck(){const o=deckOrder(),h=new Date().getHours();return h>=12&&h<18?[...o.slice(1),o[0]]:o}
 const read=k=>JSON.parse(localStorage.getItem('align.'+k)||'[]')
 let saved=read('saved'),historyLog=read('sessions'),page=0,current=0,slide=0
 const day=d=>d.toDateString()
@@ -103,11 +116,11 @@ function homeAreas(){
  return '<div class="grid mini">'+[11,10,8,9,12,13].map(i=>'<button class="tile" onclick="detail('+i+')">'+art(routines[i][1][0])+routines[i][0]+'</button>').join('')+'</div>'
 }
 function home(){
- return '<header class="home"><h1 class="brand"><img src="logo.svg" alt="">Align<span class="tagline">Move well.<br>Feel aligned.</span></h1>'+statusPill()+'</header>'+dashboard()+'<div class="deck">'+deckIds.map(i=>{
+ return '<header class="home"><h1 class="brand"><img src="logo.svg" alt="">Align<span class="tagline">Move well.<br>Feel aligned.</span></h1>'+statusPill()+'</header>'+dashboard()+'<div class="deck">'+homeDeck().map(i=>{
  const [name,data]=routines[i]
  const a=[...new Set(data)].slice(0,8)
  return '<button class="card" onclick="detail('+i+')"><small>'+duration(data.length)+'</small><h1>'+name+'</h1>'+[a.slice(0,3),a.slice(3,6),a.slice(6)].map(g=>'<div class="cluster">'+g.map(art).join('')+'</div>').join('')+'</button>'
- }).join('')+'</div><div class="dots">'+deckIds.map((i,k)=>'<button aria-label="'+routines[i][0]+'" onclick="go('+k+')"><i></i></button>').join('')+'</div>'+homeTools()
+ }).join('')+'</div><div class="dots">'+homeDeck().map((i,k)=>'<button aria-label="'+routines[i][0]+'" onclick="go('+k+')"><i></i></button>').join('')+'</div>'+homeTools()
 }
 function go(i){
  const deck=document.querySelector('.deck')
