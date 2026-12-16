@@ -787,3 +787,6 @@ Owner chose Option A, next to the streak, a personal target, and celebrations wi
   are now also sent from aligntoday.uk (`track()` host check). The github.io origin stays allowed for anyone still on it.
 - `CNAME` file (aligntoday.uk) added at the root: GitHub Pages (published from `main`) serves Align at https://aligntoday.uk,
   and brijeshgor-cpu.github.io/Align redirects there.
+- About page at https://aligntoday.uk/about/ (`about/index.html` with its own webp pictures): the owner's two social
+  images as one web page (Busy day? hero with the three settings, then the phone section), how it works, install steps
+  and Open Align. The service worker ignores `about/` (not in its asset list), so the app needs no new build.
