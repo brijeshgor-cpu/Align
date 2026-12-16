@@ -79,7 +79,7 @@ const DESK_ID=2006,NECK_ID=2007,BACK_ID=2008,HIPS_ID=2009
 // v68: one line on the day's lead card saying why it's worth doing
 const leadWhy={0:'Good for posture after sitting',2:'A full-body reset, top to bottom',2006:'Good after a day at a desk',2007:'Eases a stiff neck from screens',2008:'Gentle relief for a tight lower back',2009:'Opens hips that sit all day',2002:'Helps you recover after exercise',2001:'Gets you ready before a workout',2003:'A slow wind-down for the evening'}
 routines[DESK_ID]=['Desk Stretch',[17,3,31,15,51,47,101]]
-routines[NECK_ID]=['Tech Neck',[16,2,29,32,19,7]]
+routines[NECK_ID]=['Tech Neck',[128,16,2,29,32,19,7]]
 routines[BACK_ID]=['Lower Back Relief',[22,10,76,11,25,68,12]]
 routines[HIPS_ID]=['Tight Hips',[100,101,13,9,117,113,11]]
 // v53 (owner): seven lead routines, one per day, each once a week (Monday to Sunday) in a new random order every week;

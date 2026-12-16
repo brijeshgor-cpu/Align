@@ -1022,5 +1022,13 @@
   "lying": true,
   "close": false,
   "prompt": "Soft matte 3D clay animation, smooth stylised character like premium claymation, gentle studio lighting, soft shadows. Landscape, static locked-off camera, no cuts. View: side, full body on mat. Subject: a man with dark brown skin and close-cropped hair, wearing a terracotta t-shirt and charcoal joggers, on a sand-coloured mat, barefoot. Exercise: Pigeon Pose. Already in the stretch: right shin across the front of the mat, left leg straight back, hips square, chest lowered over the front leg, forearms on mat. Holds it still with slow calm breathing, easing very slightly deeper. Calm, anatomically correct, safe form. Starts and ends in the same position so it loops seamlessly. Camera pulled well back so the whole body, head to feet, fits inside the central square of the frame. Background: plain warm sand studio with a large rounded cream arch doorway behind. No text, no logo."
+ },
+ {
+  "i": 128,
+  "n": "Half Neck Rolls",
+  "mode": "cycle",
+  "lying": false,
+  "close": false,
+  "prompt": "see docs/dev-log.md v86"
  }
 ]

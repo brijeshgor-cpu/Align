@@ -2154,5 +2154,20 @@
 "right shin across the mat, left leg sliding back",
 "right shin across the front of the mat, left leg straight back, hips square, chest lowered over the front leg, forearms on mat"
 ]
+},
+{
+"i": 128,
+"n": "Half Neck Rolls",
+"t": "Sit tall with shoulders low. Tip one ear towards the shoulder, then roll the chin slowly down across the chest and up to the other ear. Keep the roll in front; don’t tip the head back.",
+"v": "front, upper body, seated on chair",
+"p": "sitting on a simple wooden chair",
+"mode": "cycle",
+"man": false,
+"f": [
+"right ear towards right shoulder",
+"chin rolling down towards the chest",
+"chin centred low on the chest",
+"left ear towards left shoulder"
+]
 }
 ]

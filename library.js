@@ -108,11 +108,12 @@ const additions=[
  ["Seated Lean-Backs", "Sit tall near the front of the chair, arms crossed on your chest. With a long back, lean back slowly a little way, hold, then return to upright."],
  ["Seated Neck to Armpit Stretch", "Sit tall and hold the chair seat with one hand. Turn your nose towards the opposite armpit and let the head drop forward. Rest the free hand lightly on the back of the head."],
  ["Downward Dog", "From hands and knees, tuck the toes and lift the hips up and back into an upside-down V. Press the floor away, lengthen the spine and let the heels sink towards the floor."],
- ["Pigeon Pose", "From hands and knees, bring one knee forward behind the wrist with the shin angled across. Slide the other leg straight back. Square the hips and lower the chest as far as is comfortable."]
+ ["Pigeon Pose", "From hands and knees, bring one knee forward behind the wrist with the shin angled across. Slide the other leg straight back. Square the hips and lower the chest as far as is comfortable."],
+ ["Half Neck Rolls", "Sit tall with shoulders low. Tip one ear towards the shoulder, then roll the chin slowly down across the chest and up to the other ear. Keep the roll in front; don’t tip the head back."]
 ]
 const switches=[2,3,4,9,14,15,23,26,31,44,47,52,53,54,55,58,60,64,65,68,69,70,75,77,78,79,80,82,83,84,86,90,92,93,96,97,99,100,101,102,103,105,106,107,108,109,110,111,114,115,116,117,118,120,121,122,125,127]
 const groups=[
- ['Neck & posture',[2,16,28,29,17,0,32,51,125]],
+ ['Neck & posture',[2,16,28,29,17,0,32,51,125,128]],
  ['Shoulders & arms',[0,1,3,17,18,19,31,33,34,42,56,57,78,116,126]],
  ['Hands & wrists',[15,27,36,37,38,39,40,41,43]],
  ['Chest & upper back',[7,30,32,35,51,56,57,73,88,90,91,114,115,116,118]],
@@ -122,7 +123,7 @@ const groups=[
  ['Hamstrings',[8,22,23,47,53,69,82,85,109,110,114,123,126]],
  ['Calves & feet',[14,20,24,48,49,55,59,92,93,94,95,96,97,98,105,106,126]],
  ['Standing warm-ups',[6,18,21,33,34,53,61,62,64,65,66,67,100,111]],
- ['Chair exercises',[44,45,46,47,48,49,50,51,98,99,101,118,119,120,121,122,123,124,125]]
+ ['Chair exercises',[44,45,46,47,48,49,50,51,98,99,101,118,119,120,121,122,123,124,125,128]]
 ]
 const extraSessions=[
  ['Upper Back',[0,30,32,35,51,57]],

@@ -8,7 +8,7 @@ const sports = [
  ['Walking',[['Morning Walk',[6,20,59,61,67,6]],['After Walking',[14,52,47,48,49,24]]]],
  ['Padel & Tennis',[['Shoulders & Wrists',[0,18,19,42,41,27,36,15]],['Calves & Footwork',[6,20,55,61,64,62,6,14]]]],
  // v84: Travel (new sports are appended and new sessions added at the end of a sport, so existing ids keep their history)
- ['Travel',[['In Your Seat',[16,2,125,0,32,118,120,122,45,48,49,51]],['After a Long Trip',[6,22,54,52,14,4,7,57,21]],['Hotel Room Reset',[6,0,22,9,11,10,12,69,81]]]]
+ ['Travel',[['In Your Seat',[16,128,2,125,0,32,118,120,122,45,48,49,51]],['After a Long Trip',[6,22,54,52,14,4,7,57,21]],['Hotel Room Reset',[6,0,22,9,11,10,12,69,81]]]]
 ]
 function addSports(){
  sports.forEach(([sport,list],s)=>{
@@ -30,7 +30,7 @@ function modal(title,content){
 }
 // v77: the 18 exercises added in v44 (100–117) had no target areas, so Quick Stretch and the Body map never used them.
 const focusAreas=[
- ['Neck',8,[2,16,28,29,0,17,125],'Neck and upper trapezius','Gentle neck control','Keep the shoulders down and avoid forcing end range.','Use a smaller nod with back support.'],
+ ['Neck',8,[2,16,28,29,0,17,125,128],'Neck and upper trapezius','Gentle neck control','Keep the shoulders down and avoid forcing end range.','Use a smaller nod with back support.'],
  ['Shoulders',9,[0,1,3,17,18,19,31,32,33,34,42,78,88,89,90,116,126],'Deltoids, triceps and shoulder stabilisers','Shoulder and arm mobility','Avoid flaring your ribs or shrugging toward your ears.','Lower the elbows and shorten the reach.'],
  ['Chest',14,[7,30,35,43,56,73,91,115],'Pectorals and front shoulders','Control through the upper body','Avoid arching your lower back.','Reduce the arm travel and keep elbows soft.'],
  ['Upper back',1000,[30,32,51,57,76,81,10,114,115,116,118,119],'Upper back and shoulder blades','Upper spine mobility','Avoid pulling on the neck.','Stay more upright and shorten the movement.'],

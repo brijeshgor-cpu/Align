@@ -129,7 +129,8 @@ const guidance=[
  ["Strengthens the deep core from a chair, which supports the lower back.", "Lean back less, with hands on thighs.", "Lean further and hold for three breaths."],
  ["Stretches the muscle from the neck to the shoulder blade (levator scapulae), a common source of neck tension.", "Skip the hand and let the head's weight do the work.", "Reach the holding hand lower down the chair leg."],
  ["Stretches the hamstrings, calves and shoulders and lengthens the back.", "Keep the knees bent and the heels high.", "Pedal the feet, or lift one leg high behind you."],
- ["A deep stretch for the glute and outer hip of the front leg, and the hip flexor of the back leg.", "Keep the chest up on straight arms, or put a cushion under the hip.", "Walk the hands forward and rest the forehead down."]
+ ["A deep stretch for the glute and outer hip of the front leg, and the hip flexor of the back leg.", "Keep the chest up on straight arms, or put a cushion under the hip.", "Walk the hands forward and rest the forehead down."],
+ ["Eases stiffness through the sides and back of the neck, ideal after long screen time.", "Make the roll smaller and slower.", "Pause for a breath at each ear and in the middle."]
 ]
 const levelNames=['Easier','Standard','Harder']
 const readLevels=()=>JSON.parse(localStorage.getItem('align.levels')||'{}')
@@ -268,5 +269,6 @@ const muscleText=[
 "Abdominals (rectus abdominis), deep core and hip flexors",
 "Levator scapulae, upper trapezius and the back of the neck",
 "Hamstrings, calves, shoulders (latissimus dorsi) and the back",
-"Glutes, piriformis and the deep hip rotators of the front leg; hip flexors of the back leg"
+"Glutes, piriformis and the deep hip rotators of the front leg; hip flexors of the back leg",
+"Upper trapezius, levator scapulae and the sides and back of the neck"
 ]

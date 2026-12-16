@@ -525,3 +525,9 @@ Shared by ChatGPT (Codex) and Claude. Newest entries at the bottom. See `AGENTS.
 - Seated + no equipment now covers Core and Upper back; Travel's In Your Seat uses the new seated moves.
 - Test: the Quick Stretch dropped-area check now uses Inner thighs (Core has seated moves now). check.cjs counts 128 videos and pictures.
 - Composio cost: 10 videos × $0.3475 + 10 images ≈ $0.48, total ≈ $3.96. No retries needed.
+
+## v86 — Half Neck Rolls, first in Tech Neck (Claude, 16 December 2026)
+- New exercise 128, Half Neck Rolls (ear, chin down across the chest, other ear; never tipping the head back, which physios advise against). Clay video, muscle picture, thumbnail (sprite now 10x14; motion.js `EXERCISES=129, ROWS=14`).
+- Tech Neck now opens with it (`[128,16,2,29,32,19,7]`); also in Travel's In Your Seat, the Neck area, Neck & posture and Chair exercises; tagged Mobility, Dynamic, Seated and Standing.
+- Video prompt: front, upper body, seated; "Shoulders stay low and still… The head never tips backwards."
+- Composio cost: $0.3475 video + $0.049 image = $0.40.
