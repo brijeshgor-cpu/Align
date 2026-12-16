@@ -557,3 +557,6 @@ Shared by ChatGPT (Codex) and Claude. Newest entries at the bottom. See `AGENTS.
 - Routines: Desk Stretch + Doorway Chest Stretch and Prayer Stretch; Tech Neck + Neck Isometrics and Hand-Assisted Neck Stretch; Running Post-run + Kneeling Shin Stretch.
 - Test: the Quick Stretch dropped-area check now simulates an area with only a floor move (no real area is dropped any more).
 - Composio cost: 36 videos (33 + 3 retakes) × $0.3475 = $12.51, 34 pictures ≈ $1.67; total ≈ $14.18.
+
+## v90 — Help screenshots for Home retaken (Claude, 16 December 2026)
+- home.webp and home2.webp retaken after v87–v89 (new lead rotation with Seated Stretch, longer Desk Stretch and Tech Neck). Routine, player and exercise screenshots unchanged.
