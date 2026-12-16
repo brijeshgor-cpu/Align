@@ -328,7 +328,7 @@ const server = http.createServer((req, res) => {
       scrollTo(0, 600); const y0 = scrollY; quickTab('Mine'); m = document.querySelector('main'); const still = scrollY === y0 && y0 > 0
       const box = document.querySelector('#quickbox').innerText, mine = /My Running/.test(box), fav = /Lower Back Relief/.test(box)
       show(0); const kept = document.querySelector('.qtabs .segments [aria-pressed=true]')?.innerText
-      const chips = document.querySelectorAll('.tightchips button').length, noTiles = !/Browse by area/.test(document.querySelector('main').innerText)
+      const chips = document.querySelectorAll('.tightchips:not(.breaks) button').length, noTiles = !/Browse by area/.test(document.querySelector('main').innerText)
       const install = !!document.querySelector('.wake.install'); installLater(); const install2 = !!document.querySelector('.wake.install'); localStorage.removeItem('align.installLater')
       // recap: last week had 3 days
       const w = thisWeek(); historyLog = [0, 1, 3].map(k => ({ id: 0, date: new Date((w - 1) * 7 * 864e5 - 3 * 864e5 + k * 864e5 + 12 * 3600e3 + new Date().getTimezoneOffset() * 6e4).getTime(), seconds: 300 }))
@@ -363,6 +363,15 @@ const server = http.createServer((req, res) => {
       focusAreas[10][2] = keepIT; show(0); quick = null; return { all, names, dropped, every, built }
     })
     if (r.all < 15 || r.names.includes('Inner thighs') || !r.names.includes('Core') || !r.names.includes('Lower back') || !r.names.includes('Hips') || !r.names.includes('Neck') || !r.dropped || !r.every || !r.built) throw Error(JSON.stringify(r))
+  })
+  await step('Got 2 minutes: six one-place breaks of 2 min on Home and in Explore', async () => {
+    const r = await page.evaluate(() => {
+      show(0); const chips = document.querySelectorAll('.tightchips.breaks button').length
+      const two = BREAKS.every(([id]) => Math.abs(routineSeconds(routines[id][1], 30) - 120) <= 10), tags = BREAKS.every(([id]) => posTag(routines[id][1]))
+      breaksAll(); const ex = [...document.querySelectorAll('main h3')].some(h => h.textContent === 'Got 2 minutes?'); show(0)
+      return { chips, two, tags, ex }
+    })
+    if (r.chips !== 6 || !r.two || !r.tags || !r.ex) throw Error(JSON.stringify(r))
   })
   await step('every exercise has a target area', async () => {
     const none = await page.evaluate(() => moves.map((_, m) => m).filter(m => !focusAreas.some(a => a[2].includes(m))))

@@ -578,3 +578,11 @@ Shared by ChatGPT (Codex) and Claude. Newest entries at the bottom. See `AGENTS.
   Mobility / After the Round, Morning Walk, After Walking, Padel & Tennis both, After a Long Trip, Hotel Room Reset.
 - New: Posture Fix (2012), Wrists & Forearms (2013) and Chair Strength (2016) in At your desk; Morning Flow (2014) in Start your day;
   Bedtime Floor (2015) in Wind down & recover; Running → Shin & Calf Care (3004, appended so existing sport ids keep their history).
+
+## v93 — Got 2 minutes? Short one-place breaks (Claude, 16 December 2026)
+- Owner: the app's niche is short bursts in a busy day, not 10–20 minute sessions; group moves that fit together, e.g. floor only.
+- Six 2-minute breaks (4 moves × 30 s), each done in one place: Chair Break (2020), Standing Break (2021), Floor Break (2022),
+  Screen Break (2023, neck & wrists), Energy Boost (2024), Kitchen Counter (2025). `BREAKS` in app.js.
+- Home: "Got 2 minutes?" chips (At my desk, Standing, On the floor, Neck & wrists, Need energy, Kettle's on) above What feels tight;
+  See all jumps to the same group, now the first collection in Explore.
+- Every routine row says where it's done when all its moves fit one place (`posTag`: In a chair, Standing, On the floor).
