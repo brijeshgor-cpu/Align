@@ -1,4 +1,4 @@
-const releaseLabel='Align v64 · Updated <time datetime="2026-12-16">16 December 2026</time>'
+const releaseLabel='Align v65 · Updated <time datetime="2026-12-16">16 December 2026</time>'
 const prefs=JSON.parse(localStorage.getItem('align.preferences')||'{}')
 function preference(key,value){
  prefs[key]=value
@@ -117,6 +117,8 @@ function scoreLater(){localStorage.setItem('align.scoreLater',Date.now());show(0
 // routine card peeking at the side, dots under).
 // v64: the top spot is a swipe when there's something to set up: a name card (until a name is saved or skipped,
 // 'align.nameAsked'), the score invite (until the first check-in), then the routine card.
+// v65: ", Bobby" after a line when a name is set, else nothing.
+const nameTag=()=>prefs.name?', '+safeText(prefs.name):''
 const nameInvite=()=>!prefs.name&&!localStorage.getItem('align.nameAsked')
 function nameCard(){return `<form class="wake am invite name" onsubmit="event.preventDefault();saveName(this.n.value)"><span><small>Welcome to Align</small><b>What should we call you?</b><input name="n" type="text" maxlength="32" placeholder="Your first name" autocomplete="given-name" enterkeyhint="done"></span><div class="ibtn"><button class="pill">Save</button><button type="button" class="later" onclick="saveName('')">Skip</button></div></form>`}
 function saveName(v){v=v.trim();if(v)preference('name',v);localStorage.setItem('align.nameAsked','1');show(0)}

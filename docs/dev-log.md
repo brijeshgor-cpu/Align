@@ -400,3 +400,7 @@ Shared by ChatGPT (Codex) and Claude. Newest entries at the bottom. See `AGENTS.
 - Owner: new users get a "Welcome to Align · What should we call you?" card first in the top swipe (`nameCard()`), until
   they save or skip (`align.nameAsked`); the name (Settings → You) greets them: "Good morning, Bobby". The greeting now
   stays on the "next" card too. The top swipe takes any number of cards: name, score invite, routine.
+
+## v65 — Name on Custom and Saved (Claude, 16 December 2026)
+- Owner: with a name set, Custom reads "Bobby, create your own routine" and Saved's empty states "No saved routines yet,
+  Bobby" (`nameTag()`); without one, unchanged.

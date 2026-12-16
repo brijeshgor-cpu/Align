@@ -232,7 +232,7 @@ function results(){
 function savedSection(){
  const list=saved.filter(id=>category(id)===savedTab)
  const tabs=segments(names,savedTab,'savedView')
- if(!list.length)return tabs+`<div class="empty">${icon('Saved')}<h3>No saved ${['routines','exercises','custom routines'][savedTab]} yet</h3><p>Tap the heart on a ${['routine','movement','personal routine'][savedTab]} to keep it here.</p><button class="pill" onclick="show(${[1,5,6][savedTab]})">${['Explore routines','Browse exercises','Go to Custom'][savedTab]}</button></div>`
+ if(!list.length)return tabs+`<div class="empty">${icon('Saved')}<h3>No saved ${['routines','exercises','custom routines'][savedTab]} yet${nameTag()}</h3><p>Tap the heart on a ${['routine','movement','personal routine'][savedTab]} to keep it here.</p><button class="pill" onclick="show(${[1,5,6][savedTab]})">${['Explore routines','Browse exercises','Go to Custom'][savedTab]}</button></div>`
  return tabs+(savedTab===1?exerciseTiles(list):rows(list))
 }
 // v47: Activity in two tabs (owner's request, from Bend's dashboard): Stats (Align score gauge, six tiles, check-in,

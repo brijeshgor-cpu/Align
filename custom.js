@@ -31,7 +31,7 @@ function duration(n){
  return timeText(n*defaultSeconds())
 }
 function customSection(){
- return `<button class="create" onclick="buildRoutine()"><b>＋</b> Create your own routine</button>
+ return `<button class="create" onclick="buildRoutine()"><b>＋</b> ${prefs.name?safeText(prefs.name)+', create':'Create'} your own routine</button>
  <div class="bar"><small>My routines</small><button onclick="buildRoutine('running')">Try Running · 10 min</button></div>
  <div class="tools"><button onclick="pasteRoutine()">Add a shared routine</button></div>
  ${custom.length?'<label>'+icon('Search')+'<input id="mineQuery" placeholder="Find my routines" type="search" oninput="customCards()"></label><select id="mineArea" aria-label="Filter my routines" onchange="customCards()"><option value="">All areas</option>'+Object.keys(choices.Area).map(n=>'<option>'+n+'</option>').join('')+'</select>':''}
