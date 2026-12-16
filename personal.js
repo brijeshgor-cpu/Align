@@ -1,4 +1,4 @@
-const releaseLabel='Align v105 · Updated <time datetime="2026-12-16">16 December 2026</time>'
+const releaseLabel='Align v106 · Updated <time datetime="2026-12-16">16 December 2026</time>'
 const prefs=JSON.parse(localStorage.getItem('align.preferences')||'{}')
 function preference(key,value){
  prefs[key]=value
@@ -520,6 +520,6 @@ function pointsCard(){
  return `<section class="ptscard" id="ptsCard"><small>Movement points · this week</small><div class="ptshead"><b>${d.pts}</b><span>of ${d.target}</span>${over>=0?`<em class="gold">★ +${over} over target</em>`:`<em>${-over} to go · ${left?left+' day'+(left>1?'s':'')+' left':'last day'}</em>`}</div>
  <div class="ptsbar${over>=0?' gold':''}"><i style="width:${Math.min(100,d.pts/d.target*100)}%"></i></div>
  ${rows.length?`<dl class="ptsbrk">${rows.map(r=>`<dt>${r[0]}</dt><dd>${r[1]>0?'+':''}${r[1]}</dd>`).join('')}</dl>`:'<p class="gnote">Finish any routine to start earning. A 2-minute break is worth 7 points.</p>'}
- ${ws.length>1?`<div class="ptsweeks">${ws.map(w=>{const p=d.P[w]||0,t=d.T[w];return `<div title="${p} of ${t}"><span style="height:${p/mx*100}%" class="${p>=t?'won':''}${w===d.week?' now':''}"></span><i style="bottom:${t/mx*100}%"></i></div>`}).join('')}</div><p class="gnote">Last ${ws.length} weeks · line = target${d.run>1?' · '+d.run+' weeks in a row beaten':''}</p>`:''}
+ ${ws.length>1?`<div class="ptsweeks">${ws.map(w=>{const p=d.P[w]||0,t=d.T[w];return `<div title="${p} of ${t}"><span style="height:${p/mx*100}%" class="${p>=t?'won':''}${w===d.week?' now':''}"></span><i style="bottom:${t/mx*100}%"></i></div>`}).join('')}</div><div class="ptslabels">${ws.map(w=>`<span${w===d.week?' class="now"':''}>${w===d.week?'Now':new Date(1970,0,1+w*7-3).toLocaleDateString('en-GB',{day:'numeric',month:'short'})}</span>`).join('')}</div><p class="gnote">Weeks starting Monday · line = target${d.run>1?' · '+d.run+' weeks in a row beaten':''}</p>`:''}
  <details class="ptshow"><summary>How points work</summary><dl class="ptsrules"><dt>Each minute moved</dt><dd>+1</dd><dt>Each session you finish</dt><dd>+5</dd><dt>A session 2+ hours after your last one<small>Up to 3 a day</small></dt><dd>+5</dd><dt>Reaching your daily minutes goal</dt><dd>+10</dd><dt>Each move you’ve never done before<small>Up to 10 a session</small></dt><dd>+2</dd><dt>Today’s theme routine</dt><dd>+5</dd><dt>Most points in one day</dt><dd>60</dd></dl><p class="ptsnote"><b>Your target</b> is your last two weeks’ average plus 10%, so it grows with you. A quiet week only lowers it a little.</p></details></section>`
 }

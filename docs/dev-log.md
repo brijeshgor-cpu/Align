@@ -698,3 +698,9 @@ Owner chose Option A, next to the streak, a personal target, and celebrations wi
 
 - Owner: the paragraph was a hard-to-read block. It's now a list of each action and its points (`.ptsrules`), with the
   limits as small notes, and the target explained in one short line under it.
+
+## v106 — Week labels under the points bars (Claude, 16 December 2026)
+
+- Owner's request: each bar in Activity's Movement points chart is labelled with its week's Monday ("30 Nov"), the current
+  week "Now" (`.ptslabels`). Caption: "Weeks starting Monday · line = target". On phones of 380px or less the labels and
+  gaps shrink so 8 weeks fit. Help picture help/points.webp retaken.
