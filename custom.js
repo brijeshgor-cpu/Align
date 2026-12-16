@@ -106,7 +106,9 @@ function filterPanel(state=draft,refresh=matchesList){
 }
 function changeStep(i,action){
  const steps=draft.steps,t=draftTimes()
- if(action==='repeat'){steps.splice(i,0,steps[i]);t.splice(i,0,t[i])}
+// v42: "Add again" puts a copy at the end of the routine (same length), e.g. a calf stretch to start and finish;
+ // the arrows move it anywhere else.
+ if(action==='repeat'){steps.push(steps[i]);t.push(t[i]);draft.added=steps.length-1}
  else if(action==='remove'){steps.splice(i,1);t.splice(i,1)}
  else{[steps[i],steps[i+action]]=[steps[i+action],steps[i]];[t[i],t[i+action]]=[t[i+action],t[i]]}
  review(true)
@@ -138,11 +140,12 @@ function review(keep=false){
  ${steps.map((m,i)=>`<div class="step">${art(m)}<div><div class="sname">${i+1}. ${moves[m][0]}<span class="stime" data-st="${i}"><button aria-label="Shorter" data-d="-1" ${draft.times[i]<=15?'disabled':''} onclick="stepTime(${i},-15)">−</button><b>${clock(draft.times[i])}</b><button aria-label="Longer" data-d="1" ${draft.times[i]>=300?'disabled':''} onclick="stepTime(${i},15)">+</button></span></div><div class="tools">
  <button aria-label="Move up" ${i?'':'disabled'} onclick="changeStep(${i},-1)">↑</button>
  <button aria-label="Move down" ${i===steps.length-1?'disabled':''} onclick="changeStep(${i},1)">↓</button>
- <button onclick="changeStep(${i},'repeat')">Repeat</button><button onclick="changeStep(${i},'remove')">Remove</button></div></div></div>`).join('')}
+ <button onclick="changeStep(${i},'repeat')">Add again</button><button onclick="changeStep(${i},'remove')">Remove</button></div></div></div>`).join('')}
  ${draft.id?'<button class="danger" onclick="removeRoutine()">Delete routine</button>':''}
  <div class="dock"><button class="cta" onclick="storeRoutine()" ${steps.length?'':'disabled'}>Save routine</button></div>`
  document.querySelector('#title').value=draft.name
  if(!keep)scrollTo(0,0)
+ if(draft.added!=null){const row=document.querySelectorAll('.step')[draft.added];draft.added=null;if(row){row.classList.add('added');row.scrollIntoView({block:'center',behavior:'smooth'})}}
 }
 function persist(list){
  try{localStorage['align.custom']=JSON.stringify(list)}

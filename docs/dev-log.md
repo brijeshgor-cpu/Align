@@ -279,3 +279,8 @@ Shared by ChatGPT (Codex) and Claude. Newest entries at the bottom. See `AGENTS.
 - Owner saved the "My Running" link but couldn't find it: on iPhone the link opened in Safari, whose storage is
   separate from the Home Screen app. Custom → My routines → **Add a shared routine** (`pasteRoutine()`) takes a pasted
   link and runs the same import (`importLink(hash)` now takes the hash). Dialog text boxes are styled.
+
+## v42 — "Add again" puts a copy at the end (Claude, 16 December 2026)
+- Owner's Bend routine starts and ends with the wall calf stretch; Align's builder only repeated an exercise next to
+  itself. "Repeat" is now **Add again**: the copy (same length) goes to the end of the routine, is scrolled to and
+  briefly highlighted; ↑/↓ move it anywhere else.
