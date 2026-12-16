@@ -672,3 +672,24 @@ Shared by ChatGPT (Codex) and Claude. Newest entries at the bottom. See `AGENTS.
 - The routine card's small label now reads This morning / This afternoon / Tonight, or Up next; the done-for-today card reads Today.
 - Test: the greeting sits right after the header and the card doesn't repeat it; the name test reads `.greet`.
 - Help screenshots home.webp and home2.webp retaken.
+
+## v104 — Movement points and a weekly target (Claude, 16 December 2026)
+
+Owner's request: reward exercise with points and a weekly target to reach and beat, shown where the Align score was.
+Owner chose Option A, next to the streak, a personal target, and celebrations with milestone badges.
+- `pointsData()` (personal.js) works out points from the session history, so past weeks count from day one:
+  - 1 a minute, +5 a session, and +5 for a session 2+ hours after the last that day (up to 3 a day);
+  - +10 for the daily minutes goal, +2 a never-done move (up to 10 a session) and +5 for the day's theme routine;
+  - at most 60 a day.
+  Sessions now save their moves (`mv`).
+- Target: 70 in the first week, then 110% of the last two weeks' average, rounded to 5, between 60 and 250. It falls at most
+  15% and rises at most 30% a week.
+- Header pill: streak | points/target, the ring fills with the week's points and turns gold with ★ once beaten. The Align
+  score stays in Activity, and the monthly check-in prompt is unchanged.
+- Completion screen: "+N points · X of T this week"; a confetti card for a beaten target or a new badge (`pointsAfter`).
+- Activity → Stats opens with the Movement points card: total, bar, breakdown, last 8 weeks against target, and How points work.
+- Badges (`pointBadges`): 100/500/1,000/2,500/5,000/10,000 points, Target beaten, 3 weeks in a row, 10 targets beaten,
+  Spread it out, and 50/100 different moves. Badges already earned are marked seen once (`align.ptsInit`), so existing
+  users aren't flooded.
+- The Monday recap shows last week's points against target and this week's target.
+- Help: new "Movement points" section; the pill text is updated. Test: points, spread, cap, targets, pill and card.

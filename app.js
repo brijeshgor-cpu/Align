@@ -407,7 +407,7 @@ function historyList(){
 }
 function activity(){
  const lengths=historyLog.map(x=>x.steps??(x.name?null:routines[x.id]?.[1].length))
- const body=actTab===0?`${scoreGauge()}${statTiles()}${lengths.includes(null)?'<p class="gnote">Minutes exclude older custom sessions without recorded durations.</p>':''}${flexSection()}${achievements()}`
+ const body=actTab===0?`${pointsCard()}${scoreGauge()}${statTiles()}${lengths.includes(null)?'<p class="gnote">Minutes exclude older custom sessions without recorded durations.</p>':''}${flexSection()}${achievements()}`
   :`${calendar()}${historyList()}`
  return `<div class="act">${segments(['Stats','History'],actTab,'actView')}${body}${settings()}</div>`
 }
@@ -699,11 +699,13 @@ function step(i,mode='Move'){
   const full=completed.size===i
   if(full){
    const seconds=Object.values(elapsedByStep).reduce((a,b)=>a+b,0)
-   historyLog.push({date:Date.now(),steps:i,seconds,id:current,name:current===9000?'Quick Stretch':current===PROG_ID?routines[PROG_ID][0]:custom.find(r=>r.id===current)?.name,...(current===PROG_ID&&readProg()?{prog:readProg().g}:{})})
+   const ptsBefore=pointsData().pts
+   historyLog.push({date:Date.now(),steps:i,seconds,id:current,mv:sequence().slice(0,i),name:current===9000?'Quick Stretch':current===PROG_ID?routines[PROG_ID][0]:custom.find(r=>r.id===current)?.name,...(current===PROG_ID&&readProg()?{prog:readProg().g}:{})})
    localStorage['align.sessions']=JSON.stringify(historyLog)
    track('done',routineKey(current),i,seconds)
+   var ptsLine=pointsAfter(ptsBefore)
   }
-  main.innerHTML='<h1>'+(full?'Routine complete':'Session ended')+'</h1><p>'+completed.size+' of '+i+' exercises completed</p>'+(full&&current===PROG_ID&&readProg()?`<p class="pdone">${progDone(readProg())>=progTotal(readProg())?'Programme complete ★':'Day '+progDone(readProg())+' of '+progTotal(readProg())+' done.'} Your answers below shape the next session.</p>`:'')+(full?feelForm():'')+(full&&BREAK_NEXT[current]?'<button class="cta again2" onclick="track(\'tap\',\'again2\');saveFeel();detail('+BREAK_NEXT[current]+');start()">Another 2 minutes? '+routines[BREAK_NEXT[current]][0]+'</button>':'')+'<button class="'+(full&&BREAK_NEXT[current]?'cta quiet':'cta')+'" onclick="'+(full?'saveFeel();':'')+'show(0)">Done</button>'
+  main.innerHTML='<h1>'+(full?'Routine complete':'Session ended')+'</h1><p>'+completed.size+' of '+i+' exercises completed</p>'+(full?ptsLine:'')+(full&&current===PROG_ID&&readProg()?`<p class="pdone">${progDone(readProg())>=progTotal(readProg())?'Programme complete ★':'Day '+progDone(readProg())+' of '+progTotal(readProg())+' done.'} Your answers below shape the next session.</p>`:'')+(full?feelForm():'')+(full&&BREAK_NEXT[current]?'<button class="cta again2" onclick="track(\'tap\',\'again2\');saveFeel();detail('+BREAK_NEXT[current]+');start()">Another 2 minutes? '+routines[BREAK_NEXT[current]][0]+'</button>':'')+'<button class="'+(full&&BREAK_NEXT[current]?'cta quiet':'cta')+'" onclick="'+(full?'saveFeel();':'')+'show(0)">Done</button>'
   return
  }
  index=i

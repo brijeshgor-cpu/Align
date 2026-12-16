@@ -6,7 +6,7 @@ const helpSections=[
  ['Home','home',`<p><b>The top card</b> suggests what to do now: Wake Up in the morning, a routine for the afternoon and Sleep Ready in the evening. Once you’ve done it, it suggests the next one. In the evening it reminds you to keep your streak, and at weekends it offers a longer routine. Under it, a thin bar shows today’s minutes against your goal.</p>
 <p><b>The big cards</b> follow a theme for each day of the week: Monday desk reset, Tuesday neck & shoulders, Wednesday hips & lower back, Thursday upper body & posture, Friday energy & strength, Saturday a longer full-body session and Sunday recover & unwind. The first card is tagged <b>Today</b> with the theme, and a different routine leads it each week.</p>
 <p>Routines you’ve done today move to the end of the big cards with a ✓. On Mondays, the top card shows a recap of last week.</p>
-<p><b>The pill at the top right</b> shows your streak (🔥, days in a row) and your Align score. Its outline fills as you reach your daily goal.</p>`],
+<p><b>The pill at the top right</b> shows your streak (🔥, days in a row) and your Movement points this week against your target. Its outline fills as you earn points and turns gold when you beat the target. Tap it for the details.</p>`],
  ['Further down Home','home2',`<p>Under the cards: <b>Quick Stretch</b> builds a short routine for the areas you pick, <b>Body map</b> lets you tap where you feel tight, and <b>Programmes</b> are 2–4 week plans.</p>
 <p><b>Quick start</b> has two tabs, each with a Start button: <b>Do again</b> (routines you’ve done recently) and <b>Mine</b> (routines you’ve made and ones you’ve hearted).</p>
 <p><b>Got 2 minutes?</b> offers three two-minute breaks a day: swipe between them. The first suits the time of day; the other two change each day. Below them, pick one for where you are: at your desk, standing, on the floor, a screen break, an energy boost or while the kettle boils; when a break ends, <b>Another 2 minutes?</b> starts a different one, so short breaks can add up. Routine lists say when every move is done in one place (In a chair, Standing, On the floor), and <b>Where are you?</b> in Explore shows only those.</p>
@@ -17,10 +17,17 @@ const helpSections=[
  ['During a session','player',`<p>Each exercise plays a video with a timer. Before the next one you’ll see <b>3, 2, 1</b> with one beep. For stretches you hold, a <b>breathing pace</b> guides you: breathe in for 4 seconds and out for 6 (slower for Sleep Ready).</p>
 <p>The buttons under the timer go <b>back</b>, <b>pause</b> and <b>skip</b>. Tap <b>+10 sec</b> to stay longer and ⓘ for how to do the move. For moves done on each side, Align tells you when to switch.</p>`],
  ['Exercise details','exercise',`<p>Tap any exercise in a routine’s list (or ⓘ during a session) to see how to do it, why it helps and the muscles it works. <b>Do this one</b> opens it on its own: choose how long, then Start.</p>`],
+ ['Movement points','points',`<p>Every routine you finish earns points towards a weekly target. Short, regular breaks earn the most:</p>
+<ul><li><b>1 point a minute</b>, plus <b>5 for each session</b> you finish. A 2-minute break is worth 7.</li>
+<li><b>+5 for spreading out:</b> a session 2 hours or more after your last one that day (up to 3 a day).</li>
+<li><b>+10</b> when you reach your daily minutes goal, <b>+2</b> for each move you’ve never done before and <b>+5</b> for today’s theme routine.</li>
+<li>Up to 60 points a day. Weeks start on Monday.</li></ul>
+<p><b>Your target</b> starts at 70 and then follows your last two weeks plus 10%, so it grows with you. A quiet week only lowers it a little.</p>
+<p>Beat it and the pill turns gold. Milestone badges (points totals, targets beaten, 3 weeks in a row, spreading out, trying new moves) are in Activity → Stats → Challenges & badges.</p>`],
  ['Your Align score','score',`<p>Your score is out of 100:</p>
 <ul><li><b>Flexibility, up to 70.</b> A 2-minute check-in with 4 quick self-tests (sit and reach, shoulder reach, hip opening and neck turn). You score each from 1 to 5. Do it once a month.</li>
 <li><b>Consistency, up to 30.</b> Stretch on 10 of the last 14 days for full marks: 3 points a day, any routine.</li></ul>
-<p>Activity → Stats shows your score, streaks and minutes, with routines to raise your weakest test. You can re-check any time.</p>`],
+<p>Activity → Stats shows your Movement points, score, streaks and minutes, with routines to raise your weakest test. You can re-check any time.</p>`],
  ['Your history','history',`<p>Activity → History has a calendar of the days you stretched. Use ‹ › to go back a month, and tap a day to see its sessions.</p>`],
  ['Create your own routine','custom',`<p>In <b>Custom</b>, tap Create your own routine and pick exercises. You can set each exercise’s time, change the order, and use <b>Add again</b> to repeat a move (for example a calf stretch at the start and the end).</p>
 <p><b>Share</b> sends a link so a friend gets their own copy. Paste one you’ve been sent with Add a shared routine.</p>`],

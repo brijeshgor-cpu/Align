@@ -1,4 +1,4 @@
-const releaseLabel='Align v103 · Updated <time datetime="2026-12-16">16 December 2026</time>'
+const releaseLabel='Align v104 · Updated <time datetime="2026-12-16">16 December 2026</time>'
 const prefs=JSON.parse(localStorage.getItem('align.preferences')||'{}')
 function preference(key,value){
  prefs[key]=value
@@ -90,7 +90,7 @@ function joinPlan(number,id){
  detail(id)
 }
 function achievements(){
- const badges=[[historyLog.length>=1,'First session'],[historyLog.length>=10,'10 sessions'],[historyLog.length>=50,'50 sessions'],[streak()>=7,'7-day streak'],[custom.length>0,'Routine creator']]
+ const badges=[[historyLog.length>=1,'First session'],[historyLog.length>=10,'10 sessions'],[historyLog.length>=50,'50 sessions'],[streak()>=7,'7-day streak'],[custom.length>0,'Routine creator'],...pointBadges().map(b=>[b[2],b[1]])]
  return `<details class="card-d"><summary>Challenges & badges<small>${badges.filter(b=>b[0]).length}/${badges.length} badges</small></summary><p class="gnote">Finish a programme routine on separate days. Rest days won’t erase progress.</p><div class="group">${challengeCards()}</div><h4 class="gcap">Badges</h4><div class="badges">${badges.map(([won,title])=>`<span class="${won?'won':''}">${won?'★':'○'} ${title}</span>`).join('')}</div></details>`
 }
 // v30/v31: a 3-minute routine on Home that fits the time of day: Wake Up 4am–noon, Sleep Ready 6pm–4am, neither in
@@ -168,7 +168,8 @@ const recapInvite=()=>new Date().getDay()===1&&weekStats(thisWeek()-1).days>0&&+
 function recapCard(){
  const w=thisWeek(),a=weekStats(w-1),b=weekStats(w-2),diff=a.days-b.days
  const vs=b.days?diff>0?`${diff} more day${diff>1?'s':''} than the week before`:diff<0?`${-diff} fewer than the week before`:'Same as the week before':'Your first full week'
- return `<div class="wake am invite recap"><span><small>Last week</small><b>${a.days} day${a.days>1?'s':''} · ${a.mins} min</b>${a.best>1?`Best run ${a.best} days · `:''}${vs}</span><div class="ibtn"><button class="pill" onclick="localStorage.setItem('align.recapSeen',${w});detail(deckOrder()[0]);start()">Start the week</button><button class="later" onclick="localStorage.setItem('align.recapSeen',${w});show(0)">Close</button></div></div>`
+ const d=pointsData(),lp=d.P[w-1]||0,lt=d.T[w-1]
+ return `<div class="wake am invite recap"><span><small>Last week</small><b>${a.days} day${a.days>1?'s':''} · ${lp} points${lt&&lp>=lt?' ★':''}</b>${lt?`${lp>=lt?'Target beaten':lp+' of '+lt+' target'} · this week’s is ${d.target}<br>`:''}${a.best>1?`Best run ${a.best} days · `:''}${vs}</span><div class="ibtn"><button class="pill" onclick="localStorage.setItem('align.recapSeen',${w});detail(deckOrder()[0]);start()">Start the week</button><button class="later" onclick="localStorage.setItem('align.recapSeen',${w});show(0)">Close</button></div></div>`
 }
 function wakeCard(){
  const cards=[...(installInvite()?[installCard()]:[]),...(nameInvite()?[nameCard()]:[]),...(scoreInvite()?[inviteCard()]:[]),...(recapInvite()?[recapCard()]:[]),routineCard()]
@@ -193,9 +194,9 @@ function routineCard(){
 }
 // v50: the header's status pill: streak, then the Align score; the ring around it fills with today's minutes.
 function statusPill(){
- const goal=(prefs.goal||10)*60,done=historyLog.filter(x=>day(new Date(x.date))===day(new Date())).reduce((a,x)=>a+sessionSeconds(x),0),sc=alignScore()
- const m=Math.round(done/6)/10
- return `<div class="status" style="--done:${Math.min(360,done/goal*360)}deg"><div><button onclick="actTab=0;show(3)" aria-label="Streak ${streak()} days, ${m} of ${goal/60} minutes today">${icon('Streak')} ${streak()}</button><i></i><button class="sc" onclick="${sc?"actTab=0;show(3);setTimeout(()=>document.querySelector('.gauge')?.scrollIntoView({block:'center'}),50)":'checkIn()'}" aria-label="Align score ${sc?sc.total:'not set'}">${sc?sc.total:'–'}</button></div></div>`
+ ptsInit()
+ const d=pointsData(),won=d.pts>=d.target
+ return `<div class="status${won?' gold':''}" style="--done:${Math.min(360,d.pts/d.target*360)}deg"><div><button onclick="actTab=0;show(3)" aria-label="Streak ${streak()} days">${icon('Streak')} ${streak()}</button><i></i><button class="sc" onclick="actTab=0;show(3);setTimeout(()=>document.getElementById('ptsCard')?.scrollIntoView({block:'start'}),50)" aria-label="${d.pts} of ${d.target} Movement points this week">${d.pts}<small>${won?'★':'/'+d.target}</small></button></div></div>`
 }
 function sessionSeconds(x){return x.seconds??(x.steps??(x.name?0:routines[x.id]?.[1].length||0))*30}
 function dashboard(){
@@ -437,4 +438,88 @@ function flexSection(){
  <div class="group">${flexTests.map(([name,,,levels],i)=>`<div class="flexrow"><span>${name}<small>${levels[last.s[i]-1]}</small></span>${spark(i)}<b>${last.s[i]}/5</b></div>`).join('')}</div>
  ${flexImprove(last)}
  <p class="gnote flexnext">${devMode()?'<button class="linkbtn" onclick="resetScore()">Reset score (testing)</button> · ':''}${flexDue()?'Your check-in is due: the same four questions again, about 2 minutes. Nothing is lost if you leave it; your score keeps your last answers until you do it.':`On ${next.toLocaleDateString('en-GB',{day:'numeric',month:'long'})} Home and this page ask you the same four questions again. If you miss it, it stays due until you do it, and your score keeps your last answers. You can re-check any time with Re-check.`}</p></div>`
+}
+// v104 (owner): Movement points, a weekly target to reach and beat, in the header pill next to the streak (the Align
+// score moved out of the pill; it stays in Activity). Points reward short, frequent bursts: 1 a minute, +5 a session,
+// +5 for a session 2+ hours after the last that day (3 a day), +10 for the day's minutes goal, +2 a move never done
+// before (10 a session), +5 for the day's theme routine (once a day), at most 60 a day. Weeks start on Monday.
+// Target: 70 in the first week, then 110% of the last 2 weeks' average, rounded to 5, between 60 and 250, falling at
+// most 15% and rising at most 30% a week, so a missed week only lowers it a little.
+const PT={min:1,done:5,spread:5,goal:10,newMv:2,newCap:10,theme:5,day:60,start:70,lo:60,hi:250}
+const wkOf=n=>Math.floor((n+3)/7)
+const r5=v=>Math.round(v/5)*5
+function movesOf(x){return x.mv||(x.id!==9000&&x.id!==PROG_ID&&routines[x.id]?.[1]?.length===x.steps?routines[x.id][1]:null)}
+let PTS=null
+function pointsData(){
+ const now=new Date(),key=historyLog.length+'|'+(historyLog.at(-1)?.date||0)+'|'+dayNum(now)+'|'+(prefs.goal||10)
+ if(PTS?.key===key)return PTS
+ const goal=(prefs.goal||10)*60,log=[...historyLog].sort((a,b)=>a.date-b.date),seen=new Set(),per=new Map(),P={},B={},days=new Map()
+ let total=0,spreadDay=0
+ for(const x of log){const n=dayNum(new Date(x.date));if(!days.has(n))days.set(n,[]);days.get(n).push(x)}
+ for(const [n,list] of days){
+  const w=wkOf(n),b=B[w]??={min:0,done:0,spread:0,goal:0,newMv:0,theme:0,cap:0}
+  let tot=0,secs=0,spread=0,last=null,theme=false,hit=false
+  for(const x of list){
+   const s=sessionSeconds(x),parts={min:Math.round(s/60)*PT.min,done:PT.done,spread:0,goal:0,newMv:0,theme:0};secs+=s
+   if(last!==null&&x.date-last>=2*36e5&&spread<3){parts.spread=PT.spread;spread++}
+   last=x.date
+   let nm=0;for(const m of movesOf(x)||[])if(!seen.has(m)){seen.add(m);nm++}
+   parts.newMv=Math.min(PT.newCap,nm*PT.newMv)
+   if(!theme&&dayTheme(new Date(x.date))[1].includes(x.id)){parts.theme=PT.theme;theme=true}
+   if(!hit&&secs>=goal){parts.goal=PT.goal;hit=true}
+   const raw=Object.values(parts).reduce((a,v)=>a+v,0),p=Math.max(0,Math.min(raw,PT.day-tot))
+   for(const k in parts)b[k]+=parts[k];b.cap+=p-raw
+   tot+=p;per.set(x.date,p)
+  }
+  spreadDay=Math.max(spreadDay,spread)
+  P[w]=(P[w]||0)+tot;total+=tot
+ }
+ const cur=wkOf(dayNum(now)),first=log.length?wkOf(dayNum(new Date(log[0].date))):cur,T={}
+ for(let w=first;w<=cur;w++){
+  if(w===first){T[w]=PT.start;continue}
+  const a=P[w-1]||0,b=w-2>=first?P[w-2]||0:a
+  T[w]=Math.min(Math.max(r5(1.1*(a+b)/2),PT.lo,r5(.85*T[w-1])),PT.hi,r5(1.3*T[w-1]))
+ }
+ let run=0;for(let w=P[cur]>=T[cur]?cur:cur-1;w>=first&&(P[w]||0)>=T[w];w--)run++
+ const beaten=Object.keys(T).filter(w=>(P[w]||0)>=T[w]).length
+ return PTS={key,week:cur,pts:P[cur]||0,target:T[cur],brk:B[cur]||{},P,T,first,per,total,run,beaten,moves:seen.size,spreadDay}
+}
+// Milestone badges for points; each is celebrated once (keys in 'align.celebrated', prefixed pb:).
+function pointBadges(d=pointsData()){
+ return [...[100,500,1000,2500,5000,10000].map(n=>['pts'+n,n.toLocaleString('en-GB')+' points',d.total>=n,'You’ve earned '+n.toLocaleString('en-GB')+' Movement points.']),
+  ['beat1','Target beaten',d.beaten>=1,'You beat your weekly target. Next week’s goes up a little.'],
+  ['beat3','3 weeks in a row',d.run>=3,'Three weekly targets beaten in a row.'],
+  ['beat10','10 targets beaten',d.beaten>=10,'Ten weeks over target. That’s a habit.'],
+  ['spread','Spread it out',d.spreadDay>=2,'Three short sessions spread through one day: the best way to stretch.'],
+  ...[50,100].map(n=>['moves'+n,n+' different moves',d.moves>=n,'You’ve tried '+n+' different moves.'])]
+}
+function newPointBadges(){
+ const seen=JSON.parse(localStorage.getItem('align.celebrated')||'[]'),won=pointBadges().filter(b=>b[2])
+ const fresh=won.filter(b=>!seen.includes('pb:'+b[0]))
+ if(fresh.length)localStorage.setItem('align.celebrated',JSON.stringify([...seen,...fresh.map(b=>'pb:'+b[0])]))
+ return fresh
+}
+// The first time v104 runs, badges already earned from past sessions are marked as seen without a celebration.
+function ptsInit(){if(!localStorage.getItem('align.ptsInit')){newPointBadges();localStorage.setItem('align.ptsInit','1')}}
+function confetti(){return animate()?'<div class="confetti">'+Array.from({length:24},(_,k)=>`<i style="--x:${(k*37)%100}%;--d:${(k%6)*.12}s;--c:${['#E07A5F','#3BA99B','#F2C14E','#9CC5A1'][k%4]}"></i>`).join('')+'</div>':''}
+// After a finished session: the line on the completion screen, and a celebration for a beaten target or a new badge.
+function pointsAfter(before){
+ const d=pointsData(),left=6-((dayNum(new Date())+3)%7),gain=d.pts-before,crossed=before<d.target&&d.pts>=d.target,fresh=newPointBadges()
+ const line=`<p class="ptsgain"><b>+${gain} point${gain===1?'':'s'}</b> · ${d.pts} of ${d.target} this week${d.pts>=d.target?' ★':''}</p>`
+ const ev=[...(crossed?[['Weekly target beaten!',`${d.pts} of ${d.target} points${left?` with ${left} day${left>1?'s':''} to go. Everything from here is a bonus.`:'. Next week’s target goes up a little.'}`]]:[]),...fresh.map(b=>['New badge: '+b[1],b[3]])]
+ if(crossed)track('tap','wktarget')
+ if(ev.length)setTimeout(()=>{if(document.querySelector('dialog[open]'))return
+  const d2=modal('',`<div class="celebrate">${confetti()}<b>${ev[0][0]}</b><p>${ev[0][1]}</p>${ev.slice(1).map(e=>`<p class="more">★ ${e[0]}</p>`).join('')}<button class="pill" onclick="this.closest('dialog').close()">Nice!</button></div>`);d2.classList.add('cele')},400)
+ return line
+}
+// Activity → Stats: this week's points, where they came from, the last 8 weeks against their targets, and badges.
+function pointsCard(){
+ const d=pointsData(),b=d.brk,left=6-((dayNum(new Date())+3)%7),over=d.pts-d.target
+ const rows=[['Minutes moved',b.min],['Sessions finished',b.done],['Spread through the day',b.spread],['Daily goal reached',b.goal],['New moves tried',b.newMv],['Today’s theme',b.theme],['Daily limit (60)',b.cap]].filter(r=>r[1])
+ const ws=Array.from({length:8},(_,k)=>d.week-7+k).filter(w=>w>=d.first),mx=Math.max(...ws.map(w=>Math.max(d.P[w]||0,d.T[w]||0)),1)
+ return `<section class="ptscard" id="ptsCard"><small>Movement points · this week</small><div class="ptshead"><b>${d.pts}</b><span>of ${d.target}</span>${over>=0?`<em class="gold">★ +${over} over target</em>`:`<em>${-over} to go · ${left?left+' day'+(left>1?'s':'')+' left':'last day'}</em>`}</div>
+ <div class="ptsbar${over>=0?' gold':''}"><i style="width:${Math.min(100,d.pts/d.target*100)}%"></i></div>
+ ${rows.length?`<dl class="ptsbrk">${rows.map(r=>`<dt>${r[0]}</dt><dd>${r[1]>0?'+':''}${r[1]}</dd>`).join('')}</dl>`:'<p class="gnote">Finish any routine to start earning. A 2-minute break is worth 7 points.</p>'}
+ ${ws.length>1?`<div class="ptsweeks">${ws.map(w=>{const p=d.P[w]||0,t=d.T[w];return `<div title="${p} of ${t}"><span style="height:${p/mx*100}%" class="${p>=t?'won':''}${w===d.week?' now':''}"></span><i style="bottom:${t/mx*100}%"></i></div>`}).join('')}</div><p class="gnote">Last ${ws.length} weeks · line = target${d.run>1?' · '+d.run+' weeks in a row beaten':''}</p>`:''}
+ <details class="ptshow"><summary>How points work</summary><p>1 point a minute, +5 for each session you finish, +5 for a session 2+ hours after your last one that day (up to 3 a day), +10 for your daily minutes goal, +2 for each move you’ve never done before and +5 for today’s theme routine. Up to 60 a day. Your target follows your last two weeks plus 10%, so it grows with you, and a quiet week only lowers it a little.</p></details></section>`
 }

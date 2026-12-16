@@ -296,6 +296,27 @@ const server = http.createServer((req, res) => {
     const r = await page.evaluate(() => { show(0); const m = document.querySelector('main'); return { pill: !!m.querySelector('header .status .sc'), wake: m.querySelectorAll('.wake:not(.invite)').length, score: !!m.querySelector('button.score'), goal: !!m.querySelector('.goal'), tools: [...m.querySelectorAll('.deck~.actions button')].map(b => b.textContent).join('|') } })
     if (!r.pill || r.wake !== 1 || r.score || r.goal || !/Quick Stretch\|Body map/.test(r.tools)) throw Error(JSON.stringify(r))
   })
+  await step('v104: Movement points: per-session points, spread bonus, daily cap, adaptive target, pill and Activity card', async () => {
+    const r = await page.evaluate(() => {
+      const keep = historyLog.slice(), w = thisWeek(), mon = new Date(); mon.setDate(mon.getDate() - ((mon.getDay() + 6) % 7) - 14); mon.setHours(9, 0, 0, 0)
+      const at = (d, h) => { const x = new Date(mon); x.setDate(x.getDate() + d); x.setHours(h, 0, 0, 0); return +x }
+      // two weeks ago: one 2-minute break (7 + new moves); last week: three breaks on one day, spread out
+      historyLog.length = 0
+      historyLog.push({ date: at(0, 9), steps: 4, seconds: 120, id: 2020, mv: [1, 2, 3, 4] })
+      historyLog.push({ date: at(7, 9), steps: 4, seconds: 120, id: 2020, mv: [1, 2, 3, 4] }, { date: at(7, 12), steps: 4, seconds: 120, id: 2020, mv: [1, 2, 3, 4] }, { date: at(7, 15), steps: 4, seconds: 120, id: 2020, mv: [1, 2, 3, 4] })
+      // a long day this week is capped at 60
+      const today = new Date(); today.setHours(1, 0, 0, 0)
+      for (let k = 0; k < 4; k++) historyLog.push({ date: +today + k * 6e4, steps: 4, seconds: 1200, id: 2020, mv: [1, 2, 3, 4] })
+      PTS = null; const d = pointsData()
+      const res = { a: d.P[w - 2], b: d.P[w - 1], t1: d.T[w - 2], t2: d.T[w - 1], t3: d.target, now: d.pts, spread: d.spreadDay }
+      show(0); res.pill = document.querySelector('main header .status .sc')?.innerText.replace(/\s/g, '')
+      actTab = 0; show(3); res.card = !!document.querySelector('main #ptsCard .ptshead')
+      historyLog.length = 0; historyLog.push(...keep); PTS = null; show(0)
+      return res
+    })
+    // 2+5+8 new moves = 15; last week 7+12+12 = 31 (+ theme bonus if 2020 is in that day's theme: not, so 31)
+    if (r.a !== 15 || r.b !== 31 || r.t1 !== 70 || r.t2 !== 60 || r.t3 !== 60 || r.now !== 60 || r.spread !== 2 || !/^60★$/.test(r.pill) || !r.card) throw new Error(JSON.stringify(r))
+  })
   await step('v103: the greeting has its own line under the logo, above the first card, and the card no longer repeats it', async () => {
     const r = await page.evaluate(() => { show(0); const g = document.querySelector('main header.home + .greet'), w = document.querySelector('main .wake:not(.invite):not(.name) small')
       return { g: g?.innerText || '', w: w?.innerText || '', c: g && getComputedStyle(g).color, t: getComputedStyle(document.querySelector('main .brand')).color } })
@@ -347,7 +368,7 @@ const server = http.createServer((req, res) => {
       const again2 = milestone()?.[0] !== ms
       historyLog = keepH; custom = keepC; saved = keepS; for (const k in routines) if (!(k in keepR)) delete routines[k]
       localStorage.removeItem('align.qsTab2'); if (keepCel) localStorage['align.celebrated'] = keepCel; else localStorage.removeItem('align.celebrated'); show(0)
-      return { n: cards.length, tag, doneLast, line, tabs, mine, fav, still, again, kept, chips, noTiles, install, install2, st, recap: /3 days · 15 min/.test(recap) && /Best run 2 days/.test(recap), ms, dlg, again2 }
+      return { n: cards.length, tag, doneLast, line, tabs, mine, fav, still, again, kept, chips, noTiles, install, install2, st, recap: /3 days · \d+ points/.test(recap) && /Best run 2 days/.test(recap), ms, dlg, again2 }
     })
     if (r.n !== 7 || r.tag !== 1 || !r.doneLast || !/4 of 10 min/.test(r.line) || r.tabs !== 'Do again|Mine' || !r.mine || !r.fav || !r.still || !r.again || r.kept !== 'Mine' || r.chips !== 6 || !r.noTiles || !r.install || r.install2 || !r.recap || r.ms !== 'streak7' || !r.dlg || !r.again2) throw Error(JSON.stringify(r))
   })
