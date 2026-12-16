@@ -6,7 +6,7 @@ Claim an item in `docs/dev-log.md` before starting it.
 | # | Improvement | Status |
 |---|---|---|
 | R1 | Smoke tests before every release (every tab, a routine, Quick Stretch, backup/restore; fail on any error) | **Done v18** (`tools/check.cjs`) |
-| R2 | Illustrated motion: 4 frames per moving exercise, cross-faded in the player | **Done v15** (79 of 80; Big Toe Lifts keeps its still) |
+| R2 | Illustrated motion: 4 frames per moving exercise, cross-faded in the player | **Done v15**; replaced by clay videos in v25 |
 | R3 | Smarter routines: hold time per exercise, group moves by position (standing / seated / floor) | **Done v18** |
 | R4 | Real reminders: web push for the Home Screen app via a small Cloudflare Worker | **Done v20** (`worker/push.js`) |
 | R5 | Tidy Explore: one Sports section, routines grouped by goal | **Done v19** |
@@ -17,3 +17,4 @@ Claim an item in `docs/dev-log.md` before starting it.
 |  | Activity & Settings tidy (owner request) | Done v22 |
 |  | Visual rebrand "Coast" (owner request) | Done v23 |
 |  | Own content: routine names, why/easier/harder for 100 exercises, Align score | Done v24 |
+|  | Clay videos for all 100 exercises (replaces the motion frames and pose sheets) | Done v25 |

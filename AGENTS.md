@@ -43,3 +43,7 @@ Align must stay visibly distinct from other stretching apps (the owner may relea
 - Shapes: art, thumbnails and the timer are arches (round top, soft corners), not circles. Progress fills bottom-up
   ("rising tide", `--pct`), not as a ring.
 - Logo: a figure stretching inside an arch (`logo.svg`, `icon.png`).
+- Exercise art (v25): one 5-second looping clay video per exercise (`video/{i}.mp4`, 720px square, H.264, no audio)
+  and its still in `video/thumbs.webp` (10x10, 240px tiles, index order). Style and cast are in `tools/video_spec.py`
+  (soft matte 3D clay, four characters in Coast colours, sand studio with a cream arch); a new exercise needs a clip in
+  the same style, the next index, and a thumbs.webp rebuild. Sided exercises are filmed one way and mirrored by the app.

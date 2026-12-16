@@ -50,17 +50,8 @@ Home:'M3 10L12 3L21 10V21H15V14H9V21H3Z',
 Search:'M10 3a7 7 0 1 0 .01 0M15 15l6 6',Back:'M15 5l-7 7 7 7',Next:'M9 5l7 7-7 7',Close:'M5 5l14 14M19 5L5 19',Pause:'M8 5v14M16 5v14',Play:'M6 4l13 8-13 8Z',Streak:'M11 2Q12 10 16 11L18 7C29 27 -4 27 5 10Q7 6 11 2Z'}
 const icon=k=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+icons[k]+'"/></svg>'
 function art(i){
- // Exercises with motion frames use their first frame, so lists match the player.
- if(hasFrames(i)){
-  const k=[...framesIds].indexOf(i),rows=Math.ceil(framesIds.size/10)
-  return '<i class="art" style="background-image:url(motion/thumbs.webp);background-size:1000% '+rows*100+'%;background-position:'+(k%10)*100/9+'% '+Math.floor(k/10)*100/(rows-1)+'%"></i>'
- }
- const original=i<16
- const tile=original?i:(i-16)%12
- const sheet=original?'poses.webp':'poses-'+Math.floor((i-16)/12)+'.webp'
- const rows=original?4:3
- const x=tile%4*100/3,y=Math.floor(tile/4)*100/(rows-1)
- return '<i class="art" style="background-image:url('+sheet+');background-size:400% '+rows*100+'%;background-position:'+x+'% '+y+'%"></i>'
+ if(hasVideo(i))return stillArt(i)
+ return '<i class="art"></i>'
 }
 const btn=(k,action,cls='round')=>'<button class="'+cls+'" aria-label="'+k+'" onclick="'+action+'">'+icon(k)+'</button>'
 const ids=routines.map((_,i)=>i)
@@ -247,7 +238,7 @@ function detail(i){
  if(main.querySelector('nav'))returnY=scrollY
  current=i
  const [name,data]=routines[i]
- preloadFrames(data)
+ preloadVideos(data)
  chosen=i===9000?30:custom.find(r=>r.id===i)?.seconds||defaultSeconds()
  main.innerHTML='<header>'+btn('Back','show()')+'<h1>'+name+'</h1>'+(i===9000?'':btn('Saved','save()',saved.includes(i)?'round marked':'round'))+'</header><div id="timing">'+timing(data.length)+'</div>'+feelHint(i)+'<button class="cta" onclick="start()">Start</button><p>Move gently within a comfortable range. Stop if you feel pain or dizziness. Pause to change positions.</p>'+(data.length===1?'<div class="row"><div class="thumb">'+art(data[0])+'</div><span>'+moves[data[0]][1]+'</span></div>':rows(data,true))
  main.querySelector('.cta').insertAdjacentHTML('afterend',`<div class="tools">
@@ -331,7 +322,7 @@ function start(data=null){
  completed=new Set(data?.completed)
  elapsedByStep=data?.elapsed||{}
  awake()
- preloadFrames(sequence())
+ preloadVideos(sequence())
  step(data?.index||0,enabled('prep')?'Prepare':'Move')
 }
 function step(i,mode='Move'){
@@ -357,13 +348,16 @@ function step(i,mode='Move'){
  const next=sequence()[i+1]
  total=remaining=1000*(moving?stepSeconds(sequence(),i):mode==='Prepare'?5:prefs.rest)
  checkpoint=total/2
+ // Prepare and Move show the same exercise: keep its clip running across the change instead of restarting it.
+ const keep=document.querySelector('.ring .art[data-video="'+m+'"] video')
  main.innerHTML=`<div class="player"><header>${btn('Close','exitSession()')}<b>${i+1} of ${sequence().length}</b>
  <button class="round" aria-label="Exercise information" onclick="info(${m})">ⓘ</button>
- ${hasFrames(m)?(cardMode()?'<button class="round" aria-label="Show movement" onclick="toggleArt(this)">▶</button>':'<button class="round" aria-label="Show still picture" onclick="toggleArt(this)">▧</button>'):''}</header>
+ ${hasVideo(m)?(cardMode()?'<button class="round" aria-label="Show movement" onclick="toggleArt(this)">▶</button>':'<button class="round" aria-label="Show still picture" onclick="toggleArt(this)">▧</button>'):''}</header>
  <div class="ring">${playerArt(m)}</div><div><small>${moving?'':mode+' · Up next'}</small><h2>${moves[m][0]}</h2><p id="moveText">${moveText(m)}</p>${levelSwitch(m)}<b id="side" aria-live="polite"></b></div>
  <div><div id="time"></div>${moving?'<button class="pill" onclick="extend()">+10 sec</button>':'<button class="pill" onclick="step(index)">Start now</button>'}</div>
  <div class="controls">${btn('Back','step(Math.max(0,index-1))')}<button class="round" id="toggle" onclick="toggleTimer()"></button>${btn('Next',moving?'step(index+1)':'step(index)')}</div>
  ${moving&&next!==undefined?`<div class="nextMove">${art(next)}<div><small>Up next</small><br>${moves[next][0]}</div></div>`:''}</div>`
+ if(keep)document.querySelector('.ring video')?.replaceWith(keep)
  scrollTo(0,0)
  speak(moving?moves[m][0]:mode+'. Up next, '+moves[m][0])
  paused=true
@@ -377,8 +371,7 @@ function extend(){
  paintTimer()
 }
 // Preserve the movement speed when duration changes. Only the hold length varies.
-// Prepare and Rest show the coming exercise moving too; Prepare is one 5 s cycle, so the movement runs on
-// into the timed part without a jump.
+// Prepare and Rest show the coming exercise moving too; the clip carries on into the timed part (see step()).
 function drawMovement(){
  const elapsed=total-remaining
  if(phase!=='Move')return demonstrate(sequence()[index],elapsed/1000,false,total/1000)
@@ -411,13 +404,12 @@ function paintTimer(){
  document.querySelector('#time').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')
  {const r=document.querySelector('.ring');if(r)r.style.setProperty('--progress',(1-remaining/total)*360+'deg');if(r)r.style.setProperty('--pct',(1-remaining/total)*100+'%')}
 }
-// Exercises with illustrated motion frames (motion/{index}.webp, a 2x2 sprite) move by default;
-// the rest show their still card. The choice is remembered.
+// Every exercise has a looping video (video/{index}.mp4) over its still; it plays by default and the
+// still-picture choice is remembered.
 function cardMode(){return localStorage.getItem('align.playerArt')==='still'}
 function playerArt(m){
- preloadFrames([m,sequence()[index+1]])
- if(hasFrames(m)&&!cardMode())return art(m).replace('class="art"','class="art frames" data-frames="'+m+'"').replace('></i>','>')+'<b style="background-image:url(motion/'+m+'.webp)"></b><b style="background-image:url(motion/'+m+'.webp)"></b></i>'
- if(hasFrames(m))return '<i class="art" data-still="true" style="background-image:url(motion/'+m+'.webp);background-size:200% 200%;background-position:0 0"></i>'
+ preloadVideos([m,sequence()[index+1]])
+ if(hasVideo(m))return videoArt(m,cardMode())
  return art(m).replace('<i ','<i data-still="true" ')
 }
 // Switch artwork without touching the session clock or pause state.
@@ -435,7 +427,7 @@ function toggleTimer(){
  const b=document.querySelector('#toggle')
  b.ariaLabel=paused?'Play':'Pause'
  b.innerHTML=icon(b.ariaLabel)
- if(paused){window.speechSynthesis?.cancel();clearInterval(interval);remaining=Math.max(1,end-Date.now())}
+ if(paused){document.querySelector('.ring video')?.pause();window.speechSynthesis?.cancel();clearInterval(interval);remaining=Math.max(1,end-Date.now())}
  else{end=Date.now()+remaining;interval=setInterval(tick,33);tick()}
 }
 function exitSession(){window.speechSynthesis?.cancel();clearInterval(interval);lock?.release();const length=chosen;detail(current);setTiming(length)}
@@ -468,7 +460,6 @@ if('serviceWorker' in navigator && location.protocol!=='file:'){
   }
   controlled=true
  })
- workers.ready.then(r=>setTimeout(()=>r.active?.postMessage('cache-motion'),3000))
  workers.register('./sw.js',{updateViaCache:'none'}).then(registration=>{
   document.addEventListener('visibilitychange',()=>{
    if(!document.hidden && navigator.onLine) registration.update().catch(()=>{})

@@ -22,7 +22,7 @@ body.light[data-tint=Sage]{--accent:#5E7F4E;--accentText:#4D6A3F;--ink:#fff}
 body.light[data-tint=Sun]{--accent:#C9932F;--accentText:#8E6516;--ink:#2B1E05}
 
 select{display:block;width:100%;padding:13px 16px;margin:16px 0;font:inherit;background:var(--s2);border:1px solid var(--line);border-radius:14px;color:var(--accent)}
-.brand{display:flex;align-items:center;gap:8px;margin-top:5px}.brand img{width:1.12em}.ring .neck{background-image:url(neck.webp);background-size:500% 500%}
+.brand{display:flex;align-items:center;gap:8px;margin-top:5px}.brand img{width:1.12em}
 .marked svg{fill:var(--accent)}.player header{margin:0;border:none}body:has(.player){padding-bottom:env(safe-area-inset-bottom)}
 *{box-sizing:border-box}body{margin:auto;background:var(--bg);color:var(--text);font:16px -apple-system,BlinkMacSystemFont,Arial,sans-serif;max-width:500px;padding:calc(22px + env(safe-area-inset-top)) 5% calc(115px + env(safe-area-inset-bottom));padding-inline:min(5vw,24px)}
 button,input{font:inherit;color:inherit;border:none;background:none;padding:0;cursor:pointer;touch-action:manipulation}
@@ -35,7 +35,7 @@ svg{width:25px;height:25px;vertical-align:middle;fill:none;stroke:currentColor;s
 .deck::-webkit-scrollbar{display:none}
 .card{flex:none;width:96%;border-radius:15%;scroll-snap-align:start;padding:7%;text-align:left;background:radial-gradient(circle,var(--s2) 54%,transparent 56%) center/18% 18%,var(--s1)}
 .card h1{margin:4px 0 12px}
-.art{display:block;aspect-ratio:1;width:24%;border-radius:50%;background-image:url(poses.webp);background-size:400% 400%;flex:none}
+.art{display:block;aspect-ratio:1;width:24%;border-radius:50%;background:var(--s2) no-repeat;background-size:1000% 1000%;flex:none}
 .cluster{display:flex;justify-content:center;gap:3.5%;margin-top:3%}
 .dots{text-align:center;margin:5px 0 12px}.dots button{padding:10px 5px}.dots i{display:block;width:7px;height:7px;border-radius:50%;background:var(--line)}.active i{background:var(--s1)}
 label{padding:13px 18px;color:var(--muted)}input{width:100%;outline:none;color:var(--text)}input::placeholder{color:var(--muted)}
@@ -147,7 +147,7 @@ dialog textarea{width:100%;margin:14px 0}
 .light input::placeholder{color:var(--muted)}
 .light .tile,.light header{border-color:var(--line)}
 .light .ring .art{border-color:var(--text)}
-.art.frames{position:relative;overflow:hidden}
+.art.vid{position:relative;overflow:hidden;isolation:isolate}.art.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit}.art.vid[data-still] video{display:none}
 .qs{display:block;width:100%;text-align:left;background:linear-gradient(135deg,var(--s2),var(--s1));border:1.5px solid var(--line);border-radius:18px;padding:16px 18px;margin:4px 0 8px}.qs b{display:block;font-size:19px;color:var(--accent,var(--accent))}.qs small{display:block;margin-top:4px;color:var(--muted);font-size:14px;text-transform:none;letter-spacing:0;font-weight:500}
 .sportpick{display:flex;gap:8px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}.sportpick::-webkit-scrollbar{display:none}.sportpick button{flex:none;border-radius:20px;padding:9px 15px;background:var(--s2);color:var(--muted);font-size:14px;font-weight:600}.sportpick [aria-pressed=true]{background:var(--accent,var(--accent));color:var(--ink,var(--ink))}
 .feel{margin:18px 0}.feel h3{margin:18px 0 8px}.chips.tight{grid-template-columns:1fr 1fr 1fr}.hint{margin:4px 0 10px;color:var(--muted);font-size:14px}.hint .link{color:var(--accent,var(--accent));font-weight:700;text-decoration:underline}
@@ -159,7 +159,7 @@ dialog textarea{width:100%;margin:14px 0}
 .flexrow{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}.flexrow span{flex:1;font-weight:600}.flexrow small{display:block;font-weight:400;color:var(--muted);margin-top:2px}.spark{width:60px;height:18px;color:var(--accent,var(--accent))}
 .light .flexopts button,.light .flexsum{background:var(--s2);color:var(--text)}.light .flexrow{border-color:var(--muted)}
 .today button.tightnote{display:block;margin-top:6px;font-size:15px;font-weight:600;color:var(--accent,var(--accent))}
-.light .qs{background:linear-gradient(135deg,var(--s2),#fff);border-color:var(--line)}.light .sportpick button{background:var(--s2);color:var(--text)}.light .hint{color:var(--muted)}.art.frames b{position:absolute;inset:0;background-size:200% 200%;background-repeat:no-repeat}
+.light .qs{background:linear-gradient(135deg,var(--s2),#fff);border-color:var(--line)}.light .sportpick button{background:var(--s2);color:var(--text)}.light .hint{color:var(--muted)}
 .light dialog .tools{background:var(--s1)}
 footer{text-align:center;color:var(--muted);font-size:12px;padding:28px 0 4px;line-height:1.5}
 
@@ -233,7 +233,6 @@ header{border-color:var(--line)}
 .light :is(input,.bar button,.stats b,.today small,nav .active,.create b,summary:after,a){color:var(--accentText)}
 body nav .active,body.light nav .active{background:none;color:var(--accentText);position:relative}
 nav .active:after{content:'';position:absolute;bottom:3px;width:5px;height:5px;border-radius:50%;background:var(--accent)}
-.art{filter:sepia(.28) saturate(.92)}
 
 /* v24 content: difficulty switch, Align score */
 .levels{display:inline-flex;margin:10px auto 0;background:var(--s1);border-radius:99px;padding:3px;gap:2px}
@@ -249,8 +248,8 @@ em.lvl{display:block;font-style:normal;color:var(--accentText);margin-top:6px;fo
 .guide h3{font-family:Fraunces,Georgia,serif}
 </style>
 <main></main>
-<script src="library.js?v=24"></script>
-<script src="motion.js?v=24"></script>
-<script src="custom.js?v=24"></script>
-<script src="guide.js?v=24"></script><script src="personal.js?v=24"></script>
-<script src="content.js?v=24"></script><script src="app.js?v=24"></script></html>
+<script src="library.js?v=25"></script>
+<script src="motion.js?v=25"></script>
+<script src="custom.js?v=25"></script>
+<script src="guide.js?v=25"></script><script src="personal.js?v=25"></script>
+<script src="content.js?v=25"></script><script src="app.js?v=25"></script></html>

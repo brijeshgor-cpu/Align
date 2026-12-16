@@ -1,11 +1,11 @@
-const version='align-v24'
-const assets=['index.html','app.js','motion.js','library.js','custom.js','guide.js','content.js','personal.js','poses.webp',...Array.from({length:7},(_,i)=>'poses-'+i+'.webp'),'neck.webp','motion/thumbs.webp','logo.svg','fonts/fraunces.woff2','icon.png','app.webmanifest']
+const version='align-v25'
+const assets=['index.html','app.js','motion.js','library.js','custom.js','guide.js','content.js','personal.js','video/thumbs.webp','logo.svg','fonts/fraunces.woff2','icon.png','app.webmanifest']
 const scope=self.registration.scope
 self.oninstall=event=>event.waitUntil((async()=>{
  const cache=await caches.open(version)
  await Promise.all(assets.map(async file=>{
   const url=new URL(file,scope)
-  const response=await fetch(url.href+'?v=24',{cache:'reload'})
+  const response=await fetch(url.href+'?v=25',{cache:'reload'})
   if(!response.ok)throw Error(file)
   await cache.put(url.href,response)
  }))
@@ -14,34 +14,34 @@ self.oninstall=event=>event.waitUntil((async()=>{
 self.onactivate=event=>event.waitUntil((async()=>{
  await self.clients.claim()
  for(const key of await caches.keys()){
-  if(/^align-v([1-9]|10|11|12|13|14|15|16|17|18|19|20|21|22|23)$/.test(key))await caches.delete(key)
+  if(/^align-v([1-9]|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24)$/.test(key)||key==='align-motion-1')await caches.delete(key)
  }
 })())
-// The page asks for this once it has loaded: store every motion sprite in the background (about 1.8 MB once),
-// so each exercise starts instantly and works offline. Indices without frames return 404 and are skipped.
-self.onmessage=event=>{
- if(event.data!=='cache-motion')return
- event.waitUntil((async()=>{
-  const motion=await caches.open('align-motion-1')
-  for(let i=0;i<100;i++){
-   const url=new URL('motion/'+i+'.webp',scope).href
-   if(await motion.match(url))continue
-   try{const response=await fetch(url);if(response.ok)await motion.put(url,response)}catch{}
-  }
- })())
-}
 self.onfetch=event=>{
  const request=event.request
  if(request.method!=='GET'||!request.url.startsWith(scope))return
  const path=request.url.slice(scope.length).split('?')[0]||'index.html'
- // Motion frames are cached the first time each one is shown, so they work offline afterwards.
- if(/^motion\/\d+\.webp$/.test(path))return event.respondWith((async()=>{
-  const cache=await caches.open('align-motion-1')
-  const hit=await cache.match(request.url)
-  if(hit)return hit
-  const response=await fetch(request)
-  if(response.ok)cache.put(request.url,response.clone())
-  return response
+ // v25 exercise clips: kept the first time each one is played (about 140 KB each), so they work offline after.
+ // Safari asks for video in byte ranges, so a cached clip is answered with the part it asks for (206).
+ if(/^video\/\d+\.mp4$/.test(path))return event.respondWith((async()=>{
+  const cache=await caches.open('align-video-1')
+  const key=new URL(path,scope).href
+  let hit=await cache.match(key)
+  if(!hit){
+   try{
+    const response=await fetch(key)
+    if(!response.ok)return response
+    await cache.put(key,response.clone())
+    hit=response
+   }catch{return fetch(request)}
+  }
+  const range=/bytes=(\d*)-(\d*)/.exec(request.headers.get('range')||'')
+  if(!range)return hit
+  const body=await hit.clone().arrayBuffer(),size=body.byteLength
+  let from=range[1]===''?Math.max(0,size-Number(range[2])):Number(range[1])
+  let to=range[1]===''||range[2]===''?size-1:Math.min(size-1,Number(range[2]))
+  if(from>=size)return new Response(null,{status:416,headers:{'Content-Range':'bytes */'+size}})
+  return new Response(body.slice(from,to+1),{status:206,headers:{'Content-Type':'video/mp4','Content-Range':'bytes '+from+'-'+to+'/'+size,'Content-Length':String(to-from+1),'Accept-Ranges':'bytes'}})
  })())
  if(!assets.includes(path))return
  event.respondWith((async()=>{

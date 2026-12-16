@@ -30,14 +30,13 @@ if (!assetList) fail('could not read the service worker asset list')
 else for (const name of new Function('return ' + assetList[1])()) {
   if (!fs.existsSync(path.join(root, name))) fail('service worker asset missing: ' + name)
 }
-const framesIds = (read('motion.js').match(/const framesIds=new Set\(\[([^\]]*)/) || [, ''])[1].split(',').filter(Boolean).map(Number)
-const missing = framesIds.filter(i => !fs.existsSync(path.join(root, `motion/${i}.webp`)))
-if (missing.length) fail('motion sprites missing: ' + missing.join(', '))
-if (framesIds.length && !fs.existsSync(path.join(root, 'motion/thumbs.webp'))) fail('motion/thumbs.webp missing')
-if (!fails.length) ok(`static: ${scripts.length} scripts, version v${v} consistent, ${framesIds.length} motion sprites present`)
+const missing = Array.from({ length: 100 }, (_, i) => i).filter(i => !fs.existsSync(path.join(root, `video/${i}.mp4`)))
+if (missing.length) fail('exercise videos missing: ' + missing.join(', '))
+if (!fs.existsSync(path.join(root, 'video/thumbs.webp'))) fail('video/thumbs.webp missing')
+if (!fails.length) ok(`static: ${scripts.length} scripts, version v${v} consistent, ${100 - missing.length} exercise videos present`)
 
 // 2. Browser checks on a phone-sized screen, served locally.
-const types = { '.html': 'text/html', '.js': 'text/javascript', '.webp': 'image/webp', '.png': 'image/png', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json', '.json': 'application/json' }
+const types = { '.html': 'text/html', '.js': 'text/javascript', '.webp': 'image/webp', '.png': 'image/png', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json', '.json': 'application/json', '.mp4': 'video/mp4' }
 const server = http.createServer((req, res) => {
   const p = path.join(root, decodeURIComponent(req.url.split('?')[0].split('#')[0]).replace(/^\/+/, '') || 'index.html')
   if (!p.startsWith(root) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { res.writeHead(404); return res.end() }
@@ -144,13 +143,18 @@ const server = http.createServer((req, res) => {
     if (!await page.evaluate(() => /Match Warm-up/.test(document.querySelector('#results').innerText))) throw Error('sport picker did not switch')
     await page.click('.sportpick button:nth-child(1)')
   })
-  await step('motion frames animate and toggle', async () => {
+  await step('exercise video plays, pauses and toggles', async () => {
     await page.evaluate(() => { localStorage.removeItem('align.playerArt'); detail(routines.findIndex(r => r && r[0] === 'Chest Opener')) })
     await page.locator('.cta').first().click(); await page.waitForTimeout(1500)
-    const a = await page.evaluate(() => document.querySelector('.ring .art b')?.style.backgroundPosition)
-    await page.waitForTimeout(1200)
-    const b = await page.evaluate(() => document.querySelector('.ring .art b')?.style.backgroundPosition)
-    if (!a || a === b) throw Error('frames did not change (' + a + ' → ' + b + ')')
+    const v = await page.evaluate(() => { const v = document.querySelector('.ring .art.vid video'); return v && { src: v.getAttribute('src'), still: !!document.querySelector('.ring .art').style.backgroundImage, h264: v.canPlayType('video/mp4; codecs="avc1.64001f"') } })
+    if (!v || !/^video\/\d+\.mp4$/.test(v.src) || !v.still) throw Error('no video over its still: ' + JSON.stringify(v))
+    if (v.h264) {
+      const t = await page.evaluate(() => document.querySelector('.ring video').currentTime)
+      if (!(t > 0)) throw Error('video not playing')
+      await page.evaluate(() => toggleTimer())
+      if (!await page.evaluate(() => document.querySelector('.ring video').paused)) throw Error('video kept playing while paused')
+      await page.evaluate(() => toggleTimer())
+    }
     await page.click('[onclick^="toggleArt"]')
     if (!await page.evaluate(() => document.querySelector('.ring .art').dataset.still)) throw Error('still toggle failed')
     await page.click('[onclick^="toggleArt"]')

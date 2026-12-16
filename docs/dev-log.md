@@ -113,3 +113,21 @@ Shared by ChatGPT (Codex) and Claude. Newest entries at the bottom. See `AGENTS.
 - Align score on Home (`alignScore()`, `scoreCard()`): flexibility up to 70 from the latest check-in plus consistency up
   to 30 (days with a session in the last 14; 10 days = full), with the change over 7 days. Without a check-in it invites
   one. Explained in Activity's check-in section.
+
+## v25 — Clay exercise videos (Claude, 16 December 2026)
+- Owner: the exercise art and videos matter most; better quality worth paying for, distinct from Bend.
+- All 100 exercises now have a 5-second looping video in a soft matte 3D clay style (generated with Gemini video via
+  Composio; four recurring characters in the Coast colours, a sand studio with a cream arch). Spec and prompts:
+  `tools/video_spec.py` → `tools/video-spec.json`.
+- Files: `video/{i}.mp4` (720px square, H.264, no audio, ~140 KB, 14 MB in all) and `video/thumbs.webp` (10x10
+  sprite of 240px stills, the thumbnail everywhere and the poster under each video). Upright clips are a centre square;
+  lying and wide clips keep the full width with the frame's edge rows stretched above and below.
+- `motion.js` is now small: `hasVideo`, `stillArt`, `videoArt`, `demonstrate()` (mirrors the second side, plays only
+  while the session runs and animation is on), `preloadVideos()` (the current and next clip). Prepare → Move keeps
+  the same clip running. Still-picture mode shows the still.
+- Removed: the 2x2 motion sprites (`motion/`), the pose sheets (`poses*.webp`), `neck.webp`, the canvas figures, the
+  background sprite caching and the art's sepia filter.
+- Service worker: clips are kept in `align-video-1` the first time they're played and answered with byte ranges
+  (Safari needs 206). The old `align-motion-1` cache is deleted.
+- `tools/check.cjs`: checks all 100 videos and the thumbnails exist, and that the player's video plays, pauses with the
+  session and switches to the still.
