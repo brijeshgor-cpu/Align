@@ -71,14 +71,35 @@ function pickArea(i){
 }
 const supportMoves=[9,14,20,23,36,37,38,39,40,41,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,64,65,84,92,93,94,95,96,97,98,99]
 let quick
+// v76 (owner): Quick Stretch filters as you choose. Position is a row of buttons; only areas with matching moves for
+// that position and equipment show (each with its count); an area that drops out is unselected; a live line says what
+// you'll get, and the button can't build an empty routine. "Active minutes" is now "How long have you got?".
+const quickMatch=m=>{const P=choices.Position
+ return (!quick.free||!supportMoves.includes(m))&&(quick.position==='Any'||(quick.position==='No floor'?!P.Floor.includes(m):P[quick.position].includes(m)))&&!(quick.position==='Seated'&&P.Floor.includes(m))}
+const quickAreas=()=>focusAreas.slice(0,-1).map(([name,,list],i)=>[i,name,[...new Set(list)].filter(m=>moves[m]&&quickMatch(m)).length]).filter(a=>a[2]>0)
+function quickBody(){
+ const areas=quickAreas(),open=new Set(areas.map(a=>a[0]))
+ const dropped=quick.areas.filter(i=>!open.has(i)).map(i=>focusAreas[i][0]);quick.areas=quick.areas.filter(i=>open.has(i))
+ const n=quick.minutes*2,pool=new Set((quick.areas.length?quick.areas.flatMap(i=>focusAreas[i][2]):moves.map((_,i)=>i)).filter(m=>moves[m]&&quickMatch(m)))
+ const tooMany=quick.areas.length>n,none=!pool.size
+ const what=quick.areas.length?quick.areas.map(i=>focusAreas[i][0]).join(', '):'a mix of areas'
+ const note=none?'No moves match. Try another position or allow support.':tooMany?`Too many areas for ${quick.minutes} minutes: pick up to ${n}, or more time.`:`${n} moves of 30 sec · ${what}`+(pool.size<n?` · ${pool.size} different move${pool.size>1?'s':''}, so some repeat`:'')
+ const pos=['Any','Standing','Seated','Floor','No floor']
+ const gone=dropped.length?`<p class="qnote bad">${dropped.join(', ')} taken off: no ${quick.position==='Any'?'':quick.position.toLowerCase()+' '}moves${quick.free?' without equipment':''}.</p>`:''
+ return `<small>How long have you got?</small><div class="segments">${[2,5,10,15,20].map(m=>`<button aria-pressed="${quick.minutes===m}" onclick="quickSet('minutes',${m})">${m} min</button>`).join('')}</div>
+ <small>Position</small><div class="chips qpos">${pos.map(p=>`<button aria-pressed="${quick.position===p}" onclick="quickSet('position','${p}')">${p}</button>`).join('')}</div>
+ <label class="setting">No equipment or support<input type="checkbox" ${quick.free?'checked':''} onchange="quickSet('free',this.checked)"></label>
+ <h3>Target areas</h3><p class="gnote">Leave blank for a mix. The number is how many moves match. Showing areas with ${quick.position==='Any'?'':quick.position.toLowerCase()+' '}moves${quick.free?' that need no equipment':''}.</p>
+ <div class="chips qareas">${areas.map(([i,name,c])=>`<button aria-pressed="${quick.areas.includes(i)}" onclick="quickArea(${i})">${name}<i>${c}</i></button>`).join('')}</div>${gone}
+ <p class="qnote${none||tooMany?' bad':''}" id="issue" role="status">${note}</p><button class="cta" onclick="generateQuick()" ${none||tooMany?'disabled':''}>Build ${quick.minutes}-minute routine</button>`
+}
+function quickDraw(){const b=document.getElementById('qbody');if(b)b.innerHTML=quickBody()}
+function quickSet(k,v){quick[k]=v;quickDraw()}
+function quickArea(i){quick.areas=quick.areas.includes(i)?quick.areas.filter(n=>n!==i):[...quick.areas,i];quickDraw()}
 function quickForm(){
  quick??={minutes:5,position:'Any',free:false,areas:tightAreas()}
- const d=modal('Quick Stretch',`<small>Active minutes</small><div class="segments">${[2,5,10,15,20].map(n=>`<button aria-pressed="${quick.minutes===n}" onclick="quick.minutes=${n};this.parentNode.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===this))">${n}</button>`).join('')}</div>
- <select aria-label="Position" onchange="quick.position=this.value">${['Any','Standing','Seated','Floor','No floor'].map(s=>`<option value="${s}" ${s===quick.position?'selected':''}>${s==='Any'?'Any position':s}</option>`).join('')}</select>
- <label class="setting">No equipment or support<input type="checkbox" ${quick.free?'checked':''} onchange="quick.free=this.checked"></label>
- <h3>Target areas</h3><p>Leave blank for a mix. Each move lasts 30 seconds. Short lists repeat.</p>
- <div class="chips">${focusAreas.slice(0,-1).map(([name],i)=>`<button aria-pressed="${quick.areas.includes(i)}" onclick="quick.areas=quick.areas.includes(${i})?quick.areas.filter(n=>n!==${i}):[...quick.areas,${i}];this.setAttribute('aria-pressed',quick.areas.includes(${i}))">${name}</button>`).join('')}</div>
- <p id="issue" role="alert"></p><button class="cta" onclick="generateQuick()">Build routine</button>`)
+ if(quick.position&&!['Any','Standing','Seated','Floor','No floor'].includes(quick.position))quick.position='Any'
+ const d=modal('Quick Stretch',`<div id="qbody">${quickBody()}</div>`)
  d.classList.add('quick')
 }
 function shuffle(list){
@@ -90,9 +111,7 @@ function shuffle(list){
 }
 function generateQuick(){
  const positions=choices.Position
- const pools=(quick.areas.length?quick.areas.map(i=>focusAreas[i][2]):[moves.map((_,i)=>i)]).map(pool=>shuffle(pool.filter(m=>
-  (!quick.free||!supportMoves.includes(m))&&(quick.position==='Any'||(quick.position==='No floor'?!positions.Floor.includes(m):positions[quick.position].includes(m)))
-  && !(quick.position==='Seated'&&positions.Floor.includes(m)))))
+ const pools=(quick.areas.length?quick.areas.map(i=>focusAreas[i][2]):[moves.map((_,i)=>i)]).map(pool=>shuffle([...new Set(pool)].filter(m=>moves[m]&&quickMatch(m))))
  const issue=document.querySelector('#issue')
  const fail=message=>{issue.textContent=message;issue.scrollIntoView({block:'nearest'})}
  if(pools.some(pool=>!pool.length))return fail('No matching exercises for '+pools.map((pool,i)=>pool.length?'':focusAreas[quick.areas[i]][0]).filter(Boolean).join(', ')+'. Try another position or allow support.')

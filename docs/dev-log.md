@@ -464,3 +464,10 @@ Shared by ChatGPT (Codex) and Claude. Newest entries at the bottom. See `AGENTS.
 ## v75 — Tap an exercise in a routine to see what it is (Claude, 16 December 2026)
 - Owner: on a routine's page, tapping an exercise row opens its guide (`info(m)`: how to do it, why it helps, muscles,
   form check, easier/harder). The heart still saves it without opening the guide. Help text updated.
+
+## v76 — Quick Stretch filters as you choose (Claude, 16 December 2026)
+- Owner: choices could add up to no routine (e.g. Seated + no equipment + Lower back), and "Active minutes" was unclear.
+- "How long have you got?" (2–20 min). Position is a row of buttons. Only areas with matching moves show, each with
+  its count; an area that drops out is taken off with a note saying why. A live line says what you'll get (moves,
+  areas, repeats), and Build is disabled when nothing matches or there are too many areas for the time.
+- Shared filter `quickMatch(m)` used by the form and `generateQuick()`.

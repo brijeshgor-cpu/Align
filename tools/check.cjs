@@ -342,6 +342,18 @@ const server = http.createServer((req, res) => {
     })
     if (!r.heart || !r.ok) throw Error(JSON.stringify(r))
   })
+  await step('Quick Stretch shows only areas that match the position and equipment', async () => {
+    const r = await page.evaluate(() => {
+      quick = { minutes: 5, position: 'Any', free: false, areas: [4] }; quickForm(); const d = document.querySelector('dialog[open]')
+      const all = d.querySelectorAll('.qareas button').length
+      quickSet('position', 'Seated'); quickSet('free', true)
+      const names = [...d.querySelectorAll('.qareas button')].map(b => b.childNodes[0].textContent), dropped = /Lower back taken off/.test(d.innerText)
+      const every = quickAreas().every(([i]) => focusAreas[i][2].some(m => moves[m] && quickMatch(m)))
+      d.querySelector('.cta').click(); const built = routines[9000][1].length === 10 && routines[9000][1].every(quickMatch)
+      show(0); quick = null; return { all, names, dropped, every, built }
+    })
+    if (r.all < 15 || r.names.includes('Lower back') || !r.names.includes('Neck') || !r.dropped || !r.every || !r.built) throw Error(JSON.stringify(r))
+  })
   await step('score invite until the check-in is done', async () => {
     const r = await page.evaluate(() => {
       const keep = localStorage['align.checks'], q = () => (show(0), !!document.querySelector('main .topswipe .wake.invite.score') && !!document.querySelector('main .topswipe .wake:not(.invite)'))
