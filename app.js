@@ -433,7 +433,7 @@ function unlockAudio(){
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&audio&&audio.state!=='running')audio.resume().catch(()=>{})})
 function testSound(button){
  audioMode(true);unlockAudio()
- beep(520,.14,.3);setTimeout(()=>beep(880,.45,.36),1000)
+ beep(520,.14,.3)
  setTimeout(()=>{
   audioMode(false);silentTrack?.pause()
   const st=audio?audio.state:'not available',el=button.parentElement.querySelector('.tstat')
@@ -441,6 +441,9 @@ function testSound(button){
  },1600)
 }
 const chime=()=>{beep(880,.45,.36);nudge(true)}
+// v63 (owner): one beep per change. If the countdown beeped at 1, the change itself is silent (flash only); parts too
+// short for a countdown, or with the countdown off, still get the chime.
+function goCue(){const beeped=countLast===1;countLast=0;beeped?nudge(true):chime()}
 // v32: silent alerts: a screen flash at 3-2-1 and at each new part. (Vibration was removed in v36: iPhones don't let
 // web apps vibrate, and the switch-toggle haptic trick didn't fire from a timer on the owner's iPhone.)
 // 'Beep in silent mode' asks Safari to play the session's sound like media (audioSession 'playback'), off by default
@@ -609,8 +612,7 @@ function drawMovement(){
 function tick(){
  remaining=Math.max(0,end-Date.now())
  if(!remaining){
-  countLast=0
-  chime()
+  goCue()
   if(phase!=='Move')return step(index)
   completed.add(index)
   elapsedByStep[index]=total/1000
@@ -618,7 +620,7 @@ function tick(){
  }
  if(phase==='Move'){
   if(switches.includes(sequence()[index])){
-   if(!second&&total-remaining>=checkpoint){second=true;countLast=0;countdown(0,0);chime();speak('Switch sides')}
+   if(!second&&total-remaining>=checkpoint){second=true;goCue();countdown(0,0);speak('Switch sides')}
    const side=document.querySelector('#side')
    const text=second?'Switch to the other side':'First side · switch halfway'
    if(side.textContent!==text)side.textContent=text

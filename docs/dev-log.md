@@ -391,3 +391,7 @@ Shared by ChatGPT (Codex) and Claude. Newest entries at the bottom. See `AGENTS.
 ## v62 — One countdown beep (Claude, 16 December 2026)
 - Owner: the 3-2-1 countdown beeps once, at 1 (`countdown()`); 3 and 2 show silently. The higher chime as the next part
   starts is unchanged. Test sound plays the same pair.
+
+## v63 — Just one beep (Claude, 16 December 2026)
+- Owner: no start chime after the countdown: one beep at 1, then the change is silent (flash only, `goCue()`). Parts too
+  short for a countdown (or with it off) still chime, so every change has one sound. Test sound plays one beep.

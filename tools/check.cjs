@@ -331,7 +331,7 @@ const server = http.createServer((req, res) => {
     if (!r.hidden || !r.shown || r.before !== 1 || r.after !== 0 || !r.invite || r.merged !== 0) throw Error(JSON.stringify(r))
   })
   await step('countdown beeps once, at 1', async () => {
-    const n = await page.evaluate(() => { const real = beep; let c = 0; beep = () => { c++ }; countLast = 0; for (const ms of [2900, 1900, 900]) countdown(ms, 10000); countLast = 0; countdown(0, 0); beep = real; return c })
+    const n = await page.evaluate(() => { const real = beep; let c = 0; beep = () => { c++ }; countLast = 0; for (const ms of [2900, 1900, 900]) countdown(ms, 10000); goCue(); countdown(0, 0); const one = c; goCue(); beep = real; return one === 1 && c === 2 ? 1 : 'one ' + one + ', no countdown ' + (c - one) })
     if (n !== 1) throw Error('beeps: ' + n)
   })
   await step('Activity Stats and History tabs', async () => {
