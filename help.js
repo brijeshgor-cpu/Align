@@ -3,8 +3,9 @@
 // screen changes a lot).
 const helpSections=[
  ['What Align is','',`<p>Align gives you short, guided stretching routines you can follow anywhere, with a video of every move. A few minutes a day loosens tight spots, helps posture and keeps you moving well.</p>`],
- ['Home','home',`<p><b>The top card</b> suggests what to do now: Wake Up in the morning, a routine for the afternoon and Sleep Ready in the evening. Once you’ve done it, it suggests the next one.</p>
-<p><b>The big cards</b> are today’s routines. The first card changes every day, and each one leads only once a week.</p>
+ ['Home','home',`<p><b>The top card</b> suggests what to do now: Wake Up in the morning, a routine for the afternoon and Sleep Ready in the evening. Once you’ve done it, it suggests the next one. In the evening it reminds you to keep your streak, and at weekends it offers a longer routine. Under it, a thin bar shows today’s minutes against your goal.</p>
+<p><b>The big cards</b> are today’s routines. The first card, tagged <b>Today</b>, changes every day, and each one leads only once a week.</p>
+<p><b>Further down</b>, <b>Your routines</b> lists the ones you’ve made and <b>Do again</b> lists ones you’ve done recently, each with a Start button.</p>
 <p><b>The pill at the top right</b> shows your streak (🔥, days in a row) and your Align score. Its outline fills as you reach your daily goal.</p>
 <p>Under the cards: <b>Quick Stretch</b> builds a short routine for the areas you pick, <b>Body map</b> lets you tap where you feel tight, and <b>Programmes</b> are 2–4 week plans.</p>`],
  ['Routines and exercises','routine',`<p>A <b>routine</b> is a set of exercises played one after another, like Stand Tall or Tight Hips. Open one to choose the <b>seconds per exercise</b> and the <b>difficulty</b> (Easier, Standard, Harder), then tap Start.</p>

@@ -427,3 +427,7 @@ Shared by ChatGPT (Codex) and Claude. Newest entries at the bottom. See `AGENTS.
 - The carousel has 7 cards (was 11).
 - Milestones celebrated once each on opening Home (`milestone()`/`celebrate()`, `align.celebrated`): 7/30/100/365-day
   streaks, 10/50/100/250 days stretched, and a check-in that beats the previous one. Confetti only with animations on.
+
+## v69 — Help guide shows the new Home (Claude, 16 December 2026)
+- `help/home.webp` retaken (afternoon, Today tag, today's minutes line); the service worker deletes the old cached copy.
+- Home help text covers the streak reminder, weekend pick, minutes bar, Today tag, Your routines and Do again.
