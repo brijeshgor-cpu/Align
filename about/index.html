@@ -99,6 +99,32 @@ footer a{color:#A94A31;font-weight:600;text-decoration:none}
  .card p,.card ol{font-size:15px}
  .cta{width:100%;text-align:center}
 }
+
+.brand .lg{height:1.2em;width:1.2em;overflow:visible}
+.lg *{transform-box:view-box}
+.lg-arch{opacity:0;stroke-dasharray:100;stroke-dashoffset:100;animation:lgDraw 1s cubic-bezier(.6,0,.3,1) .15s forwards}
+.lg-head{transform-origin:32px 21.5px;transform:scale(0);animation:lgPop .5s cubic-bezier(.3,1.6,.5,1) .95s forwards}
+.lg-body{opacity:0;transform-origin:32px 60px;transform:scaleY(0);animation:lgGrow .45s ease-out .8s forwards}
+.lg-arm{transform-origin:32px 41px}
+.lg-l{animation:lgArm .5s cubic-bezier(.3,1.5,.5,1) 1.05s backwards,lgReachL 6s ease-in-out 2.6s infinite}
+.lg-r{animation:lgArm .5s cubic-bezier(.3,1.5,.5,1) 1.05s backwards,lgReachR 6s ease-in-out 2.6s infinite}
+.lg-l,.lg-r{transform:none}
+.lg-fig{transform-origin:32px 60px;animation:lgLift 6s ease-in-out 2.6s infinite}
+@keyframes lgDraw{from{opacity:0}2%{opacity:1}to{stroke-dashoffset:0;opacity:1}}
+@keyframes lgPop{to{transform:scale(1)}}
+@keyframes lgGrow{from{opacity:0}5%{opacity:1}to{transform:scaleY(1);opacity:1}}
+@keyframes lgArm{from{transform:scale(0);opacity:0}to{transform:none;opacity:1}}
+@keyframes lgReachL{0%,55%,100%{transform:none}20%,35%{transform:rotate(13deg)}}
+@keyframes lgReachR{0%,55%,100%{transform:none}20%,35%{transform:rotate(-13deg)}}
+@keyframes lgLift{0%,55%,100%{transform:none}20%,35%{transform:translateY(-2.5px)}}
+@media (prefers-reduced-motion:reduce){.lg *{animation:none!important;stroke-dashoffset:0!important;transform:none!important}}
+
+.arch video{width:100%;display:block;aspect-ratio:1/1.12;object-fit:cover;background:#E8D8C2}
+.pulse{display:inline-block;transform-origin:0 70%;animation:pulse 5s ease-in-out 2.2s infinite}
+@keyframes pulse{0%,30%,100%{transform:none}12%{transform:scale(1.08)}}
+.jig{display:inline-block;animation:jig 4s ease-in-out 3s infinite}
+@keyframes jig{0%,16%,100%{transform:none}2%{transform:rotate(-3deg) scale(1.03)}5%{transform:rotate(3deg) scale(1.03)}8%{transform:rotate(-2deg) scale(1.02)}11%{transform:rotate(1.5deg)}14%{transform:rotate(-.5deg)}}
+@media (prefers-reduced-motion:reduce){.pulse,.jig{animation:none}}
 </style>
 </head>
 <body>
@@ -107,10 +133,10 @@ footer a{color:#A94A31;font-weight:600;text-decoration:none}
  <div class="blob a"></div><div class="blob b"></div>
  <div class="wrap">
   <div class="top">
-   <a class="brand" href="../"><img src="../logo.svg" alt="">Align</a>
+   <a class="brand" href="../" aria-label="Align"><svg class="lg" viewBox="0 0 64 64" aria-hidden="true"><path class="lg-arch" d="M9 60V31a23 23 0 0 1 46 0v29" fill="none" stroke="#E07A5F" stroke-width="6.5" stroke-linecap="round" pathLength="100"/><g class="lg-fig"><circle class="lg-head" cx="32" cy="21.5" r="5.5" fill="#3BA99B"/><g fill="none" stroke="#3BA99B" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"><path class="lg-body" d="M32 40v20"/><path class="lg-arm lg-l" d="M32 41L20.5 29"/><path class="lg-arm lg-r" d="M32 41L43.5 29"/></g></g></svg>Align</a>
    <div class="tag">2-minute stretch breaks</div>
   </div>
-  <h1>Busy day?<br><span class="nw">Stretch in <em>2&nbsp;minutes.</em></span></h1>
+  <h1>Busy day?<br><span class="nw">Stretch in <em class="pulse">2&nbsp;minutes.</em></span></h1>
   <p class="sub">Short, guided stretches you can do anywhere, between everything else.</p>
   <div class="benefits">
    <div><b>Ease stiffness</b><span>Loosen a tight back, neck and hips after hours of sitting.</span></div>
@@ -119,9 +145,9 @@ footer a{color:#A94A31;font-weight:600;text-decoration:none}
   </div>
   <p class="helps">Align makes it a habit: pick a <b>2-minute break</b> when you have a moment, follow the short videos, and watch your streak and movement points grow.</p>
   <div class="tiles">
-   <div class="tile"><div class="arch"><img src="desk.webp" alt="Seated stretch at a desk"></div><b>At your desk</b><span>In a chair</span></div>
-   <div class="tile"><div class="arch"><img src="stand.webp" alt="Standing stretch"></div><b>In the kitchen</b><span>Standing</span></div>
-   <div class="tile"><div class="arch"><img src="floor.webp" alt="Floor stretch"></div><b>Before bed</b><span>On the floor</span></div>
+   <div class="tile"><div class="arch"><video src="../video/167.mp4" poster="desk.webp" autoplay muted loop playsinline preload="auto" aria-label="Seated stretch at a desk"></video></div><b>At your desk</b><span>In a chair</span></div>
+   <div class="tile"><div class="arch"><video src="../video/4.mp4" poster="stand.webp" autoplay muted loop playsinline preload="auto" aria-label="Standing stretch"></video></div><b>In the kitchen</b><span>Standing</span></div>
+   <div class="tile"><div class="arch"><video src="../video/13.mp4" poster="floor.webp" autoplay muted loop playsinline preload="auto" aria-label="Floor stretch"></video></div><b>Before bed</b><span>On the floor</span></div>
   </div>
   <div class="stage">
    <div class="phone"><div class="abar"><span>🔒 aligntoday.uk</span></div><img src="home.webp" alt="Align's home screen"></div>
@@ -137,10 +163,11 @@ footer a{color:#A94A31;font-weight:600;text-decoration:none}
    <div class="card"><h3>Follow along</h3><p>Every move has a short video and simple cues, so you don't need to know any stretches.</p></div>
    <div class="card"><h3>Add it to your Home Screen</h3><ol><li>Open <b>aligntoday.uk</b></li><li>iPhone: Share → Add to Home Screen</li><li>Android: Install app (or ⋮ → Add to Home screen)</li></ol></div>
   </div>
-  <div class="cta-row"><a class="cta" href="../">Open Align</a></div>
+  <div class="cta-row"><a class="cta jig" href="../">Open Align</a></div>
  </div>
 </section>
 
 <footer>Align · Developed by BG27</footer>
+<script>if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('video').forEach(v=>{v.autoplay=false;v.pause();v.currentTime=0})</script>
 </body>
 </html>

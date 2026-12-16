@@ -794,3 +794,6 @@ Owner chose Option A, next to the streak, a personal target, and celebrations wi
   (`window.open`, so the Home Screen app stays where it was).
 - Link previews: `about/og.jpg` (1200×630, the Busy day? design) is the og/twitter image for both https://aligntoday.uk
   and /about/, with a title and description on the app's index.html (meta only; navigation is network-first, no new build).
+- About page animations (owner's request): the logo is an inline SVG that draws itself (arch, body, head, arms) and
+  stretches every 6 s; "2 minutes." swells to 108% every 5 s; the three pictures are the app's looping clips (167, 4, 13,
+  stills as posters); Open Align jiggles every 4 s. Reduced Motion turns all of it off (the clips pause on their first frame).
