@@ -41,12 +41,13 @@ function customCards(){
  const area=choices.Area[document.querySelector('#mineArea')?.value]
  const list=custom.filter(r=>(!area||r.steps.some(i=>area.includes(i)))&&r.name.toLowerCase().includes(q.toLowerCase().trim()))
  document.querySelector('#mine').innerHTML=list.map(({id,name,steps,seconds})=>
-  `<button class="card personal" onclick="detail(${id})"><div class="cluster">${steps.slice(0,3).map(art).join('')}</div><h2>${safeText(name)}</h2><small>${timeText(steps.length*(seconds||defaultSeconds()))}</small></button>`
+  `<button class="card personal" onclick="detail(${id})"><div class="cluster">${steps.slice(0,3).map(art).join('')}</div><h2>${safeText(name)}</h2><small>${timeText(routineSeconds(steps,seconds||defaultSeconds()))}</small></button>`
  ).join('')||'<p>'+(custom.length?'No matching routines.':'Your routines will be saved on this device.')+'</p>'
 }
 function buildRoutine(id,duplicate=false){
  const base=id==='running'?{name:'Running',steps:running}:custom.find(r=>r.id===id)
  draft={id:duplicate?undefined:base?.id,name:duplicate?base.name.slice(0,41)+' (copy)':base?.name||'',seconds:base?.seconds||(id==='running'?30:defaultSeconds()),steps:[...(base?.steps||[])],q:'',filters:{},onlySaved:false}
+ draft.times=base?.times?[...base.times]:draft.steps.map(()=>draft.seconds)
  if(base)review()
  else picker()
 }
@@ -76,11 +77,12 @@ function matchesList(){
  document.querySelector('#items').innerHTML=list.map(i=>`<button onclick="toggleMove(${i})" aria-pressed="${draft.steps.includes(i)}">${art(i)}${moves[i][0]}</button>`).join('')||'<p>No matches. Try fewer filters or save individual exercises first.</p>'
  const next=document.querySelector('#next')
  next.disabled=!draft.steps.length
- next.textContent=next.disabled?'Select exercises':'Review · '+draft.steps.length+' selected · '+timeText(draft.steps.length*draft.seconds)
+ next.textContent=next.disabled?'Select exercises':'Review · '+draft.steps.length+' selected · '+timeText(draftTotal())
 }
 function toggleMove(i){
- if(draft.steps.includes(i))draft.steps=draft.steps.filter(n=>n!==i)
- else draft.steps.push(i)
+ draftTimes()
+ if(draft.steps.includes(i)){draft.times=draft.times.filter((_,k)=>draft.steps[k]!==i);draft.steps=draft.steps.filter(n=>n!==i)}
+ else{draft.steps.push(i);draft.times.push(draft.seconds)}
  matchesList()
 }
 function matchesFilters(i,selected){return Object.entries(selected).every(([category,names])=>!names.length||names.some(n=>choices[category][n].includes(i)))}
@@ -102,19 +104,37 @@ function filterPanel(state=draft,refresh=matchesList){
  panel.showModal()
 }
 function changeStep(i,action){
- const steps=draft.steps
- if(action==='repeat')steps.splice(i,0,steps[i])
- else if(action==='remove')steps.splice(i,1)
- else [steps[i],steps[i+action]]=[steps[i+action],steps[i]]
+ const steps=draft.steps,t=draftTimes()
+ if(action==='repeat'){steps.splice(i,0,steps[i]);t.splice(i,0,t[i])}
+ else if(action==='remove'){steps.splice(i,1);t.splice(i,1)}
+ else{[steps[i],steps[i+action]]=[steps[i+action],steps[i]];[t[i],t[i+action]]=[t[i+action],t[i]]}
  review(true)
 }
+// v39: each exercise in your own routine has its own length (− / + in 15-second steps, 15 s to 5 min). "Set all"
+// gives every exercise the same length. A routine whose lengths are all equal is stored without times, so Smart hold
+// times still apply to it; with different lengths, the player uses them exactly (sided moves switch halfway).
+function draftTimes(){
+ const t=draft.times||[]
+ draft.times=draft.steps.map((_,k)=>t[k]??draft.seconds)
+ return draft.times
+}
+const draftTotal=()=>draftTimes().reduce((a,b)=>a+b,0)
+const clock=n=>Math.floor(n/60)+':'+String(n%60).padStart(2,'0')
+function stepTime(k,d){
+ const t=draftTimes()
+ t[k]=Math.min(300,Math.max(15,t[k]+d))
+ const row=document.querySelector(`[data-st="${k}"]`)
+ if(row){row.querySelector('b').textContent=clock(t[k]);row.querySelector('[data-d="-1"]').disabled=t[k]<=15;row.querySelector('[data-d="1"]').disabled=t[k]>=300}
+ const sum=document.querySelector('#draftSum');if(sum)sum.textContent=draft.steps.length+' exercises · '+timeText(draftTotal())
+}
+function setAllTimes(v){if([15,30,45,60].includes(v))draft.seconds=v;draft.times=draft.steps.map(()=>v);review(true)}
 function review(keep=false){
  const steps=draft.steps
  main.innerHTML=`<header>${btn('Close','cancelBuild()')}<h2>${draft.id?'Edit':'New'} routine</h2></header>
  <label><input id="title" maxlength="48" placeholder="Routine name" aria-label="Routine name" oninput="draft.name=this.value"></label>
- <select aria-label="Seconds per exercise" onchange="draft.seconds=+this.value;review(true)">${[15,30,45,60].map(n=>`<option value="${n}" ${draft.seconds===n?'selected':''}>${n} seconds per exercise</option>`).join('')}</select>
- <div class="bar"><small>${steps.length} × ${draft.seconds} sec · ${timeText(steps.length*draft.seconds)}</small><button onclick="picker()">Select exercises</button></div>
- ${steps.map((m,i)=>`<div class="step">${art(m)}<div>${i+1}. ${moves[m][0]}<div class="tools">
+ <select aria-label="Set every exercise to" onchange="setAllTimes(+this.value)"><option value="" selected disabled>Set all exercises to…</option>${[15,30,45,60,90,120].map(n=>`<option value="${n}">${clock(n)} each</option>`).join('')}</select>
+ <div class="bar"><small id="draftSum">${steps.length} exercises · ${timeText(draftTotal())}</small><button onclick="picker()">Select exercises</button></div>
+ ${steps.map((m,i)=>`<div class="step">${art(m)}<div><div class="sname">${i+1}. ${moves[m][0]}<span class="stime" data-st="${i}"><button aria-label="Shorter" data-d="-1" ${draft.times[i]<=15?'disabled':''} onclick="stepTime(${i},-15)">−</button><b>${clock(draft.times[i])}</b><button aria-label="Longer" data-d="1" ${draft.times[i]>=300?'disabled':''} onclick="stepTime(${i},15)">+</button></span></div><div class="tools">
  <button aria-label="Move up" ${i?'':'disabled'} onclick="changeStep(${i},-1)">↑</button>
  <button aria-label="Move down" ${i===steps.length-1?'disabled':''} onclick="changeStep(${i},1)">↓</button>
  <button onclick="changeStep(${i},'repeat')">Repeat</button><button onclick="changeStep(${i},'remove')">Remove</button></div></div></div>`).join('')}
@@ -134,7 +154,11 @@ function storeRoutine(){
  if(!name){document.querySelector('#title').focus();return}
  const id=draft.id||Date.now()
  mark('custom',id,false)
- if(!persist([{id,name,steps:draft.steps,seconds:draft.seconds},...custom.filter(r=>r.id!==id)]))return
+ const times=draftTimes(),ok=n=>[15,30,45,60].includes(n)
+ const item={id,name,steps:draft.steps,seconds:ok(draft.seconds)?draft.seconds:30}
+ if(times.every(t=>t===times[0])&&ok(times[0]))item.seconds=times[0]
+ else item.times=[...times]
+ if(!persist([item,...custom.filter(r=>r.id!==id)]))return
  page=6
  detail(id)
 }

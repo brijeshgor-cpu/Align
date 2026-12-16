@@ -1,4 +1,4 @@
-const releaseLabel='Align v38 · Updated <time datetime="2026-12-16">16 December 2026</time>'
+const releaseLabel='Align v39 · Updated <time datetime="2026-12-16">16 December 2026</time>'
 const prefs=JSON.parse(localStorage.getItem('align.preferences')||'{}')
 function preference(key,value){
  prefs[key]=value
@@ -120,7 +120,8 @@ function appURL(){return location.origin+location.pathname}
 function shareRoutine(){
  const [title,steps]=routines[current]
  const name=custom.find(r=>r.id===current)?.name||title
- const url=appURL()+'#routine='+encodeURIComponent(JSON.stringify({name,steps,seconds:chosen}))
+ const times=custom.find(r=>r.id===current)?.times
+ const url=appURL()+'#routine='+encodeURIComponent(JSON.stringify({name,steps,seconds:chosen,...(times?{times}:{})}))
  const panel=modal('Share routine',`<p>Anyone with this link can see the routine name, exercise order and timing.</p><textarea readonly></textarea>
  <div class="tools"><button id="copy">Copy link</button>${navigator.share?'<button id="send">Share…</button>':''}</div><a href="https://wa.me/?text=${encodeURIComponent(url)}" target="_blank" rel="noopener noreferrer">Share on WhatsApp</a>`)
  panel.querySelector('textarea').value=url
@@ -133,16 +134,16 @@ function shareRoutine(){
 }
 const validSeconds=n=>[15,30,45,60].includes(n)
 function validRoutine(r){
- return r&&typeof r.name==='string'&&r.name.trim()&&r.name.length<=48&&Array.isArray(r.steps)&&r.steps.length>0&&r.steps.length<=500&&r.steps.every(n=>Number.isInteger(n)&&n>=0&&n<moves.length)&&(!('seconds' in r)||validSeconds(r.seconds))
+ return r&&typeof r.name==='string'&&r.name.trim()&&r.name.length<=48&&Array.isArray(r.steps)&&r.steps.length>0&&r.steps.length<=500&&r.steps.every(n=>Number.isInteger(n)&&n>=0&&n<moves.length)&&(!('seconds' in r)||validSeconds(r.seconds))&&(!('times' in r)||Array.isArray(r.times)&&r.times.length===r.steps.length&&r.times.every(t=>Number.isInteger(t)&&t>=10&&t<=600))
 }
 function importLink(){
  if(!location.hash.startsWith('#routine='))return
  try{
   const item=JSON.parse(decodeURIComponent(location.hash.slice(9)))
   if(!validRoutine(item))throw Error()
-  const d=modal('Shared routine',`<h3>${safeText(item.name)}</h3><p>${item.steps.length} exercises · ${timeText(item.steps.length*(item.seconds||30))}</p><button id="import" class="cta">Save a copy</button>${item.steps.map(i=>`<div class="row"><div class="thumb">${art(i)}</div>${moves[i][0]}</div>`).join('')}`)
+  const d=modal('Shared routine',`<h3>${safeText(item.name)}</h3><p>${item.steps.length} exercises · ${timeText(item.times?item.times.reduce((a,b)=>a+b,0):item.steps.length*(item.seconds||30))}</p><button id="import" class="cta">Save a copy</button>${item.steps.map(i=>`<div class="row"><div class="thumb">${art(i)}</div>${moves[i][0]}</div>`).join('')}`)
   d.querySelector('#import').onclick=()=>{
-   draft={name:item.name,steps:item.steps,seconds:item.seconds||30}
+   draft={name:item.name,steps:item.steps,seconds:item.seconds||30,...(item.times?{times:item.times}:{})}
    d.close();storeRoutine()
   }
  }catch{alert('This Align link is incomplete or invalid.')}

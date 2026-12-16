@@ -251,3 +251,11 @@ Shared by ChatGPT (Codex) and Claude. Newest entries at the bottom. See `AGENTS.
   switch under Seconds per exercise (`routineLevel()`, `setRoutineLevel()` in app.js). It sets the level of every
   exercise in the routine that has easier/harder guidance (`align.levels`, per exercise, so it carries to other
   routines with the same exercises). It reads "Mixed" when they differ; the player's switch still changes one exercise.
+
+## v39 — A length per exercise in your own routines (Claude, 16 December 2026)
+- Owner likes setting each exercise's length when building a routine. The builder's review screen now has − / + on
+  each exercise (15 s steps, 15 s to 5 min, shown as m:ss) and "Set all exercises to…" (0:15 to 2:00).
+- Stored as `times` (one per step) only when the lengths differ, or a length isn't 15/30/45/60; otherwise as before
+  (`seconds`, Smart hold times apply). `stepSeconds()` uses `times` exactly; the routine page then shows "Your exercise
+  times" with Change times instead of the 15/30/45/60 switch. Times travel in backups, sync and share links
+  (`validRoutine` checks them: 10–600 s, one per step).

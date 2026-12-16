@@ -398,6 +398,8 @@ const longHolds=new Set([2,3,4,8,9,11,12,13,14,15,31,47,52,57,68,81,84,86,90])
 const shortMoves=new Set([16,17,24,27,28,29,36,37,38,39,40,41,42,43,48,49,59,92,93,94,95,96,97,98])
 const holdWeight=m=>!enabled('holds')?1:longHolds.has(m)?1.5:shortMoves.has(m)?0.75:1
 function stepSeconds(list,k,base=chosen){
+ const own=custom.find(r=>r.steps===list)?.times
+ if(own?.length===list.length)return own[k]
  const mean=list.reduce((a,m)=>a+holdWeight(m),0)/list.length
  return Math.max(10,Math.round(base*holdWeight(list[k])/mean/5)*5)
 }
@@ -407,6 +409,9 @@ function byPosition(list){
  return list.map((m,k)=>[m,k]).sort((a,b)=>rank(a[0])-rank(b[0])||a[1]-b[1]).map(([m])=>m)
 }
 function timing(n){
+ const own=custom.find(r=>r.id===current)?.times
+ if(own?.length===sequence().length)return `<div class="bar"><small>Your exercise times</small><b id="length">${timeText(routineSeconds(sequence()))}</b></div>
+ <div class="tools"><button onclick="buildRoutine(current)">Change times</button></div>${routineLevel()}`
  return `<div class="bar"><small>Seconds per exercise</small><b id="length">${timeText(routineSeconds(sequence()))}</b></div>
  <div class="segments">${[15,30,45,60].map(s=>`<button aria-pressed="${s===chosen}" onclick="setTiming(${s})">${s}s</button>`).join('')}</div>${routineLevel()}`
 }

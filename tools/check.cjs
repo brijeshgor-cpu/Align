@@ -210,6 +210,15 @@ const server = http.createServer((req, res) => {
     })
     if (r.before !== 'Standard' || !r.all || !r.after || !r.mixed || !r.reset) throw Error(JSON.stringify(r))
   })
+  await step('own routine keeps a length per exercise', async () => {
+    const r = await page.evaluate(() => {
+      draft = { name: 'Times test', seconds: 30, steps: [14, 52, 5], q: '', filters: {}, onlySaved: false }; review()
+      stepTime(0, 60); stepTime(2, -15); storeRoutine()
+      const it = custom[0], out = { times: it.times, first: stepSeconds(sequence(), 0), total: routineSeconds(sequence()), valid: validRoutine(it) }
+      persist(custom.filter(x => x.id !== it.id)); return out
+    })
+    if (JSON.stringify(r.times) !== '[90,30,15]' || r.first !== 90 || r.total !== 135 || !r.valid) throw Error(JSON.stringify(r))
+  })
   await step('programme starts, adapts to feedback and records', async () => {
     const r = await page.evaluate(() => {
       localStorage.removeItem('align.programme'); historyLog = historyLog.filter(x => x.id !== PROG_ID)
