@@ -1,4 +1,4 @@
-const releaseLabel='Align v45 · Updated <time datetime="2026-12-16">16 December 2026</time>'
+const releaseLabel='Align v46 · Updated <time datetime="2026-12-16">16 December 2026</time>'
 const prefs=JSON.parse(localStorage.getItem('align.preferences')||'{}')
 function preference(key,value){
  prefs[key]=value
@@ -260,6 +260,8 @@ const flexTests=[
  ['Hip opening',13,'Sit with soles together and heels close. How far are your knees from the floor?',['Above hips','Two fists','One fist','A few fingers','On the floor'],11],
  ['Neck turn',29,'Sit tall and turn your head as far as is comfortable. Where does your chin reach? Score the tighter side.',['Barely turns','Halfway','Nearly to shoulder','Over shoulder','Past shoulder'],8]
 ]
+// v46: routines that work on each test (built-in Neck 8, Shoulders 9, Hips 11, Hamstrings 12 and the v43 short ones).
+const flexHelp=[[12,2008],[9,2006],[11,2009],[8,2007]]
 const flexChecks=()=>JSON.parse(localStorage.getItem('align.checks')||'[]')
 // Align score (v24), 0–100 as of a moment: flexibility up to 70 (latest check-in total, 4 tests × 1–5, ÷ 20) plus
 // consistency up to 30 (days with a session in the 14 days before, 10 or more scores full). Needs a check-in.
@@ -281,7 +283,9 @@ const flexDue=()=>{const c=flexChecks();return c.length?Date.now()-c.at(-1).date
 function checkIn(k=0,answers=[]){
  document.querySelector('dialog[open]')?.close()
  if(k===flexTests.length){
-  const list=flexChecks();list.push({date:Date.now(),s:answers})
+  const list=flexChecks()
+  if(list.length&&day(new Date(list.at(-1).date))===day(new Date()))list.pop() // a re-check on the same day replaces that day's
+  list.push({date:Date.now(),s:answers})
   localStorage.setItem('align.checks',JSON.stringify(list))
   show(3);setTimeout(()=>document.querySelector('#flex')?.scrollIntoView({block:'start'}),50)
   return
@@ -291,15 +295,23 @@ function checkIn(k=0,answers=[]){
  <div class="flexopts">${levels.map((l,i)=>`<button onclick="checkIn(${k+1},${JSON.stringify([...answers,i+1])})"><b>${i+1}</b>${l}</button>`).join('')}</div>
  <p class="hint">Warm up first, move slowly and stop before it hurts.</p>`)
 }
+// v46: how to raise the score. The two weakest tests under 5/5 get two routines each; consistency shows the points
+// still available from active days (3 a day, up to 10 days in 14).
+function flexImprove(last){
+ const sc=alignScore(),order=last.s.map((v,i)=>[v,i]).filter(x=>x[0]<5).sort((a,b)=>a[0]-b[0]).slice(0,2)
+ const cons=sc&&sc.days<10?`<div class="flexhelp"><span><b>Consistency +${(10-sc.days)*3}</b><em>Stretch on ${10-sc.days} more day${10-sc.days===1?'':'s'} in the next 2 weeks (any routine, even 3 minutes)</em></span><button class="pill" onclick="detail(${WAKE_ID})">${routines[WAKE_ID][0]}</button></div>`:''
+ if(!order.length&&!cons)return ''
+ return `<h3 class="flexh">Raise your score</h3>${order.map(([v,i])=>`<div class="flexhelp"><span><b>${flexTests[i][0]} ${v}/5</b><em>Next level: ${flexTests[i][3][v].toLowerCase()}</em></span>${flexHelp[i].map(r=>`<button class="pill" onclick="detail(${r})">${routines[r][0]}</button>`).join('')}</div>`).join('')}${cons}`
+}
 function flexSection(){
  const c=flexChecks()
  if(!c.length)return `<div id="flex">${sectionTitle('Flexibility check-in')}<p>Four quick tests, about 2 minutes, once a month. See your flexibility improve over time.</p><button class="pill" onclick="checkIn()">Start check-in</button></div>`
  const last=c.at(-1),first=c[0],total=x=>x.s.reduce((a,b)=>a+b,0)
  const next=new Date(last.date+28*864e5)
  const spark=i=>{const v=c.slice(-6).map(x=>x.s[i]);if(v.length<2)return '';const w=60,h=18;return `<svg class="spark" viewBox="0 0 ${w} ${h}" aria-hidden="true"><polyline fill="none" stroke="currentColor" stroke-width="2" points="${v.map((n,j)=>(j*w/(v.length-1)).toFixed(1)+','+(h-2-(n-1)*(h-4)/4).toFixed(1)).join(' ')}"/></svg>`}
- const weakest=last.s.indexOf(Math.min(...last.s))
- return `<div id="flex">${sectionTitle('Flexibility check-in',flexDue()?'<button onclick="checkIn()">Check in now</button>':'')}
+ return `<div id="flex">${sectionTitle('Flexibility check-in',`<button onclick="checkIn()">${flexDue()?'Check in now':'Re-check'}</button>`)}
  <p class="gnote" style="margin:0 0 8px">Your Align score is ${alignScore()?.total??'–'}/100: this check-in gives up to 70, and stretching on 10 of the last 14 days gives the other 30.</p><div class="flexsum"><b>${total(last)}/20</b><span>${c.length>1?(total(last)-total(first)>=0?'+':'')+(total(last)-total(first))+' since your first check-in':'Your starting point'}<br><small>${flexDue()?'Due now':'Next check-in '+next.toLocaleDateString('en-GB',{day:'numeric',month:'short'})}</small></span></div>
  <div class="group">${flexTests.map(([name,,,levels],i)=>`<div class="flexrow"><span>${name}<small>${levels[last.s[i]-1]}</small></span>${spark(i)}<b>${last.s[i]}/5</b></div>`).join('')}</div>
- <button class="tightnote" onclick="detail(${flexTests[weakest][4]})">Work on ${flexTests[weakest][0].toLowerCase()}: ${routines[flexTests[weakest][4]][0]} routine ›</button></div>`
+ ${flexImprove(last)}
+ <p class="gnote flexnext">${flexDue()?'Your check-in is due: the same four questions again, about 2 minutes. Nothing is lost if you leave it; your score keeps your last answers until you do it.':`On ${next.toLocaleDateString('en-GB',{day:'numeric',month:'long'})} Home and this page ask you the same four questions again. If you miss it, it stays due until you do it, and your score keeps your last answers. You can re-check any time with Re-check.`}</p></div>`
 }

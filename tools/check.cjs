@@ -274,6 +274,13 @@ const server = http.createServer((req, res) => {
     const saved = await page.evaluate(() => JSON.parse(localStorage['align.checks'] || '[]').at(-1)?.s)
     if (JSON.stringify(saved) !== '[2,3,1,4]') throw Error('saved ' + JSON.stringify(saved))
     if (!await page.evaluate(() => /10\/20/.test(document.querySelector('#flex')?.innerText || ''))) throw Error('Activity does not show 10/20')
+    const t = await page.evaluate(() => document.querySelector('#flex')?.innerText || '')
+    if (!/Raise your score/.test(t) || !/Hip opening 1\/5/.test(t) || !/Tight Hips/.test(t) || !/Re-check/.test(t)) throw Error('no score suggestions or Re-check')
+    await page.evaluate(() => checkIn())
+    for (const n of [3, 3, 2, 4]) { await page.waitForTimeout(120); await page.click(`dialog[open] .flexopts button:nth-child(${n})`) }
+    await page.waitForTimeout(300)
+    const all = await page.evaluate(() => JSON.parse(localStorage['align.checks'] || '[]'))
+    if (all.length !== 1 || JSON.stringify(all[0].s) !== '[3,3,2,4]') throw Error('same-day re-check did not replace: ' + JSON.stringify(all))
   })
   await step('cloud backup syncs two devices, encrypted', async () => {
     // A stand-in for the Worker's /sync/* routes, shared by two browser contexts (two devices).

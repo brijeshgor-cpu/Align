@@ -306,3 +306,12 @@ Shared by ChatGPT (Codex) and Claude. Newest entries at the bottom. See `AGENTS.
 ## v45 — Slower breathing in Sleep Ready (Claude, 16 December 2026)
 - Owner agreed: Sleep Ready (`SLEEP_ID`) breathes 4 s in, 8 s out (5 breaths a minute) to calm down before bed;
   every other routine stays at 4 in, 6 out.
+
+## v46 — Raise your score and Re-check (Claude, 16 December 2026)
+- Activity's Flexibility check-in now has "Raise your score": the two weakest tests under 5/5, each with its next level
+  and two routines (Sit and reach: Hamstrings, Lower Back Relief; Shoulder reach: Shoulders, Desk Stretch; Hip opening:
+  Hips, Tight Hips; Neck turn: Neck, Tech Neck), plus the consistency points still available (3 per active day, up to 10
+  days in 14) with Wake Up as a quick start.
+- The check-in can be re-run any time (Re-check; Check in now when due). A re-check on the same day replaces that day's.
+- A line says what happens next: on the due date Home and Activity ask the same four questions; if missed it stays due
+  and the score keeps the last answers.
