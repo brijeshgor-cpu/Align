@@ -531,3 +531,8 @@ Shared by ChatGPT (Codex) and Claude. Newest entries at the bottom. See `AGENTS.
 - Tech Neck now opens with it (`[128,16,2,29,32,19,7]`); also in Travel's In Your Seat, the Neck area, Neck & posture and Chair exercises; tagged Mobility, Dynamic, Seated and Standing.
 - Video prompt: front, upper body, seated; "Shoulders stay low and still… The head never tips backwards."
 - Composio cost: $0.3475 video + $0.049 image = $0.40.
+
+## v87 — Seated Stretch routine, a Home lead card (Claude, 16 December 2026)
+- New routine `CHAIR_ID=2010`, "Seated Stretch": Half Neck Rolls, Neck to Armpit, Cat-Cow, Twist, Side Bend, Lean-Backs, Knee to Chest, Hip Flexor, Hip Hinge (about 4½ min at 30 s). Every move in the chair, head to hips.
+- In the Home carousel and the weekly lead rotation (`LEADS` now 10; a week uses 7), with the line "Every move done in your chair" and cover 118. Also in Explore → At your desk, after Desk Stretch.
+- The older Chair Mobility (1009, mostly feet, knees and march) stays as it is.
