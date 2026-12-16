@@ -792,3 +792,5 @@ Owner chose Option A, next to the streak, a personal target, and celebrations wi
   and Open Align. The service worker ignores `about/` (not in its asset list), so the app needs no new build.
 - Build 117: "About Align" in Settings → About (first row) opens https://aligntoday.uk/about/ in a new window
   (`window.open`, so the Home Screen app stays where it was).
+- Link previews: `about/og.jpg` (1200×630, the Busy day? design) is the og/twitter image for both https://aligntoday.uk
+  and /about/, with a title and description on the app's index.html (meta only; navigation is network-first, no new build).
