@@ -608,3 +608,7 @@ Shared by ChatGPT (Codex) and Claude. Newest entries at the bottom. See `AGENTS.
 - The exercise guide (`info`) and the single-exercise page (`detail` for singles, new `.preview` above How long) show the looping
   clip and play it at once (`previewArt`, `playPreviews` in motion.js). Muted and inline, so browsers allow autoplay. With
   animation off or reduced motion it stays a still picture.
+
+## v97 — No small picture under the preview (Claude, 16 December 2026)
+- Owner: on a single-exercise page the small thumbnail beside the instructions repeated the new playing preview; it's hidden there
+  (`main:has(.preview) .row .thumb`). Routine pages keep their thumbnails.
