@@ -339,6 +339,17 @@ const server = http.createServer((req, res) => {
     })
     if (r.existing || !r.due || r.steps !== 3 || !r.blocks || !r.noFeedback || !r.closed || r.name !== 'Robin' || r.again || !/Robin/.test(r.greet)) throw new Error(JSON.stringify(r))
   })
+  await step('welcome: Chrome\'s install offer after the screen opens swaps the steps for an Install Align button', async () => {
+    const r = await page.evaluate(() => {
+      const keepEv = installEvent; installEvent = null; showWelcome(); const before = !!document.querySelector('#welcome .wlos')
+      const ev = new Event('beforeinstallprompt'); ev.prompt = () => {}; ev.userChoice = Promise.resolve({}); dispatchEvent(ev)
+      const btn = document.querySelector('#welcome .wlinst')?.innerText || ''
+      dispatchEvent(new Event('appinstalled')); const done = /Installed/.test(document.querySelector('#welcome')?.innerText || '')
+      document.getElementById('welcome')?.remove(); document.body.classList.remove('wlopen'); installEvent = keepEv
+      return { before, btn, done }
+    })
+    if (!r.before || r.btn !== 'Install Align' || !r.done) throw new Error(JSON.stringify(r))
+  })
   await step('v103: the greeting has its own line under the logo, above the first card, and the card no longer repeats it', async () => {
     const r = await page.evaluate(() => { show(0); const g = document.querySelector('main header.home + .greet'), w = document.querySelector('main .wake:not(.invite):not(.name) small')
       return { g: g?.innerText || '', w: w?.innerText || '', c: g && getComputedStyle(g).color, t: getComputedStyle(document.querySelector('main .brand')).color } })

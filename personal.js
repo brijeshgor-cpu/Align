@@ -1,7 +1,7 @@
 // v1.00 (owner, 16 December 2026): the version people see is APP_VERSION (v1.00, then v1.01, v1.02 … one step a
 // release unless the owner names a bigger one). BUILD is the internal release number that ?v=, the service worker's
 // cache and the anonymous usage stats use; it still goes up by one every release.
-const BUILD='111',APP_VERSION='1.00'
+const BUILD='112',APP_VERSION='1.00'
 const releaseLabel='Align v'+APP_VERSION+' · Updated <time datetime="2026-12-16">16 December 2026</time>'
 const prefs=JSON.parse(localStorage.getItem('align.preferences')||'{}')
 function preference(key,value){
@@ -149,7 +149,13 @@ function saveName(v){v=v.trim();if(v)preference('name',v);localStorage.setItem('
 const standalone=()=>navigator.standalone||matchMedia('(display-mode: standalone)').matches
 const installInvite=()=>!standalone()&&Date.now()-(+localStorage.getItem('align.installLater')||0)>14*864e5
 let installEvent=null
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvent=e})
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvent=e;wlInstall()})
+// Chrome offers its install prompt a moment after the page loads, usually after the welcome screen is up: swap the
+// written steps for the Install Align button then, and say so once it's installed.
+function wlInstall(done){const el=document.querySelector('#welcome .wlos, #welcome .wlinst');if(!el)return
+ if(done){el.outerHTML='<p class="wlok">✓ Installed. Next time, open Align from your Home Screen.</p>';return}
+ if(installEvent&&el.classList.contains('wlos'))el.outerHTML='<button class="pill wlinst" onclick="installHow()">Install Align</button>'}
+addEventListener('appinstalled',()=>{installEvent=null;wlInstall(true)})
 function installCard(){return `<div class="wake am invite install"><span><small>Add to Home Screen</small><b>Use Align like an app</b>Reminders, offline use and full screen.</span><div class="ibtn"><button class="pill" onclick="installHow()">${installEvent?'Install':'Show me'}</button><button class="later" onclick="installLater()">Not now</button></div></div>`}
 function installLater(){localStorage.setItem('align.installLater',Date.now());show(0)}
 function installHow(){

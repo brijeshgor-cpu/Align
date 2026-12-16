@@ -744,3 +744,9 @@ Owner chose Option A, next to the streak, a personal target, and celebrations wi
   within 3 seconds, or open with `?dev=1`. When on, Settings shows a **Testing** group with Show welcome screen again
   (`replayWelcome()`, keeps sessions and the name), Reset score and Turn testing tools off; Activity shows Reset score
   (testing) as before. Off by default, so testers won't see it; usage isn't counted while on.
+
+## v1.00 (build 112) — Install Align button appears when Chrome offers it (Claude, 16 December 2026)
+
+- Owner: on Android, Chrome's install offer (`beforeinstallprompt`) usually arrives after the welcome screen is up, so it
+  showed the written ⋮ menu steps. `wlInstall()` now swaps them for the **Install Align** button when the offer arrives, and
+  `appinstalled` turns step 2 into "✓ Installed. Next time, open Align from your Home Screen." Test added.
