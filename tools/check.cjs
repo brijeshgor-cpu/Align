@@ -378,6 +378,16 @@ const server = http.createServer((req, res) => {
     })
     if (r.opts !== '3 min|5 min|10 min' || !r.more || !r.back || !r.neck || r.single !== '30s|45s|60s|90s|2 min' || r.sc < 30) throw Error(JSON.stringify(r))
   })
+  await step('Quick Stretch and area routines ask How long have you got, with the name', async () => {
+    const r = await page.evaluate(() => {
+      const keep = prefs.name; prefs.name = 'Bobby'
+      quickForm(); const q = document.querySelector('dialog[open] small').textContent; document.querySelector('dialog[open]').close()
+      detail(10); const a = document.querySelector('#timing small').textContent
+      prefs.name = ''; quickForm(); const n = document.querySelector('dialog[open] small').textContent; document.querySelector('dialog[open]').close()
+      prefs.name = keep; show(0); return { q, a, n }
+    })
+    if (r.q !== 'How long have you got, Bobby?' || r.a !== r.q || r.n !== 'How long have you got?') throw Error(JSON.stringify(r))
+  })
   await step('score invite until the check-in is done', async () => {
     const r = await page.evaluate(() => {
       const keep = localStorage['align.checks'], q = () => (show(0), !!document.querySelector('main .topswipe .wake.invite.score') && !!document.querySelector('main .topswipe .wake:not(.invite)'))
