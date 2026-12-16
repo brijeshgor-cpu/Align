@@ -652,3 +652,15 @@ Shared by ChatGPT (Codex) and Claude. Newest entries at the bottom. See `AGENTS.
   the time-of-day pick first is still useful). Wake Up in Bed only appears before 11am. Cards (`.bdeck`/`.bcard`, scroll-snap, next
   card peeks) with picture, place tag, why line, Start, and dots. The six place chips stay below ("Or pick by where you are").
   Tracked as `bcard:{id}` and `bstart:{id}`. Help text and Home screenshots updated.
+
+## v102 — Themed days for the big cards (Claude, 16 December 2026)
+- Owner asked whether the big cards had a daily theme (they didn't: a weekly shuffle of 10 leads) and approved themed days.
+- `THEMES` (Monday … Sunday): Desk reset, Neck & shoulders, Hips & lower back, Upper body & posture, Energy & strength, Longer
+  full body, Recover & unwind, each with 4–6 routines. The day's routines lead the carousel, rotated by week number so a different
+  one leads each week; the other cards are the daily shuffle of everything else. The tag reads "Today · {theme}".
+- Unwind still only leads 6pm–4am, and Morning Flow only before noon; otherwise the theme's next routine leads.
+- The v92 routines (Posture Fix, Wrists & Forearms, Morning Flow, Bedtime Floor, Chair Strength) now reach the big cards, and
+  area routines (Shoulders, Lower Back, Upper Back) can too; leadWhy lines added for every routine that can lead.
+- check.cjs: the weekly-leads test is replaced by a themed-days test (8 weeks).
+- Also: the top "next" card skips Morning Flow after noon and Unwind in the day (`offHours`), and a routine without a cover
+  picture (e.g. the Lower Back area routine) now shows its first exercise there instead of a blank arch (fixed bug).

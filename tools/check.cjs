@@ -296,14 +296,18 @@ const server = http.createServer((req, res) => {
     const r = await page.evaluate(() => { show(0); const m = document.querySelector('main'); return { pill: !!m.querySelector('header .status .sc'), wake: m.querySelectorAll('.wake:not(.invite)').length, score: !!m.querySelector('button.score'), goal: !!m.querySelector('.goal'), tools: [...m.querySelectorAll('.deck~.actions button')].map(b => b.textContent).join('|') } })
     if (!r.pill || r.wake !== 1 || r.score || r.goal || !/Quick Stretch\|Body map/.test(r.tools)) throw Error(JSON.stringify(r))
   })
-  await step('seven weekly leads, each once a week, new order each week', async () => {
+  await step('v102: themed days: the day theme leads and comes first, the lead rotates weekly, Unwind only in the evening', async () => {
     const r = await page.evaluate(() => {
-      const res = []; let prevSun = null, okBoundary = true
-      for (let w = 0; w < 8; w++) { const leads = []; for (let k = 0; k < 7; k++) { const d = new Date(2027, 0, 4 + 7 * w + k, 9); leads.push(deckOrder(d)[0]); const eve = deckOrder(new Date(2027, 0, 4 + 7 * w + k, 21))[0]; if (deckOrder(d).length !== deckIds.length || leads[k] === 2003 || (eve !== leads[k] && eve !== 2003)) okBoundary = false }
-        if (prevSun === leads[0]) okBoundary = false; prevSun = leads[6]; res.push(leads.join()) }
-      return { unique: res.every(x => new Set(x.split(',')).size === 7), varied: new Set(res).size, okBoundary }
+      let ok = true; const byDay = Array.from({ length: 7 }, () => new Set())
+      for (let w = 0; w < 8; w++) for (let k = 0; k < 7; k++) {
+        const d = new Date(2027, 0, 4 + 7 * w + k, 9), o = deckOrder(d), t = THEMES[k][1], eve = deckOrder(new Date(2027, 0, 4 + 7 * w + k, 21))[0]
+        if (dayTheme(d) !== THEMES[k] || o.length !== deckIds.length || new Set(o).size !== o.length || o[0] === 2003 || deckOrder(new Date(2027, 0, 4 + 7 * w + k, 15))[0] === 2014 || !t.includes(o[0]) || !o.slice(0, t.length).every(i => t.includes(i)) || !t.includes(eve)) ok = false
+        byDay[k].add(o[0])
+      }
+      show(0); const tag = document.querySelector('.deck .card .ttag')?.textContent
+      return { ok, varied: byDay.map(s => s.size), tag }
     })
-    if (!r.unique || r.varied < 6 || !r.okBoundary) throw Error(JSON.stringify(r))
+    if (!r.ok || r.varied.some(n => n < 3) || !/^Today · /.test(r.tag || '')) throw Error(JSON.stringify(r))
   })
   await step('top card moves on once done', async () => {
     const r = await page.evaluate(() => {

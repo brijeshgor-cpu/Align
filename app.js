@@ -77,7 +77,7 @@ routines[SLEEP_ID]=['Sleep Ready',[2,90,84,13,11,12]]
 // Hips added for desk days). Each runs standing → seated → floor.
 const DESK_ID=2006,NECK_ID=2007,BACK_ID=2008,HIPS_ID=2009
 // v68: one line on the day's lead card saying why it's worth doing
-const leadWhy={0:'Good for posture after sitting',2:'A full-body reset, top to bottom',2006:'Good after a day at a desk',2007:'Eases a stiff neck from screens',2008:'Gentle relief for a tight lower back',2009:'Opens hips that sit all day',2010:'Every move done in your chair',2011:'Builds steadiness and helps prevent falls',2012:'Undoes the hunch from screens and sitting',2013:'Eases wrists after typing and phone use',2014:'A flowing yoga start to the day',2015:'Calm moves you can do on the bed or floor',2016:'Keeps legs strong, all from a chair',2020:'Two minutes without leaving your chair',2021:'Two minutes on your feet',2022:'Two minutes on the floor or bed',2023:'Two minutes for a screen-tired neck and wrists',2024:'Two minutes to wake up your body',2025:'Two minutes while the kettle boils',2026:'Two minutes before you get up',2027:'Two minutes to open your hips',2028:'Two minutes for a stiff back',2002:'Helps you recover after exercise',2001:'Gets you ready before a workout',2003:'A slow wind-down for the evening'}
+const leadWhy={0:'Good for posture after sitting',2:'A full-body reset, top to bottom',2006:'Good after a day at a desk',2007:'Eases a stiff neck from screens',2008:'Gentle relief for a tight lower back',2009:'Opens hips that sit all day',2010:'Every move done in your chair',2011:'Builds steadiness and helps prevent falls',2012:'Undoes the hunch from screens and sitting',2013:'Eases wrists after typing and phone use',2014:'A flowing yoga start to the day',2015:'Calm moves you can do on the bed or floor',2016:'Keeps legs strong, all from a chair',2020:'Two minutes without leaving your chair',2021:'Two minutes on your feet',2022:'Two minutes on the floor or bed',2023:'Two minutes for a screen-tired neck and wrists',2024:'Two minutes to wake up your body',2025:'Two minutes while the kettle boils',2026:'Two minutes before you get up',2027:'Two minutes to open your hips',2028:'Two minutes for a stiff back',2002:'Helps you recover after exercise',2001:'Gets you ready before a workout',2003:'A slow wind-down for the evening',1:'Gets your whole body moving',3:'Long, slow stretches before bed',4:'Warms you up before activity',5:'Eases muscles after exercise',6:'Undoes a morning hunched at a screen',7:'A long, gentle session for a slow day',9:'Loosens tight shoulders',10:'Eases a stiff lower back',1000:'Opens up the upper back'}
 routines[DESK_ID]=['Desk Stretch',[17,3,135,31,15,144,51,47,101]]
 routines[NECK_ID]=['Tech Neck',[128,16,130,131,132,29,168,167,164]]
 routines[BACK_ID]=['Lower Back Relief',[22,10,76,11,25,68,129,12]]
@@ -129,7 +129,20 @@ const BREAK_NEXT={2020:2023,2023:2020,2021:2025,2025:2024,2024:2021,2022:2027,20
 const POS_OPTS=[['Any',''],['Chair',' · In a chair'],['Standing',' · Standing'],['Floor',' · On the floor']]
 let posPick=+localStorage.getItem('align.pos')||0
 function posSet(i){posPick=i;localStorage.setItem('align.pos',i);track('tap','pos:'+POS_OPTS[i][0]);results()}
-const deckIds=[...LEADS,1,3,BAL_ID]
+// v102 (owner): a theme for each day of the week. The day's routines come first, led by a different one each week (the
+// theme's list rotates by week number); the rest of the carousel is a daily shuffle of everything else. Unwind still only
+// leads in the evening. LEADS and weekLeads are kept for reference but no longer pick the lead.
+const THEMES=[ // Monday … Sunday
+ ['Desk reset',[DESK_ID,CHAIR_ID,POSTURE_ID,NECK_ID,WRIST_ID,6]],
+ ['Neck & shoulders',[NECK_ID,0,POSTURE_ID,6,9]],
+ ['Hips & lower back',[HIPS_ID,BACK_ID,FLOW_ID,CHAIRSTR_ID,10]],
+ ['Upper body & posture',[0,POSTURE_ID,WRIST_ID,CHAIR_ID,1000]],
+ ['Energy & strength',[2001,1,BAL_ID,CHAIRSTR_ID,4]],
+ ['Longer full body',[2,FLOW_ID,7,5]],
+ ['Recover & unwind',[2002,2003,BEDFLOOR_ID,3,5]]
+]
+const deckIds=[...new Set([...LEADS,1,3,BAL_ID,...THEMES.flatMap(t=>t[1])])]
+function dayTheme(d=new Date()){return THEMES[(dayNum(d)+3)%7]}
 function seededShuffle(list,seed){let a=seed*2654435761>>>0;const r=()=>(a=a+0x6D2B79F5>>>0,((a^a>>>15)*(a|1)>>>0)/4294967296),l=[...list];for(let i=l.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[l[i],l[j]]=[l[j],l[i]]}return l}
 const dayNum=d=>Math.floor((+d-d.getTimezoneOffset()*6e4)/864e5) // local days since 1 Jan 1970 (a Thursday)
 function weekLeads(w){ // Monday … Sunday of week w; Monday never repeats the previous Sunday
@@ -138,12 +151,14 @@ function weekLeads(w){ // Monday … Sunday of week w; Monday never repeats the 
  return l // [0..6] Monday … Sunday, [7] and [8] the week's spares
 }
 const UNWIND_ID=2003
+const offHours=(id,h=new Date().getHours())=>id===UNWIND_ID&&h>=4&&h<18||id===FLOW_ID&&(h>=12||h<4)
 function deckOrder(d=new Date()){
- const n=dayNum(d),w=Math.floor((n+3)/7),wd=(n+3)%7,full=weekLeads(w),h=d.getHours()
- let lead=full[wd]
- // v56 (owner): Unwind leads only in the evening (6pm–4am); before that its day is led by one of the week's spares.
- if(lead===UNWIND_ID&&h>=4&&h<18)lead=wd===0&&full[7]===weekLeads(w-1)[6]?full[8]:full[7]
- return [lead,...seededShuffle(deckIds.filter(i=>i!==lead),n)]
+ const n=dayNum(d),w=Math.floor((n+3)/7),h=d.getHours(),list=THEMES[(n+3)%7][1],k=w%list.length
+ let theme=[...list.slice(k),...list.slice(0,k)]
+ // v56 (owner): Unwind leads only in the evening (6pm–4am); in the day it moves behind the next routine of the theme.
+ // v102: likewise Morning Flow only leads before noon.
+ if(offHours(theme[0],h))theme=[theme[1],theme[0],...theme.slice(2)]
+ return [...theme,...seededShuffle(deckIds.filter(i=>!theme.includes(i)),n)]
 }
 // v57 (owner): the date back above the header, e.g. "Wednesday 16th December".
 function longDate(d=new Date()){const n=d.getDate(),o=n%100>10&&n%100<14?'th':['th','st','nd','rd'][n%10]||'th';return d.toLocaleDateString('en-GB',{weekday:'long'})+' '+n+o+' '+d.toLocaleDateString('en-GB',{month:'long'})}
@@ -212,7 +227,7 @@ function home(){
  const [name,data]=routines[i]
  const a=[...new Set(data)].slice(0,8)
  const dn=doneToday().has(i)
- return '<button class="card'+(dn?' isdone':'')+'" onclick="detail('+i+')"><small>'+(dn?'<em class="dtag">✓ Done</em>':k===0?'<em class="ttag">Today</em>':'')+duration(data.length)+'</small><h1>'+name+'</h1>'+(k===0&&leadWhy[i]?'<p class="why">'+leadWhy[i]+'</p>':'')+[a.slice(0,3),a.slice(3,6),a.slice(6)].map(g=>'<div class="cluster">'+g.map(art).join('')+'</div>').join('')+'</button>'
+ return '<button class="card'+(dn?' isdone':'')+'" onclick="detail('+i+')"><small>'+(dn?'<em class="dtag">✓ Done</em>':k===0?'<em class="ttag">Today · '+dayTheme()[0]+'</em>':'')+duration(data.length)+'</small><h1>'+name+'</h1>'+(k===0&&leadWhy[i]?'<p class="why">'+leadWhy[i]+'</p>':'')+[a.slice(0,3),a.slice(3,6),a.slice(6)].map(g=>'<div class="cluster">'+g.map(art).join('')+'</div>').join('')+'</button>'
  }).join('')+'</div><div class="dots">'+homeDeck().map((i,k)=>'<button aria-label="'+routines[i][0]+'" onclick="go('+k+')"><i></i></button>').join('')+'</div>'+homeTools()
 }
 function go(i){

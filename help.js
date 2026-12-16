@@ -4,7 +4,7 @@
 const helpSections=[
  ['What Align is','',`<p>Align gives you short, guided stretching routines you can follow anywhere, with a video of every move. A few minutes a day loosens tight spots, helps posture and keeps you moving well.</p>`],
  ['Home','home',`<p><b>The top card</b> suggests what to do now: Wake Up in the morning, a routine for the afternoon and Sleep Ready in the evening. Once you’ve done it, it suggests the next one. In the evening it reminds you to keep your streak, and at weekends it offers a longer routine. Under it, a thin bar shows today’s minutes against your goal.</p>
-<p><b>The big cards</b> are today’s routines. The first card, tagged <b>Today</b>, changes every day, and each one leads only once a week.</p>
+<p><b>The big cards</b> follow a theme for each day of the week: Monday desk reset, Tuesday neck & shoulders, Wednesday hips & lower back, Thursday upper body & posture, Friday energy & strength, Saturday a longer full-body session and Sunday recover & unwind. The first card is tagged <b>Today</b> with the theme, and a different routine leads it each week.</p>
 <p>Routines you’ve done today move to the end of the big cards with a ✓. On Mondays, the top card shows a recap of last week.</p>
 <p><b>The pill at the top right</b> shows your streak (🔥, days in a row) and your Align score. Its outline fills as you reach your daily goal.</p>`],
  ['Further down Home','home2',`<p>Under the cards: <b>Quick Stretch</b> builds a short routine for the areas you pick, <b>Body map</b> lets you tap where you feel tight, and <b>Programmes</b> are 2–4 week plans.</p>

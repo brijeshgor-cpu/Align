@@ -1,4 +1,4 @@
-const releaseLabel='Align v101 · Updated <time datetime="2026-12-16">16 December 2026</time>'
+const releaseLabel='Align v102 · Updated <time datetime="2026-12-16">16 December 2026</time>'
 const prefs=JSON.parse(localStorage.getItem('align.preferences')||'{}')
 function preference(key,value){
  prefs[key]=value
@@ -106,7 +106,7 @@ function topPick(){
  const today=new Set(historyLog.filter(x=>day(new Date(x.date))===day(new Date())).map(x=>x.id))
  const [lead,...rest]=deckOrder(),wkend=[0,6].includes(new Date().getDay())
  // the lead is already first in the carousel, so the top card suggests another; v68: weekends offer the longer Head to Toe first
- const next=[...(wkend&&lead!==2?[2]:[]),...rest,lead].find(id=>!today.has(id))
+ const next=[...(wkend&&lead!==2?[2]:[]),...rest,lead].find(id=>!today.has(id)&&!offHours(id)) // v102: not Morning Flow after noon or Unwind in the day
  if(evening)return doneId(SLEEP_ID)?{finished:true}:{id:SLEEP_ID,time:true}
  if(morning&&!doneId(WAKE_ID))return {id:WAKE_ID,time:true}
  return next==null?{finished:true}:{id:next,next:morning||today.size>0,weekend:wkend&&next===2}
@@ -180,7 +180,7 @@ function routineCard(){
  const hour=new Date().getHours(),morning=hour>=4&&hour<12,evening=hour>=18||hour<4,t=topPick()
  const greet=`Good ${morning||hour<4?'morning':evening?'evening':'afternoon'}${prefs.name?', '+safeText(prefs.name):''}`
  if(t.finished)return `<div class="wake done-day"><span><small>${greet}</small><b>Done for today ✓</b>${evening?'See you tomorrow.':'Nice work.'}</span></div>`
- const id=t.id,cover=id===WAKE_ID?1:id===SLEEP_ID?11:covers[id]
+ const id=t.id,cover=id===WAKE_ID?1:id===SLEEP_ID?11:covers[id]??routines[id][1][0] // v102 fix: routines without a cover (area routines) showed a blank picture
  const st=streak(),stretched=historyLog.some(x=>day(new Date(x.date))===day(new Date()))
  // v68: in the evening, a streak at risk is the reason to stretch
  const sub=evening&&!stretched&&st>0?`Keep your ${st}-day streak: 3 minutes is enough`:id===WAKE_ID?'6 standing moves, no mat':id===SLEEP_ID?'6 slow moves, on the bed is fine':t.weekend?routines[id][1].length+' moves · a longer one for the weekend':routines[id][1].length+' moves · today’s pick'
