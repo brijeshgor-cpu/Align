@@ -137,9 +137,12 @@ function stretchLogo(){
 }
 function logoOnOpen(){if(!logoPlayed&&document.querySelector('.brand .logo')){logoPlayed=true;setTimeout(stretchLogo,350)}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)hiddenAt=Date.now();else if(hiddenAt&&Date.now()-hiddenAt>6e4){logoPlayed=false;if(page===0)logoOnOpen()}})
+const doneToday=()=>new Set(historyLog.filter(x=>day(new Date(x.date))===day(new Date())).map(x=>x.id))
 function homeDeck(){ // the lead stays first; routines done today go to the end
- const [lead,...o]=deckOrder(),done=new Set(historyLog.filter(x=>day(new Date(x.date))===day(new Date())).map(x=>x.id))
- return [lead,...o.filter(i=>!done.has(i)),...o.filter(i=>done.has(i))].slice(0,7) // v68: seven cards; the rest are in Explore
+ // v68: seven cards (the rest are in Explore). v70 fix: pick the day's seven first, then move done ones to the end;
+ // v68 trimmed after moving them, so finished routines dropped out of the carousel.
+ const [lead,...o]=deckOrder().slice(0,7),done=doneToday()
+ return [lead,...o.filter(i=>!done.has(i)),...o.filter(i=>done.has(i))]
 }
 const read=k=>JSON.parse(localStorage.getItem('align.'+k)||'[]')
 let saved=read('saved'),historyLog=read('sessions'),page=0,current=0,slide=0
@@ -159,14 +162,12 @@ function rows(list,exercise=false,play=false){
  return '<'+tag+(exercise?'':' onclick="detail('+i+')"')+' class="row"><div class="thumb">'+art(exercise?i:(covers[i]??data[0]))+'</div><span>'+name+(exercise?'<small data-k="'+k+'">'+stepSeconds(list,k)+' sec':'<small>'+timeText(Math.max(60,Math.round(routineSeconds(data,custom.find(r=>r.id===i)?.seconds||defaultSeconds())/60)*60)))+'</small></span>'+(exercise?btn('Saved','save('+(singleStart+i)+')',saved.includes(singleStart+i)?'round marked':'round'):play?'<span class="rplay" role="button" aria-label="Start '+name+'" onclick="event.stopPropagation();detail('+i+');start()">Start</span>':icon('Next'))+'</'+tag+'>'
  }).join('')
 }
-function homeAreas(){
- return '<div class="grid mini">'+[11,10,8,9,12,13].map(i=>'<button class="tile" onclick="detail('+i+')">'+art(routines[i][1][0])+routines[i][0]+'</button>').join('')+'</div>'
-}
 function home(){
  return '<p class="hdate"><span>'+longDate()+'</span><button class="qhelp" aria-label="How Align works" onclick="helpGuide()">?</button></p><header class="home"><h1 class="brand"><button class="logo" aria-label="Align logo" onclick="stretchLogo()">'+logoSvg()+'</button>Align<span class="tagline">Move well.<br>Feel aligned.</span></h1>'+statusPill()+'</header>'+dashboard()+'<div class="deck">'+homeDeck().map((i,k)=>{
  const [name,data]=routines[i]
  const a=[...new Set(data)].slice(0,8)
- return '<button class="card" onclick="detail('+i+')"><small>'+(k===0?'<em class="ttag">Today</em>':'')+duration(data.length)+'</small><h1>'+name+'</h1>'+(k===0&&leadWhy[i]?'<p class="why">'+leadWhy[i]+'</p>':'')+[a.slice(0,3),a.slice(3,6),a.slice(6)].map(g=>'<div class="cluster">'+g.map(art).join('')+'</div>').join('')+'</button>'
+ const dn=doneToday().has(i)
+ return '<button class="card'+(dn?' isdone':'')+'" onclick="detail('+i+')"><small>'+(dn?'<em class="dtag">✓ Done</em>':k===0?'<em class="ttag">Today</em>':'')+duration(data.length)+'</small><h1>'+name+'</h1>'+(k===0&&leadWhy[i]?'<p class="why">'+leadWhy[i]+'</p>':'')+[a.slice(0,3),a.slice(3,6),a.slice(6)].map(g=>'<div class="cluster">'+g.map(art).join('')+'</div>').join('')+'</button>'
  }).join('')+'</div><div class="dots">'+homeDeck().map((i,k)=>'<button aria-label="'+routines[i][0]+'" onclick="go('+k+')"><i></i></button>').join('')+'</div>'+homeTools()
 }
 function go(i){
@@ -201,16 +202,25 @@ const filters={filters:{}}
 let savedTab=0,query='',returnY=0
 const opened=new Set(['Upper Body'])
 const sectionTitle=(title,link='')=>`<div class="bar"><h3>${title}</h3>${link}</div>`
-function homeSections(){
+// v70: one "Quick start" with tabs (Mine, Do again, Favourites; empty ones left out; the last tab used is remembered on
+// this device) replaces the three lists, and "What feels tight?" chips replace the Browse by area tiles (areas you
+// marked tight after a session this week are highlighted).
+function quickTabs(){
  const used=[...new Set(historyLog.slice().reverse().map(s=>s.id))],mine=custom.map(r=>r.id).filter(id=>routines[id])
- // v68: your own routines first (most recently used), then one-tap "Do again"
  const own=[...used.filter(id=>mine.includes(id)),...mine.filter(id=>!used.includes(id)).reverse()].slice(0,3)
- const recent=used.filter(id=>id!==9000&&id!==PROG_ID&&routines[id]&&!singles.includes(id)&&!mine.includes(id)).slice(0,2)
- const favourites=saved.filter(id=>!singles.includes(id)).slice(0,2)
- return (own.length?sectionTitle('Your routines','<button onclick="show(6)">See all ›</button>')+rows(own,false,true):'')+
-  (recent.length?sectionTitle('Do again')+rows(recent,false,true):'')+
-  (favourites.length?sectionTitle('Favourite routines','<button onclick="show(2);savedView(category('+favourites[0]+'))">See all ›</button>')+rows(favourites):'')+
-  sectionTitle('Browse by area','<button onclick="show(4)">See all ›</button>')+homeAreas()
+ const recent=used.filter(id=>id!==9000&&id!==PROG_ID&&routines[id]&&!singles.includes(id)&&!mine.includes(id)).slice(0,3)
+ const favourites=saved.filter(id=>!singles.includes(id)&&routines[id]).slice(0,3)
+ return [['Mine',own,'show(6)'],['Do again',recent,'actTab=1;show(3)'],['Favourites',favourites,'show(2);savedView(category('+favourites[0]+'))']].filter(t=>t[1].length)
+}
+function quickTabAt(i){quickTab(quickTabs()[i][0])}
+function quickTab(name){localStorage.setItem('align.qsTab',name);show(0)}
+function homeSections(){
+ const tabs=quickTabs(),pick=tabs.find(t=>t[0]===localStorage.getItem('align.qsTab'))||tabs[0]
+ const tight=new Set(typeof tightAreas==='function'?tightAreas().map(a=>focusAreas[a][1]):[])
+ const quick=pick?sectionTitle(tabs.length>1?'Quick start':pick[0],'<button onclick="'+pick[2]+'">See all ›</button>')+
+  (tabs.length>1?'<div class="qtabs">'+segments(tabs.map(t=>t[0]),tabs.indexOf(pick),'quickTabAt')+'</div>':'')+rows(pick[1],false,true):''
+ return quick+sectionTitle('What feels tight?','<button onclick="show(4)">See all ›</button>')+
+  '<div class="tightchips">'+[[8,'Neck'],[9,'Shoulders'],[10,'Lower back'],[11,'Hips'],[12,'Hamstrings'],[13,'Calves']].map(([id,n])=>`<button class="${tight.has(id)?'on':''}" onclick="detail(${id})">${n}</button>`).join('')+'</div>'
 }
 function segments(labels,active,action){
  return '<div class="segments">'+labels.map((name,i)=>`<button aria-pressed="${active===i}" onclick="${action}(${i})">${name}</button>`).join('')+'</div>'

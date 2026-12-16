@@ -431,3 +431,14 @@ Shared by ChatGPT (Codex) and Claude. Newest entries at the bottom. See `AGENTS.
 ## v69 — Help guide shows the new Home (Claude, 16 December 2026)
 - `help/home.webp` retaken (afternoon, Today tag, today's minutes line); the service worker deletes the old cached copy.
 - Home help text covers the streak reminder, weekend pick, minutes bar, Today tag, Your routines and Do again.
+
+## v70 — Home: Quick start tabs, tight chips, done tags, Monday recap, install card (Claude, 16 December 2026)
+- Fix (v68 bug): the carousel trimmed to 7 after moving done routines to the end, so they dropped out. Now the day's 7
+  are picked first; done ones move to the end, faded, with "✓ Done".
+- "Quick start" (Mine, Do again, Favourites; empty tabs left out; last tab remembered on the device, `align.qsTab`)
+  replaces the three lists. "What feels tight?" chips (Neck … Calves) replace the Browse by area tiles; areas marked
+  tight after a session this week are highlighted.
+- Monday recap card in the top swipe (last week's days, minutes, best run, vs the week before) until you stretch or
+  close it (`align.recapSeen`). Start the week starts the day's lead.
+- Install card first in the top swipe when Align isn't opened from the Home Screen (Not now: 14 days,
+  `align.installLater`); Show me gives iPhone/Android steps, or the browser's install prompt where offered.

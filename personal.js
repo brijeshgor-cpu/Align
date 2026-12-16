@@ -1,4 +1,4 @@
-const releaseLabel='Align v69 · Updated <time datetime="2026-12-16">16 December 2026</time>'
+const releaseLabel='Align v70 · Updated <time datetime="2026-12-16">16 December 2026</time>'
 const prefs=JSON.parse(localStorage.getItem('align.preferences')||'{}')
 function preference(key,value){
  prefs[key]=value
@@ -139,12 +139,39 @@ const nameTag=()=>prefs.name?', '+safeText(prefs.name):''
 const nameInvite=()=>!prefs.name&&!localStorage.getItem('align.nameAsked')
 function nameCard(){return `<form class="wake am invite name" onsubmit="event.preventDefault();saveName(this.n.value)"><span><small>Welcome to Align</small><b>What should we call you?</b><input name="n" type="text" maxlength="32" placeholder="Your first name" autocomplete="given-name" enterkeyhint="done"></span><div class="ibtn"><button class="pill">Save</button><button type="button" class="later" onclick="saveName('')">Skip</button></div></form>`}
 function saveName(v){v=v.trim();if(v)preference('name',v);localStorage.setItem('align.nameAsked','1');show(0)}
+// v70: an install card for anyone using Align in the browser (first in the top swipe). On iPhone the Home Screen app
+// keeps its own history, separate from Safari's, so it says to add it now. Not now hides it for 14 days.
+const standalone=()=>navigator.standalone||matchMedia('(display-mode: standalone)').matches
+const installInvite=()=>!standalone()&&Date.now()-(+localStorage.getItem('align.installLater')||0)>14*864e5
+let installEvent=null
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvent=e})
+function installCard(){return `<div class="wake am invite install"><span><small>Add to Home Screen</small><b>Use Align like an app</b>Reminders, offline use and full screen.</span><div class="ibtn"><button class="pill" onclick="installHow()">${installEvent?'Install':'Show me'}</button><button class="later" onclick="installLater()">Not now</button></div></div>`}
+function installLater(){localStorage.setItem('align.installLater',Date.now());show(0)}
+function installHow(){
+ if(installEvent){installEvent.prompt();installEvent.userChoice.then(()=>{installEvent=null;show(0)});return}
+ const ios=/iPhone|iPad|Macintosh/.test(navigator.userAgent)&&'ontouchend' in document
+ modal('Add to Home Screen',ios?`<ol class="steps"><li>Tap <b>Share</b> <span aria-hidden="true">⬆︎</span> in Safari’s toolbar (on newer iPhones, tap ••• first).</li><li>Scroll down and tap <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>, then open Align from your Home Screen.</li></ol><p class="gnote">The Home Screen app keeps its own history, so start your routines there. Already stretched here? Turn on cloud backup in Settings and restore it with your code in the app.</p>`:`<ol class="steps"><li>Open your browser’s menu (⋮).</li><li>Tap <b>Install app</b> or <b>Add to Home screen</b>.</li><li>Open Align from your Home Screen.</li></ol>`)
+}
+// v70: on Mondays a recap of last week (days, minutes, best run of days) leads the top swipe until you stretch or close it.
+function weekStats(w){
+ const days=new Set(),secs=[0]
+ for(const x of historyLog){const n=dayNum(new Date(x.date));if(Math.floor((n+3)/7)===w){days.add(n);secs[0]+=sessionSeconds(x)}}
+ let best=0,run=0;for(let k=0;k<7;k++){const n=w*7-3+k;run=days.has(n)?run+1:0;best=Math.max(best,run)}
+ return {days:days.size,mins:Math.round(secs[0]/60),best}
+}
+const thisWeek=()=>Math.floor((dayNum(new Date())+3)/7)
+const recapInvite=()=>new Date().getDay()===1&&weekStats(thisWeek()-1).days>0&&+localStorage.getItem('align.recapSeen')!==thisWeek()&&!historyLog.some(x=>day(new Date(x.date))===day(new Date()))
+function recapCard(){
+ const w=thisWeek(),a=weekStats(w-1),b=weekStats(w-2),diff=a.days-b.days
+ const vs=b.days?diff>0?`${diff} more day${diff>1?'s':''} than the week before`:diff<0?`${-diff} fewer than the week before`:'Same as the week before':'Your first full week'
+ return `<div class="wake am invite recap"><span><small>Last week</small><b>${a.days} day${a.days>1?'s':''} · ${a.mins} min</b>${a.best>1?`Best run ${a.best} days · `:''}${vs}</span><div class="ibtn"><button class="pill" onclick="localStorage.setItem('align.recapSeen',${w});detail(deckOrder()[0]);start()">Start the week</button><button class="later" onclick="localStorage.setItem('align.recapSeen',${w});show(0)">Close</button></div></div>`
+}
 function wakeCard(){
- const cards=[...(nameInvite()?[nameCard()]:[]),...(scoreInvite()?[inviteCard()]:[]),routineCard()]
+ const cards=[...(installInvite()?[installCard()]:[]),...(nameInvite()?[nameCard()]:[]),...(scoreInvite()?[inviteCard()]:[]),...(recapInvite()?[recapCard()]:[]),routineCard()]
  if(cards.length===1)return cards[0]
  return `<div class="topswipe" onscroll="const k=Math.round(this.scrollLeft/(this.firstElementChild.offsetWidth+10));this.nextElementSibling.querySelectorAll('i').forEach((d,n)=>d.classList.toggle('on',n===k))">${cards.join('')}</div><div class="tdots">${cards.map((_,k)=>`<i${k?'':' class="on"'}></i>`).join('')}</div>`
 }
-function inviteCard(){return `<div class="wake am invite"><span><small>Get your Align score</small><b>2 minutes, 4 questions</b>Then watch your flexibility improve.</span><div class="ibtn"><button class="pill" onclick="checkIn()">Start</button><button class="later" onclick="scoreLater()">Not now</button></div></div>`}
+function inviteCard(){return `<div class="wake am invite score"><span><small>Get your Align score</small><b>2 minutes, 4 questions</b>Then watch your flexibility improve.</span><div class="ibtn"><button class="pill" onclick="checkIn()">Start</button><button class="later" onclick="scoreLater()">Not now</button></div></div>`}
 function routineCard(){
  const hour=new Date().getHours(),morning=hour>=4&&hour<12,evening=hour>=18||hour<4,t=topPick()
  const greet=`Good ${morning||hour<4?'morning':evening?'evening':'afternoon'}${prefs.name?', '+safeText(prefs.name):''}`

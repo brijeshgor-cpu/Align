@@ -304,27 +304,36 @@ const server = http.createServer((req, res) => {
     })
     if (!r.ok) throw Error(JSON.stringify(r))
   })
-  await step('Home v68: 7 cards, Today tag, minutes, your routines, Do again, milestones', async () => {
+  await step('Home v70: 7 cards, Today and Done tags, minutes, Quick start tabs, tight chips, recap, install, milestones', async () => {
     const r = await page.evaluate(() => {
-      const keepH = historyLog, keepC = custom, keepR = { ...routines }, keepCel = localStorage['align.celebrated']
-      historyLog = [{ id: 2, date: Date.now(), seconds: 240, steps: 8 }]
-      custom = [{ id: 777001, name: 'My Running', steps: [0, 1, 2] }]; routines[777001] = ['My Running', [0, 1, 2]]
-      show(0); const m = document.querySelector('main')
-      const cards = m.querySelectorAll('.deck .card').length, tag = m.querySelectorAll('.deck .card .ttag').length
-      const line = m.querySelector('.goalline')?.innerText || '', own = /Your routines/.test(m.innerText) && /My Running/.test(m.innerText)
-      const again = /Do again/.test(m.innerText) && !/Recently completed/.test(m.innerText) && m.querySelectorAll('.rplay').length >= 2
+      const keepH = historyLog, keepC = custom, keepR = { ...routines }, keepCel = localStorage['align.celebrated'], keepS = saved
+      const dk = deckOrder()
+      historyLog = [{ id: dk[2], date: Date.now(), seconds: 240, steps: 8 }]
+      custom = [{ id: 777001, name: 'My Running', steps: [0, 1, 2] }]; routines[777001] = ['My Running', [0, 1, 2]]; saved = [2008]
+      localStorage.removeItem('align.qsTab'); show(0); let m = document.querySelector('main')
+      const cards = [...m.querySelectorAll('.deck .card')], tag = m.querySelectorAll('.deck .card .ttag').length
+      const doneLast = cards.length === 7 && cards.at(-1).classList.contains('isdone') && !!cards.at(-1).querySelector('.dtag')
+      const line = m.querySelector('.goalline')?.innerText || ''
+      const tabs = [...m.querySelectorAll('.qtabs .segments button')].map(b => b.innerText).join('|'), mine = /My Running/.test(m.innerText)
+      quickTab('Favourites'); m = document.querySelector('main'); const fav = /Lower Back Relief/.test(m.innerText) && !/My Running/.test(m.innerText) && m.querySelectorAll('.rplay').length === 1
+      show(0); const kept = document.querySelector('.qtabs .segments [aria-pressed=true]')?.innerText
+      const chips = document.querySelectorAll('.tightchips button').length, noTiles = !/Browse by area/.test(document.querySelector('main').innerText)
+      const install = !!document.querySelector('.wake.install'); installLater(); const install2 = !!document.querySelector('.wake.install'); localStorage.removeItem('align.installLater')
+      // recap: last week had 3 days
+      const w = thisWeek(); historyLog = [0, 1, 3].map(k => ({ id: 0, date: new Date((w - 1) * 7 * 864e5 - 3 * 864e5 + k * 864e5 + 12 * 3600e3 + new Date().getTimezoneOffset() * 6e4).getTime(), seconds: 300 }))
+      const st = weekStats(w - 1), recap = recapCard()
       historyLog = Array.from({ length: 8 }, (_, k) => ({ id: 0, date: Date.now() - k * 864e5, seconds: 200 }))
       localStorage.removeItem('align.celebrated'); const ms = milestone()?.[0]; celebrate(); const dlg = !!document.querySelector('dialog.cele'); document.querySelector('dialog.cele')?.close()
       const again2 = milestone()?.[0] !== ms
-      historyLog = keepH; custom = keepC; for (const k in routines) if (!(k in keepR)) delete routines[k]
-      if (keepCel) localStorage['align.celebrated'] = keepCel; else localStorage.removeItem('align.celebrated'); show(0)
-      return { cards, tag, line, own, again, ms, dlg, again2 }
+      historyLog = keepH; custom = keepC; saved = keepS; for (const k in routines) if (!(k in keepR)) delete routines[k]
+      localStorage.removeItem('align.qsTab'); if (keepCel) localStorage['align.celebrated'] = keepCel; else localStorage.removeItem('align.celebrated'); show(0)
+      return { n: cards.length, tag, doneLast, line, tabs, mine, fav, kept, chips, noTiles, install, install2, st, recap: /3 days · 15 min/.test(recap) && /Best run 2 days/.test(recap), ms, dlg, again2 }
     })
-    if (r.cards !== 7 || r.tag !== 1 || !/4 of 10 min/.test(r.line) || !r.own || !r.again || r.ms !== 'streak7' || !r.dlg || !r.again2) throw Error(JSON.stringify(r))
+    if (r.n !== 7 || r.tag !== 1 || !r.doneLast || !/4 of 10 min/.test(r.line) || r.tabs !== 'Mine|Do again|Favourites' || !r.mine || !r.fav || r.kept !== 'Favourites' || r.chips !== 6 || !r.noTiles || !r.install || r.install2 || !r.recap || r.ms !== 'streak7' || !r.dlg || !r.again2) throw Error(JSON.stringify(r))
   })
   await step('score invite until the check-in is done', async () => {
     const r = await page.evaluate(() => {
-      const keep = localStorage['align.checks'], q = () => (show(0), !!document.querySelector('main .topswipe .wake.invite:not(.name)') && !!document.querySelector('main .topswipe .wake:not(.invite)'))
+      const keep = localStorage['align.checks'], q = () => (show(0), !!document.querySelector('main .topswipe .wake.invite.score') && !!document.querySelector('main .topswipe .wake:not(.invite)'))
       localStorage.removeItem('align.checks'); localStorage.removeItem('align.scoreLater'); const a = q()
       scoreLater(); const b = q(); localStorage.removeItem('align.scoreLater')
       localStorage['align.checks'] = JSON.stringify([{ date: Date.now(), s: [3, 3, 3, 3] }]); const c = q()
