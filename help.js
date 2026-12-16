@@ -14,7 +14,7 @@ const helpSections=[
 <p>An <b>exercise</b> is a single move. Explore lists them all by body area.</p>`],
  ['During a session','player',`<p>Each exercise plays a video with a timer. Before the next one you’ll see <b>3, 2, 1</b> with one beep. For stretches you hold, a <b>breathing pace</b> guides you: breathe in for 4 seconds and out for 6 (slower for Sleep Ready).</p>
 <p>The buttons under the timer go <b>back</b>, <b>pause</b> and <b>skip</b>. Tap <b>+10 sec</b> to stay longer and ⓘ for how to do the move. For moves done on each side, Align tells you when to switch.</p>`],
- ['Exercise details','exercise',`<p>Tap any exercise in a routine’s list (or ⓘ during a session) to see how to do it, why it helps and the muscles it works.</p>`],
+ ['Exercise details','exercise',`<p>Tap any exercise in a routine’s list (or ⓘ during a session) to see how to do it, why it helps and the muscles it works. <b>Do this one</b> opens it on its own: choose how long, then Start.</p>`],
  ['Your Align score','score',`<p>Your score is out of 100:</p>
 <ul><li><b>Flexibility, up to 70.</b> A 2-minute check-in with 4 quick self-tests (sit and reach, shoulder reach, hip opening and neck turn). You score each from 1 to 5. Do it once a month.</li>
 <li><b>Consistency, up to 30.</b> Stretch on 10 of the last 14 days for full marks: 3 points a day, any routine.</li></ul>

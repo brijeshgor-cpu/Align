@@ -477,3 +477,8 @@ Shared by ChatGPT (Codex) and Claude. Newest entries at the bottom. See `AGENTS.
   exercise guide's form check never used them. Each now has its areas; a check makes sure every exercise has one.
 - With Seated, No equipment no longer removes chair moves (the chair isn't equipment); the box reads "No equipment
   (a chair is fine)". Seated + no equipment now offers 15 areas, including Lower back, Hips, Glutes and Hamstrings.
+
+## v78 — "Do this one" in the exercise guide (Claude, 16 December 2026)
+- Owner: the exercise guide has a Do this one button that opens the exercise on its own page (choose the time, then
+  Start). Hidden during a session and on that exercise's own page.
+- Help text and `help/exercise.webp` updated; the service worker clears the old cached picture.

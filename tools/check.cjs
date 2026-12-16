@@ -358,6 +358,15 @@ const server = http.createServer((req, res) => {
     const none = await page.evaluate(() => moves.map((_, m) => m).filter(m => !focusAreas.some(a => a[2].includes(m))))
     if (none.length) throw Error('no area: ' + none.join(','))
   })
+  await step('exercise guide: Do this one opens the exercise on its own', async () => {
+    const r = await page.evaluate(() => {
+      show(0); info(13); const b = document.querySelector('dialog[open] .solo'); b.click()
+      const ok = current === singleStart + 13 && !!document.querySelector('main #timing') && !document.querySelector('dialog[open]')
+      info(13); const hidden = !document.querySelector('dialog[open] .solo'); document.querySelector('dialog[open]').close(); show(0)
+      return { ok, hidden }
+    })
+    if (!r.ok || !r.hidden) throw Error(JSON.stringify(r))
+  })
   await step('score invite until the check-in is done', async () => {
     const r = await page.evaluate(() => {
       const keep = localStorage['align.checks'], q = () => (show(0), !!document.querySelector('main .topswipe .wake.invite.score') && !!document.querySelector('main .topswipe .wake:not(.invite)'))
