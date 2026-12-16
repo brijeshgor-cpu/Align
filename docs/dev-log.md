@@ -358,3 +358,7 @@ Shared by ChatGPT (Codex) and Claude. Newest entries at the bottom. See `AGENTS.
 
 ## v54 — Shorter done line (Claude, 16 December 2026)
 - Owner: the "Done for today" card says just "Nice work." (dropped "Browse below for more.").
+
+## v55 — Nine lead routines (Claude, 16 December 2026)
+- Owner: Strength Warm Up (2001) and Unwind (2003) join `LEADS`. Each week takes 7 of the 9 in a random order (still
+  once each a week, Monday never repeating Sunday); the carousel now has 11 cards.

@@ -83,12 +83,12 @@ routines[HIPS_ID]=['Tight Hips',[100,101,13,9,117,113,11]]
 // v53 (owner): seven lead routines, one per day, each once a week (Monday to Sunday) in a new random order every week;
 // the lead is always the carousel's first card. First Light and Lights Out stay in the carousel but don't lead (their
 // times are covered by Wake Up and Sleep Ready). The rest of the carousel is reshuffled daily; routines done today go last.
-const LEADS=[0,2,DESK_ID,NECK_ID,BACK_ID,HIPS_ID,2002]
+const LEADS=[0,2,DESK_ID,NECK_ID,BACK_ID,HIPS_ID,2002,2001,2003] // v55: + Strength Warm Up, Unwind; a week uses 7 of the 9
 const deckIds=[...LEADS,1,3]
 function seededShuffle(list,seed){let a=seed*2654435761>>>0;const r=()=>(a=a+0x6D2B79F5>>>0,((a^a>>>15)*(a|1)>>>0)/4294967296),l=[...list];for(let i=l.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[l[i],l[j]]=[l[j],l[i]]}return l}
 const dayNum=d=>Math.floor((+d-d.getTimezoneOffset()*6e4)/864e5) // local days since 1 Jan 1970 (a Thursday)
 function weekLeads(w){ // Monday … Sunday of week w; Monday never repeats the previous Sunday
- const l=seededShuffle(LEADS,w*7919+17),prev=seededShuffle(LEADS,(w-1)*7919+17)
+ const l=seededShuffle(LEADS,w*7919+17).slice(0,7),prev=seededShuffle(LEADS,(w-1)*7919+17)
  if(l[0]===prev[6])[l[0],l[1]]=[l[1],l[0]]
  return l
 }
