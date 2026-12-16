@@ -808,3 +808,6 @@ Owner chose Option A, next to the streak, a personal target, and celebrations wi
   28 30 39 40 53 55 56 81 84 86 90 93 97 102 109 122 124 128 150 156 158 159 160 165.
 - Build 120: the 33 clips with a slight loop jump (mean first/last frame difference 3–5) remade the same way: there and
   back, except Wrist Circles (41), crossfaded so the circle keeps its direction. Clips: 4 13 31 35 37 38 41 43 57 63 67 78 85 95 105 106 113 114 118 120 125 131 135 138 139 143 144 145 147 148 152 157 167 
+- Build 121: Help has a section "The about page" (help/about.webp and about2.webp: the top of the page and the Get
+  started card) and Settings → About in Help names About Align. The about page's logo now shows in full with Reduced
+  Motion (its arch and body stayed at opacity 0 when the animation was turned off).

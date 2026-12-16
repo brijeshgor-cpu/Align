@@ -8,6 +8,9 @@ const helpSections=[
 <li><b>From the Home Screen</b> it asks your first name (only used for your greeting) and shows <b>Open Align</b> once you’ve typed it.</li>
 <li><b>On Android</b> type your name, tap <b>Install Align</b> (or follow the steps for Chrome or Samsung Internet), then open Align from your Home Screen. Your name comes with you.</li>
 <li>Opened the link inside WhatsApp, Instagram or another app? Their built-in browsers can’t install Align: open the link in Safari or Chrome, or use <b>Copy link</b>.</li></ul>`],
+ ['The about page','about,about2',`<p><b>aligntoday.uk/about</b> is a one-page introduction to Align: what it’s for, the benefits of a short stretch, a look at the app, and a <b>Get started</b> guide (open Align, add it to your Home Screen, open it from there and enter your name).</p>
+<ul><li>Open it from <b>Settings → About → About Align</b>.</li>
+<li>It’s the page to <b>share with friends</b>: the link shows a picture preview in WhatsApp and Messages, and its <b>Open Align</b> button takes them straight to the app.</li></ul>`],
  ['Home','home',`<p><b>The top card</b> suggests what to do now: Wake Up in the morning, a routine for the afternoon and Sleep Ready in the evening. Once you’ve done it, it suggests the next one. In the evening it reminds you to keep your streak, and at weekends it offers a longer routine. Under it, a thin bar shows today’s minutes against your goal.</p>
 <p><b>The big cards</b> follow a theme for each day of the week: Monday desk reset, Tuesday neck & shoulders, Wednesday hips & lower back, Thursday upper body & posture, Friday energy & strength, Saturday a longer full-body session and Sunday recover & unwind. The first card is tagged <b>Today</b> with the theme, and a different routine leads it each week.</p>
 <p>Routines you’ve done today move to the end of the big cards with a ✓. On Mondays, the top card shows a recap of last week.</p>
@@ -45,7 +48,7 @@ const helpSections=[
 <li><b>Reminders:</b> a daily notification at the time you choose.</li>
 <li><b>Appearance:</b> light, dark or automatic, and the accent colour.</li>
 <li><b>Backup & sync:</b> keep your data safe in the cloud, or move it to a new phone, with your own code.</li>
-<li><b>About:</b> this guide, <b>Privacy</b> (what’s stored and where) and <b>Share anonymous usage</b>, which you can turn off.</li></ul>`],
+<li><b>About:</b> <b>About Align</b> (the about page, to share with friends), this guide, <b>Privacy</b> (what’s stored and where) and <b>Share anonymous usage</b>, which you can turn off.</li></ul>`],
  ['Good to know','install',`<ul><li><b>Add Align to your Home Screen</b> and open it from there, like an app.<br><b>iPhone:</b> Safari → Share → Add to Home Screen. Reminders only work this way, and the Home Screen app keeps its own data, separate from Safari’s.<br><b>Android:</b> Chrome → menu ⋮ → Add to Home screen (or Install app). Samsung Internet: menu ≡ → Add page to → Home screen. Your history carries over.</li>
 <li>Your data stays on your phone. Turn on <b>Backup & sync</b> so you don’t lose it if you delete the app or change phones.</li>
 <li>Move gently and stop if anything hurts. Align isn’t medical advice: if you have an injury or condition, check with a professional first.</li></ul>`]
