@@ -93,7 +93,10 @@ function deckOrder(d=new Date()){
  while(odd(today[0]))today.push(today.shift())
  return today
 }
-function homeDeck(){const o=deckOrder(),h=new Date().getHours();return h>=12&&h<18?[...o.slice(1),o[0]]:o}
+function homeDeck(){ // routines done today, then the top card's, go to the end
+ const o=deckOrder(),t=topPick(),done=new Set(historyLog.filter(x=>day(new Date(x.date))===day(new Date())).map(x=>x.id)),late=id=>id===t.id?1:done.has(id)?2:0
+ return [...o.filter(i=>!late(i)),...o.filter(i=>late(i)===1),...o.filter(i=>late(i)===2)]
+}
 const read=k=>JSON.parse(localStorage.getItem('align.'+k)||'[]')
 let saved=read('saved'),historyLog=read('sessions'),page=0,current=0,slide=0
 const day=d=>d.toDateString()

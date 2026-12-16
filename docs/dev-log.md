@@ -343,3 +343,8 @@ Shared by ChatGPT (Codex) and Claude. Newest entries at the bottom. See `AGENTS.
 - Owner's request: the Home carousel's order changes daily (`deckOrder()`: a shuffle seeded by the local date, stable all
   day; the lead never repeats yesterday's; First Light leads only before noon, Lights Out only from 6pm). In the
   afternoon the top card is today's lead and the carousel starts after it (`homeDeck()`).
+
+## v52 — Top card moves on once done (Claude, 16 December 2026)
+- Owner's choice: once Wake Up (or the afternoon pick) is done, the top card shows the next routine in today's order not
+  yet done ("Next · …", `topPick()`); once Sleep Ready is done, or everything is, a slim "Done for today ✓" line.
+- The carousel puts the top card's routine, then routines done today, at the end (`homeDeck()`).

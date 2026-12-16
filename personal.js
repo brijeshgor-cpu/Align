@@ -1,4 +1,4 @@
-const releaseLabel='Align v51 · Updated <time datetime="2026-12-16">16 December 2026</time>'
+const releaseLabel='Align v52 · Updated <time datetime="2026-12-16">16 December 2026</time>'
 const prefs=JSON.parse(localStorage.getItem('align.preferences')||'{}')
 function preference(key,value){
  prefs[key]=value
@@ -97,14 +97,25 @@ function achievements(){
 // the afternoon (both stay in Explore). One tap on Start begins it; after a session that day it shows "Done today ✓".
 // v50: the one "do this now" card on Home. Morning: Wake Up; evening: Sleep Ready; afternoon: today's pick. It
 // carries the greeting (the date line and the "Today ·" line are gone).
-function wakeCard(){
+// v52: once the morning or afternoon card's routine is done, it gives way to the next routine in today's order not yet
+// done today ("Next ·"); once Sleep Ready is done (or everything is), a slim "Done for today" line.
+function topPick(){
  const hour=new Date().getHours(),morning=hour>=4&&hour<12,evening=hour>=18||hour<4
- const greet=`Good ${morning||hour<4?'morning':evening?'evening':'afternoon'}${prefs.name?', '+safeText(prefs.name):''}`
- const pick=deckOrder()[0]
- const [id,cover,sub]=morning?[WAKE_ID,1,'6 standing moves, no mat']:evening?[SLEEP_ID,11,'6 slow moves, on the bed is fine']:[pick,covers[pick],routines[pick][1].length+' moves · today’s pick']
  const since=new Date();if(hour<4)since.setDate(since.getDate()-1);since.setHours(morning?4:evening?18:0,0,0,0)
- const done=historyLog.some(x=>x.id===id&&x.date>=+since)
- return `<div class="wake${done?'':' am'}${evening?' pm':''}"><button class="wtap" onclick="detail(${id})">${art(cover)}<span><small>${done?'Done today ✓':greet}</small><b>${routines[id][0]} · ${duration(routines[id][1].length)}</b>${sub}</span></button><button class="pill" onclick="detail(${id});start()">${done?'Again':'Start'}</button></div>`
+ const doneId=id=>historyLog.some(x=>x.id===id&&x.date>=+since)
+ const today=new Set(historyLog.filter(x=>day(new Date(x.date))===day(new Date())).map(x=>x.id))
+ const next=deckOrder().find(id=>!today.has(id))
+ if(evening)return doneId(SLEEP_ID)?{finished:true}:{id:SLEEP_ID,time:true}
+ if(morning&&!doneId(WAKE_ID))return {id:WAKE_ID,time:true}
+ return next==null?{finished:true}:{id:next,next:morning||today.size>0}
+}
+function wakeCard(){
+ const hour=new Date().getHours(),morning=hour>=4&&hour<12,evening=hour>=18||hour<4,t=topPick()
+ const greet=`Good ${morning||hour<4?'morning':evening?'evening':'afternoon'}${prefs.name?', '+safeText(prefs.name):''}`
+ if(t.finished)return `<div class="wake done-day"><span><small>${greet}</small><b>Done for today ✓</b>${evening?'See you tomorrow.':'Nice work. Browse below for more.'}</span></div>`
+ const id=t.id,cover=id===WAKE_ID?1:id===SLEEP_ID?11:covers[id]
+ const sub=id===WAKE_ID?'6 standing moves, no mat':id===SLEEP_ID?'6 slow moves, on the bed is fine':routines[id][1].length+' moves · today’s pick'
+ return `<div class="wake am${evening?' pm':''}"><button class="wtap" onclick="detail(${id})">${art(cover)}<span><small>${t.next?'Next':greet}</small><b>${routines[id][0]} · ${duration(routines[id][1].length)}</b>${sub}</span></button><button class="pill" onclick="detail(${id});start()">Start</button></div>`
 }
 // v50: the header's status pill: streak, then the Align score; the ring around it fills with today's minutes.
 function statusPill(){

@@ -290,6 +290,15 @@ const server = http.createServer((req, res) => {
     const r = await page.evaluate(() => { const leads = new Set(), seen = []; for (let k = 0; k < 14; k++) { const d = new Date(2027, 0, 1 + k, 9); const o = deckOrder(d); leads.add(o[0]); seen.push(o.length === deckIds.length && new Set(o).size === o.length) } const a = deckOrder(new Date(2027, 0, 5, 9)), b = deckOrder(new Date(2027, 0, 5, 11)); return { leads: leads.size, ok: seen.every(Boolean), stable: a.join() === b.join(), noRepeat: [...Array(13)].every((_, k) => deckOrder(new Date(2027, 0, 1 + k, 9))[0] !== deckOrder(new Date(2027, 0, 2 + k, 9))[0]), evening: deckOrder(new Date(2027, 0, 5, 20))[0] !== 1 } })
     if (r.leads < 5 || !r.ok || !r.stable || !r.noRepeat || !r.evening) throw Error(JSON.stringify(r))
   })
+  await step('top card moves on once done', async () => {
+    const r = await page.evaluate(() => {
+      const keep = historyLog; const h = new Date().getHours(), t0 = topPick()
+      historyLog = [{ id: t0.id ?? 0, date: Date.now(), seconds: 180, steps: 6 }]
+      const t1 = topPick(); historyLog = keep
+      return { h, t0, t1, ok: t1.finished || (t1.id !== t0.id && t1.next) }
+    })
+    if (!r.ok) throw Error(JSON.stringify(r))
+  })
   await step('Activity Stats and History tabs', async () => {
     const r = await page.evaluate(() => {
       const now = Date.now(); historyLog = [3, 2, 1, 0].map(d => ({ id: 0, date: now - d * 864e5, seconds: 300, steps: 6 })).concat([{ id: 2009, date: now - 10 * 864e5, seconds: 120, steps: 7 }])
