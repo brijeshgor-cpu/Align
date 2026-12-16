@@ -79,7 +79,7 @@ footer a{color:#A94A31;font-weight:600;text-decoration:none}
  .hero{padding-top:calc(18px + env(safe-area-inset-top));padding-bottom:28px}
  .tag{display:none}
  .brand{font-size:26px}
- h1{font-size:min(9.4vw,46px);margin-top:24px;letter-spacing:-.035em}
+ h1{font-size:min(8.2vw,46px);margin-top:24px;letter-spacing:-.035em}
  .sub{font-size:17px;margin-top:10px}
  .benefits{grid-template-columns:1fr;gap:0;margin-top:18px;background:#FFFBF6cc;border-radius:16px;box-shadow:0 2px 10px #6b4a2a12;padding:4px 14px}
  .benefits div{background:none;box-shadow:none;border-radius:0;padding:10px 0}
@@ -120,11 +120,11 @@ footer a{color:#A94A31;font-weight:600;text-decoration:none}
 @media (prefers-reduced-motion:reduce){.lg *{animation:none!important;stroke-dashoffset:0!important;transform:none!important}}
 
 .arch video{width:100%;display:block;aspect-ratio:1/1.12;object-fit:cover;background:#E8D8C2}
-.pulse{display:inline-block;transform-origin:0 70%;animation:pulse 5s ease-in-out 2.2s infinite}
-@keyframes pulse{0%,30%,100%{transform:none}12%{transform:scale(1.08)}}
+.sx{display:inline-block;transform-origin:0 50%;animation:sx 5s cubic-bezier(.45,0,.3,1) 2.2s infinite}
+@keyframes sx{0%,40%,100%{transform:none;margin-right:0}14%,22%{transform:scaleX(1.28);margin-right:.95em}32%{transform:scaleX(.97);margin-right:-.1em}}
 .jig{display:inline-block;animation:jig 4s ease-in-out 3s infinite}
 @keyframes jig{0%,16%,100%{transform:none}2%{transform:rotate(-3deg) scale(1.03)}5%{transform:rotate(3deg) scale(1.03)}8%{transform:rotate(-2deg) scale(1.02)}11%{transform:rotate(1.5deg)}14%{transform:rotate(-.5deg)}}
-@media (prefers-reduced-motion:reduce){.pulse,.jig{animation:none}}
+@media (prefers-reduced-motion:reduce){.sx,.jig{animation:none}}
 </style>
 </head>
 <body>
@@ -136,7 +136,7 @@ footer a{color:#A94A31;font-weight:600;text-decoration:none}
    <a class="brand" href="../" aria-label="Align"><svg class="lg" viewBox="0 0 64 64" aria-hidden="true"><path class="lg-arch" d="M9 60V31a23 23 0 0 1 46 0v29" fill="none" stroke="#E07A5F" stroke-width="6.5" stroke-linecap="round" pathLength="100"/><g class="lg-fig"><circle class="lg-head" cx="32" cy="21.5" r="5.5" fill="#3BA99B"/><g fill="none" stroke="#3BA99B" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"><path class="lg-body" d="M32 40v20"/><path class="lg-arm lg-l" d="M32 41L20.5 29"/><path class="lg-arm lg-r" d="M32 41L43.5 29"/></g></g></svg>Align</a>
    <div class="tag">2-minute stretch breaks</div>
   </div>
-  <h1>Busy day?<br><span class="nw">Stretch in <em class="pulse">2&nbsp;minutes.</em></span></h1>
+  <h1>Busy day?<br><span class="nw"><span class="sx">Stretch</span> in <em>2&nbsp;minutes.</em></span></h1>
   <p class="sub">Short, guided stretches you can do anywhere, between everything else.</p>
   <div class="benefits">
    <div><b>Ease stiffness</b><span>Loosen a tight back, neck and hips after hours of sitting.</span></div>
