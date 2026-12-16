@@ -693,3 +693,8 @@ Owner chose Option A, next to the streak, a personal target, and celebrations wi
   users aren't flooded.
 - The Monday recap shows last week's points against target and this week's target.
 - Help: new "Movement points" section; the pill text is updated. Test: points, spread, cap, targets, pill and card.
+
+## v105 — Clearer "How points work" (Claude, 16 December 2026)
+
+- Owner: the paragraph was a hard-to-read block. It's now a list of each action and its points (`.ptsrules`), with the
+  limits as small notes, and the target explained in one short line under it.
