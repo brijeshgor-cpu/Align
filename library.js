@@ -143,24 +143,32 @@ const additions=[
  ["Tandem Stance", "Stand with one foot directly in front of the other, heel touching toes. Hold steady, near a support if needed, then switch feet."],
  ["Balance Star Reach", "Stand on one leg with a soft knee. Lightly tap the other foot to the front, the side and behind you, returning to centre each time."],
  ["Seated Glute Squeeze", "Sit tall with feet flat. Squeeze your buttocks firmly so you rise slightly in the chair, hold, then relax."],
- ["Seated Quad Squeeze", "Sit tall and straighten one leg out in front, heel on the floor. Tighten the front of the thigh to press the knee down, hold, then relax."]
+ ["Seated Quad Squeeze", "Sit tall and straighten one leg out in front, heel on the floor. Tighten the front of the thigh to press the knee down, hold, then relax."],
+ ["Seated Shoulder Rolls", "Sit tall and rest your fingertips on your shoulders. Slowly circle your elbows and shoulders up, back and down."],
+ ["Seated Chest Opener", "Sit near the front of the chair. Clasp your hands behind you, draw your shoulder blades together and lift your chest. Keep your chin level."],
+ ["Seated Cross-body Stretch", "Sit tall. Bring one arm across your chest and use the other hand to draw it gently closer. Keep the shoulder down."],
+ ["Seated Overhead Reach", "Sit tall with your feet flat. Lace your fingers, turn your palms up and reach up tall, then lower."],
+ ["Seated Goalpost Reach", "Sit tall. Raise your arms to a goalpost shape, elbows at shoulder height. Squeeze the shoulder blades, then slide the arms up overhead and back down."],
+ ["Seated Shoulder Blade Squeeze", "Sit tall, elbows bent at your sides. Pull the elbows back to squeeze your shoulder blades together, hold, then relax."],
+ ["Seated Triceps Stretch", "Sit tall. Raise one arm, bend the elbow and let the hand drop behind your head. Use the other hand to ease the elbow back gently."],
+ ["Seated Back Extension", "Sit tall with your back against the chair. Put your hands behind your head, elbows wide, and gently arch your upper back over the top of the chair, lifting your chest."]
 ]
-const switches=[2,3,4,9,14,15,23,26,31,44,47,52,53,54,55,58,60,64,65,68,69,70,75,77,78,79,80,82,83,84,86,90,92,93,96,97,99,100,101,102,103,105,106,107,108,109,110,111,114,115,116,117,118,120,121,122,125,127,129,131,132,136,140,148,153,159,160,162]
+const switches=[2,3,4,9,14,15,23,26,31,44,47,52,53,54,55,58,60,64,65,68,69,70,75,77,78,79,80,82,83,84,86,90,92,93,96,97,99,100,101,102,103,105,106,107,108,109,110,111,114,115,116,117,118,120,121,122,125,127,129,131,132,136,140,148,153,159,160,162,165,169]
 const groups=[
- ['Neck & posture',[2,16,28,29,17,0,32,51,125,128,130,131,132,133,134]],
- ['Shoulders & arms',[0,1,3,17,18,19,31,33,34,42,56,57,78,116,126,135,136,137,139,140,141,142,143]],
+ ['Neck & posture',[2,16,28,29,17,0,32,51,125,128,130,131,132,133,134,163,168]],
+ ['Shoulders & arms',[0,1,3,17,18,19,31,33,34,42,56,57,78,116,126,135,136,137,139,140,141,142,143,163,165,166,167,169]],
  ['Hands & wrists',[15,27,36,37,38,39,40,41,43,143,144,145,146]],
- ['Chest & upper back',[7,30,32,35,51,56,57,73,88,90,91,114,115,116,118,134,135,136,137,138,139]],
- ['Back & core',[4,10,11,12,25,50,66,68,71,72,75,76,77,81,84,89,102,108,115,118,119,120,122,123,124,129,154,157]],
+ ['Chest & upper back',[7,30,32,35,51,56,57,73,88,90,91,114,115,116,118,134,135,136,137,138,139,164,167,168,170]],
+ ['Back & core',[4,10,11,12,25,50,66,68,71,72,75,76,77,81,84,89,102,108,115,118,119,120,122,123,124,129,154,157,166,170]],
  ['Hips & glutes',[5,9,13,22,25,26,53,54,60,63,74,79,80,83,85,86,87,100,101,103,104,107,108,109,110,112,113,114,117,121,122,127,129,147,148,149,150,160,161]],
  ['Knees & quads',[21,26,44,45,46,52,58,70,82,99,103,104,111,112,117,121,156,162]],
  ['Hamstrings',[8,22,23,47,53,69,82,85,109,110,114,123,126,153]],
  ['Calves & feet',[14,20,24,48,49,55,59,92,93,94,95,96,97,98,105,106,126,151,152,153,158,159]],
  ['Standing warm-ups',[6,18,21,33,34,53,61,62,64,65,66,67,100,111,154,155,156,157,158,159,160]],
- ['Chair exercises',[44,45,46,47,48,49,50,51,98,99,101,118,119,120,121,122,123,124,125,128,130,131,132,142,149,150,161,162]]
+ ['Chair exercises',[44,45,46,47,48,49,50,51,98,99,101,118,119,120,121,122,123,124,125,128,130,131,132,142,149,150,161,162,163,164,165,166,167,168,169,170]]
 ]
 const extraSessions=[
- ['Upper Back',[0,30,32,35,51,57,119,118,116]],
+ ['Upper Back',[0,30,32,35,51,57,119,118,116,168,170]],
  ['Quadriceps',[45,44,162,46,52,58,151,82]],
  ['Inner Thighs',[61,5,63,150,149,87,85,86,147,148]],
  ['Glutes',[60,54,161,79,80,107,25,74,109,127]],
@@ -168,6 +176,6 @@ const extraSessions=[
  ['Feet & Ankles',[98,92,93,94,95,96,97,24]],
  ['Hands',[27,40,41,144,145,36,37,38,39,43]],
  ['Core',[66,67,124,77,102,71,72,75,108]],
- ['Arms',[18,42,143,31,140,141,34,56,142,139,33]],
- ['Chair Mobility',[45,48,49,44,162,161,149,47,51,50,29]]
+ ['Arms',[18,42,143,31,140,141,34,56,142,139,33,169]],
+ ['Chair Mobility',[45,48,49,44,162,161,149,47,51,50,29,166,167]]
 ]

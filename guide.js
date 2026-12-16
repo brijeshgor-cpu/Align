@@ -8,7 +8,7 @@ const sports = [
  ['Walking',[['Morning Walk',[6,20,59,158,61,67,6]],['After Walking',[14,153,52,151,47,48,49,24]]]],
  ['Padel & Tennis',[['Shoulders & Wrists',[0,18,19,42,41,27,36,15,144,145]],['Calves & Footwork',[6,20,152,55,61,64,62,6,14]]]],
  // v84: Travel (new sports are appended and new sessions added at the end of a sport, so existing ids keep their history)
- ['Travel',[['In Your Seat',[16,128,131,125,130,143,118,120,122,45,48,49,51]],['After a Long Trip',[6,22,54,52,14,4,157,7,57,21]],['Hotel Room Reset',[6,154,0,22,9,11,10,12,69,81]]]]
+ ['Travel',[['In Your Seat',[16,128,131,125,130,163,143,118,120,122,45,48,49,51]],['After a Long Trip',[6,22,54,52,14,4,157,7,57,21]],['Hotel Room Reset',[6,154,0,22,9,11,10,12,69,81]]]]
 ]
 function addSports(){
  sports.forEach(([sport,list],s)=>{
@@ -30,13 +30,13 @@ function modal(title,content){
 }
 // v77: the 18 exercises added in v44 (100–117) had no target areas, so Quick Stretch and the Body map never used them.
 const focusAreas=[
- ['Neck',8,[2,16,28,29,0,17,125,128,130,131,132,133,134],'Neck and upper trapezius','Gentle neck control','Keep the shoulders down and avoid forcing end range.','Use a smaller nod with back support.'],
- ['Shoulders',9,[0,1,3,17,18,19,31,32,33,34,42,78,88,89,90,116,126,132,135,136,137,139,141,142,146,154,155,156],'Deltoids, triceps and shoulder stabilisers','Shoulder and arm mobility','Avoid flaring your ribs or shrugging toward your ears.','Lower the elbows and shorten the reach.'],
- ['Chest',14,[7,30,35,43,56,73,91,115,135,136,137,138,139,140,141],'Pectorals and front shoulders','Control through the upper body','Avoid arching your lower back.','Reduce the arm travel and keep elbows soft.'],
- ['Upper back',1000,[30,32,51,57,76,81,10,114,115,116,118,119,129,134,137,138,157],'Upper back and shoulder blades','Upper spine mobility','Avoid pulling on the neck.','Stay more upright and shorten the movement.'],
- ['Lower back',10,[10,11,12,50,68,76,81,26,4,22,100,102,119,120,122,123,129,157],'Spinal stabilisers and hips','Gentle lumbar and hip movement','Avoid pushing through pain or locking your breath.','Use a smaller range with a cushion for support.'],
+ ['Neck',8,[2,16,28,29,0,17,125,128,130,131,132,133,134,163],'Neck and upper trapezius','Gentle neck control','Keep the shoulders down and avoid forcing end range.','Use a smaller nod with back support.'],
+ ['Shoulders',9,[0,1,3,17,18,19,31,32,33,34,42,78,88,89,90,116,126,132,135,136,137,139,141,142,146,154,155,156,163,164,165,166,167,168,169],'Deltoids, triceps and shoulder stabilisers','Shoulder and arm mobility','Avoid flaring your ribs or shrugging toward your ears.','Lower the elbows and shorten the reach.'],
+ ['Chest',14,[7,30,35,43,56,73,91,115,135,136,137,138,139,140,141,164,167,170],'Pectorals and front shoulders','Control through the upper body','Avoid arching your lower back.','Reduce the arm travel and keep elbows soft.'],
+ ['Upper back',1000,[30,32,51,57,76,81,10,114,115,116,118,119,129,134,137,138,157,163,165,166,167,168,170],'Upper back and shoulder blades','Upper spine mobility','Avoid pulling on the neck.','Stay more upright and shorten the movement.'],
+ ['Lower back',10,[10,11,12,50,68,76,81,26,4,22,100,102,119,120,122,123,129,157,166],'Spinal stabilisers and hips','Gentle lumbar and hip movement','Avoid pushing through pain or locking your breath.','Use a smaller range with a cushion for support.'],
  ['Core',1007,[4,66,67,71,72,74,75,77,84,86,102,108,118,120,124,139,155],'Abdominals, obliques and spinal stabilisers','Trunk control','Avoid twisting suddenly or holding your breath.','Shorten the lever by bending your limbs.'],
- ['Arms',1008,[3,31,42,56,15,27,139,140,141,142,143,144,145],'Biceps, triceps and forearms','Arm mobility and control','Avoid locking the elbows.','Reduce the reach.'],
+ ['Arms',1008,[3,31,42,56,15,27,139,140,141,142,143,144,145,169],'Biceps, triceps and forearms','Arm mobility and control','Avoid locking the elbows.','Reduce the reach.'],
  ['Hands',1006,[36,37,38,39,40,41,43,143,144,145,146],'Finger and forearm muscles','Finger coordination','Avoid squeezing hard.','Rest your forearm and move slowly.'],
  ['Wrists',15,[15,27,36,37,38,39,40,41,43,143,144,145,146],'Wrist flexors and extensors','Wrist mobility','Avoid forcing the wrist with your other hand.','Support your forearm on a table.'],
  ['Hips',11,[9,13,22,53,54,60,64,65,68,76,80,85,87,100,101,107,112,113,114,117,121,122,127,129,147,148,150,158,159,160],'Hip flexors and gluteal muscles','Hip mobility and balance','Keep the pelvis steady.','Shorten your range and use stable support.'],
@@ -76,7 +76,7 @@ function pickArea(i){
  document.querySelector('dialog[open]').close()
  modal(label,rows([id])+sectionTitle('Exercises')+exerciseTiles(list.map(m=>m+singleStart)))
 }
-const supportMoves=[9,14,20,23,36,37,38,39,40,41,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,64,65,84,92,93,94,95,96,97,98,99,118,119,120,121,122,123,124,125,135,136,138,140,142,147,149,150,152,153,161,162]
+const supportMoves=[9,14,20,23,36,37,38,39,40,41,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,64,65,84,92,93,94,95,96,97,98,99,118,119,120,121,122,123,124,125,135,136,138,140,142,147,149,150,152,153,161,162,163,164,165,166,167,168,169,170]
 let quick
 // v76 (owner): Quick Stretch filters as you choose. Position is a row of buttons; only areas with matching moves for
 // that position and equipment show (each with its count); an area that drops out is unselected; a live line says what

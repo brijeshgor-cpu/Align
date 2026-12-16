@@ -38,9 +38,9 @@ const routines=[
 ['Lights Out',[0,2,3,4,1,13,8,13,10,11,138,129,8,13,24,8,11,26,12,12]],
 ['Ready to Move',[6,0,7,1,4,18,5,21,156,23,22,155,20,6]],
 ['Cool Down',[0,3,2,4,14,9,10,11,13,8,126,129]],
-['Desk Undo',[16,130,2,17,15,144,27,19]],
+['Desk Undo',[16,130,131,163,15,144,27,167]],
 ['Slow Tide',[6,6,0,7,4,5,14,3,2,15,9,10,11,10,9,13,8,13,8,12,12,10,11,11,13,8,13,8,12,12]],
-['Neck',[128,2,16,130,131,132,0,133]],['Shoulders',[3,0,1,7,18,17,135,136]],['Lower Back',[119,10,11,26,25,129,12]],['Hips',[9,13,121,127,25,26,12]],['Hamstrings',[22,23,126,153,8,24]],['Calves',[6,14,152,20,151,153,24]],['Chest',[7,0,19,135,137,136,138,1]],['Wrists',[143,15,27,144,145,41,146]]]
+['Neck',[128,2,16,130,131,132,0,133]],['Shoulders',[3,0,1,7,18,17,135,136,163,165]],['Lower Back',[119,10,11,26,25,129,12]],['Hips',[9,13,121,127,25,26,12]],['Hamstrings',[22,23,126,153,8,24]],['Calves',[6,14,152,20,151,153,24]],['Chest',[7,0,19,135,137,136,138,1,164]],['Wrists',[143,15,27,144,145,41,146]]]
 const icons={
 Explore:'M12 2a10 10 0 1 0 .01 0M16 8l-2.5 5.5L8 16l2.5-5.5Z',
 Custom:'M12 2a10 10 0 1 0 .01 0M7 12h10M12 7v10',
@@ -79,12 +79,12 @@ const DESK_ID=2006,NECK_ID=2007,BACK_ID=2008,HIPS_ID=2009
 // v68: one line on the day's lead card saying why it's worth doing
 const leadWhy={0:'Good for posture after sitting',2:'A full-body reset, top to bottom',2006:'Good after a day at a desk',2007:'Eases a stiff neck from screens',2008:'Gentle relief for a tight lower back',2009:'Opens hips that sit all day',2010:'Every move done in your chair',2011:'Builds steadiness and helps prevent falls',2012:'Undoes the hunch from screens and sitting',2013:'Eases wrists after typing and phone use',2014:'A flowing yoga start to the day',2015:'Calm moves you can do on the bed or floor',2016:'Keeps legs strong, all from a chair',2020:'Two minutes without leaving your chair',2021:'Two minutes on your feet',2022:'Two minutes on the floor or bed',2023:'Two minutes for a screen-tired neck and wrists',2024:'Two minutes to wake up your body',2025:'Two minutes while the kettle boils',2026:'Two minutes before you get up',2027:'Two minutes to open your hips',2028:'Two minutes for a stiff back',2002:'Helps you recover after exercise',2001:'Gets you ready before a workout',2003:'A slow wind-down for the evening'}
 routines[DESK_ID]=['Desk Stretch',[17,3,135,31,15,144,51,47,101]]
-routines[NECK_ID]=['Tech Neck',[128,16,130,2,132,29,32,19,7]]
+routines[NECK_ID]=['Tech Neck',[128,16,130,131,132,29,168,167,164]]
 routines[BACK_ID]=['Lower Back Relief',[22,10,76,11,25,68,129,12]]
 routines[HIPS_ID]=['Tight Hips',[100,101,13,9,117,113,11]]
 // v87 (owner): a whole routine in the chair, head to hips, from the v85–v86 seated moves; a Home lead card.
 const CHAIR_ID=2010
-routines[CHAIR_ID]=['Seated Stretch',[128,125,119,118,120,124,122,121,123]]
+routines[CHAIR_ID]=['Seated Stretch',[128,125,163,164,119,118,170,120,124,122,121,123]]
 // v91 (owner): standing balance, from easiest to hardest, using the v89 balance moves. In the Home carousel (not a lead).
 const BAL_ID=2011
 routines[BAL_ID]=['Steady Balance',[6,158,159,64,65,160,100,105,110]]
@@ -570,7 +570,7 @@ function countdown(msLeft,span){
 let chosen,phase,total,elapsedByStep,checkpoint
 // R3: deep static stretches hold longer and small hand, foot and neck moves are shorter. The chosen seconds are the
 // routine's average, so its total time stays the same. Settings can turn this off ('Smart hold times').
-const longHolds=new Set([2,3,4,8,9,11,12,13,14,15,31,47,52,57,68,81,84,86,90,101,106,112,117,121,126,127,129,135,136,138,147,153])
+const longHolds=new Set([2,3,4,8,9,11,12,13,14,15,31,47,52,57,68,81,84,86,90,101,106,112,117,121,126,127,129,135,136,138,147,153,164,170])
 const shortMoves=new Set([16,17,24,27,28,29,36,37,38,39,40,41,42,43,48,49,59,92,93,94,95,96,97,98])
 const holdWeight=m=>!enabled('holds')?1:longHolds.has(m)?1.5:shortMoves.has(m)?0.75:1
 function stepSeconds(list,k,base=chosen){

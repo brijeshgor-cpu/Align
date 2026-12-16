@@ -1,0 +1,310 @@
+[
+ {
+  "i": 163,
+  "n": "Seated Shoulder Rolls",
+  "t": "Sit tall and rest your fingertips on your shoulders. Slowly circle your elbows and shoulders up, back and down.",
+  "v": "front, upper body, seated on chair",
+  "p": "sitting on a simple wooden chair",
+  "mode": "cycle",
+  "man": false,
+  "f": [
+   "sitting tall, shoulders relaxed down",
+   "both shoulders lifted high toward ears",
+   "shoulders squeezed back, chest open",
+   "shoulders pressed down and slightly forward"
+  ],
+  "g": [
+   "Loosens the shoulders and upper back after long spells at a screen, without leaving your chair.",
+   "Make smaller circles.",
+   "Make the circles bigger and slower, or roll backwards only."
+  ],
+  "m": "Upper trapezius, levator scapulae and rhomboids",
+  "type": [
+   "Dynamic stretching",
+   "Mobility"
+  ],
+  "groups": [
+   "Neck & posture",
+   "Shoulders & arms",
+   "Chair exercises"
+  ],
+  "areas": [
+   "Shoulders",
+   "Neck",
+   "Upper back"
+  ],
+  "sided": false,
+  "long": false,
+  "pos": [
+   "Seated"
+  ]
+ },
+ {
+  "i": 164,
+  "n": "Seated Chest Opener",
+  "t": "Sit near the front of the chair. Clasp your hands behind you, draw your shoulder blades together and lift your chest. Keep your chin level.",
+  "v": "side, full body, seated on chair",
+  "p": "sitting near the front edge of a simple wooden chair",
+  "mode": "hold",
+  "man": true,
+  "f": [
+   "sitting tall near the front edge, hands on thighs",
+   "hands reaching behind the back",
+   "hands clasped behind the back, below the chair seat level",
+   "hands clasped behind the back, arms straight, shoulders back, chest lifted, chin level"
+  ],
+  "g": [
+   "Opens the chest and fronts of the shoulders that tighten when you hunch over a desk.",
+   "Hold the sides of the chair seat instead of clasping your hands.",
+   "Lift the clasped hands a little away from your back."
+  ],
+  "m": "Pectorals and front of the shoulders",
+  "type": [
+   "Static stretching"
+  ],
+  "groups": [
+   "Chest & upper back",
+   "Chair exercises"
+  ],
+  "areas": [
+   "Chest",
+   "Shoulders"
+  ],
+  "sided": false,
+  "long": true,
+  "pos": [
+   "Seated"
+  ]
+ },
+ {
+  "i": 165,
+  "n": "Seated Cross-body Stretch",
+  "t": "Sit tall. Bring one arm across your chest and use the other hand to draw it gently closer. Keep the shoulder down.",
+  "v": "front, upper body, seated on chair",
+  "p": "sitting on a simple wooden chair",
+  "mode": "hold",
+  "man": false,
+  "f": [
+   "sitting tall, arms relaxed",
+   "right arm moving across the chest",
+   "left hand holding the right upper arm",
+   "right arm drawn across the chest by the left hand, shoulders down and relaxed"
+  ],
+  "g": [
+   "Stretches the back of the shoulder and upper back, often tight from mouse and keyboard work.",
+   "Hold at the forearm and pull less.",
+   "Hold for longer and turn your head away from the arm."
+  ],
+  "m": "Rear deltoid, rhomboids and upper back",
+  "type": [
+   "Static stretching"
+  ],
+  "groups": [
+   "Shoulders & arms",
+   "Chair exercises"
+  ],
+  "areas": [
+   "Shoulders",
+   "Upper back"
+  ],
+  "sided": true,
+  "long": false,
+  "pos": [
+   "Seated"
+  ]
+ },
+ {
+  "i": 166,
+  "n": "Seated Overhead Reach",
+  "t": "Sit tall with your feet flat. Lace your fingers, turn your palms up and reach up tall, then lower.",
+  "v": "front, full body, seated on chair",
+  "p": "sitting on a simple wooden chair",
+  "mode": "cycle",
+  "man": true,
+  "f": [
+   "sitting tall, hands resting in lap",
+   "arms rising forward, fingers interlaced",
+   "arms passing shoulder height",
+   "arms straight overhead, fingers interlaced, palms facing the ceiling, sitting tall"
+  ],
+  "g": [
+   "Lengthens the sides of the body and the spine, and counters slouching.",
+   "Reach one arm at a time.",
+   "Hold the reach for two breaths, or lean gently to each side at the top."
+  ],
+  "m": "Latissimus dorsi, shoulders and the muscles along the spine",
+  "type": [
+   "Dynamic stretching",
+   "Mobility"
+  ],
+  "groups": [
+   "Shoulders & arms",
+   "Back & core",
+   "Chair exercises"
+  ],
+  "areas": [
+   "Shoulders",
+   "Upper back",
+   "Lower back"
+  ],
+  "sided": false,
+  "long": false,
+  "pos": [
+   "Seated"
+  ]
+ },
+ {
+  "i": 167,
+  "n": "Seated Goalpost Reach",
+  "t": "Sit tall. Raise your arms to a goalpost shape, elbows at shoulder height. Squeeze the shoulder blades, then slide the arms up overhead and back down.",
+  "v": "front, upper body, seated on chair",
+  "p": "sitting on a simple wooden chair",
+  "mode": "cycle",
+  "man": false,
+  "f": [
+   "elbows bent at 90 degrees at shoulder height, hands up, like a goalpost",
+   "elbows drawing back, shoulder blades squeezed",
+   "arms sliding upward",
+   "arms straight overhead, hands just apart"
+  ],
+  "g": [
+   "Wakes up the upper-back muscles that hold good posture and opens the chest.",
+   "Keep the arms lower and skip the overhead part.",
+   "Move slowly and pause with the shoulder blades squeezed."
+  ],
+  "m": "Lower and middle trapezius, rhomboids and rotator cuff",
+  "type": [
+   "Mobility"
+  ],
+  "groups": [
+   "Chest & upper back",
+   "Shoulders & arms",
+   "Chair exercises"
+  ],
+  "areas": [
+   "Shoulders",
+   "Chest",
+   "Upper back"
+  ],
+  "sided": false,
+  "long": false,
+  "pos": [
+   "Seated"
+  ]
+ },
+ {
+  "i": 168,
+  "n": "Seated Shoulder Blade Squeeze",
+  "t": "Sit tall, elbows bent at your sides. Pull the elbows back to squeeze your shoulder blades together, hold, then relax.",
+  "v": "side, upper body, seated on chair",
+  "p": "sitting on a simple wooden chair",
+  "mode": "cycle",
+  "man": true,
+  "f": [
+   "sitting tall, elbows bent at the sides, forearms forward",
+   "elbows pulling back",
+   "shoulder blades squeezed together, chest open, shoulders down",
+   "relaxing forward to the start"
+  ],
+  "g": [
+   "Strengthens the muscles between the shoulder blades that pull you out of a slump.",
+   "Squeeze more gently.",
+   "Hold each squeeze for five seconds."
+  ],
+  "m": "Rhomboids and middle trapezius",
+  "type": [
+   "Strength",
+   "Mobility"
+  ],
+  "groups": [
+   "Neck & posture",
+   "Chest & upper back",
+   "Chair exercises"
+  ],
+  "areas": [
+   "Upper back",
+   "Shoulders"
+  ],
+  "sided": false,
+  "long": false,
+  "pos": [
+   "Seated"
+  ]
+ },
+ {
+  "i": 169,
+  "n": "Seated Triceps Stretch",
+  "t": "Sit tall. Raise one arm, bend the elbow and let the hand drop behind your head. Use the other hand to ease the elbow back gently.",
+  "v": "front, upper body, seated on chair",
+  "p": "sitting on a simple wooden chair",
+  "mode": "hold",
+  "man": false,
+  "f": [
+   "sitting tall, arms relaxed",
+   "right arm raised overhead",
+   "right elbow bent, hand dropping behind the head",
+   "right elbow bent overhead, hand down the upper back, left hand gently pressing the right elbow"
+  ],
+  "g": [
+   "Stretches the back of the upper arm and the side of the shoulder.",
+   "Rest the hand on top of the head instead.",
+   "Lean slightly away from the raised arm."
+  ],
+  "m": "Triceps and latissimus dorsi",
+  "type": [
+   "Static stretching"
+  ],
+  "groups": [
+   "Shoulders & arms",
+   "Chair exercises"
+  ],
+  "areas": [
+   "Arms",
+   "Shoulders"
+  ],
+  "sided": true,
+  "long": false,
+  "pos": [
+   "Seated"
+  ]
+ },
+ {
+  "i": 170,
+  "n": "Seated Back Extension",
+  "t": "Sit tall with your back against the chair. Put your hands behind your head, elbows wide, and gently arch your upper back over the top of the chair, lifting your chest.",
+  "v": "side, full body, seated on chair",
+  "p": "sitting on a simple wooden chair with a low back",
+  "mode": "hold",
+  "man": true,
+  "f": [
+   "sitting tall, hands behind the head, elbows wide",
+   "upper back starting to arch over the chair back",
+   "chest lifting toward the ceiling",
+   "upper back gently arched over the top of the chair back, chest up, elbows wide, looking slightly up"
+  ],
+  "g": [
+   "Bends the stiff upper back the opposite way to a desk slump.",
+   "Arch less and keep your eyes forward.",
+   "Breathe in deeply as you arch; hold for longer."
+  ],
+  "m": "Thoracic spine extensors and pectorals",
+  "type": [
+   "Static stretching",
+   "Mobility"
+  ],
+  "groups": [
+   "Chest & upper back",
+   "Back & core",
+   "Chair exercises"
+  ],
+  "areas": [
+   "Upper back",
+   "Chest"
+  ],
+  "sided": false,
+  "long": true,
+  "pos": [
+   "Seated"
+  ]
+ }
+]

@@ -164,7 +164,15 @@ const guidance=[
  ["A simple balance test and trainer for the ankles and hips.", "Keep a hand on a support.", "Close your eyes for a few seconds."],
  ["Trains balance in every direction and strengthens the standing hip.", "Hold a support and make smaller taps.", "Reach further, or bend the standing knee more."],
  ["Wakes up the glutes after long sitting.", "Squeeze more gently.", "Hold each squeeze for ten seconds."],
- ["Strengthens the quadriceps that steady the knee, from a chair.", "Tighten more gently.", "Lift the heel just off the floor while you squeeze."]
+ ["Strengthens the quadriceps that steady the knee, from a chair.", "Tighten more gently.", "Lift the heel just off the floor while you squeeze."],
+ ["Loosens the shoulders and upper back after long spells at a screen, without leaving your chair.", "Make smaller circles.", "Make the circles bigger and slower, or roll backwards only."],
+ ["Opens the chest and fronts of the shoulders that tighten when you hunch over a desk.", "Hold the sides of the chair seat instead of clasping your hands.", "Lift the clasped hands a little away from your back."],
+ ["Stretches the back of the shoulder and upper back, often tight from mouse and keyboard work.", "Hold at the forearm and pull less.", "Hold for longer and turn your head away from the arm."],
+ ["Lengthens the sides of the body and the spine, and counters slouching.", "Reach one arm at a time.", "Hold the reach for two breaths, or lean gently to each side at the top."],
+ ["Wakes up the upper-back muscles that hold good posture and opens the chest.", "Keep the arms lower and skip the overhead part.", "Move slowly and pause with the shoulder blades squeezed."],
+ ["Strengthens the muscles between the shoulder blades that pull you out of a slump.", "Squeeze more gently.", "Hold each squeeze for five seconds."],
+ ["Stretches the back of the upper arm and the side of the shoulder.", "Rest the hand on top of the head instead.", "Lean slightly away from the raised arm."],
+ ["Bends the stiff upper back the opposite way to a desk slump.", "Arch less and keep your eyes forward.", "Breathe in deeply as you arch; hold for longer."]
 ]
 const levelNames=['Easier','Standard','Harder']
 const readLevels=()=>JSON.parse(localStorage.getItem('align.levels')||'{}')
@@ -338,5 +346,13 @@ const muscleText=[
 "Ankle and foot stabilisers, hips and core",
 "Glutes (gluteus medius), ankle stabilisers and core",
 "Glutes",
-"Quadriceps"
+"Quadriceps",
+"Upper trapezius, levator scapulae and rhomboids",
+"Pectorals and front of the shoulders",
+"Rear deltoid, rhomboids and upper back",
+"Latissimus dorsi, shoulders and the muscles along the spine",
+"Lower and middle trapezius, rhomboids and rotator cuff",
+"Rhomboids and middle trapezius",
+"Triceps and latissimus dorsi",
+"Thoracic spine extensors and pectorals"
 ]

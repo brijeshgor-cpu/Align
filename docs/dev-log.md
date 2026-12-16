@@ -632,3 +632,15 @@ Shared by ChatGPT (Codex) and Claude. Newest entries at the bottom. See `AGENTS.
   the panel with Seated + Neck & posture + Shoulders & arms; help/filters2.webp: the 12 seated matches), explaining any-within /
   all-across groups and that Position follows the video (Seated = chair, mat = Floor). A help section can now take several images
   (comma-separated).
+
+## v100 — Eight seated upper-body exercises (Claude, 16 December 2026)
+- Owner approved after the stock take: with positions following the videos (v98), chairs had only 1 chest, 3 shoulder and 3
+  upper-back moves. New (163–170, tools/new-exercises-v100.json): Seated Shoulder Rolls, Seated Chest Opener, Seated Cross-body
+  Stretch, Seated Overhead Reach, Seated Goalpost Reach, Seated Shoulder Blade Squeeze, Seated Triceps Stretch, Seated Back
+  Extension. The planned 8th (a seated hamstring stretch) would have duplicated Chair Hamstring Stretch, so Seated Back Extension
+  took its place. Composio: 8 videos + 8 muscle pictures, about $3.20.
+- Seated Shoulder Rolls came out with fingertips on the shoulders; its text says so.
+- Chair moves now: Chest 2 → 6 (filter area Chest & upper back), Shoulders 3 → 8, Upper back 3 → 8, Arms 7 → 8.
+- Routines: Tech Neck and Desk Undo are now fully seated (In a chair); Seated Stretch gains Shoulder Rolls, Chest Opener and Back
+  Extension; In Your Seat gains Shoulder Rolls; Shoulders, Chest, Upper Back, Arms and Chair Mobility area routines gain them too.
+- EXERCISES 171, thumbs sprite 18 rows.
