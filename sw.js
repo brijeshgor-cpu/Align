@@ -1,11 +1,11 @@
-const version='align-v43'
+const version='align-v44'
 const assets=['index.html','app.js','motion.js','library.js','custom.js','guide.js','content.js','programme.js','sync.js','personal.js','video/thumbs.webp','logo.svg','fonts/fraunces.woff2','icon.png','app.webmanifest']
 const scope=self.registration.scope
 self.oninstall=event=>event.waitUntil((async()=>{
  const cache=await caches.open(version)
  await Promise.all(assets.map(async file=>{
   const url=new URL(file,scope)
-  const response=await fetch(url.href+'?v=43',{cache:'reload'})
+  const response=await fetch(url.href+'?v=44',{cache:'reload'})
   if(!response.ok)throw Error(file)
   await cache.put(url.href,response)
  }))
@@ -17,7 +17,7 @@ self.onactivate=event=>event.waitUntil((async()=>{
  const clips=await caches.open('align-video-1')
  for(const file of ['video/6.mp4','video/67.mp4'])await clips.delete(new URL(file,scope).href)
  for(const key of await caches.keys()){
-  if(/^align-v([1-9]|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24|25|26|27|28|29|30|31|32|33|34|35|36|37|38|39|40|41|42)$/.test(key)||key==='align-motion-1')await caches.delete(key)
+  if(/^align-v([1-9]|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24|25|26|27|28|29|30|31|32|33|34|35|36|37|38|39|40|41|42|43)$/.test(key)||key==='align-motion-1')await caches.delete(key)
  }
 })())
 self.onfetch=event=>{

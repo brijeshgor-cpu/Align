@@ -219,6 +219,20 @@ const server = http.createServer((req, res) => {
     })
     if (JSON.stringify(r.again) !== '[14,52,5,14]' || JSON.stringify(r.times) !== '[90,30,15,90]' || r.first !== 90 || r.total !== 225 || !r.valid) throw Error(JSON.stringify(r))
   })
+  await step('breathing pace shows on held stretches only', async () => {
+    const r = await page.evaluate(async () => {
+      detail(SLEEP_ID); start(); step(0, 'Move'); end = Date.now() + 20000
+      await new Promise(r => setTimeout(r, 300))
+      const b = document.querySelector('#breath'), hold = !b.hidden && b.textContent
+      step(sequence().length - 1, 'Move'); end = Date.now() + 2000; await new Promise(r => setTimeout(r, 200))
+      const late = document.querySelector('#breath').hidden
+      exitSession(); detail(WAKE_ID); start(); step(sequence().indexOf(6), 'Move'); end = Date.now() + 20000
+      await new Promise(r => setTimeout(r, 300))
+      const moving = document.querySelector('#breath').hidden; exitSession()
+      return { hold, late, moving }
+    })
+    if (r.hold !== 'Breathe in' || !r.late || !r.moving) throw Error(JSON.stringify(r))
+  })
   await step('programme starts, adapts to feedback and records', async () => {
     const r = await page.evaluate(() => {
       localStorage.removeItem('align.programme'); historyLog = historyLog.filter(x => x.id !== PROG_ID)

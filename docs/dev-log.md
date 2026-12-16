@@ -295,3 +295,10 @@ Shared by ChatGPT (Codex) and Claude. Newest entries at the bottom. See `AGENTS.
   - Tight Hips (3½ min): Standing Knee Hug, Chair Figure Four, Butterfly, Low Lunge, Couch Stretch, 90/90, Child's Pose.
 - Home carousel is `deckIds` (Stand Tall, First Light, then the four, then Head to Toe, Lights Out); dots follow it.
   All four are also in Explore → At your desk.
+
+## v44 — Breathing pace on held stretches (Claude, 16 December 2026)
+- Owner liked the idea. `breathe()` (app.js, called from `tick`): 4 s in, 6 s out (~6 breaths a minute; the longer
+  breath out helps muscles let go). A pill over the video, a sea-green dot growing and shrinking with "Breathe in /
+  Breathe out". Only on held moves (`holdMoves`: static stretches, long holds and the four strength holds), in Move,
+  and hidden in the last 3.5 s before a change or side switch so it never overlaps the 3-2-1. No sound.
+- Settings → Sessions → Breathing pace (`align.breath`, on by default; in backups and sync).

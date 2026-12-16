@@ -509,7 +509,7 @@ function step(i,mode='Move'){
  main.innerHTML=`<div class="player"><header>${btn('Close','exitSession()')}<b>${i+1} of ${sequence().length}</b>
  <button class="round" aria-label="Exercise information" onclick="info(${m})">ⓘ</button>
  ${hasVideo(m)?(cardMode()?'<button class="round" aria-label="Show movement" onclick="toggleArt(this)">▶</button>':'<button class="round" aria-label="Show still picture" onclick="toggleArt(this)">▧</button>'):''}</header>
- <div class="ring">${playerArt(m)}</div><div><small>${moving?'':mode+' · Up next'}</small><h2>${moves[m][0]}</h2><p id="moveText">${moveText(m)}</p>${levelSwitch(m)}<b id="side" aria-live="polite"></b></div>
+ <div class="ring">${playerArt(m)}<div id="breath" hidden aria-hidden="true"><i></i><span></span></div></div><div><small>${moving?'':mode+' · Up next'}</small><h2>${moves[m][0]}</h2><p id="moveText">${moveText(m)}</p>${levelSwitch(m)}<b id="side" aria-live="polite"></b></div>
  <div><div id="time"></div>${moving?'<button class="pill" onclick="extend()">+10 sec</button>':'<button class="pill" onclick="step(index)">Start now</button>'}</div>
  <div class="controls">${btn('Back','step(Math.max(0,index-1))')}<button class="round" id="toggle" onclick="toggleTimer()"></button>${btn('Next',moving?'step(index+1)':'step(index)')}</div>
  ${moving&&next!==undefined?`<div class="nextMove">${art(next)}<div><small>Up next</small><br>${moves[next][0]}</div></div>`:''}</div>`
@@ -555,8 +555,25 @@ function tick(){
   drawMovement()
  }else drawMovement()
  const toSwitch=phase==='Move'&&!second&&switches.includes(sequence()[index])?checkpoint-(total-remaining):Infinity
+ breathe(Math.min(remaining,toSwitch))
  countdown(Math.min(remaining,toSwitch),toSwitch<remaining?checkpoint:total)
  paintTimer()
+}
+// v44: breathing pace on held stretches: 4 s in, 6 s out (about 6 breaths a minute; the long breath out helps muscles
+// let go). A dot over the video grows and shrinks with "Breathe in / out". Hidden on moving exercises, Prepare and Rest,
+// and in the last 3.5 s before a change so it never competes with the 3-2-1. Settings → Sessions → 'Breathing pace'.
+const holdMoves=new Set([...choices.Type['Static stretching'],...longHolds,102,103,104,108])
+function breathe(left){
+ const el=document.querySelector('#breath')
+ if(!el)return
+ const on=phase==='Move'&&enabled('breath')&&holdMoves.has(sequence()[index])&&left>3500
+ if(!on){if(!el.hidden)el.hidden=true;return}
+ const t=(total-remaining)%10000,inhale=t<4000
+ const k=inhale?t/4000:1-(t-4000)/6000,ease=.5-Math.cos(Math.PI*k)/2
+ el.hidden=false
+ el.querySelector('i').style.transform='scale('+(.45+.55*ease).toFixed(3)+')'
+ const text=inhale?'Breathe in':'Breathe out'
+ const sp=el.querySelector('span');if(sp.textContent!==text)sp.textContent=text
 }
 function paintTimer(){
  const s=Math.ceil(remaining/1000)
