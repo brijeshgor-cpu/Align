@@ -207,3 +207,12 @@ Shared by ChatGPT (Codex) and Claude. Newest entries at the bottom. See `AGENTS.
   - **Screen flash** (`align.flash`, on): `#flash` pulses an accent glow round the screen at 3-2-1 and a stronger one
     at each new part.
 - All three are in backups and sync. `tools/check.cjs`: vibration count, flash and the audio session switching.
+
+## v33 — March in Place and Cross Body March alternate knees (Claude, 16 December 2026)
+- Owner spotted March in Place (6) lifting only one knee. The generated clip lifts her right knee twice (only the arms
+  swapped); Cross Body March (67) had the same fault. Checked the other alternating clips (5, 29, 34, 45, 61, 64, 66,
+  70, 71, 77, 89): fine, or one-sided by design and mirrored by the player.
+- Fixed without regenerating: each clip is now its first lift followed by a mirror image of it (left knee), joined by
+  short crossfades on the standing pose (about 5.5 s instead of 5 s). Background and character are near-symmetric, so
+  the flip doesn't show.
+- `sw.js` deletes the old copies of those two clips from the video cache on activate.
