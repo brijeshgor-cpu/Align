@@ -801,3 +801,8 @@ Owner chose Option A, next to the streak, a personal target, and celebrations wi
   once someone has a 3-day streak or 3 sessions while cloud backup is off. Turn on backup runs `syncStart()` (shows the
   code); Not now hides it for 7 days, then it asks once more (`align.bkNudge` {n, t}); turning backup off counts as one
   Not now. Never in testing mode. Usage: tap backup-yes / backup-no.
+- Build 119: 28 exercise clips whose last frame was far from their first (a visible jump on every loop; mean frame
+  difference over 5) remade to loop smoothly: played forward then backward (about twice the size), except Standing
+  Shoulder Rolls (0) and Heel-to-Toe Walk (158), which would look wrong backwards and get a 0.6 s crossfade instead.
+  Seams now match an ordinary frame step. The service worker deletes the old cached copies on activate. Clips: 0 2 14 25
+  28 30 39 40 53 55 56 81 84 86 90 93 97 102 109 122 124 128 150 156 158 159 160 165.

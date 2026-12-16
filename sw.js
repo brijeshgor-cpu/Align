@@ -1,11 +1,11 @@
-const version='align-v118'
+const version='align-v119'
 const assets=['index.html','app.js','motion.js','library.js','custom.js','guide.js','content.js','programme.js','sync.js','help.js','personal.js','video/thumbs.webp','logo.svg','fonts/fraunces.woff2','icon.png','app.webmanifest']
 const scope=self.registration.scope
 self.oninstall=event=>event.waitUntil((async()=>{
  const cache=await caches.open(version)
  await Promise.all(assets.map(async file=>{
   const url=new URL(file,scope)
-  const response=await fetch(url.href+'?v=118',{cache:'reload'})
+  const response=await fetch(url.href+'?v=119',{cache:'reload'})
   if(!response.ok)throw Error(file)
   await cache.put(url.href,response)
  }))
@@ -15,10 +15,11 @@ self.onactivate=event=>event.waitUntil((async()=>{
  await self.clients.claim()
  // Clips remade since they were first cached (v33: March in Place and Cross Body March now alternate knees).
  const clips=await caches.open('align-video-1')
+ // Build 119: 28 clips remade to loop smoothly (there and back; 0 and 158 crossfaded), so phones fetch them again.
  // v69 and v71: the Home help picture was retaken after Home changed (deleted on every update, so it stays fresh).
- for(const file of ['video/6.mp4','video/67.mp4','help/home.webp','help/home2.webp','help/exercise.webp','help/routine.webp','help/player.webp'])await clips.delete(new URL(file,scope).href)
+ for(const file of ['video/6.mp4','video/67.mp4','video/0.mp4','video/2.mp4','video/14.mp4','video/25.mp4','video/28.mp4','video/30.mp4','video/39.mp4','video/40.mp4','video/53.mp4','video/55.mp4','video/56.mp4','video/81.mp4','video/84.mp4','video/86.mp4','video/90.mp4','video/93.mp4','video/97.mp4','video/102.mp4','video/109.mp4','video/122.mp4','video/124.mp4','video/128.mp4','video/150.mp4','video/156.mp4','video/158.mp4','video/159.mp4','video/160.mp4','video/165.mp4','help/home.webp','help/home2.webp','help/exercise.webp','help/routine.webp','help/player.webp'])await clips.delete(new URL(file,scope).href)
  for(const key of await caches.keys()){
-  if(/^align-v([1-9]|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24|25|26|27|28|29|30|31|32|33|34|35|36|37|38|39|40|41|42|43|44|45|46|47|48|49|50|51|52|53|54|55|56|57|58|59|60|61|62|63|64|65|66|67|68|69|70|71|72|73|74|75|76|77|78|79|80|81|82|83|84|85|86|87|88|89|90|91|92|93|94|95|96|97|98|99|100|101|102|103|104|105|106|107|108|109|110|111|112|113|114|115|116|117)$/.test(key)||key==='align-motion-1')await caches.delete(key)
+  if(/^align-v([1-9]|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24|25|26|27|28|29|30|31|32|33|34|35|36|37|38|39|40|41|42|43|44|45|46|47|48|49|50|51|52|53|54|55|56|57|58|59|60|61|62|63|64|65|66|67|68|69|70|71|72|73|74|75|76|77|78|79|80|81|82|83|84|85|86|87|88|89|90|91|92|93|94|95|96|97|98|99|100|101|102|103|104|105|106|107|108|109|110|111|112|113|114|115|116|117|118)$/.test(key)||key==='align-motion-1')await caches.delete(key)
  }
 })())
 self.onfetch=event=>{
