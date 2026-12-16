@@ -162,6 +162,25 @@ const server = http.createServer((req, res) => {
     await page.click('[onclick^="toggleArt"]')
     await page.evaluate(() => exitSession())
   })
+  await step('programme starts, adapts to feedback and records', async () => {
+    const r = await page.evaluate(() => {
+      localStorage.removeItem('align.programme'); historyLog = historyLog.filter(x => x.id !== PROG_ID)
+      progDraft = { g: 0, days: 5, floor: true }; startProg(); document.querySelector('dialog[open]')?.close()
+      const a = progPlan()
+      const d = 864e5, now = Date.now()
+      readProg().start = now - 3 * d; saveProg({ ...readProg(), start: now - 3 * d })
+      historyLog.push({ date: now - 2 * d, steps: 12, seconds: 360, id: PROG_ID, prog: 0, feel: 'easy' }, { date: now - d, steps: 12, seconds: 360, id: PROG_ID, prog: 0, feel: 'easy' })
+      const b = progPlan()
+      progOpen()
+      const opened = !!document.querySelector('.pwhy') && sequence().length === b.steps.length && chosen === b.seconds
+      show(0); const card = !!document.querySelector('.prog.on')
+      historyLog = historyLog.filter(x => x.id !== PROG_ID); localStorage.removeItem('align.programme')
+      return { a: [a.minutes, a.seconds, a.steps.length, a.d], b: [b.minutes, b.seconds, b.d], opened, card, valid: a.steps.every(m => Number.isInteger(m) && moves[m]) }
+    })
+    if (r.a[0] !== 6 || r.a[1] !== 30 || r.a[3] !== 0 || !r.valid) throw Error('first session: ' + JSON.stringify(r))
+    if (r.b[1] !== 45 || r.b[0] !== 10 || r.b[2] !== 2) throw Error('no adaptation: ' + JSON.stringify(r))
+    if (!r.opened || !r.card) throw Error('session or Home card missing: ' + JSON.stringify(r))
+  })
   await step('Quick Stretch builds a routine', async () => {
     await page.evaluate(() => { quickForm(); quick.minutes = 10; quick.areas = [0, 4]; generateQuick() })
     await page.waitForTimeout(200)

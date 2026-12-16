@@ -139,3 +139,20 @@ Shared by ChatGPT (Codex) and Claude. Newest entries at the bottom. See `AGENTS.
   exercise guide (ⓘ), with per-exercise muscle names (`muscleText` in content.js) instead of the focus area's.
 - The service worker keeps each picture once viewed (same cache as the clips). `tools/check.cjs` checks all 100 exist.
 - Known limit: for one-sided exercises the wash isn't always on the working side.
+
+## v27 — R9 Adaptive programmes (Claude, 16 December 2026)
+- Owner chose R9 next. `programme.js`: six goals, 2–4 weeks (Touch Your Toes, Open Hips, Desk Reset, Shoulder
+  Freedom, Back Care, Whole Body Flow), 3, 5 or 7 sessions a week, floor exercises optional. One active at a time in
+  `align.programme` {g, start, days, floor, base} (in backups, validated).
+- Each session is built when opened (routine id 9100, `progPlan()`), seeded by day so it's stable: 1–2 warm-up moves,
+  the goal's areas round-robin (byPosition), one long hold to finish. It adapts to:
+  - phase by week: Foundation 6 min → Build 8 → Deepen/Consolidate 10 with +15 s holds;
+  - feedback on earlier programme sessions: "Too easy" +1, "Too much" −1 (level −2…+2; ±2 min a level, 45 s holds above 0);
+  - a lighter session every 4th time and after 4+ days off (missed days never break the plan);
+  - extra moves for the weakest check-in test when it's one of the goal's areas, and for areas marked still tight last time.
+  Each session shows "Why today looks like this".
+- Progress counts days with a finished programme session (history entries carry `prog`). The end screen compares a
+  check-in taken after the start with the scores at the start.
+- Home: programme card (or an invitation). Explore → Routines: Programmes list with Suggested (weakest test, else
+  tight areas). Overview: week-by-phase dots, today's plan and reasons, end programme.
+- `tools/check.cjs`: a programme starts, adapts to two "Too easy" sessions (10 min, 45 s) and opens with its reasons.

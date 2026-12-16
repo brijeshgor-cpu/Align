@@ -49,3 +49,7 @@ Align must stay visibly distinct from other stretching apps (the owner may relea
   the same style, the next index, and a thumbs.webp rebuild. Sided exercises are filmed one way and mirrored by the app.
 - Muscle pictures (v26): `muscles/{i}.webp`, ink line drawing with a terracotta wash on the target muscles
   (`tools/muscle-spec.json`), plus `muscleText[i]` in content.js. A new exercise needs both.
+
+## Programmes (R9, from v27)
+- `programme.js` holds the goals and `progPlan()`; routine id 9100 is the generated session. Keep the adaptation rules
+  in its header comment and in docs/dev-log.md in step with the code, and keep the "why" lines truthful.

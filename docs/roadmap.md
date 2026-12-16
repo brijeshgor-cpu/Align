@@ -13,7 +13,7 @@ Claim an item in `docs/dev-log.md` before starting it.
 | R6 | "How did it feel?" after each session, feeding recommendations and Quick Stretch | **Done v19** |
 | R7 | Monthly flexibility check-ins with a progress chart | **Done v20** |
 | R8 | Optional cloud backup / sync | Later |
-| R9 | 2–4 week programmes | Later |
+| R9 | 2–4 week programmes | **Done v27** (adaptive: phase, feedback, gaps, check-ins, tight areas) |
 |  | Activity & Settings tidy (owner request) | Done v22 |
 |  | Visual rebrand "Coast" (owner request) | Done v23 |
 |  | Own content: routine names, why/easier/harder for 100 exercises, Align score | Done v24 |

@@ -183,9 +183,9 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:28px 0 4px;li
 .act button.setting span{color:var(--muted);font-size:15px}
 .act button.setting.accent{color:var(--accent,var(--accent));font-weight:600;justify-content:center}
 .act button.setting.danger{color:var(--bad);justify-content:center}
-.act .switch{-webkit-appearance:none;appearance:none;width:51px!important;height:31px!important;flex:none;border-radius:31px;background:var(--s2);position:relative;transition:background .2s;cursor:pointer;margin:0}
-.act .switch:before{content:'';position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px #0003;transition:transform .2s}
-.act .switch:checked{background:var(--accent,var(--accent))}.act .switch:checked:before{transform:translateX(20px)}
+:is(.act,dialog) .switch{-webkit-appearance:none;appearance:none;width:51px!important;height:31px!important;flex:none;border-radius:31px;background:var(--s2);position:relative;transition:background .2s;cursor:pointer;margin:0}
+:is(.act,dialog) .switch:before{content:'';position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px #0003;transition:transform .2s}
+:is(.act,dialog) .switch:checked{background:var(--accent,var(--accent))}:is(.act,dialog) .switch:checked:before{transform:translateX(20px)}
 .act .mini{display:flex;background:var(--s2);border-radius:9px;padding:2px}
 .act .mini button{padding:6px 11px;border-radius:7px;font-size:14px;color:var(--muted)}
 .act .mini [aria-pressed=true]{background:var(--accent,var(--accent));color:var(--ink,var(--ink));font-weight:600}
@@ -234,6 +234,21 @@ header{border-color:var(--line)}
 body nav .active,body.light nav .active{background:none;color:var(--accentText);position:relative}
 nav .active:after{content:'';position:absolute;bottom:3px;width:5px;height:5px;border-radius:50%;background:var(--accent)}
 
+/* v27 programmes (R9) */
+.prog{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--s1);border-radius:20px;padding:14px 16px;margin:0 0 12px}
+.prog span{flex:1;font-size:14px;color:var(--muted);line-height:1.4}.prog b{display:block;color:var(--text);font-size:16px}.prog em{font-style:normal;color:var(--accentText);font-size:20px}
+.prog.on{flex-wrap:wrap;gap:10px 12px}.prog.on>button:first-child{flex:1;text-align:left;min-width:0}.prog.on small{display:block;color:var(--muted);font-size:13px;margin-bottom:2px}
+.prog.on .pbar{order:3;width:100%;margin:0}.prog .pill{padding:9px 18px}
+.light .prog{box-shadow:0 1px 5px var(--shadow)}
+.pbar{height:6px;border-radius:9px;background:var(--track);overflow:hidden;margin:10px 0 14px}.pbar i{display:block;height:100%;width:var(--pct);background:var(--accent);border-radius:inherit}
+.psum{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}.psum b{font-family:Fraunces,Georgia,serif;font-size:24px}.psum span{color:var(--muted);font-size:14px}
+.pweek{display:flex;align-items:center;gap:10px;margin:6px 0}.pweek small{width:92px;color:var(--muted);font-size:12px}.pweek div{display:flex;gap:6px;flex-wrap:wrap}
+.pweek i{width:14px;height:14px;border-radius:50%;border:2px solid var(--line)}.pweek i.done{background:var(--accent);border-color:var(--accent)}.pweek i.next{border-color:var(--accent)}
+.pul{margin:6px 0 14px;padding-left:20px;color:var(--muted);font-size:15px;line-height:1.45}.pul li{margin:4px 0}
+.pwhy{background:var(--s1);border-radius:16px;padding:12px 14px;margin:0 0 14px;font-size:14px;color:var(--muted);text-align:left}.pwhy b{color:var(--text)}.pwhy ul{margin:6px 0;padding-left:18px}.pwhy li{margin:3px 0}
+.ptag{font-style:normal;color:var(--accentText);font-weight:600}
+.chips.static span{display:inline-block;padding:7px 12px;border-radius:99px;background:var(--s2);font-size:14px;margin:0 6px 6px 0}
+.pdone{font-weight:600;color:var(--accentText)}
 /* v26 muscle pictures in the exercise guide */
 .guide .musc{display:block;width:78%;max-width:320px;height:auto;margin:6px auto 4px;border-radius:18px}
 /* v24 content: difficulty switch, Align score */
@@ -250,8 +265,8 @@ em.lvl{display:block;font-style:normal;color:var(--accentText);margin-top:6px;fo
 .guide h3{font-family:Fraunces,Georgia,serif}
 </style>
 <main></main>
-<script src="library.js?v=26"></script>
-<script src="motion.js?v=26"></script>
-<script src="custom.js?v=26"></script>
-<script src="guide.js?v=26"></script><script src="personal.js?v=26"></script>
-<script src="content.js?v=26"></script><script src="app.js?v=26"></script></html>
+<script src="library.js?v=27"></script>
+<script src="motion.js?v=27"></script>
+<script src="custom.js?v=27"></script>
+<script src="guide.js?v=27"></script><script src="personal.js?v=27"></script>
+<script src="content.js?v=27"></script><script src="programme.js?v=27"></script><script src="app.js?v=27"></script></html>

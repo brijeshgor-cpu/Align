@@ -127,7 +127,7 @@ let savedTab=0,query='',returnY=0
 const opened=new Set(['Upper Body'])
 const sectionTitle=(title,link='')=>`<div class="bar"><h3>${title}</h3>${link}</div>`
 function homeSections(){
- const recent=[...new Set(historyLog.slice().reverse().map(s=>s.id))].filter(id=>id!==9000&&routines[id]&&!singles.includes(id)).slice(0,2)
+ const recent=[...new Set(historyLog.slice().reverse().map(s=>s.id))].filter(id=>id!==9000&&id!==PROG_ID&&routines[id]&&!singles.includes(id)).slice(0,2)
  const favourites=saved.filter(id=>!singles.includes(id)).slice(0,2)
  return (recent.length?sectionTitle('Recently completed')+rows(recent):'')+
   (favourites.length?sectionTitle('Favourite routines','<button onclick="show(2);savedView(category('+favourites[0]+'))">See all ›</button>')+rows(favourites):'')+
@@ -158,7 +158,7 @@ function results(){
   html=sectionTitle(list.length+' exercises',`<button class="pill" onclick="filterPanel(filters,results)">Filters${n?' · '+n:''}</button>`)+
    (list.length?exerciseTiles(list):'<p>No matches. Try another search or reset your filters.</p>')
  }else{
-  if(!q)html=page===4?'<button class="cta" onclick="bodyMap()">Open body map</button>':'<button class="qs" onclick="quickForm()"><b>✦ Quick Stretch</b><small>Choose minutes and areas: a routine in seconds</small></button>'
+  if(!q)html=page===4?'<button class="cta" onclick="bodyMap()">Open body map</button>':'<button class="qs" onclick="quickForm()"><b>✦ Quick Stretch</b><small>Choose minutes and areas: a routine in seconds</small></button>'+sectionTitle('Programmes · 2–4 weeks')+progRows()
   const sportNames=sports.map(([name])=>name)
   for(const [title,items] of page===4?regions:collections){
    const list=items.filter(id=>match(id)||title.toLowerCase().includes(q))
@@ -239,8 +239,8 @@ function detail(i){
  current=i
  const [name,data]=routines[i]
  preloadVideos(data)
- chosen=i===9000?30:custom.find(r=>r.id===i)?.seconds||defaultSeconds()
- main.innerHTML='<header>'+btn('Back','show()')+'<h1>'+name+'</h1>'+(i===9000?'':btn('Saved','save()',saved.includes(i)?'round marked':'round'))+'</header><div id="timing">'+timing(data.length)+'</div>'+feelHint(i)+'<button class="cta" onclick="start()">Start</button><p>Move gently within a comfortable range. Stop if you feel pain or dizziness. Pause to change positions.</p>'+(data.length===1?'<div class="row"><div class="thumb">'+art(data[0])+'</div><span>'+moves[data[0]][1]+'</span></div>':rows(data,true))
+ chosen=i===9000?30:i===PROG_ID?progSeconds:custom.find(r=>r.id===i)?.seconds||defaultSeconds()
+ main.innerHTML='<header>'+btn('Back','show()')+'<h1>'+name+'</h1>'+(i===9000||i===PROG_ID?'':btn('Saved','save()',saved.includes(i)?'round marked':'round'))+'</header>'+(i===PROG_ID?progWhy():'')+'<div id="timing">'+timing(data.length)+'</div>'+(i===PROG_ID?'':feelHint(i))+'<button class="cta" onclick="start()">Start</button><p>Move gently within a comfortable range. Stop if you feel pain or dizziness. Pause to change positions.</p>'+(data.length===1?'<div class="row"><div class="thumb">'+art(data[0])+'</div><span>'+moves[data[0]][1]+'</span></div>':rows(data,true))
  main.querySelector('.cta').insertAdjacentHTML('afterend',`<div class="tools">
  ${data.length===1?'<button onclick="info(sequence()[0])">Exercise guide</button>':''}
  ${i===9000?'<button onclick="quickForm()">Change</button><button onclick="quickForm();generateQuick()">Shuffle</button><button onclick="saveQuick()">Save</button>':''}
@@ -307,6 +307,7 @@ function readResume(){
  const data=JSON.parse(localStorage.getItem('align.resume')||'null')
  if(!data)return null
  if(data.id===9000)routines[9000]=['Quick Stretch',data.steps]
+ if(data.id===PROG_ID)routines[PROG_ID]=[(programmes[readProg()?.g]?.name||'Programme')+' session',data.steps]
  if(JSON.stringify(data.steps)===JSON.stringify(routines[data.id]?.[1]))return data
  return null
 }
@@ -334,10 +335,10 @@ function step(i,mode='Move'){
   const full=completed.size===i
   if(full){
    const seconds=Object.values(elapsedByStep).reduce((a,b)=>a+b,0)
-   historyLog.push({date:Date.now(),steps:i,seconds,id:current,name:current===9000?'Quick Stretch':custom.find(r=>r.id===current)?.name})
+   historyLog.push({date:Date.now(),steps:i,seconds,id:current,name:current===9000?'Quick Stretch':current===PROG_ID?routines[PROG_ID][0]:custom.find(r=>r.id===current)?.name,...(current===PROG_ID&&readProg()?{prog:readProg().g}:{})})
    localStorage['align.sessions']=JSON.stringify(historyLog)
   }
-  main.innerHTML='<h1>'+(full?'Routine complete':'Session ended')+'</h1><p>'+completed.size+' of '+i+' exercises completed</p>'+(full?feelForm():'')+'<button class="cta" onclick="'+(full?'saveFeel();':'')+'show(0)">Done</button>'
+  main.innerHTML='<h1>'+(full?'Routine complete':'Session ended')+'</h1><p>'+completed.size+' of '+i+' exercises completed</p>'+(full&&current===PROG_ID&&readProg()?`<p class="pdone">${progDone(readProg())>=progTotal(readProg())?'Programme complete ★':'Day '+progDone(readProg())+' of '+progTotal(readProg())+' done.'} Your answers below shape the next session.</p>`:'')+(full?feelForm():'')+'<button class="cta" onclick="'+(full?'saveFeel();':'')+'show(0)">Done</button>'
   return
  }
  index=i
