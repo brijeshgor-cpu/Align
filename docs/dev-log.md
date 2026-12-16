@@ -785,3 +785,5 @@ Owner chose Option A, next to the streak, a personal target, and celebrations wi
   185.199.108–111.153 on `@`, and CNAME `www` → brijeshgor-cpu.github.io, all DNS only.
 - Worker: `ORIGINS` adds https://aligntoday.uk and https://www.aligntoday.uk (redeployed; CORS checked). Usage events
   are now also sent from aligntoday.uk (`track()` host check). The github.io origin stays allowed for anyone still on it.
+- `CNAME` file (aligntoday.uk) added at the root: GitHub Pages (published from `main`) serves Align at https://aligntoday.uk,
+  and brijeshgor-cpu.github.io/Align redirects there.
