@@ -227,3 +227,10 @@ Shared by ChatGPT (Codex) and Claude. Newest entries at the bottom. See `AGENTS.
   before every beep. Beeps are louder (triangle wave, gain .3/.36).
 - Settings → Sound & motion → **Test sound**: three beeps, then a line saying whether audio is running (if so and
   nothing was heard: media volume or silent mode) or blocked.
+
+## v35 — Beeps as sound files during sessions (Claude, 16 December 2026)
+- Owner: Test sound works on the iPhone, but no beeps between exercises. The difference is the exercise video: on
+  iOS a playing (muted) video can leave Web Audio suspended, interrupted or silent without an error.
+- `beep()` now plays two short WAV files made in the page (`beepWav`: 520 Hz tick, 880 Hz go), unlocked on the Start
+  tap (`unlockBeepFiles()`, played muted once). Web Audio is the fallback if a file can't play.
+- `?sounddebug` shows the last 7 sound events (route used, audio state, errors) in a box; `?sounddebug=0` turns it off.

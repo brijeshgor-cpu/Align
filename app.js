@@ -273,14 +273,54 @@ async function awake(){
 function beep(freq=440,len=.45,vol=.3){
  if(!enabled('sound'))return
  if(!audio)unlockAudio()
- if(!audio)return
- if(audio.state!=='running')audio.resume().catch(()=>{})
- const osc=audio.createOscillator(),gain=audio.createGain(),t=audio.currentTime+.01
- osc.type='triangle';osc.frequency.value=freq
- osc.connect(gain).connect(audio.destination)
- gain.gain.setValueAtTime(vol,t)
- gain.gain.exponentialRampToValueAtTime(.001,t+len)
- osc.start(t);osc.stop(t+len+.05)
+ const play=()=>{
+  const osc=audio.createOscillator(),gain=audio.createGain(),t=audio.currentTime+.01
+  osc.type='triangle';osc.frequency.value=freq
+  osc.connect(gain).connect(audio.destination)
+  gain.gain.setValueAtTime(vol,t)
+  gain.gain.exponentialRampToValueAtTime(.001,t+len)
+  osc.start(t);osc.stop(t+len+.05)
+ }
+ // v35: on iPhones a playing video can leave the page's Web Audio suspended, 'interrupted' or silent with no error,
+ // so the beep plays as a short sound file (unlocked on the Start tap), which iOS keeps playing next to a muted
+ // video. Web Audio is the fallback when the file can't play.
+ const state=audio?.state,file=beepFiles[freq>700?'go':'tick']
+ const viaAudio=why=>{
+  soundLog(freq+' Hz · Web Audio ('+(audio?.state||'none')+')'+(why?' · '+why:''))
+  if(!audio)return
+  if(audio.state==='running')play()
+  else audio.resume().then(()=>{if(audio.state==='running')play()},()=>{})
+ }
+ if(file?.ready){file.currentTime=0;file.play().then(()=>soundLog(freq+' Hz · file (audio '+(state||'none')+')'),e=>viaAudio('file '+e.name))}
+ else viaAudio(file?'file not unlocked':'')
+}
+// Two beep sounds as WAV files (triangle wave with a fade), made in the page.
+function beepWav(freq,len,vol){
+ const rate=22050,n=Math.floor(rate*len),b=new ArrayBuffer(44+n*2),v=new DataView(b),w=(o,t)=>[...t].forEach((c,i)=>v.setUint8(o+i,c.charCodeAt(0)))
+ w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true)
+ v.setUint32(24,rate,true);v.setUint32(28,rate*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true)
+ for(let i=0;i<n;i++){const ph=(i*freq/rate)%1,tri=4*Math.abs(ph-.5)-1,env=Math.min(1,i/80)*Math.exp(-5*i/n);v.setInt16(44+i*2,tri*env*vol*32767,true)}
+ return URL.createObjectURL(new Blob([b],{type:'audio/wav'}))
+}
+const beepFiles={}
+function unlockBeepFiles(){
+ if(beepFiles.tick)return
+ for(const [k,f,l] of [['tick',520,.16],['go',880,.5]]){
+  const a=new Audio(beepWav(f,l,.9));a.preload='auto'
+  a.muted=true;a.play().then(()=>{a.pause();a.currentTime=0;a.muted=false;a.ready=true},()=>{a.muted=false})
+  beepFiles[k]=a
+ }
+}
+// ?sounddebug shows the last few sound events in a box during a session (off with ?sounddebug=0).
+if(/[?&]sounddebug=0/.test(location.search))localStorage.removeItem('align.sounddebug')
+else if(/[?&]sounddebug/.test(location.search))localStorage.setItem('align.sounddebug','1')
+const soundLines=[]
+function soundLog(t){
+ if(!localStorage.getItem('align.sounddebug'))return
+ soundLines.push(new Date().toTimeString().slice(3,8)+' '+t);soundLines.splice(0,soundLines.length-7)
+ let box=document.querySelector('#sdbg')
+ if(!box){box=document.createElement('pre');box.id='sdbg';box.style.cssText='position:fixed;left:8px;right:8px;bottom:8px;z-index:60;margin:0;padding:8px;font:11px/1.4 ui-monospace,Menlo,monospace;background:#000c;color:#9f9;border-radius:8px;pointer-events:none;white-space:pre-wrap';document.body.append(box)}
+ box.textContent=soundLines.join('\n')
 }
 // v34: iPhones only let a page make sound once a tap has started it. unlockAudio() runs inside the tap (Start, play,
 // Test sound): it creates or resumes the audio and plays a silent sample, which is what actually unlocks it. With
@@ -301,8 +341,10 @@ function unlockAudio(){
  try{
   audio??=new AC()
   audio.resume().catch(()=>{})
+  audio.onstatechange??=()=>soundLog('audio is now '+audio.state)
   const src=audio.createBufferSource();src.buffer=audio.createBuffer(1,1,22050);src.connect(audio.destination);src.start(0)
  }catch{}
+ unlockBeepFiles()
  if(enabled('silentbeep')&&enabled('sound')){
   silentTrack??=Object.assign(new Audio(silentUrl()),{loop:true})
   silentTrack.play().catch(()=>{})
