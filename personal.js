@@ -1,7 +1,7 @@
 // v1.00 (owner, 16 December 2026): the version people see is APP_VERSION (v1.00, then v1.01, v1.02 … one step a
 // release unless the owner names a bigger one). BUILD is the internal release number that ?v=, the service worker's
 // cache and the anonymous usage stats use; it still goes up by one every release.
-const BUILD='116',APP_VERSION='1.00'
+const BUILD='117',APP_VERSION='1.00'
 const releaseLabel='Align v'+APP_VERSION+' · Updated <time datetime="2026-12-16">16 December 2026</time>'
 const prefs=JSON.parse(localStorage.getItem('align.preferences')||'{}')
 function preference(key,value){
@@ -39,7 +39,7 @@ function settings(){
  <h4 class="gcap">Daily reminder</h4>${reminderPanel()}
  ${group('Backup & sync',syncRows()+'<button class="setting" onclick="exportData()">Export backup file<span>›</span></button><button class="setting" onclick="document.querySelector(\'#restore\').click()">Restore from file<span>›</span></button>','Cloud backup is end-to-end encrypted with your sync code and works across your devices. A backup file saves the same data on this device; keep it private.')}
  <input type="file" hidden id="restore" accept=".json,application/json" onchange="restoreData(this.files[0]);this.value=''">
- ${group('About',`<button class="setting" onclick="helpGuide()">How Align works<span>›</span></button><button class="setting" onclick="privacy()">Privacy<span>›</span></button>`+toggle('usage','Share anonymous usage')+`<div class="setting">Version<span class="val">${releaseLabel.replace(/^Align /,'').replace(' · Updated',' ·')}</span></div><button class="setting" onclick="checkUpdate(this.querySelector('span'))">Check for updates<span>›</span></button>`)}
+ ${group('About',`<button class="setting" onclick="window.open('about/','_blank')">About Align<span>›</span></button><button class="setting" onclick="helpGuide()">How Align works<span>›</span></button><button class="setting" onclick="privacy()">Privacy<span>›</span></button>`+toggle('usage','Share anonymous usage')+`<div class="setting">Version<span class="val">${releaseLabel.replace(/^Align /,'').replace(' · Updated',' ·')}</span></div><button class="setting" onclick="checkUpdate(this.querySelector('span'))">Check for updates<span>›</span></button>`)}
  ${devMode()?group('Testing',`<button class="setting" onclick="replayWelcome()">Show welcome screen again<span>›</span></button><button class="setting" onclick="resetScore()">Reset score<span>›</span></button><button class="setting" onclick="localStorage.setItem('align.dev','0');show()">Turn testing tools off<span>›</span></button>`):''}
  </details>`
 }

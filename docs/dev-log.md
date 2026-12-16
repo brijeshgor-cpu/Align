@@ -790,3 +790,5 @@ Owner chose Option A, next to the streak, a personal target, and celebrations wi
 - About page at https://aligntoday.uk/about/ (`about/index.html` with its own webp pictures): the owner's two social
   images as one web page (Busy day? hero with the three settings, then the phone section), how it works, install steps
   and Open Align. The service worker ignores `about/` (not in its asset list), so the app needs no new build.
+- Build 117: "About Align" in Settings → About (first row) opens https://aligntoday.uk/about/ in a new window
+  (`window.open`, so the Home Screen app stays where it was).
