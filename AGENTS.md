@@ -79,3 +79,13 @@ Align must stay visibly distinct from other stretching apps (the owner may relea
   confirmed on the owner's iPhone with the ringer on silent (v35).
   Vibration was removed in v36 (iPhones can't vibrate from a web app; the haptic trick didn't fire). Screen flash is
   the silent cue.
+
+## Domain (from 16 December 2026)
+- Align is served at https://aligntoday.uk by GitHub Pages from `main`. The root `CNAME` file holds the domain: never
+  delete or rename it, or the site goes offline. www and the old brijeshgor-cpu.github.io/Align address redirect to it.
+- The domain is registered with Cloudflare (DNS only, grey cloud: four GitHub A records for @, www CNAME to
+  brijeshgor-cpu.github.io). Keep auto-renew on.
+- Copies installed from the old github.io address can't update (their service worker sits behind a cross-origin
+  redirect) and keep their own storage. They move with Backup & sync. The Worker still allows the github.io origin so
+  they can back up; remove it from `ORIGINS` only once nobody uses the old copy (usage events show the host).
+- The about page is `about/` (outside the service worker's asset list); link previews use `about/og.jpg`/`og2.jpg`.

@@ -5,7 +5,7 @@
 // Secret: VAPID_PRIVATE (the private key as JWK JSON). KV: SUBS (one entry per subscription).
 const ORIGINS = ['https://aligntoday.uk', 'https://www.aligntoday.uk', 'https://brijeshgor-cpu.github.io', 'http://localhost:8091']
 const PUBLIC_KEY = 'BKMRFZXM0NFoelyUbyUWNAosWgSxJCzednl59nnylahmzWmncULA5IulJMW2_45LQyVryGagTBNIssNU20a8_IE'
-const SUBJECT = 'https://brijeshgor-cpu.github.io/Align/'
+const SUBJECT = 'https://aligntoday.uk/'
 const PUSH_HOSTS = /(^|\.)(push\.apple\.com|fcm\.googleapis\.com|googleapis\.com|push\.services\.mozilla\.com|notify\.windows\.com)$/
 
 const b64u = buf => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')
