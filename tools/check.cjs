@@ -304,6 +304,17 @@ const server = http.createServer((req, res) => {
     })
     if (!r.ok) throw Error(JSON.stringify(r))
   })
+  await step('score invite until the check-in is done', async () => {
+    const r = await page.evaluate(() => {
+      const keep = localStorage['align.checks'], q = () => (show(0), !!document.querySelector('main .wake.invite'))
+      localStorage.removeItem('align.checks'); localStorage.removeItem('align.scoreLater'); const a = q()
+      scoreLater(); const b = q(); localStorage.removeItem('align.scoreLater')
+      localStorage['align.checks'] = JSON.stringify([{ date: Date.now(), s: [3, 3, 3, 3] }]); const c = q()
+      if (keep) localStorage['align.checks'] = keep; else localStorage.removeItem('align.checks'); show(0)
+      return { a, b, c }
+    })
+    if (!r.a || r.b || r.c) throw Error(JSON.stringify(r))
+  })
   await step('Activity Stats and History tabs', async () => {
     const r = await page.evaluate(() => {
       const now = Date.now(); historyLog = [3, 2, 1, 0].map(d => ({ id: 0, date: now - d * 864e5, seconds: 300, steps: 6 })).concat([{ id: 2009, date: now - 10 * 864e5, seconds: 120, steps: 7 }])

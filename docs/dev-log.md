@@ -369,3 +369,8 @@ Shared by ChatGPT (Codex) and Claude. Newest entries at the bottom. See `AGENTS.
 
 ## v57 — Date back on Home (Claude, 16 December 2026)
 - Owner: "Wednesday 16th December" above the header (`longDate()`, `.hdate`, normal case so the ordinal reads right).
+
+## v58 — Align score invite (Claude, 16 December 2026)
+- Anyone without a check-in sees "Get your Align score · 2 minutes, 4 questions" in the top-card spot (`scoreInvite()`),
+  with Start and Not now (hides it 7 days, `align.scoreLater`). It never shows once a check-in exists. Fixes the gap from
+  v50, which removed the score card. The monthly check-in link only shows once there is a first check-in.

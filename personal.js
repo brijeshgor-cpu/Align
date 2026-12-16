@@ -1,4 +1,4 @@
-const releaseLabel='Align v57 · Updated <time datetime="2026-12-16">16 December 2026</time>'
+const releaseLabel='Align v58 · Updated <time datetime="2026-12-16">16 December 2026</time>'
 const prefs=JSON.parse(localStorage.getItem('align.preferences')||'{}')
 function preference(key,value){
  prefs[key]=value
@@ -109,7 +109,12 @@ function topPick(){
  if(morning&&!doneId(WAKE_ID))return {id:WAKE_ID,time:true}
  return next==null?{finished:true}:{id:next,next:morning||today.size>0}
 }
+// v58: anyone without a check-in gets this card in the top spot until they do it (then never again). Not now hides it
+// for 7 days ('align.scoreLater').
+const scoreInvite=()=>!flexChecks().length&&Date.now()-(+localStorage.getItem('align.scoreLater')||0)>7*864e5
+function scoreLater(){localStorage.setItem('align.scoreLater',Date.now());show(0)}
 function wakeCard(){
+ if(scoreInvite())return `<div class="wake am invite"><span><small>Get your Align score</small><b>2 minutes, 4 questions</b>Then watch your flexibility improve.</span><div class="ibtn"><button class="pill" onclick="checkIn()">Start</button><button class="later" onclick="scoreLater()">Not now</button></div></div>`
  const hour=new Date().getHours(),morning=hour>=4&&hour<12,evening=hour>=18||hour<4,t=topPick()
  const greet=`Good ${morning||hour<4?'morning':evening?'evening':'afternoon'}${prefs.name?', '+safeText(prefs.name):''}`
  if(t.finished)return `<div class="wake done-day"><span><small>${greet}</small><b>Done for today ✓</b>${evening?'See you tomorrow.':'Nice work.'}</span></div>`
@@ -126,7 +131,7 @@ function statusPill(){
 function sessionSeconds(x){return x.seconds??(x.steps??(x.name?0:routines[x.id]?.[1].length||0))*30}
 function dashboard(){
  const last=readResume(),p=readProg()
- const notes=`${tightAreas().length?`<button class="tightnote" onclick="detail(${focusAreas[tightAreas()[0]][1]})">Still tight: ${tightAreas().map(a=>focusAreas[a][0]).join(', ')} ›</button>`:''}${flexDue()?'<button class="tightnote" onclick="checkIn()">Monthly flexibility check-in ›</button>':''}`
+ const notes=`${tightAreas().length?`<button class="tightnote" onclick="detail(${focusAreas[tightAreas()[0]][1]})">Still tight: ${tightAreas().map(a=>focusAreas[a][0]).join(', ')} ›</button>`:''}${flexDue()&&flexChecks().length?'<button class="tightnote" onclick="checkIn()">Monthly flexibility check-in ›</button>':''}`
  return `${wakeCard()}${p?progCard():''}${notes?`<div class="today">${notes}</div>`:''}
  ${last?`<button class="resume" onclick="resumeLast()">Resume ${routines[last.id][0]} · ${last.index+1}/${last.steps.length} ›</button>`:''}`
 }
