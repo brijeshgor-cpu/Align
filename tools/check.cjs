@@ -572,6 +572,24 @@ const server = http.createServer((req, res) => {
     })
     if (r.bad.length || r.single !== '30s|45s|60s|90s|2 min' || r.sc < 30) throw Error(JSON.stringify(r))
   })
+  await step('related routines under What feels tight? open at 2 min (build 157), Full routine restores, Explore unchanged', async () => {
+    const r = await page.evaluate(() => {
+      const bad = []
+      for (const n of TIGHT_CHIPS) {
+        show(0); tightOpen = null; tightToggle(n); const rows = [...document.querySelectorAll('#tightbox .tightrecs .nrow')]
+        rows.forEach((row, k) => { if (!/· 2 min$/.test(row.querySelector('small').textContent)) bad.push(n + ' label ' + k) })
+        const id = tightRecs(n)[1]; if (id == null) continue
+        const full = routines[id][1].slice(); rows[1].querySelector('.nbtn').click()
+        if (current !== id || routineSeconds(sequence()) !== Math.min(120, full.length * 30)) bad.push(n + ' short ' + routineSeconds(sequence()))
+        if (sequence().some(m => !full.includes(m))) bad.push(n + ' moves')
+        shortSet(true); if (sequence().length !== full.length) bad.push(n + ' full')
+        shortSet(false); show(4); detail(id); if (sequence().join() !== full.join()) bad.push(n + ' explore changed')
+        show(0)
+      }
+      tightOpen = null; show(0); return bad
+    })
+    if (r.length) throw Error(JSON.stringify(r))
+  })
   await step('Quick Stretch and area routines ask How long have you got, with the name', async () => {
     const r = await page.evaluate(() => {
       const keep = prefs.name; prefs.name = 'Bobby'

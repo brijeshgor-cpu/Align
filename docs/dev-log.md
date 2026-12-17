@@ -1073,3 +1073,9 @@ Owner chose Option A, next to the streak, a personal target, and celebrations wi
 ## v1.20 (build 156) — Area routines open at 2 min (Claude, 17 December 2026)
 - Owner: area routines start at 2 min (4 moves) instead of 4; 4 and 6 min stay a tap away and a choice is kept for the
   session. Home's What feels tight? row shows the area routine's chosen length (2 min). check.cjs tests the default.
+
+## v1.21 (build 157) — Related routines open at 2 min too (Claude, 17 December 2026)
+- Owner: the two related routines under What feels tight? also open at 2 min. `shortGo()` opens them as a 2-min version
+  (4 moves at 30 sec, the area's moves first, kept in the routine's order) with a "2 min | Full · N min" switch
+  (`SHORT`, `shortList`, `shortApply`, `shortSet`); `show()` restores the full list (`shortOff`), so Explore, Saved and
+  everywhere else still show the full routine. Home lists them as "2 min". check.cjs step added; help text updated.

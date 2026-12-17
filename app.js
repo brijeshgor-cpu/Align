@@ -517,7 +517,7 @@ function activity(){
 const offByDefault=['silentbeep']
 function enabled(key){const v=localStorage.getItem('align.'+key);return v===null?!offByDefault.includes(key):v!=='false'}
 function show(i=page){
- areaDaily()
+ areaDaily();shortOff()
  const back=arguments.length===0
  if(!back&&i!==page)track('view',routes[i]||String(i))
  if(!back){
@@ -546,9 +546,11 @@ function detail(i){
  if(main.querySelector('nav'))returnY=scrollY
  current=i
  if(isArea(i))areaApply(i,areaPick[i]??(areaOptions(i),120))
+ if(SHORT&&SHORT.id!==i)shortOff()
+ if(SHORT)shortApply()
  const [name,data]=routines[i]
  preloadVideos(data)
- chosen=isArea(i)?areaSecs:i===9000||i===WAKE_ID||i===SLEEP_ID||RESET_IDS.includes(i)?30:i===PROG_ID?progSeconds:custom.find(r=>r.id===i)?.seconds||defaultSeconds()
+ chosen=isArea(i)?areaSecs:SHORT&&!SHORT.full?30:i===9000||i===WAKE_ID||i===SLEEP_ID||RESET_IDS.includes(i)?30:i===PROG_ID?progSeconds:custom.find(r=>r.id===i)?.seconds||defaultSeconds()
  if(singles.includes(i))chosen=Math.max(30,chosen)
  main.innerHTML='<header>'+btn('Back','show()')+'<h1>'+name+'</h1>'+(i===9000||i===PROG_ID?'':btn('Saved','save()',saved.includes(i)?'round marked':'round'))+'</header>'+(i===PROG_ID?progWhy():'')+(singles.includes(i)?'<div class="preview">'+previewArt(data[0])+'</div>':'')+'<div id="timing">'+timing(data.length)+'</div>'+(i===PROG_ID?'':feelHint(i))+'<button class="cta" onclick="start()">Start</button><p>Move gently within a comfortable range. Stop if you feel pain or dizziness. Pause to change positions.</p>'+(data.length===1?'<div class="row"><div class="thumb">'+art(data[0])+'</div><span>'+moves[data[0]][1]+'</span></div>':rows(data,true))
  // v83 (owner): Share only on routines you made and Quick Stretch; built-in, area and single-exercise pages don't have it
@@ -736,6 +738,19 @@ let areaSecs=30
 // build 155 (owner): every area routine offers 2, 4 and 6 min (4, 8 and 12 moves at 30 sec); 4 min is the day's set.
 // build 156 (owner): they open at 2 min
 const AREA_LENS=[120,240,360],AREA_N=8
+// build 157 (owner): the related routines under What feels tight? open as a 2-min version (4 moves at 30 sec, the ones
+// that work that area most), with Full routine one tap away. Only while opened from there; Explore shows them in full.
+var SHORT=null,SHORT_ORIG={}
+function shortGo(id,area){SHORT={id,area,full:false};detail(id)}
+function shortList(id,area){
+ const all=SHORT_ORIG[id],a=focusAreas.find(f=>f[0].toLowerCase()===area.toLowerCase()),S=new Set(a?a[2]:[])
+ if(all.length<=4)return all.slice()
+ const pick=[...all.filter(m=>S.has(m)),...all.filter(m=>!S.has(m))].slice(0,4)
+ return all.filter(m=>pick.includes(m))
+}
+function shortApply(){const id=SHORT.id;SHORT_ORIG[id]??=routines[id][1].slice();routines[id][1]=SHORT.full?SHORT_ORIG[id].slice():shortList(id,SHORT.area)}
+function shortOff(){if(SHORT&&SHORT_ORIG[SHORT.id])routines[SHORT.id][1]=SHORT_ORIG[SHORT.id].slice();SHORT=null}
+function shortSet(full){if(!SHORT)return;SHORT.full=full;track('tap','short:'+(full?'full':'2'));const y=scrollY;detail(SHORT.id);scrollTo(0,y)}
 function areaOptions(i){areaBase[i]??=routines[i][1].slice();return AREA_LENS}
 // build 148 (owner: keep them fresh): each area routine gets a new set of moves every day, the same number as its original,
 // drawn from the original moves plus the area's others (no cardio or balance), ordered standing → seated → floor. Each
@@ -769,6 +784,9 @@ function timing(n){
  const own=custom.find(r=>r.id===current)?.times
  if(own?.length===sequence().length)return `<div class="bar"><small>Your exercise times</small><b id="length">${timeText(routineSeconds(sequence()))}</b></div>
  <div class="tools"><button onclick="buildRoutine(current)">Change times</button></div>`
+ if(SHORT?.id===current){const full=SHORT_ORIG[current]
+  return `<div class="bar"><small>${askLong()}</small><b id="length">${timeText(routineSeconds(sequence()))}</b></div>
+ <div class="segments"><button aria-pressed="${!SHORT.full}" onclick="shortSet(false)">2 min</button><button aria-pressed="${!!SHORT.full}" onclick="shortSet(true)">Full · ${timeText(full.length*defaultSeconds())}</button></div><p class="gnote alen">${SHORT.full?`All ${full.length} moves`:`4 of its ${full.length} moves, the ones for your ${SHORT.area.toLowerCase()} first`}</p>`}
  if(isArea(current)){const pick=areaPick[current]??(areaOptions(current),120),n=sequence().length
   return `<div class="bar"><small>${askLong()}</small><b id="length">${timeText(routineSeconds(sequence()))}</b></div>
  <div class="segments">${areaOptions(current).map(t=>`<button aria-pressed="${t===pick}" onclick="setAreaLen(${t})">${timeText(t)}</button>`).join('')}</div><p class="gnote alen">${n} moves · about ${chosen} sec each</p>`}
