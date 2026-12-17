@@ -358,11 +358,11 @@ function wfHTML(){
  const chips=picked.length?`<div class="wfchips">${picked.map(([k,n])=>`<button onclick="wfSet('${k}',${k==='g'?"'All'":`WF.${k}`})" aria-label="Remove ${n}">${n.replace('&','&amp;')} ✕</button>`).join('')}</div>`:''
  const fixes=[WF.p!=='Any'&&['p','Any place'],WF.t!=='Any'&&['t','Any length'],WF.g!=='All'&&['g','All routines']].filter(Boolean)
  const empty=`<div class="wfempty"><p>No routines match all three.</p>${fixes.map(([k,n])=>`<button class="pill" onclick="wfSet('${k}','${k==='g'?'All':'Any'}')">${n}</button>`).join('')}</div>`
- const dock=`<div class="wfdock" id="wfdock" aria-hidden="true"><b>${list.length}</b><div class="wfdchips">${picked.length?picked.map(([k,n])=>`<button onclick="wfSet('${k}',${k==='g'?"'All'":`WF.${k}`})" aria-label="Remove ${n}">${n.replace('&','&amp;')} ✕</button>`).join(''):'<span>All routines</span>'}</div><button class="wfdchg" onclick="wfTop()">Change</button></div>`
+ const dock=`<div class="wfdock" id="wfdock" aria-hidden="true"><b>${list.length}</b><div class="wfdchips">${picked.length?picked.map(([k,n])=>`<button onclick="wfSet('${k}',${k==='g'?"'All'":`WF.${k}`})" aria-label="Remove ${n}">${n.replace('&','&amp;')} ✕</button>`).join(''):'<span>All routines</span>'}</div><button class="pill sm wfdchg" onclick="wfTop()">Change</button></div>`
  return dock+`<div class="wfstep" id="wfsteps"><h4><i>1</i>What for?</h4><div class="wfgrid">${grid}</div>${sub}</div>
  <div class="wfstep"><h4><i>2</i>How long?</h4><div class="wflen">${lens}</div></div>
  <div class="wfstep"><h4><i>3</i>Where?</h4><div class="wfplace">${places}</div></div>
- <div class="wfhead"><b>${list.length} routine${list.length===1?'':'s'}</b>${picked.length?'<button onclick="WF={g:\'All\',t:\'Any\',p:\'Any\',s:\'All\'};localStorage.setItem(\'align.wf\',JSON.stringify(WF));results()">Clear</button>':'<small>Shortest first</small>'}</div>${chips}<i id="wfend"></i>
+ <div class="wfhead"><b>${list.length} routine${list.length===1?'':'s'}</b>${picked.length?'<button class="pill sm" onclick="WF={g:\'All\',t:\'Any\',p:\'Any\',s:\'All\'};localStorage.setItem(\'align.wf\',JSON.stringify(WF));results()">Clear</button>':'<small>Shortest first</small>'}</div>${chips}<i id="wfend"></i>
  ${list.length?'<div class="group">'+rows(list)+'</div>':empty}`
 }
 const regions=[
@@ -411,7 +411,7 @@ function areasHTML(){
 function areaPageHTML(i){
  const [n,own,list,muscles]=focusAreas[i],tight=tightAreas().includes(i),rs=areaRoutines(i),ps=programmes.map((x,g)=>[x,g]).filter(([x])=>x.areas.includes(n)).sort(([a],[b])=>a.areas.indexOf(n)/a.areas.length-b.areas.indexOf(n)/b.areas.length||a.areas.length-b.areas.length).slice(0,3)
  const mv=list.filter(m=>moves[m])
- return `<button class="arback" onclick="AREA_OPEN=null;results()">‹ All areas</button>
+ return `<button class="arback" onclick="AREA_OPEN=null;results()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>All areas</button>
  <div class="arhero">${tightIcon(n)}<div><h2>${n}</h2><p>${muscles}</p>${tight?'<i class="ptag">Felt tight recently</i>':''}</div></div>
  <div class="wfstep"><h4>Stretch your ${n.toLowerCase()}</h4><div class="arlens">${AREA_LENS.map(t=>`<button onclick="areaGo(${own},${t})"><b>${t/60} min</b><small>${t===120?'Quick':t===240?'Steady':'Deeper'}</small></button>`).join('')}</div><p class="gnote">A routine of ${n.toLowerCase()} moves that changes every day.</p><button class="arcust" onclick="areaBuild(${i})"><span><b>Customise in Build</b><small>Pick the length, where you are and more areas</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>
  ${rs.length?`<h3 class="nh">Routines that work it</h3><div class="group">${rows(rs.slice(0,6))}</div>`:''}
@@ -423,6 +423,28 @@ function segments(labels,active,action){
  return '<div class="segments">'+labels.map((name,i)=>`<button aria-pressed="${active===i}" onclick="${action}(${i})">${name}</button>`).join('')+'</div>'
 }
 function explore(index){show(exploreTabs[index])}
+// v1.31 (owner): the Explore tab opens on the section you used last.
+// v1.31 (owner): Exercises uses numbered picks like the other tabs (Which area? · Where? · What kind?) instead of a Filters panel.
+const XF_TYPES=[['Any',''],['Stretch','Static stretching'],['Dynamic','Dynamic stretching'],['Mobility','Mobility'],['Strength','Strength'],['Balance','Balance'],['Yoga','Yoga'],['Cardio','Cardio']]
+let XF=(()=>{try{return {a:-1,p:'Any',t:'Any',...JSON.parse(localStorage.getItem('align.xf')||'{}')}}catch{return {a:-1,p:'Any',t:'Any'}}})()
+function xfSet(k,v){XF[k]=k==='a'||XF[k]!==v?v:'Any';localStorage.setItem('align.xf',JSON.stringify(XF));track('tap','xf:'+k+':'+v);results()}
+function xfList(match){const P=choices.Position,T=XF_TYPES.find(x=>x[0]===XF.t)?.[1],A=XF.a>=0?new Set(focusAreas[XF.a][2]):null
+ return singles.filter(id=>{const m=id-singleStart;return match(id)&&(!A||A.has(m))&&(XF.p==='Any'||P[XF.p==='Sitting'?'Seated':XF.p].includes(m))&&(!T||choices.Type[T].includes(m))})}
+function exHTML(match){
+ const list=xfList(match),areas=focusAreas.slice(0,-1).map(([n],i)=>`<button aria-pressed="${XF.a===i}" onclick="xfSet('a',${XF.a===i?-1:i})">${tightIcon(n)}<span>${n}</span></button>`).join('')
+ const places=WF_PLACES.map(([n])=>`<button aria-pressed="${XF.p===n}" onclick="xfSet('p','${n}')"><svg viewBox="0 0 24 24" aria-hidden="true">${WF_PICON[n]}</svg>${n}</button>`).join('')
+ const types=XF_TYPES.map(([n])=>`<button aria-pressed="${XF.t===n}" onclick="xfSet('t','${n}')">${n}</button>`).join('')
+ const any=XF.a>=0||XF.p!=='Any'||XF.t!=='Any'
+ return `<div class="wfstep"><h4><i>1</i>Which area?</h4><div class="xfareas"><button aria-pressed="${XF.a<0}" onclick="xfSet('a',-1)"><svg class="bfig" viewBox="0 0 24 32" aria-hidden="true">${BODY_FIG}</svg><span>Any</span></button>${areas}</div></div>
+ <div class="wfstep"><h4><i>2</i>Where?</h4><div class="wfplace">${places}</div></div>
+ <div class="wfstep"><h4><i>3</i>What kind?</h4><div class="xftypes">${types}</div></div>
+ <div class="wfhead"><b>${list.length} exercise${list.length===1?'':'s'}</b>${any?'<button class="pill sm" onclick="XF={a:-1,p:\'Any\',t:\'Any\'};localStorage.setItem(\'align.xf\',JSON.stringify(XF));results()">Clear</button>':''}</div>
+ ${list.length?exerciseTiles(list):`<div class="wfempty"><p>No exercises match all three.</p>${XF.t!=='Any'?`<button class="pill" onclick="xfSet('t','Any')">Any kind</button>`:''}${XF.p!=='Any'?`<button class="pill" onclick="xfSet('p','Any')">Any place</button>`:''}${XF.a>=0?`<button class="pill" onclick="xfSet('a',-1)">Any area</button>`:''}</div>`}`
+}
+function progStrip(){const p=readProg();if(!p)return '';const done=progDone(p),total=progTotal(p);if(done>=total)return ''
+ const plan=progPlan(p),today=progSessions(p).some(x=>day(new Date(x.date))===day(new Date()))
+ return `<div class="xprog"><button class="xpgo" onclick="progOverview()"><small>Your programme</small><b>${programmes[p.g].name} · Day ${plan.d+1} of ${total}</b></button>${today?'<span class="xpok">Done today ✓</span>':'<button class="pill sm" onclick="progOpen()">Continue</button>'}</div>`}
+function exploreLast(){const t=+localStorage.getItem('align.xtab');show(exploreTabs.includes(t)?t:1)}
 function savedView(index){savedTab=index;show(2)}
 function toggleHeart(id,button){
  mark('saved',id,saved.includes(id))
@@ -441,10 +463,7 @@ function results(){
  const match=id=>routines[id][0].toLowerCase().includes(q)&&posOk(id)
  let html=''
  if(page===5){
-  const list=singles.filter(id=>match(id)&&matchesFilters(id-singleStart,filters.filters))
-  const n=Object.values(filters.filters).flat().length
-  html=sectionTitle(list.length+' exercises',`<button class="pill" onclick="filterPanel(filters,results)">Filters${n?' · '+n:''}</button>`)+
-   (list.length?exerciseTiles(list):'<p>No matches. Try another search or reset your filters.</p>')
+  html=exHTML(match);document.querySelector('#results').innerHTML=html;{const r=document.querySelector('.xfareas'),b=r?.querySelector('[aria-pressed=true]');if(r&&b)r.scrollLeft=b.offsetLeft-r.clientWidth/2+b.offsetWidth/2}return
  }else{
   if(page===1&&!q){
    html=wfHTML()
@@ -625,17 +644,18 @@ function show(i=page){
   if(i===2&&page!==2&&saved.length)savedTab=category(saved[0])
 }
  page=i
+ if(exploreTabs.includes(i))localStorage.setItem('align.xtab',i)
  const active=exploreTabs.includes(i)?1:i
  let html=i===0?home():'<header><h1>'+routes[active]+'</h1></header>'
  if(active===1){
   const labels=['Build','Routines','Programmes','Areas','Exercises']
-  html+=segments(labels,exploreTabs.indexOf(i),'explore').replace('class="segments"','class="segments xtabs"')+`<p class="xlead">${XLEAD[i]}</p>`+(i===7?buildPage():i===8?progPage():i===4?'<section id="results"></section>':
+  html+=segments(labels,exploreTabs.indexOf(i),'explore').replace('class="segments"','class="segments xtabs"')+`<p class="xlead">${XLEAD[i]}</p>`+(i!==8?progStrip():'')+(i===7?buildPage():i===8?progPage():i===4?'<section id="results"></section>':
    `<label>${icon('Search')}<input type="search" placeholder="Search ${labels[exploreTabs.indexOf(i)].toLowerCase()}" oninput="query=this.value;results()"></label><section id="results"></section>`)
  }
  if(i===2)html+=savedSection()
  if(i===3)html+=activity()
  if(i===6)html+=customSection()
- const nav=[0,1,6,2,3].map(j=>`<button aria-label="${routes[j]}" class="${active===j?'active':''}" onclick="show(${j})">${icon(routes[j])}<span>${routes[j]}</span></button>`).join('')
+ const nav=[0,1,6,2,3].map(j=>`<button aria-label="${routes[j]}" class="${active===j?'active':''}" onclick="${j===1?'exploreLast()':`show(${j})`}">${icon(routes[j])}<span>${routes[j]}</span></button>`).join('')
  main.innerHTML=html+'<footer onclick="devTap()">'+releaseLabel+'<br>Developed by BG27</footer><nav>'+nav+'</nav>'
  if(i===0){logoOnOpen();setTimeout(celebrate,900)}
  if(i===4)results()

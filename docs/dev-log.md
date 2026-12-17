@@ -1139,3 +1139,14 @@ Owner chose Option A, next to the streak, a personal target, and celebrations wi
 ## v1.30 (build 166) — A line under Explore's tabs saying what each section is for (Claude, 17 December 2026)
 - Owner: each section should say what it does. `XLEAD` holds one line per tab (Build, Routines, Programmes, Areas, Exercises), drawn as `.xlead` right under the tabs by `show()`. The separate intro lines in Build, Programmes and Areas were removed so there's one in the same place on every tab.
 - Help screenshots for Explore, Build, Programmes and Areas retaken. check.cjs: new step "Explore (build 166)".
+
+## v1.31 (build 167) — Explore easier to follow (Claude, 17 December 2026)
+Owner agreed all seven suggestions:
+1. Build's button is pinned above the tab bar (`.bdbar`) with the summary under it ("10 moves of 30 sec · a mix of areas"); the separate note line went into the button.
+2. Explore opens on the tab used last (`align.xtab`, `exploreLast()` from the tab bar).
+3. No text links: "‹ All areas" is a back button with an arrow (`.arback`); Clear and Change are small pill buttons (`.pill.sm`).
+4. Exercises has numbered picks like Routines (`exHTML`, `XF` saved as `align.xf`): Which area? (a swipeable row of body figures, the chosen one scrolled into view), Where? (Any, Sitting, Standing, Floor) and What kind? (Any, Stretch, Dynamic, Mobility, Strength, Balance, Yoga, Cardio); count + Clear; empty state with fixes. The Filters panel stays in Custom's Select exercises.
+5. Build's "No equipment" is a switch like the rest of the app.
+6. Build's "No floor" option is gone (Any, Standing, Sitting, Floor); a saved "No floor" falls back to Any.
+7. While a programme is running, a "Your programme" strip (`progStrip()`) with Continue sits under the line on every Explore tab except Programmes.
+- Help: new "Getting around Explore"; Build and Exercises text updated; screenshots retaken (new `help/exercises.webp`). check.cjs: new step "Explore polish (build 167)".

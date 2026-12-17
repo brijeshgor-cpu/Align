@@ -86,7 +86,7 @@ const quickMatch=m=>{const P=choices.Position
  return (!quick.free||!supportMoves.includes(m)||quick.position==='Seated'&&P.Seated.includes(m))&&(quick.position==='Any'||(quick.position==='No floor'?!P.Floor.includes(m):P[quick.position].includes(m)))&&!(quick.position==='Seated'&&P.Floor.includes(m))}
 const quickAreas=()=>focusAreas.slice(0,-1).map(([name,,list],i)=>[i,name,[...new Set(list)].filter(m=>moves[m]&&quickMatch(m)).length]).filter(a=>a[2]>0)
 // v1.24 (owner): Quick Stretch became Explore's first tab, Build, laid out like Explore's picks.
-const QPOS=[['Any','Any'],['Standing','Standing'],['Seated','Sitting'],['Floor','Floor'],['No floor','No floor']]
+const QPOS=[['Any','Any'],['Standing','Standing'],['Seated','Sitting'],['Floor','Floor']]
 const QPICON={'No floor':'<circle cx="12" cy="4" r="2"/><path d="M12 6v7M8 9h8M12 13l-3 7M12 13l3 7M3 21L21 3"/>'}
 function quickBody(){
  const areas=quickAreas(),open=new Set(areas.map(a=>a[0]))
@@ -99,9 +99,9 @@ function quickBody(){
  const ic=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${QPICON[k]||WF_PICON[k==='Seated'?'Sitting':k]}</svg>`
  return ` <div class="wfstep"><h4><i>1</i>How long?</h4><div class="wflen">${[2,5,10,15,20].map(m=>`<button aria-pressed="${quick.minutes===m}" onclick="quickSet('minutes',${m})">${m} min</button>`).join('')}</div></div>
  <div class="wfstep"><h4><i>2</i>Where?</h4><div class="wfplace bdpos">${QPOS.map(([k,l])=>`<button aria-pressed="${quick.position===k}" onclick="quickSet('position','${k}')">${ic(k)}${l}</button>`).join('')}</div>
- <label class="bdfree"><span>${quick.position==='Seated'?'No equipment (a chair is fine)':'No equipment or support'}</span><input type="checkbox" ${quick.free?'checked':''} onchange="quickSet('free',this.checked)"></label></div>
+ <label class="bdfree"><span>${quick.position==='Seated'?'No equipment (a chair is fine)':'No equipment or support'}</span><input type="checkbox" role="switch" class="switch" ${quick.free?'checked':''} onchange="quickSet('free',this.checked)"></label></div>
  <div class="wfstep"><h4><i>3</i>Which areas?<small>optional</small></h4><div class="bdareas">${areas.map(([i,name,c])=>`<button aria-pressed="${quick.areas.includes(i)}" onclick="quickArea(${i})">${name}<i>${c}</i></button>`).join('')}</div>${gone}</div>
- <p class="qnote${none||tooMany?' bad':''}" id="issue" role="status">${note}</p><button class="cta bdgo" onclick="generateQuick()" ${none||tooMany?'disabled':''}>Build ${quick.minutes}-minute routine</button>`
+ <div class="bdbar"><button class="cta bdgo" onclick="generateQuick()" ${none||tooMany?'disabled':''}><b>Build ${quick.minutes}-min routine</b><small id="issue" role="status">${note}</small></button></div>`
 }
 function quickDraw(){const b=document.getElementById('qbody');if(b)b.innerHTML=quickBody()}
 function quickSet(k,v){quick[k]=v;quickDraw()}
@@ -124,7 +124,7 @@ function generateQuick(){
  const positions=choices.Position
  const pools=(quick.areas.length?quick.areas.map(i=>focusAreas[i][2]):[moves.map((_,i)=>i)]).map(pool=>shuffle([...new Set(pool)].filter(m=>moves[m]&&quickMatch(m))))
  const issue=document.querySelector('#issue')
- const fail=message=>{if(!issue)return;issue.textContent=message;issue.scrollIntoView({block:'nearest'})}
+ const fail=message=>{if(!issue)return;issue.textContent=message}
  if(pools.some(pool=>!pool.length))return fail('No matching exercises for '+pools.map((pool,i)=>pool.length?'':focusAreas[quick.areas[i]][0]).filter(Boolean).join(', ')+'. Try another position or allow support.')
  const steps=[]
  const n=quick.minutes*2

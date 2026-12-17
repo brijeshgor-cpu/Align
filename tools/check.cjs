@@ -180,7 +180,7 @@ const server = http.createServer((req, res) => {
       ;[...document.querySelectorAll('main button')].find(b => b.textContent === 'Change').click(); const back = page === 7
       quick = null; show(0); return { tabs, on, steps, pos, search, name, n, back }
     })
-    if (r.tabs !== 'Build|Routines|Programmes|Areas|Exercises' || r.on !== 'Build' || r.steps !== 3 || r.pos !== 'Any|Standing|Sitting|Floor|No floor' || r.search || r.name !== 'Your 2-minute stretch' || r.n !== 4 || !r.back) throw Error(JSON.stringify(r))
+    if (r.tabs !== 'Build|Routines|Programmes|Areas|Exercises' || r.on !== 'Build' || r.steps !== 3 || r.pos !== 'Any|Standing|Sitting|Floor' || r.search || r.name !== 'Your 2-minute stretch' || r.n !== 4 || !r.back) throw Error(JSON.stringify(r))
   })
   await step('Programmes tab (builds 161/164): own tab, grouped by fixed length, no length chooser, a 1-week plan progresses', async () => {
     const r = await page.evaluate(() => {
@@ -226,6 +226,27 @@ const server = http.createServer((req, res) => {
   })
   await step('Explore (build 166): every section has one line under the tabs saying what it is for', async () => {
     const r = await page.evaluate(() => { const out = exploreTabs.map(i => { show(i); const p = document.querySelectorAll('main .xlead'); return p.length === 1 && p[0].textContent === XLEAD[i] && p[0].previousElementSibling.classList.contains('xtabs') ? '' : 'tab ' + i }).filter(Boolean); show(0); return out })
+    if (r.length) throw Error(r.join(' / '))
+  })
+  await step('Explore polish (build 167): last tab remembered, Build button pinned, no text links, Exercises picks, programme strip', async () => {
+    const r = await page.evaluate(() => {
+      const bad = [], kp = localStorage.getItem('align.programme')
+      show(4); show(0); exploreLast(); if (page !== 4) bad.push('last tab ' + page)
+      show(7); const bar = document.querySelector('.bdbar'), nav = document.querySelector('nav'); const bb = bar.getBoundingClientRect(), nb = nav.getBoundingClientRect()
+      if (getComputedStyle(bar).position !== 'fixed' || bb.bottom > nb.top || bb.top < 0 || !/Build 5-min routine/.test(bar.innerText) || !/moves of 30 sec/.test(bar.innerText)) bad.push('build bar')
+      if (!document.querySelector('.bdfree input.switch') || document.querySelectorAll('.bdpos button').length !== 4) bad.push('build picks')
+      show(4); areaOpen(0); const back = document.querySelector('.arback'); if (!back.querySelector('svg') || getComputedStyle(back).backgroundColor === 'rgba(0, 0, 0, 0)') bad.push('back button'); back.click(); if (AREA_OPEN !== null) bad.push('back')
+      XF = { a: -1, p: 'Any', t: 'Any' }; show(5); const all = document.querySelectorAll('.gallery article').length
+      if (all !== singles.length || document.querySelectorAll('.xfareas button').length !== 18 || document.querySelectorAll('.xftypes button').length !== 8) bad.push('ex layout ' + all)
+      xfSet('a', areaIdx('Neck')); xfSet('p', 'Sitting'); const ids = xfList(() => true).map(id => id - singleStart)
+      if (!ids.length || ids.some(m => !focusAreas[areaIdx('Neck')][2].includes(m) || !choices.Position.Seated.includes(m)) || document.querySelectorAll('.gallery article').length !== ids.length) bad.push('ex filter')
+      xfSet('t', 'Cardio'); if (document.querySelector('.gallery') || !document.querySelector('.wfempty .pill')) bad.push('ex empty')
+      document.querySelector('.wfhead .pill').click(); if (XF.a !== -1 || XF.t !== 'Any') bad.push('ex clear')
+      localStorage.setItem('align.programme', JSON.stringify({ g: 0, start: Date.now(), days: 5, floor: true })); show(1); const strip = document.querySelector('.xprog'); show(8); const none = !document.querySelector('.xprog')
+      if (!strip || !/Touch Your Toes · Day 1 of 15/.test(strip.innerText) || !none) bad.push('strip')
+      if (kp) localStorage.setItem('align.programme', kp); else localStorage.removeItem('align.programme'); localStorage.removeItem('align.xf'); XF = { a: -1, p: 'Any', t: 'Any' }; localStorage.removeItem('align.xtab'); show(0)
+      return bad
+    })
     if (r.length) throw Error(r.join(' / '))
   })
   await step('Everyday life: 50 routines in four groups, in Explore categories, all in Today\'s picks', async () => {
