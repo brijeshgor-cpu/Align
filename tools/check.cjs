@@ -526,14 +526,18 @@ const server = http.createServer((req, res) => {
       const sets = MORNING_IDS.every(i => !offHours(i, 9) && offHours(i, 13) && offHours(i, 20)) && EVENING_IDS.every(i => offHours(i, 9) && offHours(i, 13) && !offHours(i, 20))
       const rot = MORNING_ROT.every(i => MORNING_IDS.includes(i)) && EVENING_ROT.every(i => EVENING_IDS.includes(i))
       // quotes: 200, unique, short; a new one every 2 hours; none repeats within its slot until the set is used up
-      const all = Object.values(QUOTES).flat(), qs = { n: all.length, uniq: new Set(all).size, long: all.filter(x => x.length > 80).length }
+      const all = Object.values(QUOTES).flat()
+      // every quote is about moving or stretching, and none uses words that could read as innuendo
+      const MV = /stretch|move|moving|movement|reach|roll|twist|stand|loose|loosen|unfold|uncurl|unroll|lift|fold|shake|wiggle|bend|circle|\brep\b|posture|spine|shoulders|neck|back\b|flex|muscle|joints|lengthen|calves|wrists|toes|feet|arms|chest|break|lunge|hamstring|swing|shrug|walk|legs/i
+      const RISK = /stiff|\bhips\b|lie back|lie down|lie flat|lie still|spread|deeper|in bed|nobody|harder|satisf|please|on top|ride|climax|thrust|lights|uncross|wet\b|naked|sexy|heavy|comfortable spot/i
+      const qs = { n: all.length, uniq: new Set(all).size, long: all.filter(x => x.length > 80).length, off: all.filter(q => !MV.test(q) || RISK.test(q)) }
       const walk = slot => { const seen = new Set(); let rep = 0, blocks = 0; for (let k = 0; k < 40 && blocks < QUOTES[slot].length; k++) for (let h = 0; h < 24; h += 2) { const d = new Date(2027, 0, 1 + k, h, 30); if (slotOf(h) !== slot) continue; const q = quoteNow(d); if (seen.has(q)) rep++; seen.add(q); blocks++; if (blocks >= QUOTES[slot].length) break } return rep }
       const reps = ['morning', 'day', 'evening'].map(walk).join(), slotOk = ['morning', 'day', 'evening'].every(k => QUOTES[k].includes(quoteNow(new Date(2027, 0, 5, { morning: 9, day: 14, evening: 21 }[k]))))
       const twoHours = quoteNow(new Date(2027, 0, 5, 14, 5)) === quoteNow(new Date(2027, 0, 5, 15, 55)) && quoteNow(new Date(2027, 0, 5, 14, 5)) !== quoteNow(new Date(2027, 0, 5, 16, 5))
       show(0); const line = !!document.querySelector('main .greet + .qt q') && !document.querySelector('main .dayline')
       return { bad: bad.slice(0, 5), slots, sets, rot, qs, reps, slotOk, twoHours, line }
     })
-    if (r.bad.length || r.slots !== 'evening,morning,morning,day,day,evening' || !r.sets || !r.rot || r.qs.n < 400 || r.qs.uniq !== r.qs.n || r.qs.long || r.reps !== '0,0,0' || !r.slotOk || !r.twoHours || !r.line) throw Error(JSON.stringify(r))
+    if (r.bad.length || r.slots !== 'evening,morning,morning,day,day,evening' || !r.sets || !r.rot || r.qs.n < 400 || r.qs.uniq !== r.qs.n || r.qs.long || r.qs.off.length || r.reps !== '0,0,0' || !r.slotOk || !r.twoHours || !r.line) throw Error(JSON.stringify(r))
   })
   await step('countdown beeps once, at 1', async () => {
     const n = await page.evaluate(() => { const real = beep; let c = 0; beep = () => { c++ }; countLast = 0; for (const ms of [2900, 1900, 900]) countdown(ms, 10000); goCue(); countdown(0, 0); const one = c; goCue(); beep = real; return one === 1 && c === 2 ? 1 : 'one ' + one + ', no countdown ' + (c - one) })

@@ -861,3 +861,8 @@ Owner chose Option A, next to the streak, a personal target, and celebrations wi
 - Build 128: 400 quotes (owner asked for 400 with no weekly repeats). Split by 2-hour blocks per slot so each set lasts
   about the same: morning 133 (4 blocks a day, 33 days), day 100 (3, 33 days), evening 167 (5, 33 days). Nothing repeats
   for about a month; the check now needs 400 unique quotes and walks each set end to end for repeats.
+- Build 129: quote review (owner: no vulgarity or innuendo; every quote motivational and about moving or stretching).
+  185 of the 400 replaced: 148 never mentioned moving or stretching (mostly evening rest/breathing lines), and about 20
+  could be misread ("stiff"/"morning stiffness", "lie back", "open your hips", "uncross your legs", "nobody's watching",
+  "turn the lights down", "waiting all night for this"), plus 8 near-duplicates. The check now fails if any quote lacks
+  a movement word or uses a word on the risk list (stiff, hips, lie back/down, deeper, in bed, lights, heavy, …).
