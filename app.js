@@ -145,13 +145,18 @@ function weekLeads(w){ // Monday … Sunday of week w; Monday never repeats the 
  return l // [0..6] Monday … Sunday, [7] and [8] the week's spares
 }
 const UNWIND_ID=2003
-const offHours=(id,h=new Date().getHours())=>id===UNWIND_ID&&h>=4&&h<18||id===FLOW_ID&&(h>=12||h<4)
+// Build 126 (owner): morning routines only in the morning (4am–noon), bedtime routines only in the evening (6pm–4am),
+// everywhere on Home (main card, More for today, the day's lead).
+const MORNING_IDS=[2004,FLOW_ID,1,2026],EVENING_IDS=[2005,UNWIND_ID,BEDFLOOR_ID,3]
+const slotOf=(h=new Date().getHours())=>h>=4&&h<12?'morning':h>=18||h<4?'evening':'day'
+const offHours=(id,h=new Date().getHours())=>MORNING_IDS.includes(id)&&slotOf(h)!=='morning'||EVENING_IDS.includes(id)&&slotOf(h)!=='evening'
 function deckOrder(d=new Date()){
  const n=dayNum(d),w=Math.floor((n+3)/7),h=d.getHours(),list=THEMES[(n+3)%7][1],k=w%list.length
  let theme=[...list.slice(k),...list.slice(0,k)]
  // v56 (owner): Unwind leads only in the evening (6pm–4am); in the day it moves behind the next routine of the theme.
  // v102: likewise Morning Flow only leads before noon.
- if(offHours(theme[0],h))theme=[theme[1],theme[0],...theme.slice(2)]
+ // build 126: every routine of the wrong time of day moves behind the others (it used to be only the first)
+ theme=[...theme.filter(i=>!offHours(i,h)),...theme.filter(i=>offHours(i,h))]
  return [...theme,...seededShuffle(deckIds.filter(i=>!theme.includes(i)),n)]
 }
 // v57 (owner): the date back above the header, e.g. "Wednesday 16th December".
@@ -212,7 +217,7 @@ function rows(list,exercise=false,play=false){
  }).join('')
 }
 function home(){
- return '<p class="hdate"><span>'+longDate()+'</span><button class="qhelp" aria-label="How Align works" onclick="helpGuide()">?</button></p><header class="home"><h1 class="brand"><button class="logo" aria-label="Align logo" onclick="stretchLogo()">'+logoSvg()+'</button>Align<span class="tagline">Move well.<br>Feel aligned.</span></h1>'+statusPill()+'</header>'+greetLine()+homeGoal()+homeHero()+homeNudge()+homeMore()+homeSpots()
+ return '<p class="hdate"><span>'+longDate()+'</span><button class="qhelp" aria-label="How Align works" onclick="helpGuide()">?</button></p><header class="home"><h1 class="brand"><button class="logo" aria-label="Align logo" onclick="stretchLogo()">'+logoSvg()+'</button>Align<span class="tagline">Move well.<br>Feel aligned.</span></h1>'+statusPill()+'</header>'+greetLine()+dayLine()+homeGoal()+homeHero()+homeNudge()+homeMore()+homeSpots()
 }
 // R5: routines grouped by goal; sports have their own section with a picker (addSports adds them).
 const collections=[

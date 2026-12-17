@@ -1,7 +1,7 @@
 // v1.00 (owner, 16 December 2026): the version people see is APP_VERSION (v1.00, then v1.01, v1.02 … one step a
 // release unless the owner names a bigger one). BUILD is the internal release number that ?v=, the service worker's
 // cache and the anonymous usage stats use; it still goes up by one every release.
-const BUILD='125',APP_VERSION='1.00'
+const BUILD='126',APP_VERSION='1.00'
 const releaseLabel='Align v'+APP_VERSION+' · Updated <time datetime="2026-12-16">16 December 2026</time>'
 const prefs=JSON.parse(localStorage.getItem('align.preferences')||'{}')
 function preference(key,value){
@@ -104,17 +104,20 @@ function achievements(){
 // carries the greeting (the date line and the "Today ·" line are gone).
 // v52: once the morning or afternoon card's routine is done, it gives way to the next routine in today's order not yet
 // done today ("Next ·"); once Sleep Ready is done (or everything is), a slim "Done for today" line.
+// Build 126 (owner: Home should feel new each day): the morning card rotates daily between Wake Up, First Light, Morning
+// Flow and Wake Up in Bed, the evening card between Sleep Ready, Bedtime Floor and Unwind (Wake Up and Sleep Ready come
+// round most often). Morning ones only 4am–noon, bedtime ones only 6pm–4am. Once one of them is done, the card moves on.
+const MORNING_ROT=[2004,1,2014,2004,2026],EVENING_ROT=[2005,2015,2005,2003] // Wake Up, First Light, Morning Flow, Wake Up in Bed; Sleep Ready, Bedtime Floor, Unwind
 function topPick(){
- const hour=new Date().getHours(),morning=hour>=4&&hour<12,evening=hour>=18||hour<4
+ const now=new Date(),hour=now.getHours(),slot=slotOf(hour),morning=slot==='morning',evening=slot==='evening'
  const since=new Date();if(hour<4)since.setDate(since.getDate()-1);since.setHours(morning?4:evening?18:0,0,0,0)
- const doneId=id=>historyLog.some(x=>x.id===id&&x.date>=+since)
- const today=new Set(historyLog.filter(x=>day(new Date(x.date))===day(new Date())).map(x=>x.id))
- const [lead,...rest]=deckOrder(),wkend=[0,6].includes(new Date().getDay())
- // the lead is already first in the carousel, so the top card suggests another; v68: weekends offer the longer Head to Toe first
- // build 125: no carousel on Home now, so today's themed lead comes first
- const next=[...(wkend&&lead!==2?[2]:[]),lead,...rest].find(id=>!today.has(id)&&!offHours(id)) // v102: not Morning Flow after noon or Unwind in the day
- if(evening)return doneId(SLEEP_ID)?{finished:true}:{id:SLEEP_ID,time:true}
- if(morning&&!doneId(WAKE_ID))return {id:WAKE_ID,time:true}
+ const doneAny=ids=>historyLog.some(x=>ids.includes(x.id)&&x.date>=+since)
+ const today=new Set(historyLog.filter(x=>day(new Date(x.date))===day(now)).map(x=>x.id))
+ const [lead,...rest]=deckOrder(),wkend=[0,6].includes(now.getDay()),n=dayNum(hour<4?new Date(+now-864e5):now)
+ // v68: weekends offer the longer Head to Toe first; build 125: no carousel on Home now, so today's themed lead comes first
+ const next=[...(wkend&&lead!==2?[2]:[]),lead,...rest].find(id=>!today.has(id)&&!offHours(id))
+ if(evening){const id=EVENING_ROT[n%EVENING_ROT.length];return doneAny(EVENING_IDS)?{finished:true}:{id,time:true,slot}}
+ if(morning&&!doneAny(MORNING_IDS))return {id:MORNING_ROT[n%MORNING_ROT.length],time:true,slot}
  return next==null?{finished:true}:{id:next,next:morning||today.size>0,weekend:wkend&&next===2}
 }
 // v58: anyone without a check-in gets this card in the top spot until they do it (then never again). Not now hides it
@@ -199,13 +202,37 @@ function homeGoal(){
  return `<div class="goalline${done>=goal?' met':''}"><span>${done>=goal?`Daily goal reached ✓ · ${m} min today`:`${m} of ${goal/60} min today`}</span><i style="--p:${Math.min(100,Math.round(done/goal*100))}%"></i></div>`
 }
 // The main card: the Reset in its window (or its ✓ line), otherwise the routine for now (heroCard).
+// A routine you haven't done in 30 days (never-done ones first), right for the time of day, different each day.
+function newPick(rows=[],d=new Date()){
+ const last={};for(const x of historyLog)last[x.id]=Math.max(last[x.id]||0,x.date)
+ const hero=topPick().id,slot=slotOf(d.getHours()),wk=[0,6].includes(d.getDay()),lively=[2001,4,BAL_ID,2024,2016,1],mins=id=>routineSeconds(routines[id][1],30)/60
+ // build 126: nothing energetic in the evening; on weekdays nothing over 8 minutes before the evening
+ const pool=deckIds.filter(id=>routines[id]&&id!==hero&&!offHours(id,d.getHours())&&!(slot==='evening'&&lively.includes(id))&&!(slot!=='evening'&&!wk&&mins(id)>8)&&!(last[id]>+d-30*864e5)&&!rows.some(r=>r.includes(`detail(${id})`)||r.includes(`(${id});start`)))
+ if(!pool.length)return null
+ const never=pool.filter(id=>!last[id]),list=seededShuffle(never.length?never:pool,dayNum(d)*31+7)
+ return list[0]
+}
+// One line under the greeting that changes every day: the day's theme with a tip, or something about your own
+// stretching (on some days, once there's enough history). Picked by date, so it stays the same all day.
+const DAY_TIPS=['Breathe out as you ease into a stretch.','Stretch to mild tension, never to pain.','Keep breathing slowly: holding your breath tightens muscles.','Small and often beats long and rare.','Stand up and reach tall between meetings.','Roll your shoulders back after every screen session.','Unclench your jaw and drop your shoulders.','Look away from the screen to something far away for 20 seconds.','Hold still stretches; don’t bounce.','Warm muscles stretch more easily: a short walk first helps.','A stretch on both sides keeps you balanced.','Set your screen at eye level to spare your neck.','Sit back in your chair so it supports your lower back.','Stretching after a walk is a good habit to build.','Two minutes now beats twenty minutes someday.','Notice which side feels tighter: give it a few extra breaths.','Relax your face while you stretch; it helps the rest of you let go.','Keep a glass of water nearby: moving reminds you to drink.','Swap one sitting break for a standing one today.','After a long drive, ease your hips and lower back.','Stretch your wrists if you type or scroll a lot.','Calm, slow breaths make evening stretches more relaxing.','A stretch before bed can help you wind down.','Morning stiffness eases fastest with gentle movement.','Pair a stretch with something you already do, like the kettle boiling.','Stand on one leg while you brush your teeth for balance.','Every minute counts towards your weekly target.','Tight hips often come from long sitting: stand up every hour.','Point your toes, then pull them back: easy calf relief at your desk.','Lengthen your spine before you twist.']
+function dayLine(d=new Date()){
+ const n=dayNum(d),theme=dayTheme(d)[0],tip=DAY_TIPS[(n*7)%DAY_TIPS.length]
+ const week=historyLog.filter(x=>x.date>+d-7*864e5),days=new Set(week.map(x=>day(new Date(x.date)))).size
+ const mins=Math.round(historyLog.filter(x=>x.date>+d-30*864e5).reduce((a,x)=>a+sessionSeconds(x),0)/60)
+ const hours=historyLog.map(x=>slotOf(new Date(x.date).getHours())),fav=['morning','day','evening'].map(k=>[k,hours.filter(h=>h===k).length]).sort((a,b)=>b[1]-a[1])[0]
+ const counts={};for(const x of historyLog)if(routines[x.id]&&!singles.includes(x.id))counts[x.id]=(counts[x.id]||0)+1
+ const top=Object.entries(counts).sort((a,b)=>b[1]-a[1])[0]
+ const mine=[days>=2&&`You’ve stretched on ${days} of the last 7 days.`,mins>=10&&`${mins} minutes of stretching in the last 30 days.`,historyLog.length>=8&&fav&&`You stretch most in the ${fav[0]==='day'?'afternoon':fav[0]}.`,top&&top[1]>=3&&`Your favourite: ${routines[top[0]][0]}, done ${top[1]} times.`].filter(Boolean)
+ const text=mine.length&&n%3===1?mine[n%mine.length]:'Tip: '+tip
+ return `<p class="dayline"><b>${theme} day</b> · ${text}</p>`
+}
 function homeHero(){const r=resetCard();return r||heroCard()}
 function heroCard(){
  const hour=new Date().getHours(),morning=hour>=4&&hour<12,evening=hour>=18||hour<4,t=topPick()
  if(t.finished)return `<div class="wake done-day"><span><small>Today</small><b>Done for today ✓</b>${evening?'See you tomorrow.':'Nice work.'}</span></div>`
  const id=t.id,list=routines[id][1],st=streak(),stretched=historyLog.some(x=>day(new Date(x.date))===day(new Date()))
- const label=t.time?(id===WAKE_ID?'This morning':'Tonight'):t.next?'Up next':`<em class="ttag">Today · ${dayTheme()[0]}</em>`
- const sub=evening&&!stretched&&st>0?`Keep your ${st}-day streak: 3 minutes is enough`:id===WAKE_ID?'6 standing moves, no mat':id===SLEEP_ID?'6 slow moves, on the bed is fine':t.weekend?list.length+' moves · a longer one for the weekend':`${list.length} moves${leadWhy[id]?' · '+leadWhy[id]:''}`
+ const label=t.time?(t.slot==='morning'?'This morning':'Tonight'):t.next?'Up next':`<em class="ttag">Today · ${dayTheme()[0]}</em>`
+ const sub=evening&&!stretched&&st>0?`Keep your ${st}-day streak going tonight`:id===WAKE_ID?'6 standing moves, no mat':id===SLEEP_ID?'6 slow moves, on the bed is fine':t.weekend?list.length+' moves · a longer one for the weekend':`${list.length} moves${leadWhy[id]?' · '+leadWhy[id]:''}`
  const pics=[...new Set(list)].slice(0,4)
  return `<section class="wake hero${evening?' pm':''}"><button class="wtap" onclick="detail(${id})"><small>${label}</small><b>${routines[id][0]} · ${duration(list.length)}</b><span>${sub}</span><div class="hpics">${pics.map(art).join('')}</div></button><button class="hgo" onclick="track('tap','hero:${id}');detail(${id});start()">▶&nbsp; Start</button></section>`
 }
@@ -231,13 +258,17 @@ function homeMore(){
  if(p){const x=programmes[p.g],done=progDone(p),total=progTotal(p)
   if(done>=total)rows.push(row('prog on',art(1),x.name+' complete ★','See your progress','progOverview()','Open'))
   else if(!progSessions(p).some(s=>day(new Date(s.date))===day(new Date()))){const plan=progPlan(p);rows.push(row('prog on',art(x.cover??1),x.name,`Day ${plan.d+1} of ${total} · ${plan.minutes} min`,'progOpen()'))}}
- if(hero){const t=topPick();if(!t.finished)rows.push(row('pick',art(covers[t.id]??routines[t.id][1][0]),routines[t.id][0],`${t.time?(t.id===WAKE_ID?'This morning':'Tonight'):'Today’s routine'} · ${duration(routines[t.id][1].length)}`,`detail(${t.id});start()`))}
+ if(hero){const t=topPick();if(!t.finished)rows.push(row('pick',art(covers[t.id]??routines[t.id][1][0]),routines[t.id][0],`${t.time?(t.slot==='morning'?'This morning':'Tonight'):'Today’s routine'} · ${duration(routines[t.id][1].length)}`,`detail(${t.id});start()`))}
  const tight=tightAreas()
  if(tight.length){const a=focusAreas[tight[0]],id=a[1];rows.push(row('tight',art(covers[id]??routines[id]?.[1]?.[0]),routines[id]?.[0]||a[0],`Still tight: ${tight.map(k=>focusAreas[k][0]).join(', ')}`,`detail(${id})`,'Go'))}
  if(flexDue()&&flexChecks().length)rows.push(row('flex','<i class="art"></i>','Monthly check-in','2 minutes, 4 questions','checkIn()'))
- const again=[...new Set(historyLog.slice().reverse().map(s=>s.id))].find(id=>routines[id]&&!today.has(id)&&id!==9000&&id!==PROG_ID&&!RESET_IDS.includes(id)&&!singles.includes(id)&&!rows.some(r=>r.includes(`detail(${id})`)))
+ const again=[...new Set(historyLog.slice().reverse().map(s=>s.id))].find(id=>routines[id]&&!today.has(id)&&!offHours(id)&&id!==9000&&id!==PROG_ID&&!RESET_IDS.includes(id)&&!singles.includes(id)&&!rows.some(r=>r.includes(`detail(${id})`)))
+ const fresh=newPick(rows)
+ if(fresh!=null){const seen=historyLog.some(x=>x.id===fresh);rows.push(row('new',art(covers[fresh]??routines[fresh][1][0]),routines[fresh][0],`${seen?'Not done for a while':'New for you'} · ${duration(routines[fresh][1].length)}`,`detail(${fresh})`,'Try'))}
  if(again!=null)rows.push(row('again',art(covers[again]??routines[again][1][0]),routines[again][0],`Do again · ${timeText(Math.max(60,Math.round(routineSeconds(routines[again][1],custom.find(r=>r.id===again)?.seconds||defaultSeconds())/60)*60))}`,`detail(${again})`))
  if(!rows.length)return ''
+ // build 126: keep something new in the three every day (before do again, after resume/programme/today's routine)
+ if(rows.length>3&&!rows.slice(0,3).some(r=>r.includes('nrow new'))){const k=rows.findIndex(r=>r.includes('nrow new'));if(k>2){const [x]=rows.splice(k,1);rows.splice(2,0,x)}}
  return `<h3 class="nh">More for today</h3><div class="nlist">${rows.slice(0,3).join('')}</div>`
 }
 function homeSpots(){

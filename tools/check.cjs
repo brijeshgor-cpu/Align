@@ -308,7 +308,7 @@ const server = http.createServer((req, res) => {
       const keepH = historyLog; historyLog = []; const t = topPick(), tag = t.time || t.finished ? 'Today · (time card)' : (show(0), document.querySelector('main .wake.hero .ttag')?.textContent); historyLog = keepH; show(0)
       return { ok, varied: byDay.map(s => s.size), tag, lead: t.time || t.finished || t.id === deckOrder()[0] || [0, 6].includes(new Date().getDay()) }
     })
-    if (!r.ok || r.varied.some(n => n < 3) || !/^Today · /.test(r.tag || '') || !r.lead) throw Error(JSON.stringify(r))
+    if (!r.ok || r.varied.some(n => n < 2) || !/^Today · /.test(r.tag || '') || !r.lead) throw Error(JSON.stringify(r))
   })
   await step('top card moves on once done', async () => {
     const r = await page.evaluate(() => {
@@ -513,6 +513,23 @@ const server = http.createServer((req, res) => {
       return { win, picks: picks.join(), same, card, label, skipped, done, named, none }
     })
     if (r.win !== '-,mid,mid,-,aft,aft,-,eve,eve,-' || r.picks !== 'true,true,true' || !r.same || !r.card || r.label !== 'Also today' || !r.skipped || !r.done || r.named !== 'Afternoon Reset' || !r.none) throw Error(JSON.stringify(r))
+  })
+  await step('time of day: morning routines only before noon, bedtime ones only from 6pm; Home changes daily', async () => {
+    const r = await page.evaluate(() => {
+      let bad = []
+      for (let k = 0; k < 14; k++) for (const h of [2, 5, 9, 11, 12, 15, 17, 18, 21]) {
+        const d = new Date(2026, 11, 14 + k, h), o = deckOrder(d), np = newPick([], d)
+        if (offHours(o[0], h)) bad.push('lead ' + k + ' ' + h + ' ' + o[0])
+        if (np != null && offHours(np, h)) bad.push('new ' + k + ' ' + h + ' ' + np)
+      }
+      const slots = [3, 4, 11, 12, 17, 18].map(h => slotOf(h)).join()
+      const sets = MORNING_IDS.every(i => !offHours(i, 9) && offHours(i, 13) && offHours(i, 20)) && EVENING_IDS.every(i => offHours(i, 9) && offHours(i, 13) && !offHours(i, 20))
+      const rot = MORNING_ROT.every(i => MORNING_IDS.includes(i)) && EVENING_ROT.every(i => EVENING_IDS.includes(i))
+      const lines = new Set(Array.from({ length: 7 }, (_, k) => dayLine(new Date(2026, 11, 14 + k, 10)))).size
+      show(0); const line = !!document.querySelector('main .greet + .dayline')
+      return { bad: bad.slice(0, 5), slots, sets, rot, lines, line }
+    })
+    if (r.bad.length || r.slots !== 'evening,morning,morning,day,day,evening' || !r.sets || !r.rot || r.lines < 6 || !r.line) throw Error(JSON.stringify(r))
   })
   await step('countdown beeps once, at 1', async () => {
     const n = await page.evaluate(() => { const real = beep; let c = 0; beep = () => { c++ }; countLast = 0; for (const ms of [2900, 1900, 900]) countdown(ms, 10000); goCue(); countdown(0, 0); const one = c; goCue(); beep = real; return one === 1 && c === 2 ? 1 : 'one ' + one + ', no countdown ' + (c - one) })

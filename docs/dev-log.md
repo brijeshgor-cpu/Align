@@ -840,3 +840,14 @@ Owner chose Option A, next to the streak, a personal target, and celebrations wi
   don't depend on the clock. Help's Home and Further down Home sections rewritten, pictures retaken. Usage: tap
   hero:{id}, spot:{id}, home-tight, home-explore.
   The welcome screen's Try these first lists Align Reset; help/welcome2.webp retaken.
+- Build 126: Home adapts to the time of day and changes daily (owner). `MORNING_IDS` (Wake Up, Morning Flow, First Light,
+  Wake Up in Bed) only 4am–noon and `EVENING_IDS` (Sleep Ready, Unwind, Bedtime Floor, Lights Out) only 6pm–4am, via
+  `offHours()`/`slotOf()` (app.js) everywhere on Home: main card, the day's lead (`deckOrder` now moves every off-hours
+  routine behind, not just the first), More for today's rows. The morning card rotates daily (`MORNING_ROT`: Wake Up, First
+  Light, Morning Flow, Wake Up, Wake Up in Bed) and so does the evening one (`EVENING_ROT`: Sleep Ready, Bedtime Floor, Sleep
+  Ready, Unwind); doing any of the slot's routines moves the card on. `dayLine()` under the greeting: the day's theme plus a
+  tip (30, by date), or on every third day a line about your own stretching. More for today gains a daily "New for you" /
+  "Not done for a while" row (`newPick()`: deckIds not done in 30 days, never-done first, seeded by date, not the main
+  card's routine), kept within the three rows. The evening streak line no longer says "3 minutes". Sweep: 14 days × 10
+  times, no off-hours routine on Home.
+  newPick leaves energetic routines (Strength Warm Up, Ready to Move, Steady Balance, Energy Boost, Chair Strength, First Light) out of the evening and, on weekdays, anything over 8 minutes before 6pm.
