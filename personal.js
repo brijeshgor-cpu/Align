@@ -1,7 +1,7 @@
 // Owner, 17 December 2026: the version people see is APP_VERSION, v1.0 from build 136, then v1.1, v1.2 … one step
 // every release (after v1.9 comes v1.10; v2.0 only when the owner says). BUILD is the internal release number that ?v=, the service worker's
 // cache and the anonymous usage stats use; it still goes up by one every release.
-const BUILD='140',APP_VERSION='1.4'
+const BUILD='141',APP_VERSION='1.5'
 const releaseLabel='Align v'+APP_VERSION+' · Updated <time datetime="2026-12-17">17 December 2026</time>'
 const prefs=JSON.parse(localStorage.getItem('align.preferences')||'{}')
 function preference(key,value){
@@ -246,12 +246,50 @@ function weekPlan(d=new Date()){
  return {days,spare:[...long,...short]}
 }
 
+// build 141 (owner: While Dinner Cooks showed at 11:57): routines tied to a time of day or the working week have a
+// window [from hour, to hour, 'wd' = Monday–Friday only]; outside it a pick swaps for a spare that fits now, and inside it
+// moves to the front (it's the timely one). Routines not listed fit any time. check.cjs makes sure any routine whose name
+// or line mentions a time-bound word (dinner, meeting, commute, nap…) has a window here.
+const PICK_WHEN={2052:[16,21],2057:[17,24],2086:[13,19],2066:[8,17,'wd'],2062:[9,18,'wd'],2069:[9,18,'wd'],2047:[8,18,'wd'],
+ 2046:[9,19,'wd'],2071:[11,20,'wd'],2067:[9,19,'wd'],2068:[8,21,'wd'],2006:[9,19,'wd'],2065:[11,22],2070:[15,22],2079:[9,17],
+ 2074:[9,18],2061:[8,16],2045:[11,20],2075:[14,22],2078:[14,24],2077:[6,15],2050:[10,22],2072:[10,21],2053:[10,21],2055:[11,21],
+ 6:[11,20],2073:[9,20],2080:[9,19],2063:[9,20],2064:[12,23],2058:[12,24],2084:[14,24],2085:[14,24],2089:[7,17],2083:[8,20],
+ 7:[12,24],2:[5,13]}
+function pickFits(id,d=new Date()){
+ const w=PICK_WHEN[id];if(!w)return true
+ const h=d.getHours(),wkend=d.getDay()%6===0
+ return h>=w[0]&&h<w[1]&&!(w[2]==='wd'&&wkend)
+}
+const PICK_CACHE={}
+function fortnightAt(d){ // every day's 5 at this hour, with swaps that avoid anything already used in the fortnight
+ const n=dayNum(d),f=Math.floor((n+3)/14),h=d.getHours(),key=f+':'+h
+ if(PICK_CACHE[key])return PICK_CACHE[key]
+ const {days,spare}=weekPlan(d),used=new Set(days.flat()),out=[]
+ for(let k=0;k<14;k++){
+  const at=new Date(d);at.setDate(d.getDate()-((n+3)%14)+k);at.setHours(h,0,0,0)
+  const wkend=at.getDay()%6===0,fits=id=>pickFits(id,at)&&(wkend||pickMins(id)<=8)
+  const cur=[],wk=k<7?0:7
+  for(const id of days[k]){
+   if(pickFits(id,at)){cur.push(id);continue}
+   const sub=[...spare,...PICK_POOL].find(x=>routines[x]&&!used.has(x)&&fits(x))
+   if(sub!=null){used.add(sub);cur.push(sub);continue}
+   // pool used up: repeat one from the other week of the fortnight, never one already in this week
+   const inWeek=new Set([...days.slice(wk,wk+7).flat(),...out.slice(wk).flat(),...cur])
+   const rep=days.slice(7-wk,14-wk).flat().find(x=>!inWeek.has(x)&&fits(x));if(rep!=null)cur.push(rep)
+  }
+  out.push(cur)
+ }
+ return PICK_CACHE[key]=out
+}
 function todayPicks(d=new Date()){
- const {days,spare}=weekPlan(d),hero=topPick().id
- let list=days[(dayNum(d)+3)%14].slice()
- if(list.includes(hero)){const sub=spare.find(id=>id!==hero);list=list.map(id=>id===hero?sub:id).filter(id=>id!=null)}
- const done=doneToday()
- return [...list.filter(id=>!done.has(id)),...list.filter(id=>done.has(id))]
+ const hero=topPick().id,k=(dayNum(d)+3)%14,all=fortnightAt(d),list=all[k].slice()
+ if(list.includes(hero)){const used=new Set(all.flat()),wkend=d.getDay()%6===0
+  const ok=x=>routines[x]&&x!==hero&&pickFits(x,d)&&(wkend||pickMins(x)<=8),wk=k<7?0:7,inWeek=new Set(all.slice(wk,wk+7).flat())
+  const sub=PICK_POOL.find(x=>!used.has(x)&&ok(x))??all.slice(7-wk,14-wk).flat().find(x=>!inWeek.has(x)&&ok(x))
+  list.splice(list.indexOf(hero),1,...(sub!=null?[sub]:[]))}
+ const done=doneToday(),timely=id=>PICK_WHEN[id]?0:1
+ const live=list.filter(id=>!done.has(id)).sort((a,b)=>timely(a)-timely(b))
+ return [...live,...list.filter(id=>done.has(id))]
 }
 function homePicks(){
  const list=todayPicks(),done=doneToday()

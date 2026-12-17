@@ -946,3 +946,14 @@ Owner chose Option A, next to the streak, a personal target, and celebrations wi
   running and the check-in isn't due, nothing should show. The "today's routine" row (shown while the Reset had the main
   card) is removed from `homeMore()`; the list now holds only Resume, the programme's session and the monthly check-in.
 - check.cjs: new step (11:49, nothing waiting → empty; a paused routine → one row). Help text and "Further down Home" picture updated.
+
+## v1.5 (build 141) — Today's picks respect the time of day (Claude, 17 December 2026)
+- Owner (screenshot: While Dinner Cooks at 11:57): time-bound cards shouldn't show at the wrong time.
+- `PICK_WHEN` gives 37 routines a window [from hour, to hour, 'wd' = weekdays only], e.g. While Dinner Cooks 16–21, Ad Break
+  17–24, After a Nap 13–19, Before Gardening 8–16, Desk Undo 11–20, work routines in working hours Monday–Friday. `pickFits()`.
+- `fortnightAt(d)` builds the fortnight's decks for the current hour: a card outside its window swaps for an unused one that
+  fits (spares first), else one from the other week of the fortnight, never one already in this week; cached per hour.
+  In its window a timed card moves to the front. Measured: 34–35 different routines a week at 9am, 1pm and 7pm.
+- Owner's idea was a keyword rule; explicit windows are used instead (keywords misfire both ways: "Cool Down" vs "After a
+  Nap"), and check.cjs keeps a keyword guard: any pick whose name or line mentions dinner, meeting, commute, nap, drive…
+  must have a window or be on a short allow-list. Picks step now samples 1am, 8, 11, 1pm, 5pm and 9pm.

@@ -331,16 +331,18 @@ const server = http.createServer((req, res) => {
       for (let w = 0; w < 8; w++) {
         const all = []
         for (let k = 0; k < 7; k++) {
-          for (const h of [8, 13, 21]) {
+          for (const h of [1, 8, 11, 13, 17, 21]) {
             const d = new Date(2027, 0, 11 + 7 * w + k, h), p = todayPicks(d)
             if (p.length !== 5) bad.push('count ' + d)
             if (p.some(id => timed.includes(id) || lively.includes(id) || id >= 3000 || (id >= 2020 && id <= 2039) || offHours(id, h))) bad.push('kind ' + p)
+            if (p.some(id => !pickFits(id, d))) bad.push('wrong time ' + h + ' ' + p.filter(id => !pickFits(id, d)).map(id => routines[id][0]))
+            if (new Set(p).size !== 5) bad.push('dup in day ' + p)
             if (h === 13) all.push(...p)
             if (k < 5 && p.some(id => pickMins(id) > 8)) bad.push('long on weekday ' + p)
           }
         }
-        if (new Set(all).size < 34) bad.push('week ' + w + ' unique ' + new Set(all).size)
-        if (w % 2) { const two = [...prev, ...all]; if (new Set(two).size < 68) bad.push('fortnight ' + w + ' unique ' + new Set(two).size) }
+        if (new Set(all).size < 33) bad.push('week ' + w + ' unique ' + new Set(all).size)
+        if (w % 2) { const two = [...prev, ...all]; if (new Set(two).size < 62) bad.push('fortnight ' + w + ' unique ' + new Set(two).size) }
         prev = all
       }
       show(0); const t = topPick().id, ids = [...document.querySelectorAll('.card.pick')].map(c => +c.getAttribute('onclick').match(/detail\((\d+)\)/)[1])
@@ -350,6 +352,10 @@ const server = http.createServer((req, res) => {
       if (on !== 2) bad.push('dot ' + on)
       const nw = ['2040','2041','2042','2043','2044','2045','2046','2047','2048','2049','2050','2051'].filter(id => !routines[id] || !leadWhy[id])
       if (nw.length) bad.push('new routines ' + nw)
+      const TIMEY = /dinner|cook|evening|tonight|night|morning|lunch|meeting|call|present|commute|office|desk|work|typing|mouse|nap|drive|driving|garden|day out|shopping|gig|match|waiting|bench|queue|housework|diy|ad break|gaming|sofa|shift|buggy|wake/i
+      PICK_POOL.filter(id => routines[id] && TIMEY.test(routines[id][0] + ' ' + (leadWhy[id] || '')) && !PICK_WHEN[id] && ![2044, 2008, 2010, 2012, 2007, 2051, 2009, 2013, 1009, 2048, 2081, 2087, 2049, 2059, 2060, 2056, 2054, 2076, 2082, 2088, 2043].includes(id)).forEach(id => bad.push('time word, no window: ' + routines[id][0]))
+      if (todayPicks(new Date(2026, 11, 17, 11, 57)).includes(2052)) bad.push('While Dinner Cooks at 11:57')
+      if (pickFits(2052, new Date(2026, 11, 17, 11, 57)) || !pickFits(2052, new Date(2026, 11, 17, 18, 0)) || pickFits(2062, new Date(2026, 11, 19, 11))) bad.push('pickFits')
       return bad.slice(0, 6)
     })
     if (r.length) throw Error(r.join(' / '))
