@@ -217,7 +217,7 @@ function rows(list,exercise=false,play=false){
  }).join('')
 }
 function home(){
- return '<p class="hdate"><span>'+longDate()+'</span><button class="qhelp" aria-label="How Align works" onclick="helpGuide()">?</button></p><header class="home"><h1 class="brand"><button class="logo" aria-label="Align logo" onclick="stretchLogo()">'+logoSvg()+'</button>Align<span class="tagline">Move well.<br>Feel aligned.</span></h1>'+statusPill()+'</header>'+greetLine()+dayLine()+homeGoal()+homeHero()+homeNudge()+homeMore()+homeSpots()
+ return '<p class="hdate"><span>'+longDate()+'</span><button class="qhelp" aria-label="How Align works" onclick="helpGuide()">?</button></p><header class="home"><h1 class="brand"><button class="logo" aria-label="Align logo" onclick="stretchLogo()">'+logoSvg()+'</button>Align<span class="tagline">Move well.<br>Feel aligned.</span></h1>'+statusPill()+'</header>'+greetLine()+quoteLine()+homeGoal()+homeHero()+homeNudge()+homeMore()+homeSpots()
 }
 // R5: routines grouped by goal; sports have their own section with a picker (addSports adds them).
 const collections=[

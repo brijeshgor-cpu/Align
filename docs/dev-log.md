@@ -851,3 +851,10 @@ Owner chose Option A, next to the streak, a personal target, and celebrations wi
   card's routine), kept within the three rows. The evening streak line no longer says "3 minutes". Sweep: 14 days × 10
   times, no off-hours routine on Home.
   newPick leaves energetic routines (Strength Warm Up, Ready to Move, Steady Balance, Energy Boost, Chair Strength, First Light) out of the evening and, on weekdays, anything over 8 minutes before 6pm.
+- Build 127: a quote under the greeting instead of build 126's theme-and-tip line (owner chose mock-up B and removed the
+  "Upper body & posture day" line). `QUOTES` (personal.js): 200 original lines written for Align, no attributions (a
+  misattribution and copyright risk with famous quotes): morning 65 (4am–noon), day 70 (noon–6pm), evening 65 (6pm–4am).
+  `quoteNow()` changes every 2 hours: each set is shuffled once with a fixed seed and walked one per 2-hour block of its
+  slot (4, 3 and 5 blocks a day), so nothing repeats until the set is used up. Shown as `.qt` (Fraunces italic, coral
+  bar). The day's theme still shows on the main card's tag in the daytime. The personal stats lines of dayLine are gone
+  with it.

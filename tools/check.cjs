@@ -514,7 +514,7 @@ const server = http.createServer((req, res) => {
     })
     if (r.win !== '-,mid,mid,-,aft,aft,-,eve,eve,-' || r.picks !== 'true,true,true' || !r.same || !r.card || r.label !== 'Also today' || !r.skipped || !r.done || r.named !== 'Afternoon Reset' || !r.none) throw Error(JSON.stringify(r))
   })
-  await step('time of day: morning routines only before noon, bedtime ones only from 6pm; Home changes daily', async () => {
+  await step('time of day: morning routines only before noon, bedtime ones only from 6pm; a quote every 2 hours', async () => {
     const r = await page.evaluate(() => {
       let bad = []
       for (let k = 0; k < 14; k++) for (const h of [2, 5, 9, 11, 12, 15, 17, 18, 21]) {
@@ -525,11 +525,15 @@ const server = http.createServer((req, res) => {
       const slots = [3, 4, 11, 12, 17, 18].map(h => slotOf(h)).join()
       const sets = MORNING_IDS.every(i => !offHours(i, 9) && offHours(i, 13) && offHours(i, 20)) && EVENING_IDS.every(i => offHours(i, 9) && offHours(i, 13) && !offHours(i, 20))
       const rot = MORNING_ROT.every(i => MORNING_IDS.includes(i)) && EVENING_ROT.every(i => EVENING_IDS.includes(i))
-      const lines = new Set(Array.from({ length: 7 }, (_, k) => dayLine(new Date(2026, 11, 14 + k, 10)))).size
-      show(0); const line = !!document.querySelector('main .greet + .dayline')
-      return { bad: bad.slice(0, 5), slots, sets, rot, lines, line }
+      // quotes: 200, unique, short; a new one every 2 hours; none repeats within its slot until the set is used up
+      const all = Object.values(QUOTES).flat(), qs = { n: all.length, uniq: new Set(all).size, long: all.filter(x => x.length > 80).length }
+      const walk = slot => { const seen = new Set(); let rep = 0, blocks = 0; for (let k = 0; k < 40 && blocks < QUOTES[slot].length; k++) for (let h = 0; h < 24; h += 2) { const d = new Date(2027, 0, 1 + k, h, 30); if (slotOf(h) !== slot) continue; const q = quoteNow(d); if (seen.has(q)) rep++; seen.add(q); blocks++; if (blocks >= QUOTES[slot].length) break } return rep }
+      const reps = ['morning', 'day', 'evening'].map(walk).join(), slotOk = ['morning', 'day', 'evening'].every(k => QUOTES[k].includes(quoteNow(new Date(2027, 0, 5, { morning: 9, day: 14, evening: 21 }[k]))))
+      const twoHours = quoteNow(new Date(2027, 0, 5, 14, 5)) === quoteNow(new Date(2027, 0, 5, 15, 55)) && quoteNow(new Date(2027, 0, 5, 14, 5)) !== quoteNow(new Date(2027, 0, 5, 16, 5))
+      show(0); const line = !!document.querySelector('main .greet + .qt q') && !document.querySelector('main .dayline')
+      return { bad: bad.slice(0, 5), slots, sets, rot, qs, reps, slotOk, twoHours, line }
     })
-    if (r.bad.length || r.slots !== 'evening,morning,morning,day,day,evening' || !r.sets || !r.rot || r.lines < 6 || !r.line) throw Error(JSON.stringify(r))
+    if (r.bad.length || r.slots !== 'evening,morning,morning,day,day,evening' || !r.sets || !r.rot || r.qs.n < 200 || r.qs.uniq !== r.qs.n || r.qs.long || r.reps !== '0,0,0' || !r.slotOk || !r.twoHours || !r.line) throw Error(JSON.stringify(r))
   })
   await step('countdown beeps once, at 1', async () => {
     const n = await page.evaluate(() => { const real = beep; let c = 0; beep = () => { c++ }; countLast = 0; for (const ms of [2900, 1900, 900]) countdown(ms, 10000); goCue(); countdown(0, 0); const one = c; goCue(); beep = real; return one === 1 && c === 2 ? 1 : 'one ' + one + ', no countdown ' + (c - one) })
