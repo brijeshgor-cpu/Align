@@ -545,7 +545,7 @@ function show(i=page){
 function detail(i){
  if(main.querySelector('nav'))returnY=scrollY
  current=i
- if(isArea(i))areaApply(i,areaPick[i]??areaOptions(i)[0])
+ if(isArea(i))areaApply(i,areaPick[i]??(areaOptions(i),240))
  const [name,data]=routines[i]
  preloadVideos(data)
  chosen=isArea(i)?areaSecs:i===9000||i===WAKE_ID||i===SLEEP_ID||RESET_IDS.includes(i)?30:i===PROG_ID?progSeconds:custom.find(r=>r.id===i)?.seconds||defaultSeconds()
@@ -703,11 +703,22 @@ let chosen,phase,total,elapsedByStep,checkpoint
 const longHolds=new Set([2,3,4,8,9,11,12,13,14,15,31,47,52,57,68,81,84,86,90,101,106,112,117,121,126,127,129,135,136,138,147,153,164,170])
 const shortMoves=new Set([16,17,24,27,28,29,36,37,38,39,40,41,42,43,48,49,59,92,93,94,95,96,97,98])
 const holdWeight=m=>!enabled('holds')?1:longHolds.has(m)?1.5:shortMoves.has(m)?0.75:1
+// build 155 (owner: "4 min" showed 4 min 10 sec): holds are still weighted by move, but rounded so they add up to
+// exactly moves × seconds (largest remainder, 5-sec steps, 10 sec minimum)
+const HOLD_MEMO=new WeakMap()
+function holdTimes(list,base){
+ const key=base+'|'+list.join(),hit=HOLD_MEMO.get(list);if(hit?.key===key)return hit.t
+ const mean=list.reduce((a,m)=>a+holdWeight(m),0)/list.length,raw=list.map(m=>base*holdWeight(m)/mean),t=raw.map(x=>Math.max(10,Math.round(x/5)*5))
+ let diff=Math.round(list.length*base/5)*5-t.reduce((a,b)=>a+b,0),guard=200
+ while(diff&&guard--){
+  let j=-1;for(let i=0;i<t.length;i++){const r=raw[i]-t[i];if(diff>0?(j<0||r>raw[j]-t[j]):(t[i]>10&&(j<0||r<raw[j]-t[j])))j=i}
+  if(j<0)break;t[j]+=diff>0?5:-5;diff+=diff>0?-5:5}
+ HOLD_MEMO.set(list,{key,t});return t
+}
 function stepSeconds(list,k,base=chosen){
  const own=custom.find(r=>r.steps===list)?.times
  if(own?.length===list.length)return own[k]
- const mean=list.reduce((a,m)=>a+holdWeight(m),0)/list.length
- return Math.max(10,Math.round(base*holdWeight(list[k])/mean/5)*5)
+ return holdTimes(list,base)[k]
 }
 const routineSeconds=(list,base=chosen)=>list.reduce((a,_,k)=>a+stepSeconds(list,k,base),0)
 function byPosition(list){
@@ -722,11 +733,9 @@ const askLong=()=>'How long have you got'+(prefs.name?', '+safeText(prefs.name):
 const isArea=i=>focusAreas.some(a=>a[1]===i&&i!==2)
 const areaBase={},areaPick={}
 let areaSecs=30
-function areaOptions(i){
- const b=(areaBase[i]??=routines[i][1].slice()).length*30
- const area=focusAreas.find(a=>a[1]===i),pool=new Set([...areaBase[i],...area[2].filter(m=>moves[m])]).size
- return (b>=300?[b,600,900]:[b,300,600]).filter((t,k)=>!k||t<=pool*60) // holds stay at 60 sec or less
-}
+// build 155 (owner): every area routine offers 2, 4 and 6 min (4, 8 and 12 moves at 30 sec); 4 min is the day's set
+const AREA_LENS=[120,240,360],AREA_N=8
+function areaOptions(i){areaBase[i]??=routines[i][1].slice();return AREA_LENS}
 // build 148 (owner: keep them fresh): each area routine gets a new set of moves every day, the same number as its original,
 // drawn from the original moves plus the area's others (no cardio or balance), ordered standing → seated → floor. Each
 // area's moves are shuffled once and each day takes the next block, so consecutive days share no moves when the area has
@@ -736,19 +745,20 @@ function areaDaily(d=new Date()){
  const n=dayNum(d);if(AREA_DAY===n)return;AREA_DAY=n
  const T=choices.Type,no=new Set([...T.Cardio,...T.Balance])
  for(const a of focusAreas){const id=a[1];if(id===2||!routines[id])continue
-  const base=AREA_ORIG[id]??=routines[id][1].slice(),N=base.length
+  const base=AREA_ORIG[id]??=routines[id][1].slice(),N=AREA_N
   const pool=seededShuffle([...new Set([...base,...a[2]])].filter(m=>moves[m]&&hasVideo(m)&&!no.has(m)).sort((x,y)=>x-y),id*13+5)
   if(pool.length<=N)continue
   const start=(n*N)%pool.length,list=[];for(let k=0;k<N;k++)list.push(pool[(start+k)%pool.length])
   routines[id][1]=byPosition(list);delete areaBase[id]}
 }
 function areaApply(i,t){
- const base=areaBase[i]??=routines[i][1].slice()
- if(t<=base.length*30){routines[i][1]=base.slice();areaSecs=30;return}
- const area=focusAreas.find(a=>a[1]===i),pool=[...new Set([...base,...area[2].filter(m=>moves[m])])],n=Math.round(t/30)
- const list=pool.length>=n?pool.slice(0,n):pool
+ const base=areaBase[i]??=routines[i][1].slice(),n=Math.round(t/30)
+ if(n<=base.length){routines[i][1]=n===base.length?base.slice():Array.from({length:n},(_,k)=>base[Math.floor(k*base.length/n)]);areaSecs=30;return} // shorter: a spread of the day's moves
+ const T=choices.Type,no=new Set([...T.Cardio,...T.Balance]),area=focusAreas.find(a=>a[1]===i)
+ const extra=seededShuffle(area[2].filter(m=>moves[m]&&hasVideo(m)&&!no.has(m)&&!base.includes(m)).sort((x,y)=>x-y),i*7+dayNum(new Date()))
+ const list=[...base,...extra].slice(0,n)
  routines[i][1]=byPosition(list)
- areaSecs=pool.length>=n?30:Math.min(120,Math.round(t/pool.length/5)*5)
+ areaSecs=list.length>=n?30:Math.min(120,Math.round(t/list.length/5)*5)
 }
 function setAreaLen(t){
  track('tap','len:'+routineKey(current),t)
@@ -758,9 +768,9 @@ function timing(n){
  const own=custom.find(r=>r.id===current)?.times
  if(own?.length===sequence().length)return `<div class="bar"><small>Your exercise times</small><b id="length">${timeText(routineSeconds(sequence()))}</b></div>
  <div class="tools"><button onclick="buildRoutine(current)">Change times</button></div>`
- if(isArea(current)){const pick=areaPick[current]??areaOptions(current)[0],n=sequence().length
+ if(isArea(current)){const pick=areaPick[current]??(areaOptions(current),240),n=sequence().length
   return `<div class="bar"><small>${askLong()}</small><b id="length">${timeText(routineSeconds(sequence()))}</b></div>
- <div class="segments">${areaOptions(current).map(t=>`<button aria-pressed="${t===pick}" onclick="setAreaLen(${t})">${timeText(t)}</button>`).join('')}</div><p class="gnote alen">${n} moves · about ${chosen} sec each${pick>areaOptions(current)[0]?' · more moves for this area added':''}</p>`}
+ <div class="segments">${areaOptions(current).map(t=>`<button aria-pressed="${t===pick}" onclick="setAreaLen(${t})">${timeText(t)}</button>`).join('')}</div><p class="gnote alen">${n} moves · about ${chosen} sec each</p>`}
  return `<div class="bar"><small>${singles.includes(current)?'How long':'Seconds per exercise'}</small><b id="length">${timeText(routineSeconds(sequence()))}</b></div>
  <div class="segments">${(singles.includes(current)?[30,45,60,90,120]:[15,30,45,60]).map(s=>`<button aria-pressed="${s===chosen}" onclick="setTiming(${s})">${s<90?s+'s':s===90?'90s':'2 min'}</button>`).join('')}</div>`
 }

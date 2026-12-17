@@ -445,13 +445,13 @@ const server = http.createServer((req, res) => {
     })
     if (r.length) throw Error(JSON.stringify(r))
   })
-  await step('area routines change daily (build 148): same length, area moves only, in order, no cardio/balance, little overlap with the day before', async () => {
+  await step('area routines change daily (build 148): 8 moves, area moves only, in order, no cardio/balance, little overlap with the day before', async () => {
     const r = await page.evaluate(() => {
       const bad = [], T = choices.Type, no = new Set([...T.Cardio, ...T.Balance]), P = choices.Position, rank = m => P.Standing.includes(m) ? 0 : P.Seated.includes(m) ? 1 : 2, at = k => { AREA_DAY = null; areaDaily(new Date(2027, 0, 11 + k, 12)); return Object.fromEntries(focusAreas.filter(a => a[1] !== 2).map(a => [a[1], routines[a[1]][1].slice()])) }
-      const d0 = at(0), d1 = at(1)
+      const pool0 = a => [...new Set([...AREA_ORIG[a[1]] || [], ...a[2]])].filter(m => moves[m] && hasVideo(m) && !no.has(m)).length, d0 = at(0), d1 = at(1)
       for (const a of focusAreas.filter(a => a[1] !== 2)) {
         const id = a[1], l = d1[id], ok = new Set([...AREA_ORIG[id], ...a[2]])
-        if (l.length !== AREA_ORIG[id].length || new Set(l).size !== l.length || l.some(m => !ok.has(m) || no.has(m))) bad.push(a[0] + ' moves')
+        if (l.length !== Math.min(AREA_N, pool0(a)) || new Set(l).size !== l.length || l.some(m => !ok.has(m) || no.has(m))) bad.push(a[0] + ' moves')
         if (l.some((m, k) => k && rank(m) < rank(l[k - 1]))) bad.push(a[0] + ' order')
         const same = l.filter(m => d0[id].includes(m)).length, pool = [...ok].filter(m => moves[m] && hasVideo(m) && !no.has(m)).length
         if (pool >= 2 * l.length ? same : same > l.length - (pool - l.length)) bad.push(a[0] + ' overlap ' + same)
@@ -556,17 +556,20 @@ const server = http.createServer((req, res) => {
     })
     if (!r.ok || !r.hidden) throw Error(JSON.stringify(r))
   })
-  await step('area routines: longer adds moves for that area; single exercises 30 sec to 2 min', async () => {
+  await step('area routines (build 155): 2, 4 and 6 min for every area, totals exact, 4/8/12 moves of that area; single exercises 30 sec to 2 min', async () => {
     const r = await page.evaluate(() => {
-      detail(10); const base = sequence().slice(), opts = [...document.querySelector('#timing .segments').querySelectorAll('button')].map(b => b.innerText).join('|')
-      setAreaLen(300); const five = sequence().slice(), lb = focusAreas.find(a => a[1] === 10)[2]
-      const more = five.length === 10 && base.every(m => five.includes(m)) && five.every(m => lb.includes(m) || base.includes(m)) && chosen === 30 && Math.abs(routineSeconds(five) - 300) <= 15
-      setAreaLen(areaOptions(10)[0]); const back = JSON.stringify(sequence()) === JSON.stringify(base)
-      const neck = areaOptions(8).every(t => { areaApply(8, t); return areaSecs <= 60 }); areaApply(8, areaOptions(8)[0])
+      const bad = []
+      for (const a of focusAreas.filter(a => a[1] !== 2)) {
+        const id = a[1]; detail(id)
+        const opts = [...document.querySelector('#timing .segments').querySelectorAll('button')].map(b => b.innerText).join('|'); if (opts !== '2 min|4 min|6 min') bad.push(a[0] + ' opts ' + opts)
+        const ok = new Set([...AREA_ORIG[id], ...a[2]])
+        for (const t of [120, 240, 360]) { setAreaLen(t); const l = sequence(); if (routineSeconds(l) !== t) bad.push(a[0] + ' ' + t + '=' + routineSeconds(l)); if (l.length * areaSecs !== t || new Set(l).size !== l.length || l.some(m => !ok.has(m))) bad.push(a[0] + ' moves ' + t + ' ' + l.length) }
+        setAreaLen(240)
+      }
       detail(singleStart + 13); const single = [...document.querySelector('#timing .segments').querySelectorAll('button')].map(b => b.innerText).join('|'), sc = chosen
-      show(0); return { opts, more, back, neck, single, sc }
+      show(0); return { bad: bad.slice(0, 8), single, sc }
     })
-    if (!/^3 min( 30 sec)?\|5 min\|10 min$/.test(r.opts) || !r.more || !r.back || !r.neck || r.single !== '30s|45s|60s|90s|2 min' || r.sc < 30) throw Error(JSON.stringify(r))
+    if (r.bad.length || r.single !== '30s|45s|60s|90s|2 min' || r.sc < 30) throw Error(JSON.stringify(r))
   })
   await step('Quick Stretch and area routines ask How long have you got, with the name', async () => {
     const r = await page.evaluate(() => {

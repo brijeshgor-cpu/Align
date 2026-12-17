@@ -1061,3 +1061,11 @@ Owner chose Option A, next to the streak, a personal target, and celebrations wi
 - Owner: the divider under the header is gone on every page (Explore, Custom, Saved, Activity, the routine editor and
   Select exercises), with the spacing tightened to match Home. Help screenshots score, custom, filters, filters2 and
   history updated.
+
+## v1.19 (build 155) — Area routines: 2, 4 or 6 min (Claude, 17 December 2026)
+- Owner: standardise the body-area lengths. Every area offers 2, 4 and 6 min (`AREA_LENS`): 4, 8 or 12 moves at 30 sec.
+  The day's set (`areaDaily`) is now 8 moves for every area (4 min, the default); 2 min takes an even spread of those 8;
+  6 min adds 4 more of the area's moves (no cardio or balance), varied daily.
+- Hold times now add up exactly (`holdTimes()`: weighted holds rounded to 5 sec by largest remainder), so "4 min" is
+  4 min, not 4 min 10 sec. This applies to every routine (Stand Tall 3 min 55 sec → 4 min).
+- check.cjs: all 17 areas give exactly 2/4/6 min with that area's moves. Help text and screenshots updated.
