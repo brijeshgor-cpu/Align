@@ -894,3 +894,7 @@ Owner chose Option A, next to the streak, a personal target, and celebrations wi
   circled in a top address bar), then the iPhone share-sheet pictures ios2–4 (Chrome uses the iOS share sheet), with the
   text steps folded under Prefer text steps?. Firefox and Edge on iPhone keep text steps. Assumption: Chrome's address
   bar is at the top (it can be moved to the bottom; the "Can't see it? Open this page in Safari." line covers that).
+- Check added (owner asked that unfinished exercises never count): a session is saved, and so counts towards minutes,
+  streaks, points and the Align score, only when every exercise's timer ran out (`completed.size === steps` in `step()`).
+  Skipping with Next or closing part-way saves nothing. New check: skip all with Next, finish 2 then close, then finish all;
+  only the last adds a session and points. No app change.

@@ -571,6 +571,27 @@ const server = http.createServer((req, res) => {
     })
     if (!r.moved || !r.back || !r.off) throw Error(JSON.stringify(r))
   })
+  await step('only finished sessions count: skipping with Next or closing part-way adds nothing to history, minutes, points or the score', async () => {
+    const r = await page.evaluate(() => {
+      const keep = historyLog.slice(); historyLog.length = 0; localStorage['align.sessions'] = '[]'
+      const pts = () => pointsData().pts, before = pts()
+      // 1. skip every exercise with Next
+      detail(WAKE_ID); start(); const n = sequence().length
+      for (let k = 0; k < 3 * n && document.querySelector('.player'); k++) document.querySelector('.controls button:last-child').click()
+      const skipped = { ended: /Session ended/.test(document.querySelector('main').innerText), log: historyLog.length, pts: pts() }
+      // 2. let 2 exercises finish, then close
+      detail(WAKE_ID); start(); let done = 0
+      for (let k = 0; k < 20 && done < 2; k++) { const mv = phase === 'Move'; end = Date.now() - 1; tick(); if (mv) done++ }
+      exitSession(); const quit = { log: historyLog.length, pts: pts(), resume: !!localStorage.getItem('align.resume') }
+      // 3. let every exercise finish: counts
+      localStorage.removeItem('align.resume'); detail(WAKE_ID); start()
+      for (let k = 0; k < 6 * n && document.querySelector('.player'); k++) { end = Date.now() - 1; tick() }
+      const full = { done: /Routine complete/.test(document.querySelector('main').innerText), log: historyLog.length, pts: pts() }
+      historyLog.length = 0; keep.forEach(x => historyLog.push(x)); localStorage['align.sessions'] = JSON.stringify(historyLog); show(0)
+      return { before, skipped, quit, full }
+    })
+    if (!r.skipped.ended || r.skipped.log || r.skipped.pts !== r.before || r.quit.log || r.quit.pts !== r.before || !r.full.done || r.full.log !== 1 || r.full.pts <= r.before) throw Error(JSON.stringify(r))
+  })
   await step('Activity Stats and History tabs', async () => {
     const r = await page.evaluate(() => {
       const now = Date.now(); historyLog = [3, 2, 1, 0].map(d => ({ id: 0, date: now - d * 864e5, seconds: 300, steps: 6 })).concat([{ id: 2009, date: now - 10 * 864e5, seconds: 120, steps: 7 }])
