@@ -881,5 +881,5 @@ Owner chose Option A, next to the streak, a personal target, and celebrations wi
   picture (`welcome/ios1.webp`, from the install-steps mock-up) now reads "Right here, on this page: tap Share at the
   bottom of the screen." (it said "Open aligntoday.uk in Safari…", which read as somewhere else); text steps start "On
   this page, tap Share"; a tinted `.wlhere` line "Start here: Safari's Share button is at the bottom of your screen ↓"
-  (the arrow nudges; still with reduced motion); closing line "Then open Align from your Home Screen to set your name and
+  (the arrow nudges, and stays still with Reduce Motion on); closing line "Then open Align from your Home Screen to set your name and
   start." `welcome/ios1.webp` added to the SW refresh list. Help picture `help/welcome.webp` retaken.
