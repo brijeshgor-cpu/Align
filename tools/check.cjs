@@ -403,10 +403,13 @@ const server = http.createServer((req, res) => {
     })
     if (!r.empty || r.one !== 1) throw Error(JSON.stringify(r))
   })
-  await step('What feels tight? (build 146): 8 areas + More areas; a tap lists the area routine and 1–2 related ones; tap again closes', async () => {
+  await step('What feels tight? (build 146): 8 areas + More areas; a tap lists the area routine and 1–2 related ones, new each day; tap again closes', async () => {
     const r = await page.evaluate(() => {
       show(0); const bad = []
       TIGHT_CHIPS.forEach(n => { const l = tightRecs(n); if (l.length < 2 || routines[l[0]][0].toLowerCase() !== n.toLowerCase() || new Set(l).size !== l.length) bad.push(n + ':' + l) })
+      const rot = TIGHT_CHIPS.filter(n => n !== 'Hamstrings').map(n => { const days = Array.from({ length: 4 }, (_, k) => tightRecs(n, new Date(2027, 0, 11 + k, 13)).slice(1)); return days.every((l, k) => !k || l.every(id => !days[k - 1].includes(id))) })
+      if (rot.some(x => !x)) bad.push('no daily rotation ' + rot)
+      const pk = todayPicks(); TIGHT_CHIPS.forEach(n => { if (tightRecs(n).slice(1).some(id => pk.includes(id))) bad.push('pick repeated under ' + n) })
       tightToggle('Neck'); const open = document.querySelectorAll('#tightbox .tightrecs .nrow').length, pressed = document.querySelector('#tightbox button.open')?.textContent
       tightToggle('Neck'); const closed = !document.querySelector('#tightbox .tightrecs')
       return { bad, open, pressed, closed }

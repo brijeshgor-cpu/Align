@@ -1,11 +1,11 @@
-const version='align-v146'
+const version='align-v147'
 const assets=['index.html','app.js','motion.js','library.js','custom.js','guide.js','content.js','programme.js','sync.js','help.js','personal.js','video/thumbs.webp','logo.svg','fonts/fraunces.woff2','icon.png','app.webmanifest','welcome/ios1.webp','welcome/crios1.webp','welcome/ios2.webp','welcome/ios3.webp','welcome/ios4.webp','welcome/and1.webp','welcome/and2.webp','welcome/and3.webp','welcome/and4.webp']
 const scope=self.registration.scope
 self.oninstall=event=>event.waitUntil((async()=>{
  const cache=await caches.open(version)
  await Promise.all(assets.map(async file=>{
   const url=new URL(file,scope)
-  const response=await fetch(url.href+'?v=146',{cache:'reload'})
+  const response=await fetch(url.href+'?v=147',{cache:'reload'})
   if(!response.ok)throw Error(file)
   await cache.put(url.href,response)
  }))
@@ -21,7 +21,7 @@ self.onactivate=event=>event.waitUntil((async()=>{
  // v69 and v71: the Home help picture was retaken after Home changed (deleted on every update, so it stays fresh).
  for(const file of ['video/6.mp4','video/67.mp4','video/4.mp4','video/13.mp4','video/31.mp4','video/35.mp4','video/37.mp4','video/38.mp4','video/41.mp4','video/43.mp4','video/57.mp4','video/63.mp4','video/78.mp4','video/85.mp4','video/95.mp4','video/105.mp4','video/106.mp4','video/113.mp4','video/114.mp4','video/118.mp4','video/120.mp4','video/125.mp4','video/131.mp4','video/135.mp4','video/138.mp4','video/139.mp4','video/143.mp4','video/144.mp4','video/145.mp4','video/147.mp4','video/148.mp4','video/152.mp4','video/157.mp4','video/167.mp4','video/0.mp4','video/2.mp4','video/14.mp4','video/25.mp4','video/28.mp4','video/30.mp4','video/39.mp4','video/40.mp4','video/53.mp4','video/55.mp4','video/56.mp4','video/81.mp4','video/84.mp4','video/86.mp4','video/90.mp4','video/93.mp4','video/97.mp4','video/102.mp4','video/109.mp4','video/122.mp4','video/124.mp4','video/128.mp4','video/150.mp4','video/156.mp4','video/158.mp4','video/159.mp4','video/160.mp4','video/165.mp4','help/home.webp','help/home2.webp','help/exercise.webp','help/routine.webp','help/player.webp','help/welcome.webp','help/welcome2.webp','welcome/ios1.webp','welcome/and1.webp'])await clips.delete(new URL(file,scope).href)
  for(const key of await caches.keys()){
-  if(/^align-v([1-9]|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24|25|26|27|28|29|30|31|32|33|34|35|36|37|38|39|40|41|42|43|44|45|46|47|48|49|50|51|52|53|54|55|56|57|58|59|60|61|62|63|64|65|66|67|68|69|70|71|72|73|74|75|76|77|78|79|80|81|82|83|84|85|86|87|88|89|90|91|92|93|94|95|96|97|98|99|100|101|102|103|104|105|106|107|108|109|110|111|112|113|114|115|116|117|118|119|120|121|122|123|124|125|126|127|128|129|130|131|132|133|134|135|136|137|138|139|140|141|142|143|144|145)$/.test(key)||key==='align-motion-1')await caches.delete(key)
+  if(/^align-v([1-9]|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24|25|26|27|28|29|30|31|32|33|34|35|36|37|38|39|40|41|42|43|44|45|46|47|48|49|50|51|52|53|54|55|56|57|58|59|60|61|62|63|64|65|66|67|68|69|70|71|72|73|74|75|76|77|78|79|80|81|82|83|84|85|86|87|88|89|90|91|92|93|94|95|96|97|98|99|100|101|102|103|104|105|106|107|108|109|110|111|112|113|114|115|116|117|118|119|120|121|122|123|124|125|126|127|128|129|130|131|132|133|134|135|136|137|138|139|140|141|142|143|144|145|146)$/.test(key)||key==='align-motion-1')await caches.delete(key)
  }
 })())
 self.onfetch=event=>{

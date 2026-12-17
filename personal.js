@@ -1,7 +1,7 @@
 // Owner, 17 December 2026: the version people see is APP_VERSION, v1.0 from build 136, then v1.1, v1.2 … one step
 // every release (after v1.9 comes v1.10; v2.0 only when the owner says). BUILD is the internal release number that ?v=, the service worker's
 // cache and the anonymous usage stats use; it still goes up by one every release.
-const BUILD='146',APP_VERSION='1.10'
+const BUILD='147',APP_VERSION='1.11'
 const releaseLabel='Align v'+APP_VERSION+' · Updated <time datetime="2026-12-17">17 December 2026</time>'
 const prefs=JSON.parse(localStorage.getItem('align.preferences')||'{}')
 function preference(key,value){
@@ -379,14 +379,29 @@ function homeSpots(){
 // Body Areas page. "Explore all" went: Explore is in the tab bar.
 const TIGHT_CHIPS=['Neck','Shoulders','Upper back','Lower back','Hips','Hamstrings','Wrists','Calves']
 let tightOpen=null
+// build 147 (owner: no repetition on Home): the two suggestions rotate daily. Each area's routines (a third or more of their
+// moves in the area, 2+ moves) are shuffled once and the list moves on two places a day, skipping any that don't suit the
+// time, are in today's picks or were done today, so you work through all of them before any comes back.
+const TIGHT_MEMO={}
 function tightRecs(name,d=new Date()){
- const a=focusAreas.find(f=>f[0]===name);if(!a)return []
+ const ai=focusAreas.findIndex(f=>f[0]===name),a=focusAreas[ai];if(!a)return []
  const S=new Set(a[2]),h=d.getHours(),wkend=[0,6].includes(d.getDay())
- const cand=routines.map((r,id)=>[r,id]).filter(([r,id])=>r&&id!==a[1]&&!(id>=singleStart&&id<singleStart+moves.length)&&id<3000&&!RESET_IDS.includes(id)&&id!==9000&&id!==PROG_ID&&!offHours(id,h)&&pickFits(id,d)&&(wkend||routineSeconds(r[1],30)/60<=8))
-  .map(([r,id])=>{const u=[...new Set(r[1])],n=u.filter(m=>S.has(m)).length;return {id,n,f:n/u.length,len:routineSeconds(r[1],30)}})
-  .sort((x,y)=>y.f-x.f||x.len-y.len)
- const strong=cand.filter(x=>x.n>=3&&x.f>=.5),loose=cand.filter(x=>x.n>=2&&x.f>=.3&&!strong.includes(x)) // looser if too few
- return [a[1],...[...strong,...loose].slice(0,2).map(x=>x.id)].filter(id=>routines[id])
+ const pool=seededShuffle(routines.map((r,id)=>[r,id]).filter(([r,id])=>r&&id!==a[1]&&!(id>=singleStart&&id<singleStart+moves.length)&&id<3000&&!RESET_IDS.includes(id)&&id!==9000&&id!==PROG_ID)
+  .filter(([r])=>{const u=[...new Set(r[1])],n=u.filter(m=>S.has(m)).length;return n>=2&&n/u.length>=.3}).map(([,id])=>id).sort((x,y)=>x-y),ai*41+7)
+ const skip=new Set([...todayPicks(d),...doneToday()])
+ // walk the days of this 4-week block in order, so each day continues where the day before stopped and never repeats it
+ const n=dayNum(d),b0=n-((n+3)%28),key=name+':'+b0+':'+h,memo=TIGHT_MEMO[key]||(TIGHT_MEMO[key]={})
+ let cur=0,prev=[]
+ for(let day=b0;day<=n;day++){
+  if(memo[day]){({cur,out:prev}=memo[day]);continue}
+  const at=new Date(d);at.setDate(d.getDate()-(n-day));const wk=[0,6].includes(at.getDay())
+  const ok=id=>!offHours(id,h)&&pickFits(id,at)&&(wk||routineSeconds(routines[id][1],30)/60<=8)&&!prev.includes(id)&&(day!==n||!skip.has(id))
+  const out=[];let k=0
+  for(;k<pool.length&&out.length<2;k++){const id=pool[(cur+k)%pool.length];if(ok(id))out.push(id)}
+  if(!out.length){const again=pool.find(id=>ok(id)||prev.includes(id)&&!offHours(id,h)&&pickFits(id,at)&&(wk||routineSeconds(routines[id][1],30)/60<=8)&&(day!==n||!skip.has(id)));if(again!=null)out.push(again)} // tiny pools (Hamstrings): repeat rather than nothing
+  cur=(cur+k)%(pool.length||1);memo[day]={cur,out};prev=out
+ }
+ return [a[1],...prev].filter(id=>routines[id])
 }
 function homeTight(){
  const tight=new Set(tightAreas().map(k=>focusAreas[k][0]))

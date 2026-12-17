@@ -1008,3 +1008,11 @@ Owner chose Option A, next to the streak, a personal target, and celebrations wi
   other routine outside the morning.
 - check.cjs: Home has no text links and a 9-button grid; new step for the grid; after-session feedback marks Hips.
   Help text and "Further down Home" picture updated.
+
+## v1.11 (build 147) — What feels tight? suggestions change daily (Claude, 17 December 2026)
+- Owner: avoid Home becoming repetitive. `tightRecs()` was fixed per area (only time of day changed it). Now each area's
+  pool (routines with a third or more of their moves in the area, 2+ moves) is shuffled once and walked day by day through
+  a 4-week block (`TIGHT_MEMO`): each day takes the next two that suit the time and weren't the day before, and today also
+  skips today's picks and routines done today. Pools: Neck 19, Shoulders 31, Upper back 23, Lower back 33, Hips 11,
+  Wrists 8, Calves 12 → a full cycle before repeats. Hamstrings has 2 (repeats rather than showing nothing).
+- The area's own routine stays first. check.cjs: no overlap with the day before (4 days, 7 areas), none of today's picks.
