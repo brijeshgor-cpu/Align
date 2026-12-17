@@ -825,3 +825,18 @@ Owner chose Option A, next to the streak, a personal target, and celebrations wi
   the next window; Not now hides it until the next window (`align.rstSkip`). Got 2 minutes labels its first card "Also
   today" while a Reset is showing. Usage: tap reset:{mid|aft|eve}, reset-no:{k}. Help's Home section explains it and
   its picture is retaken (2:05pm, so it shows the afternoon Reset).
+- Build 125: Home redesign (owner: the user shouldn't feel overwhelmed). Home is now, top to bottom: date, logo and status
+  pill, greeting, today's minutes bar (once you've stretched), ONE main card (`homeHero()`: the Align Reset in its window
+  or its ✓ line, otherwise `heroCard()`: Wake Up, today's themed routine, Up next or Sleep Ready, with 4 move pictures and
+  Start), at most ONE reminder as a slim dashed line (`homeNudge()`: name card, install, backup, Align score, Monday recap,
+  in that order; each closes with ×), "More for today" with up to 3 rows (`homeMore()`: resume, programme, today's routine
+  when the Reset has the main card, still tight, monthly check-in, do again), "Got 2 minutes? Where are you?" with 3
+  buttons (desk 2020, standing 2021, floor 2022) and two links (Something feels tight? → Body Areas, Explore all). Gone
+  from Home: the 7-card themed carousel, the top swipe of invite cards, Quick Stretch / Body map / Programmes buttons,
+  Quick start tabs, the 3 break cards, the 6 where-are-you chips and the What feels tight? chips (all still in Explore).
+  Removed the unused functions (homeSections, homeTools, dashboard, wakeCard, routineCard, backupPrompt, breakCards, bdot,
+  quickHTML, quickTabs, quickTab(At), inviteCard, installCard, homeDeck, go). topPick() now offers today's themed lead
+  first in the afternoon (the carousel used to show it). The checks stub resetNow() (no argument → null) so Home tests
+  don't depend on the clock. Help's Home and Further down Home sections rewritten, pictures retaken. Usage: tap
+  hero:{id}, spot:{id}, home-tight, home-explore.
+  The welcome screen's Try these first lists Align Reset; help/welcome2.webp retaken.

@@ -1,7 +1,7 @@
 // v1.00 (owner, 16 December 2026): the version people see is APP_VERSION (v1.00, then v1.01, v1.02 … one step a
 // release unless the owner names a bigger one). BUILD is the internal release number that ?v=, the service worker's
 // cache and the anonymous usage stats use; it still goes up by one every release.
-const BUILD='124',APP_VERSION='1.00'
+const BUILD='125',APP_VERSION='1.00'
 const releaseLabel='Align v'+APP_VERSION+' · Updated <time datetime="2026-12-16">16 December 2026</time>'
 const prefs=JSON.parse(localStorage.getItem('align.preferences')||'{}')
 function preference(key,value){
@@ -111,7 +111,8 @@ function topPick(){
  const today=new Set(historyLog.filter(x=>day(new Date(x.date))===day(new Date())).map(x=>x.id))
  const [lead,...rest]=deckOrder(),wkend=[0,6].includes(new Date().getDay())
  // the lead is already first in the carousel, so the top card suggests another; v68: weekends offer the longer Head to Toe first
- const next=[...(wkend&&lead!==2?[2]:[]),...rest,lead].find(id=>!today.has(id)&&!offHours(id)) // v102: not Morning Flow after noon or Unwind in the day
+ // build 125: no carousel on Home now, so today's themed lead comes first
+ const next=[...(wkend&&lead!==2?[2]:[]),lead,...rest].find(id=>!today.has(id)&&!offHours(id)) // v102: not Morning Flow after noon or Unwind in the day
  if(evening)return doneId(SLEEP_ID)?{finished:true}:{id:SLEEP_ID,time:true}
  if(morning&&!doneId(WAKE_ID))return {id:WAKE_ID,time:true}
  return next==null?{finished:true}:{id:next,next:morning||today.size>0,weekend:wkend&&next===2}
@@ -158,7 +159,6 @@ function wlInstall(done){const w=document.getElementById('welcome');if(!w)return
  if(done){if(el)el.outerHTML='<p class="wlok">✓ Installed. Open Align from your Home Screen: your name is saved.</p>';w.dataset.inst='1';wlUpdate();return}
  if(installEvent&&el?.classList.contains('wlway'))el.outerHTML='<button class="pill wlinst" onclick="installHow()">Install Align</button>'}
 addEventListener('appinstalled',()=>{installEvent=null;wlInstall(true)})
-function installCard(){return `<div class="wake am invite install"><span><small>Add to Home Screen</small><b>Use Align like an app</b>Reminders, offline use and full screen.</span><div class="ibtn"><button class="pill" onclick="installHow()">${installEvent?'Install':'Show me'}</button><button class="later" onclick="installLater()">Not now</button></div></div>`}
 function installLater(){localStorage.setItem('align.installLater',Date.now());show(0)}
 function installHow(){
  track('tap','install')
@@ -185,16 +185,65 @@ function recapCard(){
  const d=pointsData(),lp=d.P[w-1]||0,lt=d.T[w-1]
  return `<div class="wake am invite recap"><span><small>Last week</small><b>${a.days} day${a.days>1?'s':''} · ${lp} points${lt&&lp>=lt?' ★':''}</b>${lt?`${lp>=lt?'Target beaten':lp+' of '+lt+' target'} · this week’s is ${d.target}<br>`:''}${a.best>1?`Best run ${a.best} days · `:''}${vs}</span><div class="ibtn"><button class="pill" onclick="localStorage.setItem('align.recapSeen',${w});detail(deckOrder()[0]);start()">Start the week</button><button class="later" onclick="localStorage.setItem('align.recapSeen',${w});show(0)">Close</button></div></div>`
 }
-function wakeCard(){
- const cards=[...(installInvite()?[installCard()]:[]),...(nameInvite()?[nameCard()]:[]),...(scoreInvite()?[inviteCard()]:[]),...(recapInvite()?[recapCard()]:[]),routineCard()]
- if(cards.length===1)return cards[0]
- return `<div class="topswipe" onscroll="const k=Math.round(this.scrollLeft/(this.firstElementChild.offsetWidth+10));this.nextElementSibling.querySelectorAll('i').forEach((d,n)=>d.classList.toggle('on',n===k))">${cards.join('')}</div><div class="tdots">${cards.map((_,k)=>`<i${k?'':' class="on"'}></i>`).join('')}</div>`
-}
-function inviteCard(){return `<div class="wake am invite score"><span><small>Get your Align score</small><b>2 minutes, 4 questions</b>Then watch your flexibility improve.</span><div class="ibtn"><button class="pill" onclick="checkIn()">Start</button><button class="later" onclick="scoreLater()">Not now</button></div></div>`}
 // v103: the greeting on its own line under the logo, above the first card.
 function greetLine(){
  const h=new Date().getHours()
  return `<p class="greet">Good ${h>=4&&h<12||h<4?'morning':h>=18?'evening':'afternoon'}${prefs.name?', '+safeText(prefs.name):''}</p>`
+}
+// Home redesign (build 125, owner: "the user should not feel overwhelmed"): one main card, at most one reminder, up to
+// three rows of "More for today", three "where are you" buttons and two links. No carousels on Home. Body map,
+// Programmes, Quick Stretch and the body-area chips live in Explore.
+function homeGoal(){
+ const goal=(prefs.goal||10)*60,done=historyLog.filter(x=>day(new Date(x.date))===day(new Date())).reduce((a,x)=>a+sessionSeconds(x),0),m=Math.round(done/60)
+ if(done<=0)return ''
+ return `<div class="goalline${done>=goal?' met':''}"><span>${done>=goal?`Daily goal reached ✓ · ${m} min today`:`${m} of ${goal/60} min today`}</span><i style="--p:${Math.min(100,Math.round(done/goal*100))}%"></i></div>`
+}
+// The main card: the Reset in its window (or its ✓ line), otherwise the routine for now (heroCard).
+function homeHero(){const r=resetCard();return r||heroCard()}
+function heroCard(){
+ const hour=new Date().getHours(),morning=hour>=4&&hour<12,evening=hour>=18||hour<4,t=topPick()
+ if(t.finished)return `<div class="wake done-day"><span><small>Today</small><b>Done for today ✓</b>${evening?'See you tomorrow.':'Nice work.'}</span></div>`
+ const id=t.id,list=routines[id][1],st=streak(),stretched=historyLog.some(x=>day(new Date(x.date))===day(new Date()))
+ const label=t.time?(id===WAKE_ID?'This morning':'Tonight'):t.next?'Up next':`<em class="ttag">Today · ${dayTheme()[0]}</em>`
+ const sub=evening&&!stretched&&st>0?`Keep your ${st}-day streak: 3 minutes is enough`:id===WAKE_ID?'6 standing moves, no mat':id===SLEEP_ID?'6 slow moves, on the bed is fine':t.weekend?list.length+' moves · a longer one for the weekend':`${list.length} moves${leadWhy[id]?' · '+leadWhy[id]:''}`
+ const pics=[...new Set(list)].slice(0,4)
+ return `<section class="wake hero${evening?' pm':''}"><button class="wtap" onclick="detail(${id})"><small>${label}</small><b>${routines[id][0]} · ${duration(list.length)}</b><span>${sub}</span><div class="hpics">${pics.map(art).join('')}</div></button><button class="hgo" onclick="track('tap','hero:${id}');detail(${id});start()">▶&nbsp; Start</button></section>`
+}
+// One reminder at a time, in this order: name, install, backup, Align score, Monday recap. Each is one slim line
+// (the name one keeps its box to type in) and can be dismissed.
+function homeNudge(){
+ const line=(cls,ic,text,act,go,no)=>`<div class="nudge ${cls}" role="region" aria-label="Reminder"><span aria-hidden="true">${ic}</span><p>${text}</p><button class="ngo" onclick="${act}">${go}</button>${no?`<button class="nno" aria-label="Not now" onclick="${no}">×</button>`:''}</div>`
+ if(nameInvite())return nameCard()
+ if(installInvite())return line('install','📲','<b>Use Align like an app</b>','installHow()',installEvent?'Install':'Show me','installLater()')
+ if(backupDue()){const s=streak();return line('backup','☁️',`<b>Back up your ${s>=3?s+'-day streak':historyLog.length+' sessions'}</b>`,'backupYes()','Turn on','backupNo()')}
+ if(scoreInvite())return line('score','📏','<b>Get your Align score</b> · 2 min','checkIn()','Start','scoreLater()')
+ if(recapInvite()){const w=thisWeek(),a=weekStats(w-1),d=pointsData(),lp=d.P[w-1]||0,lt=d.T[w-1];return line('recap','📅',`<b>Last week: ${a.days} day${a.days>1?'s':''} · ${lp} points${lt&&lp>=lt?' ★':''}</b>`,`localStorage.setItem('align.recapSeen',${w});actTab=0;show(3)`,'See','localStorage.setItem(\'align.recapSeen\','+w+');show(0)')}
+ return ''
+}
+// Up to three rows: resume, programme, today's routine (when the Reset has the main card), still tight, monthly
+// check-in, do again.
+function homeMore(){
+ const rows=[],today=doneToday(),hero=resetNow()&&resetCard()
+ const row=(cls,pic,name,sub,act,btn='Start')=>`<div class="nrow ${cls}"><button class="ntap" onclick="${act}"><span class="t">${pic}</span><span class="nt"><b>${name}</b><small>${sub}</small></span></button><button class="nbtn" onclick="${act}">${btn}</button></div>`
+ const last=readResume()
+ if(last)rows.push(row('resume',art(last.steps[last.index]??last.steps[0]),routines[last.id][0],`Resume · ${last.index+1} of ${last.steps.length}`,'resumeLast()','Resume'))
+ const p=readProg()
+ if(p){const x=programmes[p.g],done=progDone(p),total=progTotal(p)
+  if(done>=total)rows.push(row('prog on',art(1),x.name+' complete ★','See your progress','progOverview()','Open'))
+  else if(!progSessions(p).some(s=>day(new Date(s.date))===day(new Date()))){const plan=progPlan(p);rows.push(row('prog on',art(x.cover??1),x.name,`Day ${plan.d+1} of ${total} · ${plan.minutes} min`,'progOpen()'))}}
+ if(hero){const t=topPick();if(!t.finished)rows.push(row('pick',art(covers[t.id]??routines[t.id][1][0]),routines[t.id][0],`${t.time?(t.id===WAKE_ID?'This morning':'Tonight'):'Today’s routine'} · ${duration(routines[t.id][1].length)}`,`detail(${t.id});start()`))}
+ const tight=tightAreas()
+ if(tight.length){const a=focusAreas[tight[0]],id=a[1];rows.push(row('tight',art(covers[id]??routines[id]?.[1]?.[0]),routines[id]?.[0]||a[0],`Still tight: ${tight.map(k=>focusAreas[k][0]).join(', ')}`,`detail(${id})`,'Go'))}
+ if(flexDue()&&flexChecks().length)rows.push(row('flex','<i class="art"></i>','Monthly check-in','2 minutes, 4 questions','checkIn()'))
+ const again=[...new Set(historyLog.slice().reverse().map(s=>s.id))].find(id=>routines[id]&&!today.has(id)&&id!==9000&&id!==PROG_ID&&!RESET_IDS.includes(id)&&!singles.includes(id)&&!rows.some(r=>r.includes(`detail(${id})`)))
+ if(again!=null)rows.push(row('again',art(covers[again]??routines[again][1][0]),routines[again][0],`Do again · ${timeText(Math.max(60,Math.round(routineSeconds(routines[again][1],custom.find(r=>r.id===again)?.seconds||defaultSeconds())/60)*60))}`,`detail(${again})`))
+ if(!rows.length)return ''
+ return `<h3 class="nh">More for today</h3><div class="nlist">${rows.slice(0,3).join('')}</div>`
+}
+function homeSpots(){
+ const spots=[[2020,'At my desk','<path d="M5 21v-6h14v6M7 15V9a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v6M5 12h2m10 0h2"/>'],[2021,'Standing','<circle cx="12" cy="4.5" r="2"/><path d="M12 7.5v7m0 0-3 6.5m3-6.5 3 6.5M7 10.5l5-2 5 2"/>'],[2022,'On the floor','<circle cx="5" cy="13" r="2"/><path d="M7.5 14h7l4 3.5M3 19h18M11 14l3-3"/>']]
+ return `<h3 class="nh">Got 2 minutes? Where are you?</h3><div class="spots">${spots.map(([id,l,d])=>`<button onclick="track('tap','spot:${id}');detail(${id})"><svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>${l}</button>`).join('')}</div>
+ <div class="nlinks"><button onclick="track('tap','home-tight');show(4)">Something feels tight? ›</button><button onclick="track('tap','home-explore');show(1)">Explore all ›</button></div>`
 }
 // Align Reset (build 124, owner): a compact card on Home in three windows of the day (mid-morning, afternoon, early
 // evening). One tap starts a 2-minute, 4-move break chosen for the window: one move from each focus area, in one place
@@ -244,23 +293,8 @@ function backupDue(){
  if(n.n>=2||n.n===1&&Date.now()-n.t<BK_WEEK)return false
  return streak()>=3||historyLog.length>=3
 }
-function backupPrompt(){
- if(!backupDue())return ''
- const s=streak(),what=s>=3?s+'-day streak':historyLog.length+' sessions'
- return `<div class="bkp" role="region" aria-label="Back up"><div class="bkic" aria-hidden="true">☁️</div><div><b>Keep your ${what} safe</b><p>Back up your history and points, encrypted. If you change phone or reinstall, one code brings it all back.</p><div class="bkrow"><button class="bkgo" onclick="backupYes()">Turn on backup</button><button class="bkno" onclick="backupNo()">Not now</button></div></div></div>`
-}
-async function backupYes(){track('tap','backup-yes');await syncStart();if(syncInfo())document.querySelector('.bkp')?.remove()}
-function backupNo(){const n=bkNudge();localStorage.setItem('align.bkNudge',JSON.stringify({n:n.n+1,t:Date.now()}));track('tap','backup-no');document.querySelector('.bkp')?.remove()}
-function routineCard(){
- const hour=new Date().getHours(),morning=hour>=4&&hour<12,evening=hour>=18||hour<4,t=topPick()
- const greet=morning||hour<4?'This morning':evening?'Tonight':'This afternoon' // v103: the greeting has its own line (greetLine)
- if(t.finished)return `<div class="wake done-day"><span><small>Today</small><b>Done for today ✓</b>${evening?'See you tomorrow.':'Nice work.'}</span></div>`
- const id=t.id,cover=id===WAKE_ID?1:id===SLEEP_ID?11:covers[id]??routines[id][1][0] // v102 fix: routines without a cover (area routines) showed a blank picture
- const st=streak(),stretched=historyLog.some(x=>day(new Date(x.date))===day(new Date()))
- // v68: in the evening, a streak at risk is the reason to stretch
- const sub=evening&&!stretched&&st>0?`Keep your ${st}-day streak: 3 minutes is enough`:id===WAKE_ID?'6 standing moves, no mat':id===SLEEP_ID?'6 slow moves, on the bed is fine':t.weekend?routines[id][1].length+' moves · a longer one for the weekend':routines[id][1].length+' moves · today’s pick'
- return `<div class="wake am${evening?' pm':''}"><button class="wtap" onclick="detail(${id})">${art(cover)}<span><small>${t.next?'Up next':greet}</small><b>${routines[id][0]} · ${duration(routines[id][1].length)}</b>${sub}</span></button><button class="pill" onclick="detail(${id});start()">Start</button></div>`
-}
+async function backupYes(){track('tap','backup-yes');await syncStart();if(syncInfo())document.querySelector('.nudge.backup')?.remove()}
+function backupNo(){const n=bkNudge();localStorage.setItem('align.bkNudge',JSON.stringify({n:n.n+1,t:Date.now()}));track('tap','backup-no');document.querySelector('.nudge.backup')?.remove()}
 // v50: the header's status pill: streak, then the Align score; the ring around it fills with today's minutes.
 function statusPill(){
  ptsInit()
@@ -268,17 +302,7 @@ function statusPill(){
  return `<div class="status${won?' gold':''}" style="--done:${Math.min(360,d.pts/d.target*360)}deg"><div><button onclick="actTab=0;show(3)" aria-label="Streak ${streak()} days">${icon('Streak')} ${streak()}</button><i></i><button class="sc" onclick="actTab=0;show(3);setTimeout(()=>document.getElementById('ptsCard')?.scrollIntoView({block:'start'}),50)" aria-label="${d.pts} of ${d.target} Movement points this week">${d.pts}<small>${won?'★':'/'+d.target}</small></button></div></div>`
 }
 function sessionSeconds(x){return x.seconds??(x.steps??(x.name?0:routines[x.id]?.[1].length||0))*30}
-function dashboard(){
- const last=readResume(),p=readProg()
- const notes=`${tightAreas().length?`<button class="tightnote" onclick="detail(${focusAreas[tightAreas()[0]][1]})">Still tight: ${tightAreas().map(a=>focusAreas[a][0]).join(', ')} ›</button>`:''}${flexDue()&&flexChecks().length?'<button class="tightnote" onclick="checkIn()">Monthly flexibility check-in ›</button>':''}`
- const goal=(prefs.goal||10)*60,done=historyLog.filter(x=>day(new Date(x.date))===day(new Date())).reduce((a,x)=>a+sessionSeconds(x),0),m=Math.round(done/60)
- // v68: today's minutes against the daily goal, under the top card
- const goalLine=done<=0?'':`<div class="goalline${done>=goal?' met':''}"><span>${done>=goal?`Daily goal reached ✓ · ${m} min today`:`Today: ${m} of ${goal/60} min`}</span><i style="--p:${Math.min(100,Math.round(done/goal*100))}%"></i></div>`
- return `${wakeCard()}${goalLine}${p?progCard():''}${notes?`<div class="today">${notes}</div>`:''}
- ${last?`<button class="resume" onclick="resumeLast()">Resume ${routines[last.id][0]} · ${last.index+1}/${last.steps.length} ›</button>`:''}`
-}
 // v50: small buttons under the carousel.
-function homeTools(){return `<div class="tools actions"><button onclick="quickForm()">✦ Quick Stretch</button><button onclick="bodyMap()">Body map</button>${readProg()?'':'<button onclick="progList()">Programmes</button>'}</div>`}
 function appURL(){return location.origin+location.pathname}
 function shareRoutine(){
  const [title,steps]=routines[current]
@@ -627,7 +651,7 @@ function showWelcome(){
  const mode=welcomeMode(),ios=isIOS(),br=ios?'Safari':'Chrome'
  const head=`<div class="wlbrand">${logoSvg()}Align</div><h1>Welcome to Align</h1><p class="wllead">Short, guided stretches you can do in 2 minutes, wherever you are.</p>`
  const name=n=>`<section class="wlstep" id="wlS1"><i>${n}</i><div><b>What should we call you?</b><input id="wlName" type="text" maxlength="32" placeholder="Your first name" autocomplete="given-name" enterkeyhint="done" value="${safeText(prefs.name||'').replaceAll('"','&quot;')}"><small>Only used for your greeting. It stays on this phone.</small></div></section>`
- const tries=n=>`<section class="wlstep"><i>${n}</i><div><b>Try these first</b><ul><li><b>Got 2 minutes?</b> on Home: a break for your desk, kitchen or floor</li><li><b>Today’s card:</b> a new theme each day</li><li><b>Your weekly target:</b> earn points for every break, beat it and collect badges</li></ul></div></section>`
+ const tries=n=>`<section class="wlstep"><i>${n}</i><div><b>Try these first</b><ul><li><b>Align Reset:</b> one tap for a 2-minute break, mid-morning, afternoon and evening</li><li><b>Got 2 minutes?</b> on Home: a break for your desk, standing or the floor</li><li><b>Your weekly target:</b> earn points for every break, beat it and collect badges</li></ul></div></section>`
  const go=`<p class="wllock" id="wlLock"></p><button class="cta wlgo" id="wlGo" hidden onclick="closeWelcome()">Open Align</button>`
  let body=''
  if(mode==='inapp'){

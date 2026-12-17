@@ -118,12 +118,6 @@ function breakPicks(d=new Date()){
  for(let i=rest.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[rest[i],rest[j]]=[rest[j],rest[i]]}
  return [now,rest[0],rest[1]]
 }
-function breakCards(){
- const picks=breakPicks()
- return '<div class="bdeck" onscroll="bdot(this)">'+picks.map((id,k)=>`<article class="bcard" onclick="track('tap','bcard:${id}');detail(${id})"><div class="thumb">${art(covers[id])}</div><div><small>${k||resetNow()?'Also today':'Right now'}</small><b>${routines[id][0]}</b><span>2 min${posTag(routines[id][1])} </span><p>${leadWhy[id]||''}</p><button class="rplay" onclick="event.stopPropagation();track('tap','bstart:${id}');detail(${id});start()">Start</button></div></article>`).join('')+
-  '</div><div class="bdots">'+picks.map((_,k)=>`<i class="${k?'':'on'}"></i>`).join('')+'</div>'
-}
-function bdot(el){const k=Math.round(el.scrollLeft/(el.firstChild.offsetWidth+12));el.nextElementSibling.querySelectorAll('i').forEach((d,i)=>d.classList.toggle('on',i===k))}
 const BREAK_NEXT={2020:2023,2023:2020,2021:2025,2025:2024,2024:2021,2022:2027,2027:2028,2028:2022,2026:2022}
 // v94: where a routine is done, for the Explore filter
 const POS_OPTS=[['Any',''],['Chair',' · In a chair'],['Standing',' · Standing'],['Floor',' · On the floor']]
@@ -197,12 +191,6 @@ function stretchLogo(){
 function logoOnOpen(){if(!logoPlayed&&document.querySelector('.brand .logo')){logoPlayed=true;setTimeout(stretchLogo,350)}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)hiddenAt=Date.now();else if(hiddenAt&&Date.now()-hiddenAt>6e4){logoPlayed=false;if(page===0)logoOnOpen()}})
 const doneToday=()=>new Set(historyLog.filter(x=>day(new Date(x.date))===day(new Date())).map(x=>x.id))
-function homeDeck(){ // the lead stays first; routines done today go to the end
- // v68: seven cards (the rest are in Explore). v70 fix: pick the day's seven first, then move done ones to the end;
- // v68 trimmed after moving them, so finished routines dropped out of the carousel.
- const [lead,...o]=deckOrder().slice(0,7),done=doneToday()
- return [lead,...o.filter(i=>!done.has(i)),...o.filter(i=>done.has(i))]
-}
 const read=k=>JSON.parse(localStorage.getItem('align.'+k)||'[]')
 let saved=read('saved'),historyLog=read('sessions'),page=0,current=0,slide=0
 const day=d=>d.toDateString()
@@ -224,22 +212,7 @@ function rows(list,exercise=false,play=false){
  }).join('')
 }
 function home(){
- return '<p class="hdate"><span>'+longDate()+'</span><button class="qhelp" aria-label="How Align works" onclick="helpGuide()">?</button></p><header class="home"><h1 class="brand"><button class="logo" aria-label="Align logo" onclick="stretchLogo()">'+logoSvg()+'</button>Align<span class="tagline">Move well.<br>Feel aligned.</span></h1>'+statusPill()+'</header>'+greetLine()+resetCard()+backupPrompt()+dashboard()+'<div class="deck">'+homeDeck().map((i,k)=>{
- const [name,data]=routines[i]
- const a=[...new Set(data)].slice(0,8)
- const dn=doneToday().has(i)
- return '<button class="card'+(dn?' isdone':'')+'" onclick="detail('+i+')"><small>'+(dn?'<em class="dtag">✓ Done</em>':k===0?'<em class="ttag">Today · '+dayTheme()[0]+'</em>':'')+duration(data.length)+'</small><h1>'+name+'</h1>'+(k===0&&leadWhy[i]?'<p class="why">'+leadWhy[i]+'</p>':'')+[a.slice(0,3),a.slice(3,6),a.slice(6)].map(g=>'<div class="cluster">'+g.map(art).join('')+'</div>').join('')+'</button>'
- }).join('')+'</div><div class="dots">'+homeDeck().map((i,k)=>'<button aria-label="'+routines[i][0]+'" onclick="go('+k+')"><i></i></button>').join('')+'</div>'+homeTools()
-}
-function go(i){
- const deck=document.querySelector('.deck')
- const step=deck.firstChild.offsetWidth+14
- deck.onscroll=()=>{
- slide=Math.round(deck.scrollLeft/step)
- document.querySelectorAll('.dots button').forEach((b,j)=>b.classList.toggle('active',j===slide))
- }
- deck.scrollLeft=i*step
- deck.onscroll()
+ return '<p class="hdate"><span>'+longDate()+'</span><button class="qhelp" aria-label="How Align works" onclick="helpGuide()">?</button></p><header class="home"><h1 class="brand"><button class="logo" aria-label="Align logo" onclick="stretchLogo()">'+logoSvg()+'</button>Align<span class="tagline">Move well.<br>Feel aligned.</span></h1>'+statusPill()+'</header>'+greetLine()+homeGoal()+homeHero()+homeNudge()+homeMore()+homeSpots()
 }
 // R5: routines grouped by goal; sports have their own section with a picker (addSports adds them).
 const collections=[
@@ -270,29 +243,7 @@ const sectionTitle=(title,link='')=>`<div class="bar"><h3>${title}</h3>${link}</
 // v74 (owner): Mine and Favourites were much the same list, so Mine is now routines you made plus ones you've hearted
 // (up to 4, recently used first), and Do again leaves out anything already in Mine. Tapping a tab redraws only this
 // box (v70 redrew the page, which jumped to the top).
-function quickTabs(){
- const used=[...new Set(historyLog.slice().reverse().map(s=>s.id))],made=custom.map(r=>r.id).filter(id=>routines[id])
- const favourites=saved.filter(id=>!singles.includes(id)&&routines[id]),pool=[...new Set([...made,...favourites])]
- const mine=[...used.filter(id=>pool.includes(id)),...pool.filter(id=>!used.includes(id))].slice(0,4)
- const recent=used.filter(id=>id!==9000&&id!==PROG_ID&&!RESET_IDS.includes(id)&&routines[id]&&!singles.includes(id)&&!pool.includes(id)).slice(0,3)
- // v79 (owner): Do again comes first and is the default; the remembered tab uses a new key so everyone starts there
- return [['Do again',recent,'actTab=1;show(3)'],['Mine',mine,favourites.length?'show(2)':'show(6)']].filter(t=>t[1].length)
-}
-function quickHTML(){
- const tabs=quickTabs(),pick=tabs.find(t=>t[0]===localStorage.getItem('align.qsTab2'))||tabs[0]
- return '<div id="quickbox">'+(pick?sectionTitle(tabs.length>1?'Quick start':pick[0]==='Mine'?'Your routines':pick[0],'<button onclick="'+pick[2]+'">See all ›</button>')+
-  (tabs.length>1?'<div class="qtabs">'+segments(tabs.map(t=>t[0]),tabs.indexOf(pick),'quickTabAt')+'</div>':'')+rows(pick[1],false,true):'')+'</div>'
-}
 function breaksAll(){show(1);[...document.querySelectorAll('main h3')].find(h=>h.textContent==='Got 2 minutes?')?.closest('.bar').scrollIntoView({block:'start'})}
-function quickTabAt(i){quickTab(quickTabs()[i][0])}
-function quickTab(name){localStorage.setItem('align.qsTab2',name);const box=document.getElementById('quickbox');if(box)box.outerHTML=quickHTML();else show(0)}
-function homeSections(){
- const tight=new Set(typeof tightAreas==='function'?tightAreas().map(a=>focusAreas[a][1]):[])
- return quickHTML()+sectionTitle('Got 2 minutes?','<button onclick="breaksAll()">See all ›</button>')+breakCards()+
-  '<p class="bpick">Or pick by where you are</p><div class="tightchips breaks">'+HOME_BREAKS.map(([id,,label])=>`<button onclick="track('tap','break:${id}');detail(${id})">${label}</button>`).join('')+'</div>'+
-  sectionTitle('What feels tight?','<button onclick="show(4)">See all ›</button>')+
-  '<div class="tightchips">'+[[8,'Neck'],[9,'Shoulders'],[10,'Lower back'],[11,'Hips'],[12,'Hamstrings'],[13,'Calves']].map(([id,n])=>`<button class="${tight.has(id)?'on':''}" onclick="track('tap','tight:${n}');detail(${id})">${n}</button>`).join('')+'</div>'
-}
 function segments(labels,active,action){
  return '<div class="segments">'+labels.map((name,i)=>`<button aria-pressed="${active===i}" onclick="${action}(${i})">${name}</button>`).join('')+'</div>'
 }
@@ -424,7 +375,7 @@ function show(i=page){
 }
  page=i
  const active=exploreTabs.includes(i)?1:i
- let html=i===0?home()+homeSections():'<header><h1>'+routes[active]+'</h1></header>'
+ let html=i===0?home():'<header><h1>'+routes[active]+'</h1></header>'
  if(active===1){
   const labels=['Routines','Body Areas','Exercises']
   html+=segments(labels,exploreTabs.indexOf(i),'explore')+
@@ -438,7 +389,6 @@ function show(i=page){
  if(i===0){logoOnOpen();setTimeout(celebrate,900)}
  if(active===1){document.querySelector('input').value=query;results()}
  if(i===6)customCards()
- if(i===0)go(slide)
  scrollTo(0,returnY)
 }
 function detail(i){

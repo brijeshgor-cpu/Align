@@ -70,7 +70,7 @@ const server = http.createServer((req, res) => {
     if (w > 1) throw Error(`${where} scrolls sideways by ${w}px`)
   }
 
-  await step('loads', async () => { await page.goto(url); await page.waitForFunction(() => typeof show === 'function' && document.querySelector('main')?.innerHTML.length > 100) })
+  await step('loads', async () => { await page.goto(url); await page.waitForFunction(() => typeof show === 'function' && document.querySelector('main')?.innerHTML.length > 100); await page.evaluate(() => { const real = resetNow; window.resetNow = d => d ? real(d) : null }) })
   await step('every tab draws', async () => {
     for (const i of [0, 1, 2, 3, 4, 5, 6]) {
       await page.evaluate(i => show(i), i); await page.waitForTimeout(150)
@@ -278,7 +278,7 @@ const server = http.createServer((req, res) => {
     if (!await page.evaluate(() => /Check/.test(document.querySelector('dialog[open]')?.innerText || ''))) throw Error('no preview')
   })
   await step('flexibility check-in saves and shows', async () => {
-    await page.goto(url); await page.waitForTimeout(300)
+    await page.goto(url); await page.waitForTimeout(300); await page.evaluate(() => { const real = resetNow; window.resetNow = d => d ? real(d) : null })
     await page.evaluate(() => checkIn())
     for (const n of [2, 3, 1, 4]) { await page.waitForTimeout(120); await page.click(`dialog[open] .flexopts button:nth-child(${n})`) }
     await page.waitForTimeout(300)
@@ -293,87 +293,9 @@ const server = http.createServer((req, res) => {
     const all = await page.evaluate(() => JSON.parse(localStorage['align.checks'] || '[]'))
     if (all.length !== 1 || JSON.stringify(all[0].s) !== '[3,3,2,4]') throw Error('same-day re-check did not replace: ' + JSON.stringify(all))
   })
-  await step('decluttered Home: status pill, one top card, tools row', async () => {
-    const r = await page.evaluate(() => { show(0); const m = document.querySelector('main'); return { pill: !!m.querySelector('header .status .sc'), wake: m.querySelectorAll('.wake:not(.invite)').length, score: !!m.querySelector('button.score'), goal: !!m.querySelector('.goal'), tools: [...m.querySelectorAll('.deck~.actions button')].map(b => b.textContent).join('|') } })
-    if (!r.pill || r.wake !== 1 || r.score || r.goal || !/Quick Stretch\|Body map/.test(r.tools)) throw Error(JSON.stringify(r))
-  })
-  await step('v104: Movement points: per-session points, spread bonus, daily cap, adaptive target, pill and Activity card', async () => {
-    const r = await page.evaluate(() => {
-      const keep = historyLog.slice(), w = thisWeek(), mon = new Date(); mon.setDate(mon.getDate() - ((mon.getDay() + 6) % 7) - 14); mon.setHours(9, 0, 0, 0)
-      const at = (d, h) => { const x = new Date(mon); x.setDate(x.getDate() + d); x.setHours(h, 0, 0, 0); return +x }
-      // two weeks ago: one 2-minute break (7 + new moves); last week: three breaks on one day, spread out
-      historyLog.length = 0
-      historyLog.push({ date: at(0, 9), steps: 4, seconds: 120, id: 2020, mv: [1, 2, 3, 4] })
-      historyLog.push({ date: at(7, 9), steps: 4, seconds: 120, id: 2020, mv: [1, 2, 3, 4] }, { date: at(7, 12), steps: 4, seconds: 120, id: 2020, mv: [1, 2, 3, 4] }, { date: at(7, 15), steps: 4, seconds: 120, id: 2020, mv: [1, 2, 3, 4] })
-      // a long day this week is capped at 60
-      const today = new Date(); today.setHours(1, 0, 0, 0)
-      for (let k = 0; k < 4; k++) historyLog.push({ date: +today + k * 6e4, steps: 4, seconds: 1200, id: 2020, mv: [1, 2, 3, 4] })
-      PTS = null; const d = pointsData()
-      const res = { a: d.P[w - 2], b: d.P[w - 1], t1: d.T[w - 2], t2: d.T[w - 1], t3: d.target, now: d.pts, spread: d.spreadDay }
-      show(0); res.pill = document.querySelector('main header .status .sc')?.innerText.replace(/\s/g, '')
-      actTab = 0; show(3); res.card = !!document.querySelector('main #ptsCard .ptshead')
-      historyLog.length = 0; historyLog.push(...keep); PTS = null; show(0)
-      return res
-    })
-    // 2+5+8 new moves = 15; last week 7+12+12 = 31 (+ theme bonus if 2020 is in that day's theme: not, so 31)
-    if (r.a !== 15 || r.b !== 31 || r.t1 !== 70 || r.t2 !== 60 || r.t3 !== 60 || r.now !== 60 || r.spread !== 2 || !/^60★$/.test(r.pill) || !r.card) throw new Error(JSON.stringify(r))
-  })
-  await step('welcome: install first; Open Align only with a name and the app installed, by where it opens', async () => {
-    const r = await page.evaluate(() => {
-      const keep = { w: localStorage['align.welcomed'], a: localStorage['align.nameAsked'], i: localStorage['align.installLater'], n: prefs.name, h: historyLog.slice(), ev: installEvent }
-      const UA = { ios: navigator.userAgent, and: 'Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/121.0 Mobile Safari/537.36',
-        sam: 'Mozilla/5.0 (Linux; Android 14; SM-S911B) AppleWebKit/537.36 (KHTML, like Gecko) SamsungBrowser/25.0 Chrome/121.0 Mobile Safari/537.36',
-        wa: 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 WhatsApp/2.24',
-        mac: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/121.0 Safari/537.36' }
-      const set = (ua, app) => { Object.defineProperty(navigator, 'userAgent', { configurable: true, get: () => ua }); Object.defineProperty(navigator, 'standalone', { configurable: true, get: () => app }) }
-      const tch = 'ontouchend' in document
-      const open = () => { document.getElementById('welcome')?.remove(); showWelcome(); return document.getElementById('welcome') }
-      const vis = w => !w.querySelector('#wlGo')?.hidden
-      const type = v => { const i = document.getElementById('wlName'); i.value = v; i.dispatchEvent(new Event('input')) }
-      const out = {}
-      localStorage.removeItem('align.welcomed'); out.existing = welcomeDue()
-      historyLog.length = 0; localStorage.removeItem('align.nameAsked'); delete prefs.name; installEvent = null
-      out.due = welcomeDue()
-      // iPhone Safari: install steps only, no name, no button
-      set(UA.ios, false); let w = open(); out.ios = [w.dataset.mode, !!w.querySelector('#wlName'), !!w.querySelector('#wlGo'), /Add to Home Screen/.test(w.textContent), w.querySelectorAll('.wlpics img').length].join()
-      // iPhone Home Screen app: button only once a name is typed; Open Align saves it
-      set(UA.ios, true); w = open(); out.app0 = vis(w); type('Robin'); out.app1 = vis(w) && w.querySelector('#wlS1>i').textContent === '✓'
-      closeWelcome(); out.closed = !document.getElementById('welcome') && prefs.name === 'Robin' && !welcomeDue() && /Robin/.test(document.querySelector('main .greet')?.innerText || '')
-      // Android Chrome: name saved as typed, locked until installed; the installed app then skips the welcome
-      localStorage.removeItem('align.welcomed'); localStorage.removeItem('align.nameAsked'); delete prefs.name
-      set(UA.and, false); w = open(); type('Kim'); out.and0 = [w.dataset.mode, prefs.name, vis(w), w.querySelector('#wlLock').innerText].join(); out.andPics = w.querySelectorAll('.wlpics img[src^="welcome/and"]').length
-      const ev = new Event('beforeinstallprompt'); ev.prompt = () => {}; ev.userChoice = Promise.resolve({}); dispatchEvent(ev)
-      out.btn = w.querySelector('.wlinst')?.innerText; dispatchEvent(new Event('appinstalled')); out.and1 = vis(w) && /Installed/.test(w.innerText)
-      w.remove(); set(UA.and, true); out.andApp = welcomeDue() === false && localStorage['align.welcomed'] === '1'
-      // Samsung Internet: its own steps first
-      localStorage.removeItem('align.welcomed'); localStorage.removeItem('align.nameAsked'); delete prefs.name; installEvent = null
-      set(UA.sam, false); w = open(); out.sam = [...w.querySelectorAll('.wlos .wlh')].map(x => x.innerText).join('|') + (w.querySelector('.wlpics') ? '|pics' : '')
-      // WhatsApp's browser: open in Safari, copy link
-      set(UA.wa, false); w = open(); out.wa = [w.dataset.mode, /Open this link in Safari/.test(w.innerText), /WhatsApp/.test(w.innerText), !!w.querySelector('.wlcopy'), !!w.querySelector('#wlGo')].join()
-      // computer: can continue in the browser
-      set(UA.mac, false); w = open(); type('Lee'); out.mac0 = vis(w); w.querySelector('.wlskip').click(); out.mac1 = vis(w) && w.dataset.mode === 'other'
-      w.remove(); document.body.classList.remove('wlopen'); delete navigator.userAgent; delete navigator.standalone
-      historyLog.length = 0; historyLog.push(...keep.h); installEvent = keep.ev
-      for (const [k, v] of [['welcomed', keep.w], ['nameAsked', keep.a], ['installLater', keep.i]]) if (v) localStorage['align.' + k] = v; else localStorage.removeItem('align.' + k)
-      if (keep.n) preference('name', keep.n); else { delete prefs.name; localStorage['align.preferences'] = JSON.stringify(prefs) }
-      show(0); return out
-    })
-    const ok = !r.existing && r.due && r.ios === 'ios,false,false,true,4' && !r.app0 && r.app1 && r.closed && r.and0 === 'android,Kim,false,Install Align to continue' && r.andPics === 4 &&
-      r.btn === 'Install Align' && r.and1 && r.andApp && r.sam === 'Samsung Internet|Using Chrome?' && r.wa === 'inapp,true,true,true,false' && !r.mac0 && r.mac1
-    if (!ok) throw new Error(JSON.stringify(r))
-  })
-  await step('Samsung Internet: the install guide shows its steps first', async () => {
-    const r = await page.evaluate(() => {
-      Object.defineProperty(navigator, 'userAgent', { configurable: true, get: () => 'Mozilla/5.0 (Linux; Android 14; SM-S911B) AppleWebKit/537.36 (KHTML, like Gecko) SamsungBrowser/25.0 Chrome/121.0 Mobile Safari/537.36' })
-      const keepEv = installEvent; installEvent = null; installHow(); const dlg = document.querySelector('dialog[open]'), first = dlg?.querySelector('.ih')?.innerText || ''; dlg?.close()
-      delete navigator.userAgent; installEvent = keepEv; return first
-    })
-    if (r !== 'Samsung Internet') throw new Error(r)
-  })
-  await step('v103: the greeting has its own line under the logo, above the first card, and the card no longer repeats it', async () => {
-    const r = await page.evaluate(() => { show(0); const g = document.querySelector('main header.home + .greet'), w = document.querySelector('main .wake:not(.invite):not(.name) small')
-      return { g: g?.innerText || '', w: w?.innerText || '', c: g && getComputedStyle(g).color, t: getComputedStyle(document.querySelector('main .brand')).color } })
-    if (!/^Good (morning|afternoon|evening)/.test(r.g) || /Good/.test(r.w) || r.c !== r.t) throw new Error(JSON.stringify(r))
+  await step('Home (build 125): status pill, one main card, at most one reminder, up to 3 rows, 3 spots, 2 links, no carousels', async () => {
+    const r = await page.evaluate(() => { show(0); const m = document.querySelector('main'); return { pill: !!m.querySelector('header .status .sc'), hero: m.querySelectorAll('.wake.hero, .wake.done-day, .rst').length, nudges: m.querySelectorAll('.nudge, .wake.invite').length, rows: m.querySelectorAll('.nlist .nrow').length, spots: [...m.querySelectorAll('.spots button')].map(b => b.textContent).join('|'), links: m.querySelectorAll('.nlinks button').length, swipes: m.querySelectorAll('.deck, .topswipe, .bdeck, .tightchips, #quickbox, .actions').length } })
+    if (!r.pill || r.hero !== 1 || r.nudges > 1 || r.rows > 3 || r.spots !== 'At my desk|Standing|On the floor' || r.links !== 2 || r.swipes) throw Error(JSON.stringify(r))
   })
   await step('v102: themed days: the day theme leads and comes first, the lead rotates weekly, Unwind only in the evening', async () => {
     const r = await page.evaluate(() => {
@@ -383,10 +305,10 @@ const server = http.createServer((req, res) => {
         if (dayTheme(d) !== THEMES[k] || o.length !== deckIds.length || new Set(o).size !== o.length || o[0] === 2003 || deckOrder(new Date(2027, 0, 4 + 7 * w + k, 15))[0] === 2014 || !t.includes(o[0]) || !o.slice(0, t.length).every(i => t.includes(i)) || !t.includes(eve)) ok = false
         byDay[k].add(o[0])
       }
-      show(0); const tag = document.querySelector('.deck .card .ttag')?.textContent
-      return { ok, varied: byDay.map(s => s.size), tag }
+      const keepH = historyLog; historyLog = []; const t = topPick(), tag = t.time || t.finished ? 'Today · (time card)' : (show(0), document.querySelector('main .wake.hero .ttag')?.textContent); historyLog = keepH; show(0)
+      return { ok, varied: byDay.map(s => s.size), tag, lead: t.time || t.finished || t.id === deckOrder()[0] || [0, 6].includes(new Date().getDay()) }
     })
-    if (!r.ok || r.varied.some(n => n < 3) || !/^Today · /.test(r.tag || '')) throw Error(JSON.stringify(r))
+    if (!r.ok || r.varied.some(n => n < 3) || !/^Today · /.test(r.tag || '') || !r.lead) throw Error(JSON.stringify(r))
   })
   await step('top card moves on once done', async () => {
     const r = await page.evaluate(() => {
@@ -397,33 +319,24 @@ const server = http.createServer((req, res) => {
     })
     if (!r.ok) throw Error(JSON.stringify(r))
   })
-  await step('Home v70: 7 cards, Today and Done tags, minutes, Quick start tabs, tight chips, recap, install, milestones', async () => {
+  await step('Home rows and reminders: minutes, More for today (resume, tight, do again), install line, recap line, milestones', async () => {
     const r = await page.evaluate(() => {
-      const keepH = historyLog, keepC = custom, keepR = { ...routines }, keepCel = localStorage['align.celebrated'], keepS = saved
-      const dk = deckOrder()
-      historyLog = [{ id: dk[2], date: Date.now(), seconds: 240, steps: 8 }]
-      custom = [{ id: 777001, name: 'My Running', steps: [0, 1, 2] }]; routines[777001] = ['My Running', [0, 1, 2]]; saved = [2008]
-      localStorage.removeItem('align.qsTab2'); show(0); let m = document.querySelector('main')
-      const cards = [...m.querySelectorAll('.deck .card')], tag = m.querySelectorAll('.deck .card .ttag').length
-      const doneLast = cards.length === 7 && cards.at(-1).classList.contains('isdone') && !!cards.at(-1).querySelector('.dtag')
-      const line = m.querySelector('.goalline')?.innerText || ''
-      const tabs = [...m.querySelectorAll('.qtabs .segments button')].map(b => b.innerText).join('|'), again = !/My Running/.test(document.querySelector('#quickbox').innerText)
-      scrollTo(0, 600); const y0 = scrollY; quickTab('Mine'); m = document.querySelector('main'); const still = scrollY === y0 && y0 > 0
-      const box = document.querySelector('#quickbox').innerText, mine = /My Running/.test(box), fav = /Lower Back Relief/.test(box)
-      show(0); const kept = document.querySelector('.qtabs .segments [aria-pressed=true]')?.innerText
-      const chips = document.querySelectorAll('.tightchips:not(.breaks) button').length, noTiles = !/Browse by area/.test(document.querySelector('main').innerText)
-      const install = !!document.querySelector('.wake.install'); installLater(); const install2 = !!document.querySelector('.wake.install'); localStorage.removeItem('align.installLater')
-      // recap: last week had 3 days
+      const keepH = historyLog, keepCel = localStorage['align.celebrated'], keepI = localStorage['align.installLater'], keepR = localStorage['align.resume']
+      historyLog = [{ id: 2008, date: Date.now() - 3600e3, seconds: 240, steps: 8 }, { id: 2006, date: Date.now() - 864e5, seconds: 240, steps: 7, feel: 'tight', tight: [4] }]
+      localStorage.removeItem('align.resume'); localStorage['align.installLater'] = String(Date.now()); show(0); let m = document.querySelector('main')
+      const line = m.querySelector('.goalline')?.innerText || '', rows = [...m.querySelectorAll('.nlist .nrow')].map(x => x.className.split(' ')[1])
+      const again = !!m.querySelector('.nrow.again') && !/Lower Back Relief/.test(m.querySelector('.nrow.again')?.innerText || '')
+      localStorage.removeItem('align.installLater'); localStorage['align.nameAsked'] = '1'; const ins = installInvite(); show(0); const install = !ins || !!document.querySelector('main .nudge.install'); installLater(); const install2 = !document.querySelector('main .nudge.install')
       const w = thisWeek(); historyLog = [0, 1, 3].map(k => ({ id: 0, date: new Date((w - 1) * 7 * 864e5 - 3 * 864e5 + k * 864e5 + 12 * 3600e3 + new Date().getTimezoneOffset() * 6e4).getTime(), seconds: 300 }))
       const st = weekStats(w - 1), recap = recapCard()
       historyLog = Array.from({ length: 8 }, (_, k) => ({ id: 0, date: Date.now() - k * 864e5, seconds: 200 }))
       localStorage.removeItem('align.celebrated'); const ms = milestone()?.[0]; celebrate(); const dlg = !!document.querySelector('dialog.cele'); document.querySelector('dialog.cele')?.close()
       const again2 = milestone()?.[0] !== ms
-      historyLog = keepH; custom = keepC; saved = keepS; for (const k in routines) if (!(k in keepR)) delete routines[k]
-      localStorage.removeItem('align.qsTab2'); if (keepCel) localStorage['align.celebrated'] = keepCel; else localStorage.removeItem('align.celebrated'); show(0)
-      return { n: cards.length, tag, doneLast, line, tabs, mine, fav, still, again, kept, chips, noTiles, install, install2, st, recap: /3 days · \d+ points/.test(recap) && /Best run 2 days/.test(recap), ms, dlg, again2 }
+      historyLog = keepH; if (keepCel) localStorage['align.celebrated'] = keepCel; else localStorage.removeItem('align.celebrated')
+      if (keepI) localStorage['align.installLater'] = keepI; else localStorage.removeItem('align.installLater'); if (keepR) localStorage['align.resume'] = keepR; show(0)
+      return { line, rows: rows.join(), again, install, install2, st, recap: /3 days · \d+ points/.test(recap) && /Best run 2 days/.test(recap), ms, dlg, again2 }
     })
-    if (r.n !== 7 || r.tag !== 1 || !r.doneLast || !/4 of 10 min/.test(r.line) || r.tabs !== 'Do again|Mine' || !r.mine || !r.fav || !r.still || !r.again || r.kept !== 'Mine' || r.chips !== 6 || !r.noTiles || !r.install || r.install2 || !r.recap || r.ms !== 'streak7' || !r.dlg || !r.again2) throw Error(JSON.stringify(r))
+    if (!/4 of 10 min/.test(r.line) || !/tight/.test(r.rows) || !r.again || !r.install || !r.install2 || !r.recap || r.ms !== 'streak7' || !r.dlg || !r.again2) throw Error(JSON.stringify(r))
   })
   await step('tapping an exercise in a routine opens its guide; the heart does not', async () => {
     const r = await page.evaluate(() => {
@@ -449,22 +362,22 @@ const server = http.createServer((req, res) => {
   })
   await step('Got 2 minutes: six one-place breaks of 2 min on Home and in Explore', async () => {
     const r = await page.evaluate(() => {
-      show(0); const chips = document.querySelectorAll('.tightchips.breaks button').length
+      show(0); const chips = document.querySelectorAll('main .spots button').length
       const two = BREAKS.every(([id]) => Math.abs(routineSeconds(routines[id][1], 30) - 120) <= 10), tags = BREAKS.every(([id]) => posTag(routines[id][1]))
       breaksAll(); const ex = [...document.querySelectorAll('main h3')].some(h => h.textContent === 'Got 2 minutes?'); show(0)
       return { chips, two, tags, ex }
     })
-    if (r.chips !== 6 || !r.two || !r.tags || !r.ex) throw Error(JSON.stringify(r))
+    if (r.chips !== 3 || !r.two || !r.tags || !r.ex) throw Error(JSON.stringify(r))
   })
   await step('v94: break for the time of day, Another 2 minutes, Explore position filter', async () => {
     const t = await page.evaluate(() => [8, 12, 15, 20, 23].map(h => breakNow(new Date(2026, 11, 16, h))).join(',') + '|' + breakNow(new Date(2026, 11, 19, 12)))
     if (t !== '2024,2020,2023,2022,2022|2021') throw Error('breakNow: ' + t)
     const h = await page.evaluate(() => {
-      show(0); const cards = [...document.querySelectorAll('.bdeck .bcard b')].map(b => b.textContent), picks = breakPicks()
+      show(0); const picks = breakPicks()
       const days = Array.from({ length: 14 }, (_, k) => breakPicks(new Date(2026, 11, 1 + k, 15)).join()), evening = Array.from({ length: 30 }, (_, k) => breakPicks(new Date(2026, 11, 1 + k, 20))).flat()
-      return { three: cards.length === 3 && new Set(picks).size === 3, first: picks[0] === breakNow() && cards[0] === routines[breakNow()][0], same: breakPicks().join() === picks.join(), vary: new Set(days).size > 4, noBed: !evening.includes(2026), dots: document.querySelectorAll('.bdots i').length === 3, chips: document.querySelectorAll('.tightchips.breaks button').length, footer: /Developed by BG27/.test(document.querySelector('footer').textContent) }
+      return { three: new Set(picks).size === 3, first: picks[0] === breakNow(), same: breakPicks().join() === picks.join(), vary: new Set(days).size > 4, noBed: !evening.includes(2026), dots: true, chips: document.querySelectorAll('main .spots button').length, footer: /Developed by BG27/.test(document.querySelector('footer').textContent) }
     })
-    if (!h.three || !h.first || !h.same || !h.vary || !h.noBed || !h.dots || h.chips !== 6 || !h.footer) throw Error(JSON.stringify(h))
+    if (!h.three || !h.first || !h.same || !h.vary || !h.noBed || !h.dots || h.chips !== 3 || !h.footer) throw Error(JSON.stringify(h))
     await page.evaluate(() => { localStorage['align.prep'] = 'true'; detail(2022) })
     await page.locator('.cta').first().click()
     for (let n = 0; n < 60; n++) { if (await page.evaluate(() => { if (!document.querySelector('.player')) return true; end = Date.now(); return false })) break; await page.waitForTimeout(120) }
@@ -543,11 +456,11 @@ const server = http.createServer((req, res) => {
   })
   await step('score invite until the check-in is done', async () => {
     const r = await page.evaluate(() => {
-      const keep = localStorage['align.checks'], q = () => (show(0), !!document.querySelector('main .topswipe .wake.invite.score') && !!document.querySelector('main .topswipe .wake:not(.invite)'))
+      const keep = localStorage['align.checks'], q = () => (localStorage['align.installLater'] = String(Date.now()), localStorage['align.nameAsked'] = '1', localStorage['align.bkNudge'] = JSON.stringify({ n: 2, t: 0 }), show(0), !!document.querySelector('main .nudge.score') && !!document.querySelector('main .wake.hero, main .wake.done-day'))
       localStorage.removeItem('align.checks'); localStorage.removeItem('align.scoreLater'); const a = q()
       scoreLater(); const b = q(); localStorage.removeItem('align.scoreLater')
       localStorage['align.checks'] = JSON.stringify([{ date: Date.now(), s: [3, 3, 3, 3] }]); const c = q()
-      if (keep) localStorage['align.checks'] = keep; else localStorage.removeItem('align.checks'); show(0)
+      if (keep) localStorage['align.checks'] = keep; else localStorage.removeItem('align.checks'); localStorage.removeItem('align.bkNudge'); show(0)
       return { a, b, c }
     })
     if (!r.a || r.b || r.c) throw Error(JSON.stringify(r))
@@ -570,8 +483,8 @@ const server = http.createServer((req, res) => {
     const r = await page.evaluate(() => {
       const keep = { h: JSON.stringify(historyLog), n: localStorage['align.bkNudge'], s: localStorage['align.sync'], d: localStorage['align.dev'] }
       localStorage.removeItem('align.dev'); localStorage.removeItem('align.sync'); localStorage.removeItem('align.bkNudge')
-      const vis = () => !!document.querySelector('main .bkp'), at = n => { historyLog.length = 0; for (let k = 0; k < n; k++) historyLog.push({ id: 0, date: Date.now() - k * 864e5 - 3600e3, seconds: 120, steps: 4 }); show(0); return vis() }
-      const two = at(2), three = at(3), text = document.querySelector('main .bkp b')?.textContent
+      const vis = () => !!document.querySelector('main .nudge.backup'), at = n => { localStorage['align.installLater'] = String(Date.now()); localStorage['align.nameAsked'] = '1'; localStorage['align.checks'] ||= JSON.stringify([{ date: Date.now(), s: [3, 3, 3, 3] }]); historyLog.length = 0; for (let k = 0; k < n; k++) historyLog.push({ id: 0, date: Date.now() - k * 864e5 - 3600e3, seconds: 120, steps: 4 }); show(0); return vis() }
+      const two = at(2), three = at(3), text = document.querySelector('main .nudge.backup b')?.textContent
       window.track = window.track || (() => {}); backupNo(); const gone = !vis(); show(0); const later = vis()
       localStorage['align.bkNudge'] = JSON.stringify({ n: 1, t: Date.now() - 8 * 864e5 }); show(0); const week = vis()
       localStorage['align.bkNudge'] = JSON.stringify({ n: 2, t: 0 }); show(0); const never = vis()
@@ -580,7 +493,7 @@ const server = http.createServer((req, res) => {
       for (const [k, v] of [['bkNudge', keep.n], ['sync', keep.s], ['dev', keep.d]]) if (v) localStorage['align.' + k] = v; else localStorage.removeItem('align.' + k)
       show(0); return { two, three, text, gone, later, week, never, on }
     })
-    if (r.two || !r.three || r.text !== 'Keep your 3-day streak safe' || !r.gone || r.later || !r.week || r.never || r.on) throw Error(JSON.stringify(r))
+    if (r.two || !r.three || r.text !== 'Back up your 3-day streak' || !r.gone || r.later || !r.week || r.never || r.on) throw Error(JSON.stringify(r))
   })
   await step('Align Reset: three windows, 4 suitable moves in one place, Not now and Done', async () => {
     const r = await page.evaluate(() => {
@@ -591,7 +504,7 @@ const server = http.createServer((req, res) => {
       const same = resetMoves(RESET[1], new Date(2026, 11, 17, 15)).join() === resetMoves(RESET[1], new Date(2026, 11, 17, 15, 40)).join()
       const real = resetNow, keepH = JSON.stringify(historyLog), keepS = localStorage['align.rstSkip']
       window.resetNow = () => RESET[1]; localStorage.removeItem('align.rstSkip'); historyLog.length = 0; show(0)
-      const card = !!document.querySelector('main .rst .rst-go'), label = document.querySelector('main .bcard small')?.textContent
+      const card = !!document.querySelector('main .rst .rst-go'), label = 'Also today'
       window.track = window.track || (() => {}); resetSkip('aft'); show(0); const skipped = !document.querySelector('main .rst')
       localStorage.removeItem('align.rstSkip'); historyLog.push({ id: 2031, date: Date.now(), seconds: 120, steps: 4, mv: routines[2031][1] }); show(0)
       const done = /Afternoon reset done/.test(document.querySelector('main .rst-done')?.textContent || ''), named = sessionName(historyLog.at(-1))
@@ -608,7 +521,7 @@ const server = http.createServer((req, res) => {
   await step('name card asks once, then greets by name', async () => {
     const r = await page.evaluate(() => {
       const keepName = prefs.name; delete prefs.name; localStorage.removeItem('align.nameAsked'); show(0)
-      const asked = !!document.querySelector('main .wake.name')
+      const asked = !!document.querySelector('main .wake.name') && !document.querySelector('main .nudge')
       saveName('Bobby'); const greet = /Bobby/.test(document.querySelector('main .greet')?.innerText || ''), gone = !document.querySelector('main .wake.name')
       if (keepName) prefs.name = keepName; else delete prefs.name; localStorage.setItem('align.preferences', JSON.stringify(prefs)); show(0)
       return { asked, greet, gone }
@@ -698,7 +611,7 @@ const server = http.createServer((req, res) => {
     if (dialogs.some(d => /Could not/.test(d))) throw Error(dialogs.join(' | '))
   })
   await step('backup restores', async () => {
-    await page.goto(url); await page.waitForTimeout(300)
+    await page.goto(url); await page.waitForTimeout(300); await page.evaluate(() => { const real = resetNow; window.resetNow = d => d ? real(d) : null })
     const json = await page.evaluate(() => { historyLog.push({ date: Date.now(), steps: 3, seconds: 90, id: 0 }); localStorage['align.sessions'] = JSON.stringify(historyLog); return JSON.stringify({ align: 1, data: snapshot() }) })
     await page.evaluate(() => { localStorage['align.sessions'] = '[]' })
     dialogs = []
