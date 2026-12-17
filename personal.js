@@ -1,7 +1,7 @@
 // v1.00 (owner, 16 December 2026): the version people see is APP_VERSION (v1.00, then v1.01, v1.02 … one step a
 // release unless the owner names a bigger one). BUILD is the internal release number that ?v=, the service worker's
 // cache and the anonymous usage stats use; it still goes up by one every release.
-const BUILD='133',APP_VERSION='1.00'
+const BUILD='134',APP_VERSION='1.00'
 const releaseLabel='Align v'+APP_VERSION+' · Updated <time datetime="2026-12-16">16 December 2026</time>'
 const prefs=JSON.parse(localStorage.getItem('align.preferences')||'{}')
 function preference(key,value){
@@ -693,7 +693,8 @@ function welcomeDue(){
 }
 // Build 123: picture steps for adding Align to the Home Screen (iPhone Safari, Android Chrome), swiped sideways.
 const WL_PICS={ios:['Tap Share','Tap Add to Home Screen','Tap Add','Open Align from its icon'],and:['Open the ⋮ menu','Tap Install app','Tap Install','Open Align from its icon']}
-function wlPics(k){return `<div class="wlpics" aria-label="Step by step pictures">${WL_PICS[k].map((t,i)=>`<img src="welcome/${k}${i+1}.webp" width="400" height="560" alt="Step ${i+1}: ${t}">`).join('')}</div><p class="wlswipe">Swipe for each step →</p>`}
+// k 'crios' (Chrome on iPhone): its own first picture (Share in the address bar), then the iPhone share-sheet pictures.
+function wlPics(k){return `<div class="wlpics" aria-label="Step by step pictures">${WL_PICS[k==='crios'?'ios':k].map((t,i)=>`<img src="welcome/${k==='crios'&&i?'ios':k}${i+1}.webp" width="400" height="560" alt="Step ${i+1}: ${t}">`).join('')}</div><p class="wlswipe">Swipe for each step →</p>`}
 function showWelcome(){
  if(document.getElementById('welcome'))return
  const mode=welcomeMode(),ios=isIOS(),br=ios?'Safari':'Chrome'
@@ -706,7 +707,7 @@ function showWelcome(){
   const app=inAppName(),link=location.origin+location.pathname
   body=`<section class="wlstep"><i>!</i><div><b>Open this link in ${br}</b><p>${app}’s built-in browser can’t add Align to your Home Screen.</p><ol class="wlbig"><li>Tap <b>•••</b> or the ${ios?'compass':'⋮'} icon</li><li>Choose <b>Open in ${br}</b>${ios?'':' (or Open in browser)'}</li></ol><button class="pill wlcopy" onclick="navigator.clipboard?.writeText('${link}').then(()=>{this.textContent='Link copied ✓'},()=>{this.textContent='${link.replace(/^https:\/\//,'')}'})">Copy link</button><p class="wlhint">Or copy the link and paste it into ${br}.</p></div></section>`
  }else if(mode==='ios'){
-  body=`<section class="wlstep"><i>1</i><div><b>Add Align to your Home Screen</b><p><b>Do it now, from this page.</b> It then works like an app: full screen, offline and with reminders.</p>${/CriOS|FxiOS|EdgiOS/.test(navigator.userAgent)?'':wlPics('ios')}<${/CriOS|FxiOS|EdgiOS/.test(navigator.userAgent)?'div':'details class="wltxt"><summary>Prefer text steps?</summary'}><ol class="wlbig"><li>On this page, tap <b>Share</b> (the square with an arrow)${/CriOS|FxiOS|EdgiOS/.test(navigator.userAgent)?' in the address bar':' at the bottom (on some iPhones, tap ••• first)'}</li><li>Scroll down, tap <b>Add to Home Screen</b>, then <b>Add</b></li><li>Open <b>Align</b> from your Home Screen</li></ol></${/CriOS|FxiOS|EdgiOS/.test(navigator.userAgent)?'div':'details'}>${/CriOS|FxiOS|EdgiOS/.test(navigator.userAgent)?'<p class="wlhere">Start here: <b>Share</b> is in the address bar at the top <span class="up" aria-hidden="true">↑</span><br>Can’t see it? Open this page in Safari.</p>':'<p class="wlhere">Start here: Safari’s <b>Share</b> button is at the bottom of your screen <span aria-hidden="true">↓</span></p>'}<p class="wlhint">Then open Align from your Home Screen to set your name and start.</p></div></section>`
+  body=`<section class="wlstep"><i>1</i><div><b>Add Align to your Home Screen</b><p><b>Do it now, from this page.</b> It then works like an app: full screen, offline and with reminders.</p>${/FxiOS|EdgiOS/.test(navigator.userAgent)?'':wlPics(/CriOS/.test(navigator.userAgent)?'crios':'ios')}<${/FxiOS|EdgiOS/.test(navigator.userAgent)?'div':'details class="wltxt"><summary>Prefer text steps?</summary'}><ol class="wlbig"><li>On this page, tap <b>Share</b> (the square with an arrow)${/CriOS|FxiOS|EdgiOS/.test(navigator.userAgent)?' in the address bar':' at the bottom (on some iPhones, tap ••• first)'}</li><li>Scroll down, tap <b>Add to Home Screen</b>, then <b>Add</b></li><li>Open <b>Align</b> from your Home Screen</li></ol></${/FxiOS|EdgiOS/.test(navigator.userAgent)?'div':'details'}>${/CriOS|FxiOS|EdgiOS/.test(navigator.userAgent)?'<p class="wlhere">Start here: <b>Share</b> is in the address bar at the top <span class="up" aria-hidden="true">↑</span><br>Can’t see it? Open this page in Safari.</p>':'<p class="wlhere">Start here: Safari’s <b>Share</b> button is at the bottom of your screen <span aria-hidden="true">↓</span></p>'}<p class="wlhint">Then open Align from your Home Screen to set your name and start.</p></div></section>`
  }else if(mode==='app'){
   body=name(1)+`<section class="wlstep"><i class="ok">✓</i><div><b>Add it to your Home Screen</b><p class="wlok">✓ Done. You’re using the Home Screen app.</p></div></section>`+tries(3)+go
  }else{

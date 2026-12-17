@@ -4,7 +4,7 @@
 const helpSections=[
  ['What Align is','',`<p>Align gives you short, guided stretching routines you can follow anywhere, with a video of every move. A few minutes a day loosens tight spots, helps posture and keeps you moving well.</p>`],
  ['Getting started','welcome,welcome2',`<p>The first time you open Align, a welcome screen helps you set it up:</p>
-<ul><li><b>In Safari on iPhone</b> it shows how to add Align to your Home Screen, right there from the welcome page, with a picture for each step (swipe sideways): Share → Add to Home Screen → Add, then open Align from there. Tap <b>Prefer text steps?</b> for the same steps in words. The Home Screen app keeps its own data, separate from Safari’s, so you start there.</li>
+<ul><li><b>In Safari on iPhone</b> it shows how to add Align to your Home Screen, right there from the welcome page, with a picture for each step (swipe sideways): Share → Add to Home Screen → Add, then open Align from there. Chrome on iPhone gets the same pictures, starting with Share in its address bar. Tap <b>Prefer text steps?</b> for the same steps in words. The Home Screen app keeps its own data, separate from Safari’s, so you start there.</li>
 <li><b>From the Home Screen</b> it asks your first name (only used for your greeting) and shows <b>Open Align</b> once you’ve typed it.</li>
 <li><b>On Android</b> type your name, then, on the same page, tap <b>Install Align</b> (or swipe through the pictures for Chrome; Samsung Internet has its own steps), then open Align from your Home Screen. Your name comes with you.</li>
 <li>Opened the link inside WhatsApp, Instagram or another app? Their built-in browsers can’t install Align: open the link in Safari or Chrome, or use <b>Copy link</b>.</li></ul>`],

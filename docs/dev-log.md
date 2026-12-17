@@ -889,3 +889,8 @@ Owner chose Option A, next to the streak, a personal target, and celebrations wi
   "Open aligntoday.uk in Chrome…"), and a start-here line inside `.wlway` (so the Install button still replaces it):
   Chrome "⋮ menu is at the top right ↑", Samsung Internet "≡ menu is at the bottom ↓". Up arrows nudge upwards.
   `welcome/and1.webp` added to the SW refresh list.
+- Build 134 (owner tested Chrome on iPhone: no pictures). Chrome on iPhone (CriOS) now gets the step pictures: its own
+  first picture `welcome/crios1.webp` ("Right here, on this page: tap Share at the right of the address bar", Share
+  circled in a top address bar), then the iPhone share-sheet pictures ios2–4 (Chrome uses the iOS share sheet), with the
+  text steps folded under Prefer text steps?. Firefox and Edge on iPhone keep text steps. Assumption: Chrome's address
+  bar is at the top (it can be moved to the bottom; the "Can't see it? Open this page in Safari." line covers that).
