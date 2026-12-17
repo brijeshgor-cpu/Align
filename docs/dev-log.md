@@ -877,3 +877,9 @@ Owner chose Option A, next to the streak, a personal target, and celebrations wi
   group's parts, the daily limit as a plain row, and "N to go" / "★ Target reached" / "★ +N over target" (it said "+0
   over target" at exactly the target). The Align score ring (`scoreMini()`) splits flexibility (coral, of 70) and
   consistency (teal, of 30) out of 100, with both in a legend. Chart colours are fixed tokens per mode, not the tint.
+- Build 132 (owner): the iPhone welcome step says to do it on that page. Card: "**Do it now, from this page.**"; first
+  picture (`welcome/ios1.webp`, from the install-steps mock-up) now reads "Right here, on this page: tap Share at the
+  bottom of the screen." (it said "Open aligntoday.uk in Safari…", which read as somewhere else); text steps start "On
+  this page, tap Share"; a tinted `.wlhere` line "Start here: Safari's Share button is at the bottom of your screen ↓"
+  (the arrow nudges; still with reduced motion); closing line "Then open Align from your Home Screen to set your name and
+  start." `welcome/ios1.webp` added to the SW refresh list. Help picture `help/welcome.webp` retaken.
