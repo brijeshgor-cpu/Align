@@ -970,3 +970,7 @@ Owner chose Option A, next to the streak, a personal target, and celebrations wi
 - Desk Stretch line "Good after a day at a desk" (shown at midday) → "A break from sitting at a desk".
 - check.cjs: Home allows no main card; theme tag on the first pick; theme pick within the day's theme; score-invite test no
   longer needs a main card. Help text and both Home pictures updated.
+
+## v1.7 (build 143) — Reset ✓ line says "2pm", not "14" (Claude, 17 December 2026)
+- Owner: "Your afternoon reset is ready from 14." The time came from `toLocaleTimeString`, which is 24-hour on UK phones
+  ("14:00"), and ":00" was then trimmed. New `clock12(minutes)` always gives "2pm" / "5:30pm". check.cjs step added.

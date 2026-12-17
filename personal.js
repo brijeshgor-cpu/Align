@@ -1,7 +1,7 @@
 // Owner, 17 December 2026: the version people see is APP_VERSION, v1.0 from build 136, then v1.1, v1.2 … one step
 // every release (after v1.9 comes v1.10; v2.0 only when the owner says). BUILD is the internal release number that ?v=, the service worker's
 // cache and the anonymous usage stats use; it still goes up by one every release.
-const BUILD='142',APP_VERSION='1.6'
+const BUILD='143',APP_VERSION='1.7'
 const releaseLabel='Align v'+APP_VERSION+' · Updated <time datetime="2026-12-17">17 December 2026</time>'
 const prefs=JSON.parse(localStorage.getItem('align.preferences')||'{}')
 function preference(key,value){
@@ -391,11 +391,13 @@ function resetMoves(r,d=new Date()){
  return out
 }
 function resetPrep(d=new Date()){for(const r of RESET){const list=resetMoves(r,d);routines[r.id]=[r.name,list];covers[r.id]=list[0];leadWhy[r.id]='Two minutes '+r.where+', chosen for you'}}
+// build 143: always 12-hour ("2pm", "5:30pm"); the locale format gave "14" on UK phones
+const clock12=m=>{const h=m/60|0,mm=m%60;return (h%12||12)+(mm?':'+String(mm).padStart(2,'0'):'')+(h<12?'am':'pm')}
 function resetCard(){
  const r=resetNow();if(!r)return ''
  resetPrep()
  const today=day(new Date()),done=historyLog.some(x=>x.id===r.id&&day(new Date(x.date))===today)
- if(done){const nx=RESET.find(x=>x.from>r.to),at=nx?new Date(2000,0,1,nx.from/60|0,nx.from%60).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}).replace(':00','').replace(' ','').toLowerCase():''
+ if(done){const nx=RESET.find(x=>x.from>r.to),at=nx?clock12(nx.from):''
   return `<div class="rst rst-done"><div class="ok" aria-hidden="true">✓</div><div><b>${r.label} done</b><span>${nx?`Nice. Your ${nx.label.toLowerCase()} is ready from ${at}.`:'Nice. See you tomorrow.'}</span></div></div>`}
  if(localStorage.getItem('align.rstSkip')===today+':'+r.k)return ''
  const names=routines[r.id][1].map(m=>moves[m][0].replace(/^(Standing|Seated|Lying|Chair|Supine|Kneeling) /,'').toLowerCase())

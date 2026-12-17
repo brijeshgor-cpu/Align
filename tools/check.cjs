@@ -559,6 +559,10 @@ const server = http.createServer((req, res) => {
     })
     if (r.two || !r.three || r.text !== 'Back up your 3-day streak' || !r.gone || r.later || !r.week || r.never || r.on) throw Error(JSON.stringify(r))
   })
+  await step('Reset done line gives the next time as 2pm / 5:30pm (not 14)', async () => {
+    const r = await page.evaluate(() => [clock12(14 * 60), clock12(17 * 60 + 30), clock12(10 * 60), clock12(12 * 60), clock12(0)].join(','))
+    if (r !== '2pm,5:30pm,10am,12pm,12am') throw Error(r)
+  })
   await step('Align Reset: three windows, 4 suitable moves in one place, Not now and Done', async () => {
     const r = await page.evaluate(() => {
       const at = (h, m) => { const d = new Date(2026, 11, 17, h, m); return resetNow(d)?.k || '-' }
