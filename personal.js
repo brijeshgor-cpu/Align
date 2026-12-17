@@ -1,7 +1,7 @@
 // Owner, 17 December 2026: the version people see is APP_VERSION, v1.0 from build 136, then v1.1, v1.2 … one step
 // every release (after v1.9 comes v1.10; v2.0 only when the owner says). BUILD is the internal release number that ?v=, the service worker's
 // cache and the anonymous usage stats use; it still goes up by one every release.
-const BUILD='169',APP_VERSION='1.33'
+const BUILD='170',APP_VERSION='1.34'
 const releaseLabel='Align v'+APP_VERSION+' · Updated <time datetime="2026-12-17">17 December 2026</time>'
 const prefs=JSON.parse(localStorage.getItem('align.preferences')||'{}')
 function preference(key,value){
@@ -363,7 +363,7 @@ function homeMore(){
  if(p){const x=programmes[p.g],done=progDone(p),total=progTotal(p)
   if(done>=total)rows.push(row('prog on',art(1),x.name+' complete ★','See your progress','progOverview()','Open','rmProg()'))
   else if(!progSessions(p).some(s=>day(new Date(s.date))===day(new Date()))){const plan=progPlan(p);rows.push(row('prog on',art(x.cover??1),x.name,`Day ${plan.d+1} of ${total} · ${plan.minutes} min`,'progOpen()','Start','rmProg()'))}}
- if(flexDue()&&flexChecks().length)rows.push(row('flex','<i class="art"></i>','Monthly check-in','2 minutes, 4 questions','checkIn()'))
+ if(flexDue()&&flexChecks().length&&!(Date.now()-(+localStorage.getItem('align.flexHide')||0)<28*864e5))rows.push(row('flex','<i class="art"></i>','Monthly check-in','2 minutes, 4 questions','checkIn()','Start','rmFlex()'))
  if(!rows.length)return ''
  // build 138 (owner): no heading and no suggestion rows (Still tight, New for you, Do again overlapped Today's picks);
  // only things waiting for you: resume, programme session, check-in. Build 140 (owner): nothing else, so most days it's empty
@@ -371,6 +371,8 @@ function homeMore(){
  return `<div class="nlist tasks">${rows.slice(0,3).join('')}</div>`
 }
 function homeMoreDraw(){const e=document.querySelector('main .nlist.tasks');if(!e)return show(0);const h=homeMore();if(h){e.outerHTML=h;wireRowSwipe()}else e.remove()}
+// v1.34 (owner): the check-in row can be swiped away too: hidden on Home for 28 days (still in Activity → Stats).
+function rmFlex(){track('tap','rm:flex');localStorage.setItem('align.flexHide',Date.now());homeMoreDraw()}
 function rmResume(){track('tap','rm:resume');localStorage.removeItem('align.resume');homeMoreDraw()}
 function rmProg(){const p=readProg();if(!p)return homeMoreDraw()
  const done=progDone(p)>=progTotal(p)

@@ -1158,3 +1158,6 @@ Owner agreed all seven suggestions:
 - Owner: the resume row and the programme row under Today's picks can be removed. Swipe left to reveal a red Remove button, or swipe most of the way across to remove at once (`wireRowSwipe()`, pointer events, `touch-action: pan-y` so vertical scrolling still works; a tap elsewhere closes an open row; a drag never clicks).
 - Resume: forgets the paused session (`rmResume`). Programme: ends it after a confirm (`rmProg`, finished ones without asking); sessions stay in history. Only the list redraws (`homeMoreDraw`), so the page doesn't jump. The monthly check-in row isn't swipeable.
 - Help (Further down Home) explains it. check.cjs: new step "Home (build 169)".
+
+## v1.34 (build 170) — Check-in row swipeable too (Claude, 17 December 2026)
+- Owner: the Monthly check-in row on Home can be swiped away like the others (`rmFlex`). It hides the row on Home for 28 days (`align.flexHide`); the check-in is still due in Activity → Stats. Help updated; check.cjs step "Home (build 170)".

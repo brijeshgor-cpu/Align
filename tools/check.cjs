@@ -263,6 +263,16 @@ const server = http.createServer((req, res) => {
     })
     if (r.rows !== 2 || r.btns !== 2 || r.resume || r.left !== 1 || r.prog) throw Error(JSON.stringify(r))
   })
+  await step('Home (build 170): the monthly check-in row can be removed too, for 28 days', async () => {
+    const r = await page.evaluate(() => {
+      const kc = localStorage.getItem('align.checks'), kh = localStorage.getItem('align.flexHide')
+      localStorage.setItem('align.checks', JSON.stringify([{ date: Date.now() - 40 * 864e5, s: [3, 3, 3, 3] }])); localStorage.removeItem('align.flexHide'); show(0)
+      const row = document.querySelector('main .nrow.flex.swr .nrm'); row?.click(); const gone = !document.querySelector('main .nrow.flex'); show(0); const still = !document.querySelector('main .nrow.flex'), due = flexDue()
+      if (kc) localStorage.setItem('align.checks', kc); else localStorage.removeItem('align.checks'); if (kh) localStorage.setItem('align.flexHide', kh); else localStorage.removeItem('align.flexHide'); show(0)
+      return { has: !!row, gone, still, due }
+    })
+    if (!r.has || !r.gone || !r.still || !r.due) throw Error(JSON.stringify(r))
+  })
   await step('Everyday life: 50 routines in four groups, in Explore categories, all in Today\'s picks', async () => {
     await page.evaluate(() => { query = ''; posPick = 0; show(1) }); await page.waitForTimeout(200)
     const r = await page.evaluate(() => {
