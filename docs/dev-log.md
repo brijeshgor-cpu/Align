@@ -920,3 +920,11 @@ Owner chose Option A, next to the streak, a personal target, and celebrations wi
 - 12 new routines (2040–2051, app.js `NEW_THEMES`), collection **Everyday life** in Explore: At the Wall, Side Body, Spine Flow, Breathe Easy, Sofa Stretch, After Gardening, Standing Desk, Video Call Reset, Lift & Carry Relief, Easy Full Body, After Driving, Chair Shoulders. Each has a `leadWhy` line and a `covers` picture; moves run standing → seated → floor.
 - check.cjs: new step for picks (8 weeks × 7 days × 3 times: 5 a day, ≥34 unique a week, no timed/energetic/sport/break ids, weekdays ≤8 min, not the main card, dots follow the scroll); the Home layout step now expects one picks deck and no other carousel.
 - Help: Home text and both Home pictures retaken.
+
+## v1.2 (build 138) — More for today trimmed (Claude, 17 December 2026)
+- Owner: "More for today" no longer felt relevant. Its suggestion rows (Still tight, New for you / Not done for a while,
+  Do again) overlapped Today's picks and are gone, with the heading. `homeMore()` now returns a heading-less list only
+  when something is waiting: Resume, the programme's session, today's routine while the Reset has the main card, and
+  the monthly check-in (owner chose "keep tasks only"). Most days nothing shows. `newPick()` stays (the time-of-day check uses it).
+- check.cjs: the Home rows step now asserts no tight/new/again rows and no heading over the list. Help text and the
+  "Further down Home" picture updated.

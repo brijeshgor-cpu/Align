@@ -1,7 +1,7 @@
 // Owner, 17 December 2026: the version people see is APP_VERSION, v1.0 from build 136, then v1.1, v1.2 … one step
 // every release (after v1.9 comes v1.10; v2.0 only when the owner says). BUILD is the internal release number that ?v=, the service worker's
 // cache and the anonymous usage stats use; it still goes up by one every release.
-const BUILD='137',APP_VERSION='1.1'
+const BUILD='138',APP_VERSION='1.2'
 const releaseLabel='Align v'+APP_VERSION+' · Updated <time datetime="2026-12-17">17 December 2026</time>'
 const prefs=JSON.parse(localStorage.getItem('align.preferences')||'{}')
 function preference(key,value){
@@ -292,17 +292,11 @@ function homeMore(){
   if(done>=total)rows.push(row('prog on',art(1),x.name+' complete ★','See your progress','progOverview()','Open'))
   else if(!progSessions(p).some(s=>day(new Date(s.date))===day(new Date()))){const plan=progPlan(p);rows.push(row('prog on',art(x.cover??1),x.name,`Day ${plan.d+1} of ${total} · ${plan.minutes} min`,'progOpen()'))}}
  if(hero){const t=topPick();if(!t.finished)rows.push(row('pick',art(covers[t.id]??routines[t.id][1][0]),routines[t.id][0],`${t.time?(t.slot==='morning'?'This morning':'Tonight'):'Today’s routine'} · ${duration(routines[t.id][1].length)}`,`detail(${t.id});start()`))}
- const tight=tightAreas()
- if(tight.length){const a=focusAreas[tight[0]],id=a[1];rows.push(row('tight',art(covers[id]??routines[id]?.[1]?.[0]),routines[id]?.[0]||a[0],`Still tight: ${tight.map(k=>focusAreas[k][0]).join(', ')}`,`detail(${id})`,'Go'))}
  if(flexDue()&&flexChecks().length)rows.push(row('flex','<i class="art"></i>','Monthly check-in','2 minutes, 4 questions','checkIn()'))
- const picks=todayPicks(),again=[...new Set(historyLog.slice().reverse().map(s=>s.id))].find(id=>routines[id]&&!today.has(id)&&!picks.includes(id)&&!offHours(id)&&id!==9000&&id!==PROG_ID&&!RESET_IDS.includes(id)&&!singles.includes(id)&&!rows.some(r=>r.includes(`detail(${id})`)))
- const fresh=newPick(rows)
- if(fresh!=null){const seen=historyLog.some(x=>x.id===fresh);rows.push(row('new',art(covers[fresh]??routines[fresh][1][0]),routines[fresh][0],`${seen?'Not done for a while':'New for you'} · ${duration(routines[fresh][1].length)}`,`detail(${fresh})`,'Try'))}
- if(again!=null)rows.push(row('again',art(covers[again]??routines[again][1][0]),routines[again][0],`Do again · ${timeText(Math.max(60,Math.round(routineSeconds(routines[again][1],custom.find(r=>r.id===again)?.seconds||defaultSeconds())/60)*60))}`,`detail(${again})`))
  if(!rows.length)return ''
- // build 126: keep something new in the three every day (before do again, after resume/programme/today's routine)
- if(rows.length>3&&!rows.slice(0,3).some(r=>r.includes('nrow new'))){const k=rows.findIndex(r=>r.includes('nrow new'));if(k>2){const [x]=rows.splice(k,1);rows.splice(2,0,x)}}
- return `<h3 class="nh">More for today</h3><div class="nlist">${rows.slice(0,3).join('')}</div>`
+ // build 138 (owner): no heading and no suggestion rows (Still tight, New for you, Do again overlapped Today's picks);
+ // only things waiting for you: resume, programme session, today's routine while the Reset has the main card, check-in.
+ return `<div class="nlist tasks">${rows.slice(0,3).join('')}</div>`
 }
 function homeSpots(){
  const spots=[[2020,'At my desk','<path d="M5 21v-6h14v6M7 15V9a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v6M5 12h2m10 0h2"/>'],[2021,'Standing','<circle cx="12" cy="4.5" r="2"/><path d="M12 7.5v7m0 0-3 6.5m3-6.5 3 6.5M7 10.5l5-2 5 2"/>'],[2022,'On the floor','<circle cx="5" cy="13" r="2"/><path d="M7.5 14h7l4 3.5M3 19h18M11 14l3-3"/>']]

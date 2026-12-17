@@ -131,7 +131,7 @@ const server = http.createServer((req, res) => {
     const last = await page.evaluate(() => historyLog.at(-1))
     if (last.feel !== 'easy' || !(last.tight || []).includes(9)) throw Error('not saved: ' + JSON.stringify(last))
     await page.evaluate(() => show(0))
-    if (!await page.evaluate(() => /Still tight: Hips/.test(document.querySelector('main').innerText))) throw Error('no Still tight link on Home')
+    if (await page.evaluate(() => /Still tight/.test(document.querySelector('main').innerText))) throw Error('Still tight row should be gone from Home (build 138)')
     await page.evaluate(() => detail(routines.findIndex(r => r && r[0] === 'Stand Tall')))
     if (!await page.evaluate(() => /felt too easy/.test(document.querySelector('main').innerText))) throw Error('no timing hint')
     await page.evaluate(() => { quick = undefined; quickForm() })
@@ -346,13 +346,13 @@ const server = http.createServer((req, res) => {
     })
     if (!r.ok) throw Error(JSON.stringify(r))
   })
-  await step('Home rows and reminders: minutes, More for today (resume, tight, do again), install line, recap line, milestones', async () => {
+  await step('Home rows and reminders: minutes, waiting rows (resume, programme, check-in; no tight, new or do-again rows), install line, recap line, milestones', async () => {
     const r = await page.evaluate(() => {
       const keepH = historyLog, keepCel = localStorage['align.celebrated'], keepI = localStorage['align.installLater'], keepR = localStorage['align.resume']
       historyLog = [{ id: 2008, date: Date.now() - 3600e3, seconds: 240, steps: 8 }, { id: 2006, date: Date.now() - 864e5, seconds: 240, steps: 7, feel: 'tight', tight: [4] }]
       localStorage.removeItem('align.resume'); localStorage['align.installLater'] = String(Date.now()); show(0); let m = document.querySelector('main')
       const line = m.querySelector('.goalline')?.innerText || '', rows = [...m.querySelectorAll('.nlist .nrow')].map(x => x.className.split(' ')[1])
-      const again = !!m.querySelector('.nrow.again') && !/Lower Back Relief/.test(m.querySelector('.nrow.again')?.innerText || '')
+      const again = !m.querySelector('.nrow.again, .nrow.tight, .nrow.new') && !m.querySelector('h3.nh + .nlist')
       localStorage.removeItem('align.installLater'); localStorage['align.nameAsked'] = '1'; const ins = installInvite(); show(0); const install = !ins || !!document.querySelector('main .nudge.install'); installLater(); const install2 = !document.querySelector('main .nudge.install')
       const w = thisWeek(); historyLog = [0, 1, 3].map(k => ({ id: 0, date: new Date((w - 1) * 7 * 864e5 - 3 * 864e5 + k * 864e5 + 12 * 3600e3 + new Date().getTimezoneOffset() * 6e4).getTime(), seconds: 300 }))
       const st = weekStats(w - 1), recap = recapCard()
@@ -363,7 +363,7 @@ const server = http.createServer((req, res) => {
       if (keepI) localStorage['align.installLater'] = keepI; else localStorage.removeItem('align.installLater'); if (keepR) localStorage['align.resume'] = keepR; show(0)
       return { line, rows: rows.join(), again, install, install2, st, recap: /3 days · \d+ points/.test(recap) && /Best run 2 days/.test(recap), ms, dlg, again2 }
     })
-    if (!/4 of 10 min/.test(r.line) || !/tight/.test(r.rows) || !r.again || !r.install || !r.install2 || !r.recap || r.ms !== 'streak7' || !r.dlg || !r.again2) throw Error(JSON.stringify(r))
+    if (!/4 of 10 min/.test(r.line) || !r.again || !r.install || !r.install2 || !r.recap || r.ms !== 'streak7' || !r.dlg || !r.again2) throw Error(JSON.stringify(r))
   })
   await step('tapping an exercise in a routine opens its guide; the heart does not', async () => {
     const r = await page.evaluate(() => {
