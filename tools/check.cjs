@@ -207,6 +207,23 @@ const server = http.createServer((req, res) => {
     })
     if (r.length) throw Error(r.join(' / '))
   })
+  await step('Areas (build 165): a tile per area with a figure; area page with 2/4/6 min, routines, programmes, moves, Customise in Build', async () => {
+    const r = await page.evaluate(() => {
+      const bad = []; show(4); const m = document.querySelector('main')
+      if (m.querySelector('input[type=search]') || m.querySelector('details')) bad.push('old layout')
+      const tiles = [...m.querySelectorAll('.artile')]; if (tiles.length !== 17) bad.push('tiles ' + tiles.length)
+      tiles.forEach(t => { if (!t.querySelector('.bfig .hl, .bfig .hd, .bfig .hf')) bad.push('no highlight ' + t.querySelector('b').textContent) })
+      const i = areaIdx('Lower back'); tiles.find(t => t.querySelector('b').textContent === 'Lower back').click()
+      if (AREA_OPEN !== i || !/Spinal stabilisers/.test(m.innerText) || m.querySelectorAll('.arlens button').length !== 3) bad.push('area page')
+      const rs = m.querySelectorAll('.group .row').length, ps = m.querySelectorAll('.pgcard.sm').length, mv = m.querySelectorAll('.gallery article').length
+      if (rs < 2 || rs > 6 || ps < 1 || ps > 3 || mv !== focusAreas[i][2].filter(x => moves[x]).length) bad.push('sections ' + [rs, ps, mv])
+      m.querySelectorAll('.arlens button')[1].click(); if (current !== focusAreas[i][1] || areaPick[focusAreas[i][1]] !== 240) bad.push('4 min')
+      show(4); areaOpen(areaIdx('Neck')); document.querySelector('.arcust').click(); if (page !== 7 || quick.areas.join() !== String(areaIdx('Neck')) || ![...document.querySelectorAll('.bdareas button[aria-pressed=true]')].some(b => /Neck/.test(b.textContent))) bad.push('customise')
+      quick = null; show(4); if (AREA_OPEN !== null) bad.push('reset'); show(0)
+      return bad
+    })
+    if (r.length) throw Error(r.join(' / '))
+  })
   await step('Everyday life: 50 routines in four groups, in Explore categories, all in Today\'s picks', async () => {
     await page.evaluate(() => { query = ''; posPick = 0; show(1) }); await page.waitForTimeout(200)
     const r = await page.evaluate(() => {

@@ -385,6 +385,33 @@ const sectionTitle=(title,link='')=>`<div class="bar"><h3>${title}</h3>${link}</
 // v74 (owner): Mine and Favourites were much the same list, so Mine is now routines you made plus ones you've hearted
 // (up to 4, recently used first), and Do again leaves out anything already in Mine. Tapping a tab redraws only this
 // box (v70 redrew the page, which jumped to the top).
+// v1.29 (owner: Areas looked dull and its purpose unclear). Explore → Areas: "Where do you feel it?" A tile per area with a
+// figure showing the area; tapping one opens that area's page (AREA_OPEN): the area routine at 2/4/6 min, routines that
+// work it, programmes for it and its moves.
+let AREA_OPEN=null
+const areaIdx=name=>focusAreas.findIndex(f=>f[0]===name)
+function areaRoutines(i){const S=new Set(focusAreas[i][2]),own=focusAreas[i][1]
+ return routines.map((r,id)=>[r,id]).filter(([r,id])=>r&&id!==own&&id<3000&&!(id>=singleStart&&id<singleStart+moves.length)&&!RESET_IDS.includes(id)&&id!==9000&&id!==PROG_ID)
+  .map(([r,id])=>{const u=[...new Set(r[1])],n=u.filter(m=>S.has(m)).length;return [id,n,n/u.length]}).filter(([,n,f])=>n>=2&&f>=.3).sort((a,b)=>b[2]-a[2]||b[1]-a[1]).map(x=>x[0])}
+function areaOpen(i){AREA_OPEN=i;track('tap','area:'+focusAreas[i][0]);results();scrollTo(0,0)}
+function areaBuild(i){quickInit();quick.areas=[i];track('tap','area-build:'+focusAreas[i][0]);show(7)}
+function areaGo(id,t){areaPick[id]=t;detail(id)}
+function areasHTML(){
+ if(AREA_OPEN!=null)return areaPageHTML(AREA_OPEN)
+ const tight=new Set(tightAreas())
+ return `<p class="bdlead">Where do you feel it? Tap an area for a stretch made for it, plus routines, programmes and single moves that work it.</p>`+regions.map(([t,ids])=>`<h3 class="nh">${t}</h3><div class="argrid">${ids.map(id=>{const i=focusAreas.findIndex(f=>f[1]===id);if(i<0)return '';const n=focusAreas[i][0]
+  return `<button class="artile${tight.has(i)?' on':''}" onclick="areaOpen(${i})">${tightIcon(n)}<b>${n}</b><small>${focusAreas[i][2].filter(m=>moves[m]).length} moves</small></button>`}).join('')}</div>`).join('')
+}
+function areaPageHTML(i){
+ const [n,own,list,muscles]=focusAreas[i],tight=tightAreas().includes(i),rs=areaRoutines(i),ps=programmes.map((x,g)=>[x,g]).filter(([x])=>x.areas.includes(n)).sort(([a],[b])=>a.areas.indexOf(n)/a.areas.length-b.areas.indexOf(n)/b.areas.length||a.areas.length-b.areas.length).slice(0,3)
+ const mv=list.filter(m=>moves[m])
+ return `<button class="arback" onclick="AREA_OPEN=null;results()">‹ All areas</button>
+ <div class="arhero">${tightIcon(n)}<div><h2>${n}</h2><p>${muscles}</p>${tight?'<i class="ptag">Felt tight recently</i>':''}</div></div>
+ <div class="wfstep"><h4>Stretch your ${n.toLowerCase()}</h4><div class="arlens">${AREA_LENS.map(t=>`<button onclick="areaGo(${own},${t})"><b>${t/60} min</b><small>${t===120?'Quick':t===240?'Steady':'Deeper'}</small></button>`).join('')}</div><p class="gnote">A routine of ${n.toLowerCase()} moves that changes every day.</p><button class="arcust" onclick="areaBuild(${i})"><span><b>Customise in Build</b><small>Pick the length, where you are and more areas</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>
+ ${rs.length?`<h3 class="nh">Routines that work it</h3><div class="group">${rows(rs.slice(0,6))}</div>`:''}
+ ${ps.length?`<h3 class="nh">Programmes for it</h3><div class="pglist">${ps.map(([x,g])=>`<button class="pgcard sm" onclick="progAbout(${g})"><div class="thumb">${art(x.cover)}</div><span><b>${x.name}</b><em>${x.weeks}-week plan</em></span></button>`).join('')}</div>`:''}
+ <h3 class="nh">${mv.length} moves for your ${n.toLowerCase()}</h3>${exerciseTiles(mv.map(m=>m+singleStart))}`
+}
 function breaksAll(){WF={g:'All',t:'2 min',p:'Any',s:'All'};localStorage.setItem('align.wf',JSON.stringify(WF));show(1)}
 function segments(labels,active,action){
  return '<div class="segments">'+labels.map((name,i)=>`<button aria-pressed="${active===i}" onclick="${action}(${i})">${name}</button>`).join('')+'</div>'
@@ -419,6 +446,7 @@ function results(){
   }
   if(page===1){const list=wfCats().All.filter(match)
    document.querySelector('#results').innerHTML=(programmes.some(x=>x.name.toLowerCase().includes(q))?sectionTitle('Programmes')+progRows(q):'')+(list.length?sectionTitle(list.length+' routine'+(list.length===1?'':'s'))+'<div class="group">'+rows(list)+'</div>':'<p>No matches. Try another search.</p>');return}
+  if(page===4){document.querySelector('#results').innerHTML=areasHTML();return}
   if(!q)html='<button class="cta" onclick="bodyMap()">Open body map</button>'
   const sportNames=sports.map(([name])=>name)
   for(const [title,items] of page===4?regions:collections){
@@ -587,7 +615,7 @@ function show(i=page){
  const back=arguments.length===0
  if(!back&&i!==page)track('view',routes[i]||String(i))
  if(!back){
-  returnY=0;query=''
+  returnY=0;query='';AREA_OPEN=null
   if(i===2&&page!==2&&saved.length)savedTab=category(saved[0])
 }
  page=i
@@ -595,7 +623,7 @@ function show(i=page){
  let html=i===0?home():'<header><h1>'+routes[active]+'</h1></header>'
  if(active===1){
   const labels=['Build','Routines','Programmes','Areas','Exercises']
-  html+=segments(labels,exploreTabs.indexOf(i),'explore').replace('class="segments"','class="segments xtabs"')+(i===7?buildPage():i===8?progPage():
+  html+=segments(labels,exploreTabs.indexOf(i),'explore').replace('class="segments"','class="segments xtabs"')+(i===7?buildPage():i===8?progPage():i===4?'<section id="results"></section>':
    `<label>${icon('Search')}<input type="search" placeholder="Search ${labels[exploreTabs.indexOf(i)].toLowerCase()}" oninput="query=this.value;results()"></label><section id="results"></section>`)
  }
  if(i===2)html+=savedSection()
@@ -604,7 +632,8 @@ function show(i=page){
  const nav=[0,1,6,2,3].map(j=>`<button aria-label="${routes[j]}" class="${active===j?'active':''}" onclick="show(${j})">${icon(routes[j])}<span>${routes[j]}</span></button>`).join('')
  main.innerHTML=html+'<footer onclick="devTap()">'+releaseLabel+'<br>Developed by BG27</footer><nav>'+nav+'</nav>'
  if(i===0){logoOnOpen();setTimeout(celebrate,900)}
- if(active===1&&i!==7&&i!==8){document.querySelector('input').value=query;results()}
+ if(i===4)results()
+ if(active===1&&i!==7&&i!==8&&i!==4){document.querySelector('input').value=query;results()}
  if(i===6)customCards()
  scrollTo(0,returnY)
 }

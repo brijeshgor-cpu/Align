@@ -32,6 +32,8 @@ const helpSections=[
 <li><b>Where?</b> Any, Standing, Sitting, Floor or No floor, and whether you have no equipment.</li>
 <li><b>Which areas?</b> Optional. The number on each area is how many moves fit your choices; leave them all off for a mix. Areas you said still feel tight are picked for you.</li></ul>
 <p>Tap <b>Build</b> and it opens as “Your 5-minute stretch” (or whatever length you chose). <b>Shuffle</b> swaps the moves, <b>Change</b> takes you back to your choices and <b>Save</b> keeps it in Custom.</p>`],
+ ['Areas','areas,areas2',`<p><b>Explore → Areas</b> is for when one part of you needs attention. Every area has a tile with a small figure showing where it is; a dot marks areas you said feel tight.</p>
+<p>Tap one to open its page: the muscles it covers, <b>2, 4 or 6 minute</b> buttons to start that area’s routine (it changes every day), the routines that work it most, programmes for it and every single move for it. <b>Customise in Build</b> opens Build with that area picked, so you can change the length, where you are or add more areas.</p>`],
  ['Programmes','programmes',`<p><b>Explore → Programmes</b> has sixteen ready-made plans, grouped by length:</p>
 <ul><li><b>1 week:</b> Neck &amp; Shoulder Relief, Fresh Legs, Hands &amp; Wrists, Sleep Easy (calm evening sessions) and Steady on Your Feet.</li>
 <li><b>2 weeks:</b> Desk Reset, Stand Taller, Happy Knees, Better Rotation and Commuter Reset.</li>

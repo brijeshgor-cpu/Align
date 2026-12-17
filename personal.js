@@ -1,7 +1,7 @@
 // Owner, 17 December 2026: the version people see is APP_VERSION, v1.0 from build 136, then v1.1, v1.2 … one step
 // every release (after v1.9 comes v1.10; v2.0 only when the owner says). BUILD is the internal release number that ?v=, the service worker's
 // cache and the anonymous usage stats use; it still goes up by one every release.
-const BUILD='164',APP_VERSION='1.28'
+const BUILD='165',APP_VERSION='1.29'
 const releaseLabel='Align v'+APP_VERSION+' · Updated <time datetime="2026-12-17">17 December 2026</time>'
 const prefs=JSON.parse(localStorage.getItem('align.preferences')||'{}')
 function preference(key,value){
@@ -384,6 +384,12 @@ const TIGHT_ICON={Neck:'<rect class="hf" x="10.2" y="6" width="3.6" height="3.6"
  'Upper back':'<rect class="hf" x="9" y="9.6" width="6" height="3.8" rx="1"/>','Lower back':'<rect class="hf" x="9" y="13.8" width="6" height="3.6" rx="1"/>',
  Hips:'<ellipse class="hf" cx="12" cy="18.4" rx="4" ry="1.7"/>',Hamstrings:'<path class="hl" d="M10 19.5 9.8 24.4M14 19.5l.2 4.9"/>',
  Wrists:'<circle class="hd" cx="5.6" cy="17" r="1.5"/><circle class="hd" cx="18.4" cy="17" r="1.5"/>',Calves:'<path class="hl" d="M9.8 25.2 9.6 29M14.2 25.2l.2 3.8"/>'}
+// v1.29 (owner): Explore → Areas uses a figure for every area.
+Object.assign(TIGHT_ICON,{Chest:'<rect class="hf" x="9.3" y="9.7" width="5.4" height="2.8" rx="1.3"/>',Core:'<rect class="hf" x="10" y="12.9" width="4" height="4.2" rx="1.3"/>',
+ Arms:'<path class="hl" d="M7.3 10 6 15.4M16.7 10l1.3 5.4"/>',Hands:'<circle class="hd" cx="5.4" cy="18.5" r="1.5"/><circle class="hd" cx="18.6" cy="18.5" r="1.5"/>',
+ 'Inner thighs':'<path class="hl" d="M11.1 19.2 11.3 23.4M12.9 19.2l-.2 4.2"/>',Glutes:'<circle class="hd" cx="10.5" cy="18.4" r="1.5"/><circle class="hd" cx="13.5" cy="18.4" r="1.5"/>',
+ Quads:'<path class="hl" d="M9.9 19.4 9.8 23.6M14.1 19.4l.1 4.2"/>',Knees:'<circle class="hd" cx="9.8" cy="24.6" r="1.4"/><circle class="hd" cx="14.2" cy="24.6" r="1.4"/>',
+ 'Feet & ankles':'<circle class="hd" cx="9.6" cy="29.4" r="1.4"/><circle class="hd" cx="14.4" cy="29.4" r="1.4"/>'})
 const tightIcon=n=>`<svg class="bfig" viewBox="0 0 24 32" aria-hidden="true">${BODY_FIG}${TIGHT_ICON[n]||''}</svg>`
 let tightOpen=null
 // build 147 (owner: no repetition on Home): the two suggestions rotate daily. Each area's routines (a third or more of their

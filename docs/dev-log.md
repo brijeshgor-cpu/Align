@@ -1129,3 +1129,9 @@ Owner chose Option A, next to the streak, a personal target, and celebrations wi
 - Owner: programmes are pre-set; you pick a 1-, 2-, 3- or 4-week plan from the list. The How many weeks? chooser (v1.25) is gone; each plan runs for its own `weeks`. Programmes started on v1.25–1.27 with another length keep it (`progWeeks`).
 - Explore → Programmes groups the plans as 1-week, 2-week, 3-week and 4-week plans; the plan sheet shows "N-week plan" above its description. Sessions a week and floor exercises are still chosen at the start.
 - Help rewritten to list the plans by length; screenshot retaken. check.cjs step updated (no chooser, four groups, older lengths kept).
+
+## v1.29 (build 165) — Explore → Areas redesigned (Claude, 17 December 2026)
+- Owner: Areas looked dull and its purpose wasn't clear. It's now "Where do you feel it?": 17 tiles in the four regions, each with a small figure highlighting the area (`TIGHT_ICON` extended to every area), the number of moves and a dot for areas felt tight recently. No search box, folded groups or Open body map button.
+- Tapping a tile opens its page (`AREA_OPEN`, `areaPageHTML`): figure, name and muscles; 2 / 4 / 6 min buttons (Quick, Steady, Deeper) starting the area routine (`areaGo`); **Customise in Build** (`areaBuild`: opens Build with that area picked); routines that work it most (`areaRoutines`, up to 6); the 3 most relevant programmes; and every move for the area. "‹ All areas" goes back; opening the tab again starts at the list.
+- Build stays the place for custom routines (several areas, 2–20 min, position, equipment); Areas is for browsing by body part.
+- Help: new "Areas" section with two screenshots. check.cjs: new step "Areas (build 165)".
