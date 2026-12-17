@@ -866,3 +866,7 @@ Owner chose Option A, next to the streak, a personal target, and celebrations wi
   could be misread ("stiff"/"morning stiffness", "lie back", "open your hips", "uncross your legs", "nobody's watching",
   "turn the lights down", "waiting all night for this"), plus 8 near-duplicates. The check now fails if any quote lacks
   a movement word or uses a word on the risk list (stiff, hips, lie back/down, deeper, in bed, lights, heavy, …).
+- Build 130 (owner): the Align score is no longer a big gauge at the top of Activity → Stats. `scoreMini()` (app.js)
+  draws a small ring (68px, 22px number) with "Align score ⓘ" and "38/100 · Stretch today: +3" at the top of the
+  Flexibility check-in section, above the check-in total it mostly comes from. With no check-in it isn't shown (the
+  section's Start check-in invite covers it). `scoreGauge()` stays defined but unused. Help text updated.

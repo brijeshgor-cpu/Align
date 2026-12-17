@@ -574,9 +574,13 @@ const server = http.createServer((req, res) => {
   await step('Activity Stats and History tabs', async () => {
     const r = await page.evaluate(() => {
       const now = Date.now(); historyLog = [3, 2, 1, 0].map(d => ({ id: 0, date: now - d * 864e5, seconds: 300, steps: 6 })).concat([{ id: 2009, date: now - 10 * 864e5, seconds: 120, steps: 7 }])
+      const keep = localStorage.getItem('align.checks'); localStorage.setItem('align.checks', JSON.stringify([{ date: Date.now(), s: [3, 3, 3, 3] }]))
       actView(0); const stats = document.querySelector('.act').innerText
+      // v130: no big gauge; the score is small, inside the Flexibility check-in section
+      const small = !document.querySelector('.act .gauge') && !!document.querySelector('#flex .smini .sring') && parseFloat(getComputedStyle(document.querySelector('#flex .smini .sring b')).fontSize) < 30
+      if (keep === null) localStorage.removeItem('align.checks'); else localStorage.setItem('align.checks', keep)
       actView(1); const days = document.querySelectorAll('.calgrid .done').length, rows = document.querySelectorAll('.hlist .hrow').length
-      return { gauge: !!document.querySelector('.act') && /ALIGN SCORE|Align score/i.test(stats), cur: /Current streak\s*4 days/i.test(stats), longest: longestStreak(), days, rows }
+      return { gauge: small && /Align score/i.test(stats), cur: /Current streak\s*4 days/i.test(stats), longest: longestStreak(), days, rows }
     })
     if (!r.gauge || !r.cur || r.longest !== 4 || r.days < 4 || r.rows !== 5) throw Error(JSON.stringify(r))
   })

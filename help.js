@@ -36,7 +36,7 @@ const helpSections=[
  ['Your Align score','score',`<p>Your score is out of 100:</p>
 <ul><li><b>Flexibility, up to 70.</b> A 2-minute check-in with 4 quick self-tests (sit and reach, shoulder reach, hip opening and neck turn). You score each from 1 to 5. Do it once a month.</li>
 <li><b>Consistency, up to 30.</b> Stretch on 10 of the last 14 days for full marks: 3 points a day, any routine.</li></ul>
-<p>Activity → Stats shows your Movement points, score, streaks and minutes, with routines to raise your weakest test. You can re-check any time.</p>`],
+<p>Activity → Stats shows your Movement points, streaks and minutes. Your score sits at the top of the Flexibility check-in section, with your check-in results and routines to raise your weakest test. You can re-check any time.</p>`],
  ['Your history','history',`<p>Activity → History has a calendar of the days you stretched. Use ‹ › to go back a month, and tap a day to see its sessions.</p>`],
  ['Create your own routine','custom',`<p>In <b>Custom</b>, tap Create your own routine and pick exercises. You can set each exercise’s time, change the order, and use <b>Add again</b> to repeat a move (for example a calf stretch at the start and the end).</p>
 <p><b>Share</b> sends a link so a friend gets their own copy. Paste one you’ve been sent with Add a shared routine.</p>`],

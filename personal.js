@@ -1,7 +1,7 @@
 // v1.00 (owner, 16 December 2026): the version people see is APP_VERSION (v1.00, then v1.01, v1.02 … one step a
 // release unless the owner names a bigger one). BUILD is the internal release number that ?v=, the service worker's
 // cache and the anonymous usage stats use; it still goes up by one every release.
-const BUILD='129',APP_VERSION='1.00'
+const BUILD='130',APP_VERSION='1.00'
 const releaseLabel='Align v'+APP_VERSION+' · Updated <time datetime="2026-12-16">16 December 2026</time>'
 const prefs=JSON.parse(localStorage.getItem('align.preferences')||'{}')
 function preference(key,value){
@@ -559,7 +559,7 @@ function flexSection(){
  const next=new Date(last.date+28*864e5)
  const spark=i=>{const v=c.slice(-6).map(x=>x.s[i]);if(v.length<2)return '';const w=60,h=18;return `<svg class="spark" viewBox="0 0 ${w} ${h}" aria-hidden="true"><polyline fill="none" stroke="currentColor" stroke-width="2" points="${v.map((n,j)=>(j*w/(v.length-1)).toFixed(1)+','+(h-2-(n-1)*(h-4)/4).toFixed(1)).join(' ')}"/></svg>`}
  return `<div id="flex">${sectionTitle('Flexibility check-in',`<button onclick="checkIn()">${flexDue()?'Check in now':'Re-check'}</button>`)}
- <p class="gnote" style="margin:0 0 8px">Your Align score is ${alignScore()?.total??'–'}/100: this check-in gives up to 70, and stretching on 10 of the last 14 days gives the other 30.</p><div class="flexsum"><b>${total(last)}/20</b><span>${c.length>1?(total(last)-total(first)>=0?'+':'')+(total(last)-total(first))+' since your first check-in':'Your starting point'}<br><small>${flexDue()?'Due now':'Next check-in '+next.toLocaleDateString('en-GB',{day:'numeric',month:'short'})}</small></span></div>
+ ${scoreMini()}<p class="gnote" style="margin:0 0 8px">This check-in gives up to 70 of your score, and stretching on 10 of the last 14 days gives the other 30.</p><div class="flexsum"><b>${total(last)}/20</b><span>${c.length>1?(total(last)-total(first)>=0?'+':'')+(total(last)-total(first))+' since your first check-in':'Your starting point'}<br><small>${flexDue()?'Due now':'Next check-in '+next.toLocaleDateString('en-GB',{day:'numeric',month:'short'})}</small></span></div>
  <div class="group">${flexTests.map(([name,,,levels],i)=>`<div class="flexrow"><span>${name}<small>${levels[last.s[i]-1]}</small></span>${spark(i)}<b>${last.s[i]}/5</b></div>`).join('')}</div>
  ${flexImprove(last)}
  <p class="gnote flexnext">${devMode()?'<button class="linkbtn" onclick="resetScore()">Reset score (testing)</button> · ':''}${flexDue()?'Your check-in is due: the same four questions again, about 2 minutes. Nothing is lost if you leave it; your score keeps your last answers until you do it.':`On ${next.toLocaleDateString('en-GB',{day:'numeric',month:'long'})} Home and this page ask you the same four questions again. If you miss it, it stays due until you do it, and your score keeps your last answers. You can re-check any time with Re-check.`}</p></div>`

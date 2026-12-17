@@ -331,6 +331,17 @@ function scoreGauge(){
  return `<div class="gauge"><svg viewBox="0 0 200 170" aria-hidden="true"><path d="${arc(a0,a0+sweep)}" class="gtrack"/>${v?`<path d="${arc(a0,end)}" class="gfill"/>`:''}<circle cx="${dx}" cy="${dy}" r="9" class="gdot"/></svg>
  <div class="gin"><button class="glabel" onclick="scoreInfo()">Align score <span aria-label="About the score">ⓘ</span></button><b>${sc?v:'–'}</b>${sc?`<small>${hint}</small>`:'<button class="pill" onclick="checkIn()">Get your score</button>'}</div></div>`
 }
+// v130 (owner): the big gauge was too prominent; the score now sits small at the top of the Flexibility check-in
+// section, beside the check-in it mostly comes from. scoreGauge() is kept for reference but no longer drawn.
+function scoreMini(){
+ const sc=alignScore();if(!sc)return ''
+ const v=sc.total,a0=-120,sweep=240,r=80,c=100
+ const pt=a=>{const t=(a-90)*Math.PI/180;return [(c+r*Math.cos(t)).toFixed(1),(c+r*Math.sin(t)).toFixed(1)]}
+ const arc=(from,to)=>{const [x1,y1]=pt(from),[x2,y2]=pt(to);return `M${x1} ${y1}A${r} ${r} 0 ${to-from>180?1:0} 1 ${x2} ${y2}`}
+ const doneToday=historyLog.some(x=>day(new Date(x.date))===day(new Date()))
+ const hint=doneToday?'Stretched today ✓':sc.days<10?'Stretch today: <b>+3</b>':'Consistency full: keep it going'
+ return `<div class="smini"><div class="sring"><svg viewBox="0 0 200 170" aria-hidden="true"><path d="${arc(a0,a0+sweep)}" class="gtrack"/>${v?`<path d="${arc(a0,a0+sweep*v/100)}" class="gfill"/>`:''}</svg><b>${v}</b></div><span><button class="glabel" onclick="scoreInfo()">Align score <span aria-label="About the score">ⓘ</span></button><em>${v}/100 · ${hint}</em></span></div>`
+}
 function scoreInfo(){
  const sc=alignScore()
  modal('Align score',`<p>Out of 100. Your monthly flexibility check-in gives up to 70; stretching on 10 of the last 14 days gives the other 30, 3 points a day.</p>${sc?`<p>Now: flexibility ${sc.flex}/70, consistency ${sc.cons}/30 (${sc.days} active day${sc.days===1?'':'s'} in 14).</p>`:''}<p class="hint">Re-check your flexibility any time in Stats.</p>`)
@@ -364,7 +375,7 @@ function historyList(){
 }
 function activity(){
  const lengths=historyLog.map(x=>x.steps??(x.name?null:routines[x.id]?.[1].length))
- const body=actTab===0?`${pointsCard()}${scoreGauge()}${statTiles()}${lengths.includes(null)?'<p class="gnote">Minutes exclude older custom sessions without recorded durations.</p>':''}${flexSection()}${achievements()}`
+ const body=actTab===0?`${pointsCard()}${statTiles()}${lengths.includes(null)?'<p class="gnote">Minutes exclude older custom sessions without recorded durations.</p>':''}${flexSection()}${achievements()}`
   :`${calendar()}${historyList()}`
  return `<div class="act">${segments(['Stats','History'],actTab,'actView')}${body}${settings()}</div>`
 }
