@@ -15,9 +15,9 @@ const programmes=[
  {name:'Back Care',about:'Gentle mobility and core control for a calmer lower back.',weeks:3,areas:['Lower back','Core','Hips','Hamstrings'],test:null,cover:10},
  {name:'Whole Body Flow',about:'A balanced daily habit that reaches every major area.',weeks:4,areas:['Neck','Shoulders','Upper back','Lower back','Hips','Hamstrings','Calves','Core'],test:null,cover:4},
  // v84 (owner): a four-week morning habit
- {name:'Morning Mobility',about:'Wake your body up each morning for four weeks (28 mornings): neck, shoulders, back, hips and legs.',weeks:4,areas:['Neck','Shoulders','Upper back','Lower back','Hips','Hamstrings','Calves'],test:null,cover:34}
+ {name:'Morning Mobility',about:'A morning habit to wake your body up: neck, shoulders, back, hips and legs.',weeks:4,areas:['Neck','Shoulders','Upper back','Lower back','Hips','Hamstrings','Calves'],test:null,cover:34}
 ]
-const phaseNames={2:['Foundation','Deepen'],3:['Foundation','Build','Deepen'],4:['Foundation','Build','Deepen','Consolidate']}
+const phaseNames={1:['Foundation'],2:['Foundation','Deepen'],3:['Foundation','Build','Deepen'],4:['Foundation','Build','Deepen','Consolidate']}
 const phaseText={Foundation:'learning the moves',Build:'a little more each time',Deepen:'longer holds',Consolidate:'making it stick'}
 const phaseMinutes={Foundation:6,Build:8,Deepen:10,Consolidate:10}
 const testAreas=['Hamstrings','Shoulders','Hips','Neck']
@@ -32,7 +32,9 @@ function saveProg(p){
 }
 const progSessions=p=>p?historyLog.filter(x=>x.id===PROG_ID&&x.prog===p.g&&x.date>=p.start):[]
 const progDone=p=>new Set(progSessions(p).map(x=>day(new Date(x.date)))).size
-const progTotal=p=>programmes[p.g].weeks*p.days
+// v1.25 (owner): every programme runs 1–4 weeks, chosen when you start it (p.weeks; older plans use the programme's own length).
+const progWeeks=p=>p.weeks||programmes[p.g].weeks
+const progTotal=p=>progWeeks(p)*p.days
 function progLevel(p){
  let L=0
  for(const x of progSessions(p))L=Math.max(-2,Math.min(2,L+(x.feel==='easy')-(x.feel==='hard')))
@@ -48,13 +50,13 @@ function weakestTest(){
 // The next session for programme p (or the last one, once it's complete).
 function progPlan(p=readProg()){
  const P=programmes[p.g],done=progDone(p),total=progTotal(p),d=Math.min(done,total-1)
- const week=Math.floor(d/p.days),phase=phaseNames[P.weeks][Math.min(week,P.weeks-1)]
+ const W=progWeeks(p),week=Math.floor(d/p.days),phase=W===1?['Foundation','Build','Deepen'][Math.min(2,Math.floor(d*3/total))]:phaseNames[W][Math.min(week,W-1)]
  const sess=progSessions(p),last=sess.at(-1),L=progLevel(p)
  const gap=last?Math.floor((Date.now()-last.date)/864e5):0
  const back=gap>=4,light=(d+1)%4===0&&!back,deep=['Deepen','Consolidate'].includes(phase)
  const minutes=Math.max(4,Math.min(14,phaseMinutes[phase]+2*L-(back||light?2:0)))
  const seconds=back||light?30:Math.min(60,30+(L>0?15:0)+(deep?15:0))
- const why=[`Week ${week+1} of ${P.weeks}: ${phase}, ${phaseText[phase]}.`]
+ const why=[W===1?`Your one-week plan: ${phase}, ${phaseText[phase]}.`:`Week ${week+1} of ${W}: ${phase}, ${phaseText[phase]}.`]
  if(L>0)why.push('Longer and deeper: your sessions have felt too easy.')
  if(L<0)why.push('Gentler: a recent session felt like too much.')
  if(back)why.push(`Welcome back: a lighter session after ${gap} days off.`)
@@ -107,11 +109,20 @@ function recommendedProg(){
 }
 function progRows(q=''){
  const rec=recommendedProg(),active=readProg()
- return programmes.map((x,i)=>[x,i]).filter(([x])=>x.name.toLowerCase().includes(q)).map(([x,i])=>`<button class="row" onclick="progAbout(${i})"><div class="thumb">${art(x.cover)}</div><span>${x.name}<small>${x.weeks} weeks · ${x.areas.slice(0,3).join(', ').toLowerCase()}${active?.g===i?' · <i class="ptag">Active</i>':i===rec?' · <i class="ptag">Suggested</i>':''}</small></span></button>`).join('')
+ return programmes.map((x,i)=>[x,i]).filter(([x])=>x.name.toLowerCase().includes(q)).map(([x,i])=>`<button class="row" onclick="progAbout(${i})"><div class="thumb">${art(x.cover)}</div><span>${x.name}<small>1–4 weeks · ${x.areas.slice(0,3).join(', ').toLowerCase()}${active?.g===i?' · <i class="ptag">Active</i>':i===rec?' · <i class="ptag">Suggested</i>':''}</small></span></button>`).join('')
 }
 function progList(){
  document.querySelector('dialog[open]')?.close()
- modal('Programmes',`<p>2–4 week plans that adapt to how each session feels, your check-ins and the days you miss.</p>${progRows()}`)
+ show(8)
+}
+// Explore → Programmes (v1.25): your programme, if you have one, then every plan.
+function progPage(){
+ const p=readProg(),rec=recommendedProg()
+ const mine=p?`<h3 class="nh">Your programme</h3>${progCard()}`:''
+ const cards=programmes.map((x,i)=>{if(p?.g===i)return ''
+ const tag=p?.g===i?'<i class="ptag">Active</i>':i===rec?'<i class="ptag">Suggested</i>':''
+  return `<button class="pgcard" onclick="progAbout(${i})"><div class="thumb">${art(x.cover)}</div><span><b>${x.name}${tag}</b><small>${x.about}</small><em>${x.areas.slice(0,3).join(' · ')}${x.areas.length>3?' +'+(x.areas.length-3):''}</em></span></button>`}).join('')
+ return `<p class="bdlead">Plans for 1 to 4 weeks that adapt to how each session feels, your check-ins and the days you miss.</p>${mine}<h3 class="nh">${p?'Other plans':'Choose a plan'}</h3><div class="pglist">${cards}</div>`
 }
 let progDraft
 function progAbout(g){
@@ -119,20 +130,23 @@ function progAbout(g){
  if(p?.g===g)return progOverview()
  document.querySelector('dialog[open]')?.close()
  const x=programmes[g]
- progDraft={g,days:5,floor:true}
+ progDraft={g,days:5,weeks:x.weeks,floor:true}
  modal(x.name,`<div class="flexart">${art(x.cover)}</div><p>${x.about}</p>
  <div class="chips static">${x.areas.map(a=>`<span>${a}</span>`).join('')}</div>
- <h3>Sessions a week</h3><div class="segments" id="pdays">${[3,5,7].map(n=>`<button aria-pressed="${n===5}" onclick="progDraft.days=${n};this.parentNode.querySelectorAll('button').forEach(b=>b.ariaPressed=b===this);document.querySelector('#plen').textContent=${x.weeks}*${n}+' sessions over ${x.weeks} weeks'">${n}</button>`).join('')}</div>
- <p class="gnote" id="plen">${x.weeks*5} sessions over ${x.weeks} weeks</p>
+ <h3>How many weeks?</h3><div class="segments" id="pweeks">${[1,2,3,4].map(n=>`<button aria-pressed="${n===x.weeks}" onclick="progPick('weeks',${n},this)">${n}</button>`).join('')}</div>
+ <h3>Sessions a week</h3><div class="segments" id="pdays">${[3,5,7].map(n=>`<button aria-pressed="${n===5}" onclick="progPick('days',${n},this)">${n}</button>`).join('')}</div>
+ <p class="gnote" id="plen">${progLenText()}</p>
  <div class="group"><label class="setting">Include floor exercises<input type="checkbox" role="switch" class="switch" checked onchange="progDraft.floor=this.checked"></label></div>
  <h3>How it adapts</h3><ul class="pul"><li>Sessions grow from 6 to 10 minutes, with longer holds in the later weeks.</li><li>Tell it a session felt too easy or too much, and the next one changes.</li><li>Missed days don't break it; after a break you ease back in.</li><li>Your weakest check-in test and tight areas get extra moves.</li></ul>
  <button class="cta" onclick="startProg()">Start programme</button>`)
 }
+function progLenText(){const {g,weeks:w,days:d}=progDraft,x=programmes[g];return `${w*d} sessions over ${w} week${w>1?'s':''}`+(w===x.weeks?' · suggested':` · suggested ${x.weeks} weeks`)}
+function progPick(k,n,b){progDraft[k]=n;b.parentNode.querySelectorAll('button').forEach(x=>x.ariaPressed=x===b);document.querySelector('#plen').textContent=progLenText()}
 function startProg(){
  track('tap','prog-start')
- const p=readProg(),{g,days,floor}=progDraft
+ const p=readProg(),{g,days,weeks,floor}=progDraft
  if(p&&progDone(p)<progTotal(p)&&!confirm(`End ${programmes[p.g].name} and start ${programmes[g].name}? Your finished sessions stay in your history.`))return
- saveProg({g,start:Date.now(),days,floor,base:flexChecks().at(-1)?.s||null})
+ saveProg({g,start:Date.now(),days,weeks,floor,base:flexChecks().at(-1)?.s||null})
  progOverview()
 }
 function endProg(){
@@ -146,10 +160,10 @@ function progOverview(){
  const p=readProg()
  if(!p)return progList()
  document.querySelector('dialog[open]')?.close()
- const x=programmes[p.g],plan=progPlan(p),done=progDone(p),total=progTotal(p),finished=done>=total
+ const x=programmes[p.g],plan=progPlan(p),done=progDone(p),total=progTotal(p),finished=done>=total,W=progWeeks(p)
  const today=progSessions(p).some(s=>day(new Date(s.date))===day(new Date()))
- const weeks=Array.from({length:x.weeks},(_,w)=>`<div class="pweek"><small>${phaseNames[x.weeks][w]}</small><div>${Array.from({length:p.days},(_,k)=>{const n=w*p.days+k;return `<i class="${n<done?'done':n===done&&!finished?'next':''}"></i>`}).join('')}</div></div>`).join('')
- modal(x.name,`<div class="psum"><b>${finished?'Complete':'Day '+(plan.d+1)+' of '+total}</b><span>${done} session${done===1?'':'s'} done · ${p.days} a week${p.floor?'':' · no floor'}</span></div>
+ const weeks=Array.from({length:W},(_,w)=>`<div class="pweek"><small>${W===1?'Foundation → Deepen':phaseNames[W][w]}</small><div>${Array.from({length:p.days},(_,k)=>{const n=w*p.days+k;return `<i class="${n<done?'done':n===done&&!finished?'next':''}"></i>`}).join('')}</div></div>`).join('')
+ modal(x.name,`<div class="psum"><b>${finished?'Complete':'Day '+(plan.d+1)+' of '+total}</b><span>${done} session${done===1?'':'s'} done · ${W} week${W>1?'s':''} · ${p.days} a week${p.floor?'':' · no floor'}</span></div>
  <div class="pbar" style="--pct:${Math.round(done/total*100)}%"><i></i></div>${weeks}
  ${finished?progResult(p):`<h3>${today?'Next session':'Today'}: ${plan.minutes} min · ${plan.seconds} s holds</h3><ul class="pul">${plan.why.map(t=>`<li>${t}</li>`).join('')}</ul>
  <button class="cta" onclick="progOpen()">${today?'Do another session':'Start today’s session'}</button>`}
@@ -164,7 +178,7 @@ function progResult(p){
 // Home card: the active programme, or an invitation.
 function progCard(){
  const p=readProg()
- if(!p)return `<button class="prog" onclick="progList()"><span><b>Programmes</b>2–4 week plans that adapt as you go</span><em>›</em></button>`
+ if(!p)return `<button class="prog" onclick="progList()"><span><b>Programmes</b>1–4 week plans that adapt as you go</span><em>›</em></button>`
  const x=programmes[p.g],done=progDone(p),total=progTotal(p)
  if(done>=total)return `<button class="prog" onclick="progOverview()"><span><b>${x.name} complete ★</b>See your progress and pick the next one</span><em>›</em></button>`
  const plan=progPlan(p),today=progSessions(p).some(s=>day(new Date(s.date))===day(new Date()))

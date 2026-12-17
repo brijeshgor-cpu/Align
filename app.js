@@ -371,8 +371,8 @@ const regions=[
  ['Lower Body',[11,1003,1001,12,1002,1004,13]],
  ['Hands & Feet',[1006,15,1005]]
 ]
-const routes={0:'Home',1:'Explore',2:'Saved',3:'Activity',4:'Body Areas',5:'Exercises',6:'Custom',7:'Build'}
-const exploreTabs=[7,1,4,5]
+const routes={0:'Home',1:'Explore',2:'Saved',3:'Activity',4:'Body Areas',5:'Exercises',6:'Custom',7:'Build',8:'Programmes'}
+const exploreTabs=[7,1,8,4,5]
 const category=id=>custom.some(r=>r.id===id)?2:singles.includes(id)?1:0
 const names=['Routines','Exercises','Custom']
 const filters={filters:{}}
@@ -414,7 +414,7 @@ function results(){
    (list.length?exerciseTiles(list):'<p>No matches. Try another search or reset your filters.</p>')
  }else{
   if(page===1&&!q){
-   html='<button class="wfprog" onclick="progList()"><span><b>Programmes</b><small>'+programmes.length+' plans · 2–4 weeks</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>'+wfHTML()
+   html=wfHTML()
    document.querySelector('#results').innerHTML=html;wfDock();return
   }
   if(page===1){const list=wfCats().All.filter(match)
@@ -594,8 +594,8 @@ function show(i=page){
  const active=exploreTabs.includes(i)?1:i
  let html=i===0?home():'<header><h1>'+routes[active]+'</h1></header>'
  if(active===1){
-  const labels=['Build','Routines','Body Areas','Exercises']
-  html+=segments(labels,exploreTabs.indexOf(i),'explore')+(i===7?buildPage():
+  const labels=['Build','Routines','Programmes','Areas','Exercises']
+  html+=segments(labels,exploreTabs.indexOf(i),'explore').replace('class="segments"','class="segments xtabs"')+(i===7?buildPage():i===8?progPage():
    `<label>${icon('Search')}<input type="search" placeholder="Search ${labels[exploreTabs.indexOf(i)].toLowerCase()}" oninput="query=this.value;results()"></label><section id="results"></section>`)
  }
  if(i===2)html+=savedSection()
@@ -604,7 +604,7 @@ function show(i=page){
  const nav=[0,1,6,2,3].map(j=>`<button aria-label="${routes[j]}" class="${active===j?'active':''}" onclick="show(${j})">${icon(routes[j])}<span>${routes[j]}</span></button>`).join('')
  main.innerHTML=html+'<footer onclick="devTap()">'+releaseLabel+'<br>Developed by BG27</footer><nav>'+nav+'</nav>'
  if(i===0){logoOnOpen();setTimeout(celebrate,900)}
- if(active===1&&i!==7){document.querySelector('input').value=query;results()}
+ if(active===1&&i!==7&&i!==8){document.querySelector('input').value=query;results()}
  if(i===6)customCards()
  scrollTo(0,returnY)
 }

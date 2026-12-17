@@ -142,7 +142,7 @@ const server = http.createServer((req, res) => {
     await page.evaluate(() => { query = ''; WF = { g: 'All', t: 'Any', p: 'Any', s: 'All' }; show(1) }); await page.waitForTimeout(200)
     const r = await page.evaluate(() => {
       const bad = [], C = wfCats(), n = () => document.querySelectorAll('#results .group .row').length
-      if (document.querySelectorAll('.wfgrid button').length !== 9 || document.querySelectorAll('.wflen button').length !== 5 || document.querySelectorAll('.wfplace button').length !== 4 || !document.querySelector('.wfprog') || document.querySelector('.qs')) bad.push('layout')
+      if (document.querySelectorAll('.wfgrid button').length !== 9 || document.querySelectorAll('.wflen button').length !== 5 || document.querySelectorAll('.wfplace button').length !== 4 || document.querySelector('.wfprog') || document.querySelector('.qs')) bad.push('layout')
       const inAny = new Set(Object.entries(C).filter(([k]) => k !== 'All').flatMap(([, l]) => l)); C.All.forEach(id => { if (!inAny.has(id)) bad.push('no category ' + id) })
       ;[2099, 2100, 2101, 2102].forEach(id => { if (!C.Posture.includes(id) || !routines[id] || !leadWhy[id] || covers[id] == null) bad.push('balance ' + id) })
       Object.entries(C).forEach(([k, l]) => { if (l.length < 6) bad.push('thin ' + k + ' ' + l.length) })
@@ -180,7 +180,20 @@ const server = http.createServer((req, res) => {
       ;[...document.querySelectorAll('main button')].find(b => b.textContent === 'Change').click(); const back = page === 7
       quick = null; show(0); return { tabs, on, steps, pos, search, name, n, back }
     })
-    if (r.tabs !== 'Build|Routines|Body Areas|Exercises' || r.on !== 'Build' || r.steps !== 3 || r.pos !== 'Any|Standing|Sitting|Floor|No floor' || r.search || r.name !== 'Your 2-minute stretch' || r.n !== 4 || !r.back) throw Error(JSON.stringify(r))
+    if (r.tabs !== 'Build|Routines|Programmes|Areas|Exercises' || r.on !== 'Build' || r.steps !== 3 || r.pos !== 'Any|Standing|Sitting|Floor|No floor' || r.search || r.name !== 'Your 2-minute stretch' || r.n !== 4 || !r.back) throw Error(JSON.stringify(r))
+  })
+  await step('Programmes tab (build 161): own tab, 1–4 weeks, a 1-week plan progresses', async () => {
+    const r = await page.evaluate(() => {
+      const keep = localStorage.getItem('align.programme'); localStorage.removeItem('align.programme')
+      progList(); const tab = page === 8 && document.querySelector('.xtabs button[aria-pressed=true]').textContent, cards = document.querySelectorAll('.pgcard').length
+      progAbout(2); const weeks = [...document.querySelectorAll('#pweeks button')].map(b => b.textContent).join(), def = document.querySelector('#pweeks button[aria-pressed=true]').textContent
+      document.querySelectorAll('#pweeks button')[0].click(); const txt = document.querySelector('#plen').textContent
+      startProg(); document.querySelector('dialog[open]')?.close(); saveProg({ ...readProg(), start: Date.now() - 10 * 864e5 }); const p = readProg(), t = progTotal(p), ph = [0, 2, 4].map(d => { historyLog = historyLog.filter(x => x.id !== PROG_ID); for (let k = 0; k < d; k++) historyLog.push({ date: Date.now() - (k + 1) * 864e5 + 1, id: PROG_ID, prog: 2, steps: 1, seconds: 60 }); return progPlan(p).phase })
+      historyLog = historyLog.filter(x => x.id !== PROG_ID); show(8); const mine = document.querySelectorAll('.prog').length, cards2 = document.querySelectorAll('.pgcard').length
+      if (keep) localStorage.setItem('align.programme', keep); else localStorage.removeItem('align.programme'); show(0)
+      return { tab, cards, weeks, def, txt, w: p.weeks, t, ph: ph.join(), mine, cards2 }
+    })
+    if (r.tab !== 'Programmes' || r.cards !== 7 || r.weeks !== '1,2,3,4' || r.def !== '2' || !/5 sessions over 1 week · suggested 2 weeks/.test(r.txt) || r.w !== 1 || r.t !== 5 || r.ph !== 'Foundation,Build,Deepen' || r.mine !== 1 || r.cards2 !== 6) throw Error(JSON.stringify(r))
   })
   await step('Everyday life: 50 routines in four groups, in Explore categories, all in Today\'s picks', async () => {
     await page.evaluate(() => { query = ''; posPick = 0; show(1) }); await page.waitForTimeout(200)

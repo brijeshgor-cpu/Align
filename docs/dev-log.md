@@ -1106,3 +1106,10 @@ Owner chose Option A, next to the streak, a personal target, and celebrations wi
 - Routines: Where? is Any, Sitting, Standing, Floor (owner: Mixed became Any, first). Saved "Mixed" picks fall back to Any. Programmes is a slim row with an arrow; the Quick Stretch banner is gone.
 - Help: new section "Build your own stretch" (`help/build.webp`); Finding a routine and Home text updated; explore.webp retaken.
 - check.cjs: new step "Build tab (build 160)"; Quick Stretch steps now use the Build page.
+
+## v1.25 (build 161) — Programmes tab; every programme runs 1–4 weeks (Claude, 17 December 2026)
+- Explore tabs: Build · Routines · **Programmes** · Areas · Exercises (`exploreTabs=[7,1,8,4,5]`, `routes[8]`, `.segments.xtabs` sized to content so all five fit at 320px). "Body Areas" is labelled Areas.
+- `progPage()`: your programme (Home's `progCard()`) at the top, then each plan as a card (picture, what it's for, areas, Suggested/Active). `progList()` now opens this tab; the Programmes row left Routines (search still finds programmes).
+- Programme length is chosen when starting (`progDraft.weeks`, saved as `p.weeks`; `progWeeks(p)` falls back to the plan's own length for programmes already running). Default is each plan's suggested length; the note reads "N sessions over W weeks · suggested X weeks". A 1-week plan moves Foundation → Build → Deepen by thirds of its sessions.
+- Morning Mobility's description no longer says four weeks. Help: new "Programmes" section (`help/programmes.webp`); explore and build screenshots retaken.
+- check.cjs: new step "Programmes tab (build 161)".
