@@ -898,3 +898,10 @@ Owner chose Option A, next to the streak, a personal target, and celebrations wi
   streaks, points and the Align score, only when every exercise's timer ran out (`completed.size === steps` in `step()`).
   Skipping with Next or closing part-way saves nothing. New check: skip all with Next, finish 2 then close, then finish all;
   only the last adds a session and points. No app change.
+- Build 135 (owner, for older users reading from arm's length): the player's move name 34px (was ~24) and instructions
+  22px in the main text colour (were ~17px grey); the picture gives way (min(70vw,30svh,330px)). Settings → Appearance
+  → "Large text while stretching" (`prefs.bigtext`, body.bigtext): 40px / 26px, smaller picture. Instructions over 130
+  characters (37 of 171) get `#moveText.long` one step smaller; on short screens (≤700px) sizes and the picture step down
+  again. Checked with the longest instruction (Seated Twist, 213 characters): fits on iPhone 13 at both sizes and on an
+  iPhone SE at normal size; with Large text on an SE that one scrolls by ~30px (it overflowed before this build too).
+  Help picture `help/player.webp` retaken.

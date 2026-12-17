@@ -1,7 +1,7 @@
 // v1.00 (owner, 16 December 2026): the version people see is APP_VERSION (v1.00, then v1.01, v1.02 … one step a
 // release unless the owner names a bigger one). BUILD is the internal release number that ?v=, the service worker's
 // cache and the anonymous usage stats use; it still goes up by one every release.
-const BUILD='134',APP_VERSION='1.00'
+const BUILD='135',APP_VERSION='1.00'
 const releaseLabel='Align v'+APP_VERSION+' · Updated <time datetime="2026-12-16">16 December 2026</time>'
 const prefs=JSON.parse(localStorage.getItem('align.preferences')||'{}')
 function preference(key,value){
@@ -16,6 +16,7 @@ function applyAppearance(){
  const t=prefs.theme||'Auto',light=t==='Light'||t==='Auto'&&!darkMQ.matches
  document.body.classList.toggle('light',light)
  document.body.dataset.tint=tintMap[prefs.tint]||prefs.tint||'Terracotta'
+ document.body.classList.toggle('bigtext',!!prefs.bigtext) // v135: Large text while stretching
  document.querySelector('meta[name=theme-color]').content=light?'#F5EEE4':'#0F1C1D'
 }
 darkMQ.addEventListener?.('change',()=>{if((prefs.theme||'Auto')==='Auto')applyAppearance()})
@@ -35,7 +36,7 @@ function settings(){
  ${group('You',`<label class="setting">Name<input type="text" maxlength="32" placeholder="Your name" value="${safeText(prefs.name||'').replaceAll('"','&quot;')}" onchange="preference('name',this.value.trim())"></label>${selectPref('Daily goal','goal',[2,5,10,15,20,30,45,60],10)}`)}
  ${group('Sessions',selectPref('Exercise length','seconds',[15,30,45,60],30)+selectPref('Rest','rest',[0,5,10,15,30],0)+toggle('prep','5 sec preparation')+toggle('countdown','3-2-1 countdown')+toggle('breath','Breathing pace')+toggle('holds','Smart hold times'),'The countdown beeps before each exercise ends and before switching sides (with Timer sounds on). Breathing pace guides 4 seconds in, 6 out during held stretches (8 out in Sleep Ready). Smart hold times give long holds more time and quick moves less.')}
  ${group('Sound & motion',toggle('sound','Timer sounds')+`<label class="setting test"><button type="button" class="pill" aria-label="Test sound" onclick="testSound(this)">Test sound</button><span class="tstat" aria-live="polite">Plays the countdown beeps</span></label>`+toggle('silentbeep','Beep in silent mode')+toggle('flash','Screen flash')+toggle('voice','Voice cues')+toggle('animation','Animations'),'Beep in silent mode plays timer sounds even with the ringer off (iPhone), and may pause music while you stretch. Screen flash pulses the screen at 3-2-1 and at each new move. Voice depends on your device. Reduced Motion also limits animation.')}
- ${group('Appearance',selectPref('Theme','theme',['Auto','Light','Dark'],'Auto')+selectPref('Accent','tint',['Terracotta','Sea','Sage','Sun'],tintMap[prefs.tint]||'Terracotta'))}
+ ${group('Appearance',selectPref('Theme','theme',['Auto','Light','Dark'],'Auto')+selectPref('Accent','tint',['Terracotta','Sea','Sage','Sun'],tintMap[prefs.tint]||'Terracotta')+`<label class="setting">Large text while stretching<input type="checkbox" role="switch" class="switch" ${prefs.bigtext?'checked':''} onchange="preference('bigtext',this.checked)"></label>`,'Large text makes the move name and instructions bigger still, for reading with the phone further away.')}
  <h4 class="gcap">Daily reminder</h4>${reminderPanel()}
  ${group('Backup & sync',syncRows()+'<button class="setting" onclick="exportData()">Export backup file<span>›</span></button><button class="setting" onclick="document.querySelector(\'#restore\').click()">Restore from file<span>›</span></button>','Cloud backup is end-to-end encrypted with your sync code and works across your devices. A backup file saves the same data on this device; keep it private.')}
  <input type="file" hidden id="restore" accept=".json,application/json" onchange="restoreData(this.files[0]);this.value=''">

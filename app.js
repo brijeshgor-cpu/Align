@@ -686,7 +686,7 @@ function step(i,mode='Move'){
  main.innerHTML=`<div class="player"><header>${btn('Close','exitSession()')}<b>${i+1} of ${sequence().length}</b>
  <button class="round" aria-label="Exercise information" onclick="info(${m})">ⓘ</button>
  ${hasVideo(m)?(cardMode()?'<button class="round" aria-label="Show movement" onclick="toggleArt(this)">▶</button>':'<button class="round" aria-label="Show still picture" onclick="toggleArt(this)">▧</button>'):''}</header>
- <div class="ring">${playerArt(m)}<div id="breath" hidden aria-hidden="true"><i></i><span></span></div></div><div><small>${moving?'':mode+' · Up next'}</small><h2>${moves[m][0]}</h2><p id="moveText">${moveText(m)}</p><b id="side" aria-live="polite"></b></div>
+ <div class="ring">${playerArt(m)}<div id="breath" hidden aria-hidden="true"><i></i><span></span></div></div><div><small>${moving?'':mode+' · Up next'}</small><h2>${moves[m][0]}</h2><p id="moveText"${moveText(m).replace(/<[^>]+>/g,'').length>130?' class="long"':''}>${moveText(m)}</p><b id="side" aria-live="polite"></b></div>
  <div><div id="time"></div>${moving?'<button class="pill" onclick="extend()">+10 sec</button>':'<button class="pill" onclick="step(index)">Start now</button>'}</div>
  <div class="controls">${btn('Back','step(Math.max(0,index-1))')}<button class="round" id="toggle" onclick="toggleTimer()"></button>${btn('Next',moving?'step(index+1)':'step(index)')}</div>
  ${moving&&next!==undefined?`<div class="nextMove">${art(next)}<div><small>Up next</small><br>${moves[next][0]}</div></div>`:''}</div>`

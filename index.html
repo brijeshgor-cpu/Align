@@ -471,10 +471,18 @@ h3.ih{font-size:16px;margin:14px 0 2px}dialog h3.ih:first-of-type{margin-top:4px
 .bkp b{display:block;font-size:16px;color:var(--text)}main .bkp p,.light main .bkp p{margin:3px 0 8px;font-size:14px;line-height:1.4;color:var(--muted)}
 .bkp .bkrow{display:flex;gap:6px;align-items:center}.bkp .bkgo{background:var(--accent);color:var(--ink);border:0;border-radius:99px;padding:9px 16px;font-weight:700;font-size:14px;margin:0}
 .bkp .bkno{background:none;border:0;box-shadow:none;color:var(--muted);font-size:14px;font-weight:600;padding:9px 8px;margin:0}
+/* v135 (owner): bigger, darker move name and instructions in the player, for reading from arm's length; the picture gives
+   way. body.bigtext (Settings → Appearance → Large text while stretching) goes bigger still. */
+.player h2{font-size:34px;line-height:1.15;margin:0}.player #moveText{font-size:22px;line-height:1.4;color:var(--text);max-width:380px;margin:10px auto 0}
+.player .ring{width:min(70vw,30svh,330px)}
+body.bigtext .player h2{font-size:40px}body.bigtext .player #moveText{font-size:26px;line-height:1.35}body.bigtext .player #side{font-size:20px}
+body.bigtext .player .ring{width:min(62vw,25svh,300px)}
+.player #moveText.long{font-size:19px}body.bigtext .player #moveText.long{font-size:22px}
+@media (max-height:700px){.player h2{font-size:30px}.player #moveText{font-size:20px}.player .ring{width:min(62vw,26svh)}body.bigtext .player h2{font-size:34px}body.bigtext .player #moveText{font-size:23px}body.bigtext .player .ring{width:min(54vw,21svh)}.player #moveText.long{font-size:17px}body.bigtext .player #moveText.long{font-size:20px}.player:has(#moveText.long) .ring{width:min(54vw,22svh)}body.bigtext .player:has(#moveText.long) .ring{width:min(44vw,16svh)}}
 </style>
 <main></main>
-<script src="library.js?v=134"></script>
-<script src="motion.js?v=134"></script>
-<script src="custom.js?v=134"></script>
-<script src="guide.js?v=134"></script><script src="personal.js?v=134"></script>
-<script src="content.js?v=134"></script><script src="programme.js?v=134"></script><script src="sync.js?v=134"></script><script src="help.js?v=134"></script><script src="app.js?v=134"></script></html>
+<script src="library.js?v=135"></script>
+<script src="motion.js?v=135"></script>
+<script src="custom.js?v=135"></script>
+<script src="guide.js?v=135"></script><script src="personal.js?v=135"></script>
+<script src="content.js?v=135"></script><script src="programme.js?v=135"></script><script src="sync.js?v=135"></script><script src="help.js?v=135"></script><script src="app.js?v=135"></script></html>

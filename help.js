@@ -47,7 +47,7 @@ const helpSections=[
 <li><b>Sessions:</b> exercise length, rest between exercises, the 5-second preparation, the 3-2-1 countdown, breathing pace and smart hold times (longer for deep stretches).</li>
 <li><b>Sound & motion:</b> timer sounds, beep in silent mode, screen flash, voice cues and animations.</li>
 <li><b>Reminders:</b> a daily notification at the time you choose.</li>
-<li><b>Appearance:</b> light, dark or automatic, and the accent colour.</li>
+<li><b>Appearance:</b> light, dark or automatic, the accent colour, and <b>Large text while stretching</b>, which makes the move name and instructions bigger still, for reading with the phone further away.</li>
 <li><b>Backup & sync:</b> keep your data safe in the cloud, or move it to a new phone, with your own code.</li>
 <li><b>About:</b> <b>About Align</b> (the about page, to share with friends), this guide, <b>Privacy</b> (what’s stored and where) and <b>Share anonymous usage</b>, which you can turn off.</li></ul>`],
  ['Good to know','install',`<ul><li><b>Add Align to your Home Screen</b> and open it from there, like an app.<br><b>iPhone:</b> Safari → Share → Add to Home Screen. Reminders only work this way, and the Home Screen app keeps its own data, separate from Safari’s.<br><b>Android:</b> Chrome → menu ⋮ → Add to Home screen (or Install app). Samsung Internet: menu ≡ → Add page to → Home screen. Your history carries over.</li>
