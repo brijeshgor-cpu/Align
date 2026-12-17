@@ -1056,3 +1056,8 @@ Owner chose Option A, next to the streak, a personal target, and celebrations wi
 ## v1.17 (build 153) — No line under the Home header (Claude, 17 December 2026)
 - Owner: removed the divider between the logo row and the greeting on Home (`header.home`); other pages keep theirs.
   help/home.webp, home2.webp updated.
+
+## v1.18 (build 154) — No line under page titles (Claude, 17 December 2026)
+- Owner: the divider under the header is gone on every page (Explore, Custom, Saved, Activity, the routine editor and
+  Select exercises), with the spacing tightened to match Home. Help screenshots score, custom, filters, filters2 and
+  history updated.
