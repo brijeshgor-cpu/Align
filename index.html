@@ -173,7 +173,7 @@ main .nudge p,main .nudge p b{flex:1;margin:0;line-height:1.3;color:var(--text)}
 .spots button{border:0;background:var(--s1);border-radius:16px;padding:12px 4px;font:inherit;font-weight:600;font-size:14px;color:var(--text);box-shadow:0 1px 4px var(--shadow);display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer}
 .spots svg{width:26px;height:26px;fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .nlinks{display:flex;justify-content:space-between;margin:14px 2px 0}.nlinks button{border:0;background:none;padding:6px 0;font:inherit;font-size:15px;font-weight:600;color:var(--accent);cursor:pointer}
-main .qt{margin:-2px 2px 18px;padding:1px 0 1px 14px;border-left:3px solid color-mix(in srgb,var(--accent) 55%,transparent)}main .qt q{display:block;font-family:Fraunces,Georgia,serif;font-style:italic;font-size:18px;line-height:1.35;color:var(--text);quotes:none}
+main .qt{margin:-4px 2px 12px;padding:0 0 0 11px;border-left:3px solid color-mix(in srgb,var(--accent) 55%,transparent)}main .qt q{display:block;font-family:Fraunces,Georgia,serif;font-style:italic;font-size:15px;line-height:1.3;color:var(--text);quotes:none}
 .wlhint{margin:12px 0 0!important;font-size:14px;color:var(--text)!important;font-weight:600}
 #welcome .pill.wlinst,#welcome .pill.wlcopy{margin-top:12px;background:var(--accent);color:var(--ink);padding:10px 22px;font-weight:700;border:0}.wlfine{text-align:center;font-size:12px;margin-top:12px}
 body .cta,.segments [aria-pressed=true],.done,.chips [aria-pressed=true],.tools [aria-pressed=true],#apply{background:var(--accent);color:var(--ink)}
@@ -319,7 +319,7 @@ nav .active:after{content:'';position:absolute;bottom:3px;width:5px;height:5px;b
 .wake span{font-size:13px;color:var(--muted);line-height:1.35}.wake small{display:block;font-size:12px;font-weight:600;letter-spacing:.4px;text-transform:uppercase;color:var(--accentText)}.wake b{display:block;font-size:17px;color:var(--text);margin:1px 0}
 .wake .pill{padding:10px 20px;font-weight:700}.wake.am .pill{background:var(--accent);color:var(--ink)}
 .light .wake{box-shadow:0 1px 5px var(--shadow)}
-main .greet,.light main .greet{margin:2px 2px 12px;font-family:Fraunces,Georgia,serif;font-size:26px;font-weight:600;letter-spacing:-.3px;line-height:1.2;color:var(--text)}
+main .greet,.light main .greet{margin:2px 2px 12px;font-family:Fraunces,Georgia,serif;font-size:22px;font-weight:600;letter-spacing:-.2px;line-height:1.2;color:var(--text)}
 /* v29 3-2-1 countdown over the player art */
 .player .ring{position:relative}
 #side{display:block;margin-top:8px}
@@ -465,7 +465,8 @@ em.lvl{display:block;font-style:normal;color:var(--accentText);margin-top:6px;fo
 .help section{padding-top:14px;scroll-margin-top:8px}.help h3{font-family:Fraunces,Georgia,serif;font-size:20px;margin:6px 0 6px}dialog.helpd .help p,dialog.helpd .help li{font-size:15px;line-height:1.5;color:var(--text);margin:0 0 8px}.help ul{padding-left:20px;margin:0 0 8px}
 .help img{display:block;width:min(100%,280px);margin:8px auto 6px;border-radius:18px;box-shadow:0 2px 12px var(--shadow,#0002);border:1px solid var(--line)}
 .brand .logo{display:flex;padding:0;width:1.05em;flex:none}.brand .logo svg{width:100%;height:auto}
-.goalline{margin:-4px 4px 14px;font-size:13px;color:var(--muted)}.goalline i{display:block;height:4px;border-radius:4px;background:var(--track);margin-top:6px;position:relative;overflow:hidden}.goalline i::after{content:'';position:absolute;inset:0 auto 0 0;width:var(--p);background:var(--accent);border-radius:4px}.goalline.met span{color:var(--accent);font-weight:600}
+.goalline{margin:-4px 4px 14px;font-size:13px;color:var(--muted)}.goalline i{display:block;height:4px;border-radius:4px;background:var(--track);margin-top:6px;position:relative;overflow:hidden}.goalline i::after{content:'';position:absolute;inset:0 auto 0 0;width:var(--p);background:var(--accent);border-radius:4px}.goalline span{display:flex;justify-content:space-between;gap:8px}.goalline span b{font-weight:600;color:var(--accentText)}
+.goalline.met span{display:block;color:var(--accent);font-weight:600}
 .ttag{font-style:normal;background:var(--accent);color:var(--ink);border-radius:20px;padding:2px 8px;margin-right:6px;font-size:11px;letter-spacing:.3px}.card .why{margin:-6px 0 10px;font-size:14px;opacity:.85}
 .row .rplay{flex:0 0 auto;width:auto;margin-left:auto;background:var(--accent);color:var(--ink);border-radius:20px;padding:7px 14px;font-weight:600;font-size:14px;flex:none}
 dialog.cele>header{display:none}.celebrate button.pill{background:var(--accent);color:var(--ink);padding:10px 30px;border:0}dialog.cele .celebrate{text-align:center;padding:8px 4px 4px;position:relative}.celebrate b{display:block;font-family:Fraunces,Georgia,serif;font-size:26px;margin:18px 0 8px}.celebrate p{margin:0 0 18px;color:var(--muted)}
@@ -506,11 +507,17 @@ body.bigtext .player .ring{width:min(62vw,25svh,300px)}
 .lifepick{display:flex;gap:8px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}.lifepick::-webkit-scrollbar{display:none}.lifepick button{flex:none;border-radius:20px;padding:9px 15px;background:var(--s2);color:var(--muted);font-size:14px;font-weight:600}.lifepick [aria-pressed=true]{background:var(--accent,var(--accent));color:var(--ink,var(--ink))}.light .lifepick button{background:var(--s2);color:var(--text)}
 .light .sportpick [aria-pressed=true],.light .lifepick [aria-pressed=true]{background:var(--accent);color:var(--ink)}
 .ttag.pkth{display:table;margin:0 0 8px}
-.tightchips.home{margin:4px 0 12px}.tightchips.home button.open{background:var(--accent);color:var(--ink);border-color:var(--accent)}.tightchips.home button.more{color:var(--muted)}.nlist.tightrecs{margin:0 0 8px}
+.tightchips.home{margin:4px 0 12px}.tightchips.home button.open{background:var(--accent);color:var(--ink);border-color:var(--accent)}.tightchips.home button.more{color:var(--muted)}
+.tightchips.home button.on::after{content:"";position:absolute;top:8px;right:9px;width:6px;height:6px;border-radius:50%;background:currentColor}
+.tightchips.home button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:8px 4px 9px}
+.tightchips .bfig{width:24px;height:32px;flex:none;fill:none;stroke:var(--muted);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;opacity:.75}
+.tightchips .bfig .hl{stroke:var(--accent);stroke-width:2.6;opacity:1}.tightchips .bfig .hd{fill:var(--accent);stroke:none}.tightchips .bfig .hf{fill:var(--accent);stroke:none;opacity:.9}
+.tightchips.home button.open .bfig{stroke:var(--ink)}.tightchips.home button.open .bfig .hl{stroke:var(--ink)}.tightchips.home button.open .bfig .hd,.tightchips.home button.open .bfig .hf{fill:var(--ink)}
+.tightchips.home button.more .bfig{stroke:var(--muted);stroke-width:2}.nlist.tightrecs{margin:0 0 8px}
 </style>
 <main></main>
-<script src="library.js?v=150"></script>
-<script src="motion.js?v=150"></script>
-<script src="custom.js?v=150"></script>
-<script src="guide.js?v=150"></script><script src="personal.js?v=150"></script>
-<script src="content.js?v=150"></script><script src="programme.js?v=150"></script><script src="sync.js?v=150"></script><script src="help.js?v=150"></script><script src="app.js?v=150"></script></html>
+<script src="library.js?v=151"></script>
+<script src="motion.js?v=151"></script>
+<script src="custom.js?v=151"></script>
+<script src="guide.js?v=151"></script><script src="personal.js?v=151"></script>
+<script src="content.js?v=151"></script><script src="programme.js?v=151"></script><script src="sync.js?v=151"></script><script src="help.js?v=151"></script><script src="app.js?v=151"></script></html>

@@ -1,7 +1,7 @@
 // Owner, 17 December 2026: the version people see is APP_VERSION, v1.0 from build 136, then v1.1, v1.2 … one step
 // every release (after v1.9 comes v1.10; v2.0 only when the owner says). BUILD is the internal release number that ?v=, the service worker's
 // cache and the anonymous usage stats use; it still goes up by one every release.
-const BUILD='150',APP_VERSION='1.14'
+const BUILD='151',APP_VERSION='1.15'
 const releaseLabel='Align v'+APP_VERSION+' · Updated <time datetime="2026-12-17">17 December 2026</time>'
 const prefs=JSON.parse(localStorage.getItem('align.preferences')||'{}')
 function preference(key,value){
@@ -207,7 +207,7 @@ function greetLine(){
 function homeGoal(){
  const goal=(prefs.goal||10)*60,done=historyLog.filter(x=>day(new Date(x.date))===day(new Date())).reduce((a,x)=>a+sessionSeconds(x),0),m=Math.round(done/60)
  if(done<=0)return ''
- return `<div class="goalline${done>=goal?' met':''}"><span>${done>=goal?`Daily goal reached ✓ · ${m} min today`:`${m} of ${goal/60} min today`}</span><i style="--p:${Math.min(100,Math.round(done/goal*100))}%"></i></div>`
+ return `<div class="goalline${done>=goal?' met':''}"><span>${done>=goal?`Daily goal reached ✓ · ${m} min today`:`${m} of ${goal/60} min today<b>${Math.max(1,Math.ceil((goal-done)/60))} min to go</b>`}</span><i style="--p:${Math.min(100,Math.round(done/goal*100))}%"></i></div>`
 }
 // The main card: the Reset in its window (or its ✓ line), otherwise the routine for now (heroCard).
 // A routine you haven't done in 30 days (never-done ones first), right for the time of day, different each day.
@@ -371,13 +371,20 @@ function homeMore(){
 }
 function homeSpots(){
  const spots=[[2020,'At my desk','<path d="M5 21v-6h14v6M7 15V9a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v6M5 12h2m10 0h2"/>'],[2021,'Standing','<circle cx="12" cy="4.5" r="2"/><path d="M12 7.5v7m0 0-3 6.5m3-6.5 3 6.5M7 10.5l5-2 5 2"/>'],[2022,'On the floor','<circle cx="5" cy="13" r="2"/><path d="M7.5 14h7l4 3.5M3 19h18M11 14l3-3"/>']]
- return `<h3 class="nh">Got 2 minutes? Where are you?</h3><div class="spots">${spots.map(([id,l,d])=>`<button onclick="track('tap','spot:${id}');detail(${id})"><svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>${l}</button>`).join('')}</div>`+homeTight()
+ return `<h3 class="nh">Got 2 minutes?</h3><div class="spots">${spots.map(([id,l,d])=>`<button onclick="track('tap','spot:${id}');detail(${id})"><svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>${l}</button>`).join('')}</div>`+homeTight()
 }
 // build 146 (owner: no text links on Home): "What feels tight?" is a 3×3 grid of body areas (areas you've said still feel
 // tight get a dot). Tapping one opens up to three routines for it underneath: the area's own routine, then the two built-in
 // routines whose moves work that area most (half or more of their moves), that suit the time of day. More areas opens the
 // Body Areas page. "Explore all" went: Explore is in the tab bar.
 const TIGHT_CHIPS=['Neck','Shoulders','Upper back','Lower back','Hips','Hamstrings','Wrists','Calves']
+// build 151: a small figure on each chip with the area marked (front view; back areas marked on the trunk)
+const BODY_FIG='<circle cx="12" cy="4" r="2.4"/><path d="M12 6.4V8M7.5 9h9M8.6 9l-.2 9h7.2l-.2-9M7.5 9 5.6 17M16.5 9l1.9 8M10 18l-.4 11.5M14 18l.4 11.5"/>'
+const TIGHT_ICON={Neck:'<rect class="hf" x="10.2" y="6" width="3.6" height="3.6" rx="1.4"/>',Shoulders:'<path class="hl" d="M6.8 9.4 8.4 9M17.2 9.4 15.6 9"/><circle class="hd" cx="7.4" cy="9.6" r="1.5"/><circle class="hd" cx="16.6" cy="9.6" r="1.5"/>',
+ 'Upper back':'<rect class="hf" x="9" y="9.6" width="6" height="3.8" rx="1"/>','Lower back':'<rect class="hf" x="9" y="13.8" width="6" height="3.6" rx="1"/>',
+ Hips:'<ellipse class="hf" cx="12" cy="18.4" rx="4" ry="1.7"/>',Hamstrings:'<path class="hl" d="M10 19.5 9.8 24.4M14 19.5l.2 4.9"/>',
+ Wrists:'<circle class="hd" cx="5.6" cy="17" r="1.5"/><circle class="hd" cx="18.4" cy="17" r="1.5"/>',Calves:'<path class="hl" d="M9.8 25.2 9.6 29M14.2 25.2l.2 3.8"/>'}
+const tightIcon=n=>`<svg class="bfig" viewBox="0 0 24 32" aria-hidden="true">${BODY_FIG}${TIGHT_ICON[n]||''}</svg>`
 let tightOpen=null
 // build 147 (owner: no repetition on Home): the two suggestions rotate daily. Each area's routines (a third or more of their
 // moves in the area, 2+ moves) are shuffled once and the list moves on two places a day, skipping any that don't suit the
@@ -405,7 +412,7 @@ function tightRecs(name,d=new Date()){
 }
 function homeTight(){
  const tight=new Set(tightAreas().map(k=>focusAreas[k][0]))
- const chips=TIGHT_CHIPS.map(n=>`<button class="${n===tightOpen?'open ':''}${tight.has(n)?'on':''}" aria-expanded="${n===tightOpen}" onclick="tightToggle('${n}')">${n}</button>`).join('')+`<button class="more" onclick="track('tap','tight:more');show(4)">More areas</button>`
+ const chips=TIGHT_CHIPS.map(n=>`<button class="${n===tightOpen?'open ':''}${tight.has(n)?'on':''}" aria-expanded="${n===tightOpen}" onclick="tightToggle('${n}')">${tightIcon(n)}<span>${n}</span></button>`).join('')+`<button class="more" onclick="track('tap','tight:more');show(4)"><svg class="bfig" viewBox="0 0 24 32" aria-hidden="true"><path d="M12 11v10M7 16h10"/></svg><span>More areas</span></button>`
  let recs=''
  if(tightOpen){const list=tightRecs(tightOpen)
   recs=`<div class="nlist tightrecs">${list.map((id,k)=>{const r=routines[id],sub=(k?(leadWhy[id]||'Works your '+tightOpen.toLowerCase()):'All '+tightOpen.toLowerCase()+' moves')+' · '+duration(r[1].length)

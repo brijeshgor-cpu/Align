@@ -1040,3 +1040,12 @@ Owner chose Option A, next to the streak, a personal target, and celebrations wi
   per year, all time). Points come from `pointsData().per` (the 60-a-day cap applies), minutes from `sessionSeconds`.
   The current day/month/year is outlined, future ones hatched. Tapping a day opens its sessions; a month opens it in the
   calendar. State: `chView`, `chOff`, `chUnit` (stored as `align.chUnit`). Help text and help/history.webp updated.
+
+## v1.15 (build 151) — Home polish (Claude, 17 December 2026)
+- Owner shared five UI suggestions; all built:
+  - greeting 26 → 22px; quote 18 → 15px with less space around it;
+  - the minutes line shows "N min to go" on the right until the daily goal is met;
+  - "Got 2 minutes? Where are you?" is now "Got 2 minutes?";
+  - What feels tight? chips have a small figure above the name with the area marked (`tightIcon()`, `BODY_FIG`,
+    `TIGHT_ICON` in personal.js); the "marked from feedback" dot moved to the chip's corner.
+- Help text and help/home.webp, home2.webp updated.
