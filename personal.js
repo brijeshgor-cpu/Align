@@ -1,7 +1,7 @@
 // Owner, 17 December 2026: the version people see is APP_VERSION, v1.0 from build 136, then v1.1, v1.2 … one step
 // every release (after v1.9 comes v1.10; v2.0 only when the owner says). BUILD is the internal release number that ?v=, the service worker's
 // cache and the anonymous usage stats use; it still goes up by one every release.
-const BUILD='139',APP_VERSION='1.3'
+const BUILD='140',APP_VERSION='1.4'
 const releaseLabel='Align v'+APP_VERSION+' · Updated <time datetime="2026-12-17">17 December 2026</time>'
 const prefs=JSON.parse(localStorage.getItem('align.preferences')||'{}')
 function preference(key,value){
@@ -286,7 +286,7 @@ function homeNudge(){
 // Up to three rows: resume, programme, today's routine (when the Reset has the main card), still tight, monthly
 // check-in, do again.
 function homeMore(){
- const rows=[],today=doneToday(),hero=resetNow()&&resetCard()
+ const rows=[]
  const row=(cls,pic,name,sub,act,btn='Start')=>`<div class="nrow ${cls}"><button class="ntap" onclick="${act}"><span class="t">${pic}</span><span class="nt"><b>${name}</b><small>${sub}</small></span></button><button class="nbtn" onclick="${act}">${btn}</button></div>`
  const last=readResume()
  if(last)rows.push(row('resume',art(last.steps[last.index]??last.steps[0]),routines[last.id][0],`Resume · ${last.index+1} of ${last.steps.length}`,'resumeLast()','Resume'))
@@ -294,11 +294,11 @@ function homeMore(){
  if(p){const x=programmes[p.g],done=progDone(p),total=progTotal(p)
   if(done>=total)rows.push(row('prog on',art(1),x.name+' complete ★','See your progress','progOverview()','Open'))
   else if(!progSessions(p).some(s=>day(new Date(s.date))===day(new Date()))){const plan=progPlan(p);rows.push(row('prog on',art(x.cover??1),x.name,`Day ${plan.d+1} of ${total} · ${plan.minutes} min`,'progOpen()'))}}
- if(hero){const t=topPick();if(!t.finished)rows.push(row('pick',art(covers[t.id]??routines[t.id][1][0]),routines[t.id][0],`${t.time?(t.slot==='morning'?'This morning':'Tonight'):'Today’s routine'} · ${duration(routines[t.id][1].length)}`,`detail(${t.id});start()`))}
  if(flexDue()&&flexChecks().length)rows.push(row('flex','<i class="art"></i>','Monthly check-in','2 minutes, 4 questions','checkIn()'))
  if(!rows.length)return ''
  // build 138 (owner): no heading and no suggestion rows (Still tight, New for you, Do again overlapped Today's picks);
- // only things waiting for you: resume, programme session, today's routine while the Reset has the main card, check-in.
+ // only things waiting for you: resume, programme session, check-in. Build 140 (owner): nothing else, so most days it's empty
+ // (the "today's routine" row went: it showed Wake Up in Bed at 11:49 during the mid-morning Reset).
  return `<div class="nlist tasks">${rows.slice(0,3).join('')}</div>`
 }
 function homeSpots(){

@@ -382,6 +382,18 @@ const server = http.createServer((req, res) => {
     })
     if (!/4 of 10 min/.test(r.line) || !r.again || !r.install || !r.install2 || !r.recap || r.ms !== 'streak7' || !r.dlg || !r.again2) throw Error(JSON.stringify(r))
   })
+  await step('waiting list is empty when nothing is waiting, even while the Reset has the main card (build 140)', async () => {
+    const r = await page.evaluate(() => {
+      const k = readResume, keep = ['align.checks', 'align.checksReset', 'align.programme'].map(x => [x, localStorage.getItem(x)]), RD = Date, t = new RD(2026, 11, 17, 11, 49).getTime(), off = t - RD.now()
+      window.Date = class extends RD { constructor(...a) { super(...(a.length ? a : [RD.now() + off])) } static now() { return RD.now() + off } }
+      readResume = () => null; localStorage.removeItem('align.programme'); localStorage.removeItem('align.checksReset'); localStorage['align.checks'] = JSON.stringify([{ date: Date.now(), s: [2, 2, 2, 2] }])
+      const empty = homeMore() === ''
+      readResume = () => ({ id: 2, steps: routines[2][1], index: 1 }); const one = (homeMore().match(/nrow/g) || []).length
+      ;readResume = k; window.Date = RD; keep.forEach(([x, v]) => v == null ? localStorage.removeItem(x) : localStorage.setItem(x, v)); show(0)
+      return { empty, one }
+    })
+    if (!r.empty || r.one !== 1) throw Error(JSON.stringify(r))
+  })
   await step('tapping an exercise in a routine opens its guide; the heart does not', async () => {
     const r = await page.evaluate(() => {
       detail(2); const row = document.querySelector('main .row.tapx'), name = row.querySelector('span').childNodes[0].textContent

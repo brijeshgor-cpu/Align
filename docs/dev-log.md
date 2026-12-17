@@ -940,3 +940,9 @@ Owner chose Option A, next to the streak, a personal target, and celebrations wi
   routines go to different weekends.
 - check.cjs: new Everyday life step (50 unique, all in the picks pool, any time of day, ≤8 min, unique names across all
   routines, picker switches); the picks step now also checks 68+ unique per fortnight.
+
+## v1.4 (build 140) — Waiting list: only resume, programme, check-in (Claude, 17 December 2026)
+- Owner (screenshot at 11:49: "Wake Up in Bed · This morning" under Today's picks): if nothing is paused, no programme is
+  running and the check-in isn't due, nothing should show. The "today's routine" row (shown while the Reset had the main
+  card) is removed from `homeMore()`; the list now holds only Resume, the programme's session and the monthly check-in.
+- check.cjs: new step (11:49, nothing waiting → empty; a paused routine → one row). Help text and "Further down Home" picture updated.
