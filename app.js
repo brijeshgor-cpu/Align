@@ -449,6 +449,7 @@ function activity(){
 const offByDefault=['silentbeep']
 function enabled(key){const v=localStorage.getItem('align.'+key);return v===null?!offByDefault.includes(key):v!=='false'}
 function show(i=page){
+ areaDaily()
  const back=arguments.length===0
  if(!back&&i!==page)track('view',routes[i]||String(i))
  if(!back){
@@ -657,6 +658,21 @@ function areaOptions(i){
  const b=(areaBase[i]??=routines[i][1].slice()).length*30
  const area=focusAreas.find(a=>a[1]===i),pool=new Set([...areaBase[i],...area[2].filter(m=>moves[m])]).size
  return (b>=300?[b,600,900]:[b,300,600]).filter((t,k)=>!k||t<=pool*60) // holds stay at 60 sec or less
+}
+// build 148 (owner: keep them fresh): each area routine gets a new set of moves every day, the same number as its original,
+// drawn from the original moves plus the area's others (no cardio or balance), ordered standing → seated → floor. Each
+// area's moves are shuffled once and each day takes the next block, so consecutive days share no moves when the area has
+// at least twice as many (Hands, Inner thighs and Arms have fewer, so a few repeat). Longer lengths still add more.
+const AREA_ORIG={};let AREA_DAY=null
+function areaDaily(d=new Date()){
+ const n=dayNum(d);if(AREA_DAY===n)return;AREA_DAY=n
+ const T=choices.Type,no=new Set([...T.Cardio,...T.Balance])
+ for(const a of focusAreas){const id=a[1];if(id===2||!routines[id])continue
+  const base=AREA_ORIG[id]??=routines[id][1].slice(),N=base.length
+  const pool=seededShuffle([...new Set([...base,...a[2]])].filter(m=>moves[m]&&hasVideo(m)&&!no.has(m)).sort((x,y)=>x-y),id*13+5)
+  if(pool.length<=N)continue
+  const start=(n*N)%pool.length,list=[];for(let k=0;k<N;k++)list.push(pool[(start+k)%pool.length])
+  routines[id][1]=byPosition(list);delete areaBase[id]}
 }
 function areaApply(i,t){
  const base=areaBase[i]??=routines[i][1].slice()

@@ -1016,3 +1016,11 @@ Owner chose Option A, next to the streak, a personal target, and celebrations wi
   skips today's picks and routines done today. Pools: Neck 19, Shoulders 31, Upper back 23, Lower back 33, Hips 11,
   Wrists 8, Calves 12 → a full cycle before repeats. Hamstrings has 2 (repeats rather than showing nothing).
 - The area's own routine stays first. check.cjs: no overlap with the day before (4 days, 7 areas), none of today's picks.
+
+## v1.12 (build 148) — Area routines change daily (Claude, 17 December 2026)
+- Owner: keep the area routines fresh. `areaDaily()` (app.js, called at the start of `show()`, once a day): each of the 17
+  area routines (not Whole body) gets a new list of its original length, from its original moves plus the area's moves
+  (`focusAreas`), without cardio or balance, ordered by `byPosition`. Each area's pool is shuffled once; day n takes the next
+  block of N, so consecutive days share nothing when the pool is 2N+ (Hands 12/10, Inner thighs 12/10, Arms 17/12, Neck
+  14/8, Core 14/9 and a few others overlap partly). `areaBase` is reset so "How long have you got" builds on today's set.
+- Saved area routines and programmes that use them follow the day's set. check.cjs step added.

@@ -416,6 +416,23 @@ const server = http.createServer((req, res) => {
     })
     if (r.bad.length || r.open < 2 || r.pressed !== 'Neck' || !r.closed) throw Error(JSON.stringify(r))
   })
+  await step('area routines change daily (build 148): same length, area moves only, in order, no cardio/balance, little overlap with the day before', async () => {
+    const r = await page.evaluate(() => {
+      const bad = [], T = choices.Type, no = new Set([...T.Cardio, ...T.Balance]), P = choices.Position, rank = m => P.Standing.includes(m) ? 0 : P.Seated.includes(m) ? 1 : 2, at = k => { AREA_DAY = null; areaDaily(new Date(2027, 0, 11 + k, 12)); return Object.fromEntries(focusAreas.filter(a => a[1] !== 2).map(a => [a[1], routines[a[1]][1].slice()])) }
+      const d0 = at(0), d1 = at(1)
+      for (const a of focusAreas.filter(a => a[1] !== 2)) {
+        const id = a[1], l = d1[id], ok = new Set([...AREA_ORIG[id], ...a[2]])
+        if (l.length !== AREA_ORIG[id].length || new Set(l).size !== l.length || l.some(m => !ok.has(m) || no.has(m))) bad.push(a[0] + ' moves')
+        if (l.some((m, k) => k && rank(m) < rank(l[k - 1]))) bad.push(a[0] + ' order')
+        const same = l.filter(m => d0[id].includes(m)).length, pool = [...ok].filter(m => moves[m] && hasVideo(m) && !no.has(m)).length
+        if (pool >= 2 * l.length ? same : same > l.length - (pool - l.length)) bad.push(a[0] + ' overlap ' + same)
+      }
+      const changed = focusAreas.filter(a => a[1] !== 2).filter(a => d0[a[1]].join() !== d1[a[1]].join()).length
+      AREA_DAY = null; areaDaily(); show(0)
+      return { bad: bad.slice(0, 6), changed }
+    })
+    if (r.bad.length || r.changed < 15) throw Error(JSON.stringify(r))
+  })
   await step('tapping an exercise in a routine opens its guide; the heart does not', async () => {
     const r = await page.evaluate(() => {
       detail(2); const row = document.querySelector('main .row.tapx'), name = row.querySelector('span').childNodes[0].textContent
