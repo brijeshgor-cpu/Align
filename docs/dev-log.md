@@ -1150,3 +1150,6 @@ Owner agreed all seven suggestions:
 6. Build's "No floor" option is gone (Any, Standing, Sitting, Floor); a saved "No floor" falls back to Any.
 7. While a programme is running, a "Your programme" strip (`progStrip()`) with Continue sits under the line on every Explore tab except Programmes.
 - Help: new "Getting around Explore"; Build and Exercises text updated; screenshots retaken (new `help/exercises.webp`). check.cjs: new step "Explore polish (build 167)".
+
+## v1.32 (build 168) — Started programme only on Home and Programmes (Claude, 17 December 2026)
+- Owner: the "Your programme" strip (v1.31) is no longer drawn on Build, Routines, Areas or Exercises. A started programme shows on Home (its card) and at the top of Explore → Programmes only. check.cjs step updated; help text updated.

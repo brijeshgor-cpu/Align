@@ -242,8 +242,8 @@ const server = http.createServer((req, res) => {
       if (!ids.length || ids.some(m => !focusAreas[areaIdx('Neck')][2].includes(m) || !choices.Position.Seated.includes(m)) || document.querySelectorAll('.gallery article').length !== ids.length) bad.push('ex filter')
       xfSet('t', 'Cardio'); if (document.querySelector('.gallery') || !document.querySelector('.wfempty .pill')) bad.push('ex empty')
       document.querySelector('.wfhead .pill').click(); if (XF.a !== -1 || XF.t !== 'Any') bad.push('ex clear')
-      localStorage.setItem('align.programme', JSON.stringify({ g: 0, start: Date.now(), days: 5, floor: true })); show(1); const strip = document.querySelector('.xprog'); show(8); const none = !document.querySelector('.xprog')
-      if (!strip || !/Touch Your Toes · Day 1 of 15/.test(strip.innerText) || !none) bad.push('strip')
+      localStorage.setItem('align.programme', JSON.stringify({ g: 0, start: Date.now(), days: 5, floor: true })); const off = exploreTabs.filter(t => t !== 8).every(t => (show(t), !document.querySelector('.xprog'))); show(8); const mine = /Touch Your Toes/i.test(document.querySelector('main').innerText) && !!document.querySelector('main .prog'); show(0); const home = /Touch Your Toes/i.test(document.querySelector('main').innerText)
+      if (!off || !mine || !home) bad.push('programme only on Home and Programmes ' + [off, mine, home])
       if (kp) localStorage.setItem('align.programme', kp); else localStorage.removeItem('align.programme'); localStorage.removeItem('align.xf'); XF = { a: -1, p: 'Any', t: 'Any' }; localStorage.removeItem('align.xtab'); show(0)
       return bad
     })

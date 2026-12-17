@@ -441,6 +441,7 @@ function exHTML(match){
  <div class="wfhead"><b>${list.length} exercise${list.length===1?'':'s'}</b>${any?'<button class="pill sm" onclick="XF={a:-1,p:\'Any\',t:\'Any\'};localStorage.setItem(\'align.xf\',JSON.stringify(XF));results()">Clear</button>':''}</div>
  ${list.length?exerciseTiles(list):`<div class="wfempty"><p>No exercises match all three.</p>${XF.t!=='Any'?`<button class="pill" onclick="xfSet('t','Any')">Any kind</button>`:''}${XF.p!=='Any'?`<button class="pill" onclick="xfSet('p','Any')">Any place</button>`:''}${XF.a>=0?`<button class="pill" onclick="xfSet('a',-1)">Any area</button>`:''}</div>`}`
 }
+// v1.32 (owner): a started programme shows on Home and in Programmes only, so this strip is no longer drawn.
 function progStrip(){const p=readProg();if(!p)return '';const done=progDone(p),total=progTotal(p);if(done>=total)return ''
  const plan=progPlan(p),today=progSessions(p).some(x=>day(new Date(x.date))===day(new Date()))
  return `<div class="xprog"><button class="xpgo" onclick="progOverview()"><small>Your programme</small><b>${programmes[p.g].name} · Day ${plan.d+1} of ${total}</b></button>${today?'<span class="xpok">Done today ✓</span>':'<button class="pill sm" onclick="progOpen()">Continue</button>'}</div>`}
@@ -649,7 +650,7 @@ function show(i=page){
  let html=i===0?home():'<header><h1>'+routes[active]+'</h1></header>'
  if(active===1){
   const labels=['Build','Routines','Programmes','Areas','Exercises']
-  html+=segments(labels,exploreTabs.indexOf(i),'explore').replace('class="segments"','class="segments xtabs"')+`<p class="xlead">${XLEAD[i]}</p>`+(i!==8?progStrip():'')+(i===7?buildPage():i===8?progPage():i===4?'<section id="results"></section>':
+  html+=segments(labels,exploreTabs.indexOf(i),'explore').replace('class="segments"','class="segments xtabs"')+`<p class="xlead">${XLEAD[i]}</p>`+(i===7?buildPage():i===8?progPage():i===4?'<section id="results"></section>':
    `<label>${icon('Search')}<input type="search" placeholder="Search ${labels[exploreTabs.indexOf(i)].toLowerCase()}" oninput="query=this.value;results()"></label><section id="results"></section>`)
  }
  if(i===2)html+=savedSection()
