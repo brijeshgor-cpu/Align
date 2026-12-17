@@ -1,7 +1,7 @@
 // Owner, 17 December 2026: the version people see is APP_VERSION, v1.0 from build 136, then v1.1, v1.2 … one step
 // every release (after v1.9 comes v1.10; v2.0 only when the owner says). BUILD is the internal release number that ?v=, the service worker's
 // cache and the anonymous usage stats use; it still goes up by one every release.
-const BUILD='168',APP_VERSION='1.32'
+const BUILD='169',APP_VERSION='1.33'
 const releaseLabel='Align v'+APP_VERSION+' · Updated <time datetime="2026-12-17">17 December 2026</time>'
 const prefs=JSON.parse(localStorage.getItem('align.preferences')||'{}')
 function preference(key,value){
@@ -355,13 +355,14 @@ function homeNudge(){
 // check-in, do again.
 function homeMore(){
  const rows=[]
- const row=(cls,pic,name,sub,act,btn='Start')=>`<div class="nrow ${cls}"><button class="ntap" onclick="${act}"><span class="t">${pic}</span><span class="nt"><b>${name}</b><small>${sub}</small></span></button><button class="nbtn" onclick="${act}">${btn}</button></div>`
+ // v1.33 (owner): rows with rm can be swiped left to remove (resume: forget the paused session; programme: end it).
+ const row=(cls,pic,name,sub,act,btn='Start',rm='')=>`<div class="nrow ${cls}${rm?' swr':''}"${rm?` data-rm="${rm}"`:''}><div class="nsw"><button class="ntap" onclick="${act}"><span class="t">${pic}</span><span class="nt"><b>${name}</b><small>${sub}</small></span></button><button class="nbtn" onclick="${act}">${btn}</button></div>${rm?`<button class="nrm" onclick="${rm}" aria-label="Remove ${name}">Remove</button>`:''}</div>`
  const last=readResume()
- if(last)rows.push(row('resume',art(last.steps[last.index]??last.steps[0]),routines[last.id][0],`Resume · ${last.index+1} of ${last.steps.length}`,'resumeLast()','Resume'))
+ if(last)rows.push(row('resume',art(last.steps[last.index]??last.steps[0]),routines[last.id][0],`Resume · ${last.index+1} of ${last.steps.length}`,'resumeLast()','Resume','rmResume()'))
  const p=readProg()
  if(p){const x=programmes[p.g],done=progDone(p),total=progTotal(p)
-  if(done>=total)rows.push(row('prog on',art(1),x.name+' complete ★','See your progress','progOverview()','Open'))
-  else if(!progSessions(p).some(s=>day(new Date(s.date))===day(new Date()))){const plan=progPlan(p);rows.push(row('prog on',art(x.cover??1),x.name,`Day ${plan.d+1} of ${total} · ${plan.minutes} min`,'progOpen()'))}}
+  if(done>=total)rows.push(row('prog on',art(1),x.name+' complete ★','See your progress','progOverview()','Open','rmProg()'))
+  else if(!progSessions(p).some(s=>day(new Date(s.date))===day(new Date()))){const plan=progPlan(p);rows.push(row('prog on',art(x.cover??1),x.name,`Day ${plan.d+1} of ${total} · ${plan.minutes} min`,'progOpen()','Start','rmProg()'))}}
  if(flexDue()&&flexChecks().length)rows.push(row('flex','<i class="art"></i>','Monthly check-in','2 minutes, 4 questions','checkIn()'))
  if(!rows.length)return ''
  // build 138 (owner): no heading and no suggestion rows (Still tight, New for you, Do again overlapped Today's picks);
@@ -369,6 +370,31 @@ function homeMore(){
  // (the "today's routine" row went: it showed Wake Up in Bed at 11:49 during the mid-morning Reset).
  return `<div class="nlist tasks">${rows.slice(0,3).join('')}</div>`
 }
+function homeMoreDraw(){const e=document.querySelector('main .nlist.tasks');if(!e)return show(0);const h=homeMore();if(h){e.outerHTML=h;wireRowSwipe()}else e.remove()}
+function rmResume(){track('tap','rm:resume');localStorage.removeItem('align.resume');homeMoreDraw()}
+function rmProg(){const p=readProg();if(!p)return homeMoreDraw()
+ const done=progDone(p)>=progTotal(p)
+ if(!done&&!confirm(`Remove ${programmes[p.g].name}? This ends the programme. Sessions you’ve done stay in your history.`)){rowClose();return}
+ track('tap','rm:prog');saveProg(null);homeMoreDraw()}
+let SW_OPEN=null
+function rowClose(){if(SW_OPEN){SW_OPEN.style.transform='';SW_OPEN.closest('.nrow').style.setProperty('--rv','0px');SW_OPEN.closest('.nrow').classList.remove('open');SW_OPEN=null}}
+function wireRowSwipe(){
+ document.querySelectorAll('main .nrow.swr').forEach(r=>{const s=r.querySelector('.nsw');if(s.dataset.w)return;s.dataset.w=1
+  let x0,y0,dx=0,mode=null,base=0
+  const set=v=>{s.style.transform=v?`translateX(${v}px)`:'';r.style.setProperty('--rv',Math.max(0,-v)+'px')}
+  s.addEventListener('pointerdown',e=>{if(e.button)return;x0=e.clientX;y0=e.clientY;dx=0;mode=null;base=r.classList.contains('open')?-96:0;s.style.transition='none';r.classList.add('dg')})
+  s.addEventListener('pointermove',e=>{if(x0==null)return;const mx=e.clientX-x0,my=e.clientY-y0
+   if(!mode){if(Math.abs(mx)<8&&Math.abs(my)<8)return;mode=Math.abs(mx)>Math.abs(my)*1.2?'x':'y';if(mode==='x'){if(SW_OPEN&&SW_OPEN!==s)rowClose();try{s.setPointerCapture(e.pointerId)}catch{}}}
+   if(mode!=='x')return;dx=Math.min(0,base+mx);set(dx)})
+  const end=()=>{if(x0==null)return;x0=null;s.style.transition='';r.classList.remove('dg');if(mode!=='x')return
+   r.dataset.drag=1;setTimeout(()=>delete r.dataset.drag,350)
+   if(dx<-Math.min(180,r.offsetWidth*.55)){set(-r.offsetWidth);setTimeout(()=>Function(r.dataset.rm)(),180);return}
+   if(dx<-48){set(-96);r.classList.add('open');SW_OPEN=s}else{set(0);r.classList.remove('open');if(SW_OPEN===s)SW_OPEN=null}}
+  s.addEventListener('pointerup',end);s.addEventListener('pointercancel',end)
+  s.addEventListener('click',e=>{if(r.dataset.drag||r.classList.contains('open')){e.stopPropagation();e.preventDefault();if(!r.dataset.drag)rowClose()}},true)
+ })
+}
+document.addEventListener('pointerdown',e=>{if(SW_OPEN&&!e.target.closest('.nrow.open'))rowClose()},true)
 function homeSpots(){
  const spots=[[2020,'At my desk','<path d="M5 21v-6h14v6M7 15V9a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v6M5 12h2m10 0h2"/>'],[2021,'Standing','<circle cx="12" cy="4.5" r="2"/><path d="M12 7.5v7m0 0-3 6.5m3-6.5 3 6.5M7 10.5l5-2 5 2"/>'],[2022,'On the floor','<circle cx="5" cy="13" r="2"/><path d="M7.5 14h7l4 3.5M3 19h18M11 14l3-3"/>']]
  return `<h3 class="nh">Got 2 minutes?</h3><div class="spots">${spots.map(([id,l,d])=>`<button onclick="track('tap','spot:${id}');detail(${id})"><svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>${l}</button>`).join('')}</div>`+homeTight()

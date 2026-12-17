@@ -1153,3 +1153,8 @@ Owner agreed all seven suggestions:
 
 ## v1.32 (build 168) — Started programme only on Home and Programmes (Claude, 17 December 2026)
 - Owner: the "Your programme" strip (v1.31) is no longer drawn on Build, Routines, Areas or Exercises. A started programme shows on Home (its card) and at the top of Explore → Programmes only. check.cjs step updated; help text updated.
+
+## v1.33 (build 169) — Swipe to remove on Home (Claude, 17 December 2026)
+- Owner: the resume row and the programme row under Today's picks can be removed. Swipe left to reveal a red Remove button, or swipe most of the way across to remove at once (`wireRowSwipe()`, pointer events, `touch-action: pan-y` so vertical scrolling still works; a tap elsewhere closes an open row; a drag never clicks).
+- Resume: forgets the paused session (`rmResume`). Programme: ends it after a confirm (`rmProg`, finished ones without asking); sessions stay in history. Only the list redraws (`homeMoreDraw`), so the page doesn't jump. The monthly check-in row isn't swipeable.
+- Help (Further down Home) explains it. check.cjs: new step "Home (build 169)".

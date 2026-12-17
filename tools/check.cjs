@@ -249,6 +249,20 @@ const server = http.createServer((req, res) => {
     })
     if (r.length) throw Error(r.join(' / '))
   })
+  await step('Home (build 169): resume and programme rows have a Remove button that clears them', async () => {
+    const r = await page.evaluate(() => {
+      const kp = localStorage.getItem('align.programme'), kr = localStorage.getItem('align.resume'), kc = window.confirm; window.confirm = () => true
+      const id = routines.findIndex(x => x && x[0] === 'Bird Dog Hold')
+      localStorage.setItem('align.resume', JSON.stringify({ id, steps: routines[id][1], index: 0, seconds: 30, completed: [], elapsed: {} }))
+      localStorage.setItem('align.programme', JSON.stringify({ g: 6, start: Date.now() - 864e5, days: 3, floor: true })); show(0)
+      const rows = document.querySelectorAll('main .nrow.swr').length, btns = document.querySelectorAll('main .nrow.swr .nrm').length
+      document.querySelector('.nrow.resume .nrm').click(); const resume = localStorage.getItem('align.resume'), left = document.querySelectorAll('main .nrow.swr').length
+      document.querySelector('.nrow.swr .nrm').click(); const prog = readProg()
+      window.confirm = kc; if (kp) localStorage.setItem('align.programme', kp); else localStorage.removeItem('align.programme'); if (kr) localStorage.setItem('align.resume', kr); else localStorage.removeItem('align.resume'); show(0)
+      return { rows, btns, resume, left, prog }
+    })
+    if (r.rows !== 2 || r.btns !== 2 || r.resume || r.left !== 1 || r.prog) throw Error(JSON.stringify(r))
+  })
   await step('Everyday life: 50 routines in four groups, in Explore categories, all in Today\'s picks', async () => {
     await page.evaluate(() => { query = ''; posPick = 0; show(1) }); await page.waitForTimeout(200)
     const r = await page.evaluate(() => {

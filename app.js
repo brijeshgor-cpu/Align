@@ -658,7 +658,7 @@ function show(i=page){
  if(i===6)html+=customSection()
  const nav=[0,1,6,2,3].map(j=>`<button aria-label="${routes[j]}" class="${active===j?'active':''}" onclick="${j===1?'exploreLast()':`show(${j})`}">${icon(routes[j])}<span>${routes[j]}</span></button>`).join('')
  main.innerHTML=html+'<footer onclick="devTap()">'+releaseLabel+'<br>Developed by BG27</footer><nav>'+nav+'</nav>'
- if(i===0){logoOnOpen();setTimeout(celebrate,900)}
+ if(i===0){logoOnOpen();setTimeout(celebrate,900);wireRowSwipe()}
  if(i===4)results()
  if(active===1&&i!==7&&i!==8&&i!==4){document.querySelector('input').value=query;results()}
  if(i===6)customCards()
