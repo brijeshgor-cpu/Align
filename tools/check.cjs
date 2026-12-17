@@ -563,24 +563,27 @@ const server = http.createServer((req, res) => {
     const r = await page.evaluate(() => [clock12(14 * 60), clock12(17 * 60 + 30), clock12(10 * 60), clock12(12 * 60), clock12(0)].join(','))
     if (r !== '2pm,5:30pm,10am,12pm,12am') throw Error(r)
   })
-  await step('Align Reset: three windows, 4 suitable moves in one place, Not now and Done', async () => {
+  await step('Align Reset: Desk Reset 11–1, Get Up & Move 3–5, evening 5:30–7:30; 4 moves in one place, varied daily; Not now and Done', async () => {
     const r = await page.evaluate(() => {
       const at = (h, m) => { const d = new Date(2026, 11, 17, h, m); return resetNow(d)?.k || '-' }
-      const win = [at(9, 59), at(10, 0), at(11, 59), at(12, 0), at(14, 0), at(16, 29), at(16, 30), at(17, 30), at(19, 29), at(19, 30)].join()
+      const win = [at(10, 59), at(11, 0), at(12, 59), at(13, 0), at(15, 0), at(16, 59), at(17, 0), at(17, 30), at(19, 29), at(19, 30)].join()
       const T = choices.Type, bad = new Set([...T.Strength, ...T.Cardio, ...T.Balance])
-      const picks = RESET.map(x => { const l = resetMoves(x, new Date(2026, 11, 17, 12)); return l.length === 4 && new Set(l).size === 4 && l.every(m => choices.Position[x.pos].includes(m) && !bad.has(m)) })
+      const picks = RESET.map(x => { const l = resetMoves(x, new Date(2026, 11, 17, 12)); return l.length === 4 && new Set(l).size === 4 && l.every(m => choices.Position[x.pos].includes(m) && (x.pick ? x.pick.some(g => g.includes(m)) : !bad.has(m))) })
+      const varied = RESET.map(x => new Set(Array.from({ length: 7 }, (_, k) => resetMoves(x, new Date(2026, 11, 14 + k, 12)).join())).size >= 6 && new Set(Array.from({ length: 5 }, (_, k) => resetHead(x, new Date(2026, 11, 14 + k)))).size >= (Array.isArray(x.head) ? 5 : 1))
+      const noRepeat = RESET.filter(x => x.pick).every(x => Array.from({ length: 10 }, (_, k) => { const a = resetMoves(x, new Date(2026, 11, 14 + k, 12)), b = resetMoves(x, new Date(2026, 11, 15 + k, 12)); return a.every(m => !b.includes(m)) }).every(Boolean))
+      const moveGroups = (() => { const l = resetMoves(RESET[1], new Date(2026, 11, 17, 15)); return RESET[1].pick.every((g, i) => g.includes(l[i])) })()
       const same = resetMoves(RESET[1], new Date(2026, 11, 17, 15)).join() === resetMoves(RESET[1], new Date(2026, 11, 17, 15, 40)).join()
       const real = resetNow, keepH = JSON.stringify(historyLog), keepS = localStorage['align.rstSkip']
       window.resetNow = () => RESET[1]; localStorage.removeItem('align.rstSkip'); historyLog.length = 0; show(0)
       const card = !!document.querySelector('main .rst .rst-go'), label = 'Also today'
       window.track = window.track || (() => {}); resetSkip('aft'); show(0); const skipped = !document.querySelector('main .rst')
       localStorage.removeItem('align.rstSkip'); historyLog.push({ id: 2031, date: Date.now(), seconds: 120, steps: 4, mv: routines[2031][1] }); show(0)
-      const done = /Afternoon reset done/.test(document.querySelector('main .rst-done')?.textContent || ''), named = sessionName(historyLog.at(-1))
+      const done = /Move break done/.test(document.querySelector('main .rst-done')?.textContent || ''), named = sessionName(historyLog.at(-1))
       window.resetNow = () => null; show(0); const none = !document.querySelector('main .rst')
       window.resetNow = real; historyLog.length = 0; historyLog.push(...JSON.parse(keepH)); if (keepS) localStorage['align.rstSkip'] = keepS; else localStorage.removeItem('align.rstSkip'); show(0)
-      return { win, picks: picks.join(), same, card, label, skipped, done, named, none }
+      return { win, picks: picks.join(), varied: varied.join(), moveGroups, noRepeat, same, card, label, skipped, done, named, none }
     })
-    if (r.win !== '-,mid,mid,-,aft,aft,-,eve,eve,-' || r.picks !== 'true,true,true' || !r.same || !r.card || r.label !== 'Also today' || !r.skipped || !r.done || r.named !== 'Afternoon Reset' || !r.none) throw Error(JSON.stringify(r))
+    if (r.win !== '-,mid,mid,-,aft,aft,-,eve,eve,-' || r.picks !== 'true,true,true' || r.varied !== 'true,true,true' || !r.moveGroups || !r.noRepeat || !r.same || !r.card || r.label !== 'Also today' || !r.skipped || !r.done || r.named !== 'Get Up & Move' || !r.none) throw Error(JSON.stringify(r))
   })
   await step('time of day: morning routines only before noon, bedtime ones only from 6pm; a quote every 2 hours', async () => {
     const r = await page.evaluate(() => {

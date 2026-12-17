@@ -974,3 +974,15 @@ Owner chose Option A, next to the streak, a personal target, and celebrations wi
 ## v1.7 (build 143) — Reset ✓ line says "2pm", not "14" (Claude, 17 December 2026)
 - Owner: "Your afternoon reset is ready from 14." The time came from `toLocaleTimeString`, which is 24-hour on UK phones
   ("14:00"), and ":00" was then trimmed. New `clock12(minutes)` always gives "2pm" / "5:30pm". check.cjs step added.
+
+## v1.8 (build 144) — Desk Reset at 11am, Move break at 3pm (Claude, 17 December 2026)
+- Owner: a desk-related 2-minute Reset around 11am and a get-up-and-move one around 3pm, varied daily. Chosen: reshape the two
+  existing Resets, windows 11am–1pm and 3–5pm (evening 5:30–7:30pm unchanged).
+- `RESET` mid → **Desk Reset** (seated; groups neck, hands & wrists, upper back & chest, spine), aft → **Move break** /
+  "Get Up & Move" (standing; groups march/step, arms, legs, spine; livelier moves such as low-impact jacks and mini squats
+  are allowed here only). `r.pick` groups replace the area draw for these two: each group is shuffled once and rotates a step
+  a day (no move on consecutive days, every move gets a turn; group sizes 5–9 differ, so whole cards don't recur for
+  months: 60 different cards in 60 days for each). A move from your last resets is skipped for the next one.
+- Headlines rotate daily (`resetHead`), 5 each. Old 2031 sessions now show as "Get Up & Move" in history.
+- check.cjs Reset step: new windows, moves from their groups, ≥6 different cards a week, no move two days running.
+  Help text and both Home pictures updated.
