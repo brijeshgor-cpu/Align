@@ -1,7 +1,7 @@
 // Owner, 17 December 2026: the version people see is APP_VERSION, v1.0 from build 136, then v1.1, v1.2 … one step
 // every release (after v1.9 comes v1.10; v2.0 only when the owner says). BUILD is the internal release number that ?v=, the service worker's
 // cache and the anonymous usage stats use; it still goes up by one every release.
-const BUILD='171',APP_VERSION='1.35'
+const BUILD='172',APP_VERSION='1.36'
 const releaseLabel='Align v'+APP_VERSION+' · Updated <time datetime="2026-12-17">17 December 2026</time>'
 const prefs=JSON.parse(localStorage.getItem('align.preferences')||'{}')
 function preference(key,value){
@@ -249,7 +249,7 @@ function quoteLine(){return `<figure class="qt"><q>${quoteNow()}</q></figure>`}
 // Monday to Friday get routines of 8 minutes or less (at 30 s an exercise); Saturday and Sunday get the longer ones.
 // The main card's routine is never repeated in the deck (a spare from outside this week's plan takes its place);
 // routines done today move to the end with a ✓.
-const PICK_POOL=[0,2,5,6,7,8,9,10,11,12,13,14,15,1000,1001,1002,1003,1004,1005,1006,1008,1009,2002,2006,2007,2008,2009,2010,2012,2013,2040,2041,2042,2043,2044,2045,2046,2047,2048,2049,2050,2051,2052,2053,2054,2055,2056,2057,2058,2059,2060,2061,2062,2063,2064,2065,2066,2067,2068,2069,2070,2071,2072,2073,2074,2075,2076,2077,2078,2079,2080,2081,2082,2083,2084,2085,2086,2087,2088,2089]
+const PICK_POOL=[0,2,5,6,7,8,9,10,11,12,13,14,15,1000,1001,1002,1003,1004,1005,1006,1008,1009,2002,2006,2007,2008,2009,2010,2012,2013,2040,2041,2042,2043,2044,2045,2046,2047,2048,2049,2050,2051,2052,2053,2054,2055,2056,2057,2058,2059,2060,2061,2062,2063,2064,2065,2066,2067,2068,2069,2070,2071,2072,2073,2074,2075,2076,2077,2078,2079,2080,2081,2082,2083,2084,2085,2086,2087,2088,2089,2103,2104,2105,2106,2107,2108,2109,2110,2111,2112,2113,2114,2115,2116,2117,2118,2119,2120,2121,2122,2123,2124]
 const pickMins=id=>routineSeconds(routines[id][1],30)/60
 // build 139: with 80 routines in the pool the deal covers a fortnight (Monday to the Sunday after): 70 picks, none repeated.
 function weekPlan(d=new Date()){
@@ -266,7 +266,7 @@ function weekPlan(d=new Date()){
 // window [from hour, to hour, 'wd' = Monday–Friday only]; outside it a pick swaps for a spare that fits now, and inside it
 // moves to the front (it's the timely one). Routines not listed fit any time. check.cjs makes sure any routine whose name
 // or line mentions a time-bound word (dinner, meeting, commute, nap…) has a window here.
-const PICK_WHEN={2052:[16,21],2057:[17,24],2086:[13,19],2066:[8,17,'wd'],2062:[9,18,'wd'],2069:[9,18,'wd'],2047:[8,18,'wd'],
+const PICK_WHEN={2103:[5,11],2104:[5,11],2105:[5,11],2106:[7,11,'wd'],2108:[13,18],2111:[17,24],2113:[19,24],2114:[9,18,'wd'],2115:[9,18,'wd'],2116:[9,18,'wd'],2117:[9,18,'wd'],2118:[18,24],2119:[17,24],2052:[16,21],2057:[17,24],2086:[13,19],2066:[8,17,'wd'],2062:[9,18,'wd'],2069:[9,18,'wd'],2047:[8,18,'wd'],
  2046:[9,19,'wd'],2071:[11,20,'wd'],2067:[9,19,'wd'],2068:[8,21,'wd'],2006:[9,19,'wd'],2065:[11,22],2070:[15,22],2079:[9,17],
  2074:[9,18],2061:[8,16],2045:[11,20],2075:[14,22],2078:[14,24],2077:[6,15],2050:[10,22],2072:[10,21],2053:[10,21],2055:[11,21],
  6:[11,20],2073:[9,20],2080:[9,19],2063:[9,20],2064:[12,23],2058:[12,24],2084:[14,24],2085:[14,24],2089:[7,17],2083:[8,20],

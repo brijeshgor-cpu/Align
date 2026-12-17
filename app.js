@@ -173,6 +173,30 @@ const BALANCE_MORE=[[2099,'Chair-Supported Balance',[20,59,53,60,64,65,46],'Hold
  [2101,'Balance Builder',[6,65,105,160,110,100,77],'A step up once the easy ones feel steady',160],
  [2102,'Up From the Chair',[21,20,54,60,46,44,162],'Legs that get you out of a chair with ease',46]]
 BALANCE_MORE.forEach(([id,name,list,why])=>{routines[id]=[name,list];leadWhy[id]=why})
+// build 172 (owner): more 2-minute routines, four 30-second moves done in one place
+const TWO_MORE=[[2103,'Out of Bed',[34,4,157,20],'Two minutes standing by the bed to switch on',34],
+ [2104,'While the Kettle Boils',[55,7,22,0],'Loosen up while you wait for the kettle',7],
+ [2105,'Morning Floor Wake',[12,129,10,11],'Ease a stiff back awake on the floor',10],
+ [2106,'Wake Up at Your Desk',[166,118,45,119],'A seated start before the first email',118],
+ [2107,'Quick Spark',[62,67,18,21],'Get the heart going in two minutes',62],
+ [2108,'Afternoon Lift',[6,34,61,20],'Beat the 3pm dip on your feet',61],
+ [2109,'Chair Charge',[45,46,167,166],'Perk up tired legs without leaving the chair',46],
+ [2110,'Shake Off the Slump',[53,0,64,156],'Loose limbs and a lighter head',156],
+ [2111,'Two-Minute Unwind',[11,12,129,13],'Slow down on the floor after a long day',11],
+ [2112,'Slow Breath Chair',[164,120,50,170],'Breathe out the day in your chair',50],
+ [2113,'Before Bed',[13,69,129,12],'Settle your body for sleep',129],
+ [2114,'Typing Hands',[36,39,41,144],'Fingers and wrists after a lot of typing',144],
+ [2115,'Meeting Gap',[16,165,167,118],'Reset your neck and shoulders between calls',167],
+ [2116,'Long Call Stretch',[7,57,4,22],'Stand up while you listen in',7],
+ [2117,'Neck Break',[29,28,168,169],'Ease the neck after staring at a screen',168],
+ [2118,'Commercial Break',[52,63,4,100],'Up off the sofa till the show comes back',63],
+ [2119,'Couch Hips',[101,121,122,124],'Hips that have sat too long',101],
+ [2120,'Doorway Pause',[135,14,56,57],'A wall or doorway is all you need',135],
+ [2121,'Low Back Easer',[76,25,77,11],'Gentle floor moves for an achy lower back',25],
+ [2122,'Stiff Neck Fix',[130,131,132,16],'Seated relief for a stiff neck',131],
+ [2123,'Stand Up Straight',[33,19,32,65],'Undo the slouch: shoulders back, stand tall',33],
+ [2124,'Before a Walk',[55,53,23,20],'Ready the legs before you head out',53]]
+TWO_MORE.forEach(([id,name,list,why])=>{routines[id]=[name,list];leadWhy[id]=why})
 const LIFE=[['At home',[2044,2045,2040,2052,2053,2054,2055,2056,2057,2058,2059,2060,2061]],
  ['Work days',[2046,2047,2051,2062,2063,2064,2065,2066,2067,2068,2069,2070,2071]],
  ['Out & about',[2050,2048,2072,2073,2074,2075,2076,2077,2078,2079,2080,2081]],
@@ -287,6 +311,7 @@ function streak(){
 // v93: say where a routine is done when every move fits one place (seated moves can also be done standing, so chair wins)
 function posTag(list){const P=choices.Position,all=k=>list.length&&list.every(m=>P[k].includes(m));return all('Seated')?' · In a chair':all('Standing')?' · Standing':all('Floor')?' · On the floor':''}
 const covers={2099:65,2100:158,2101:160,2102:46,2091:123,2092:69,2093:109,2094:126,2095:101,2096:113,2097:37,2098:41,2090:47,2052:52,2053:157,2054:34,2055:145,2056:13,2057:120,2058:145,2059:1,2060:135,2061:22,2062:46,2063:100,2064:170,2065:36,2066:30,2067:125,2068:106,2069:161,2070:55,2071:141,2072:32,2073:20,2074:101,2075:93,2076:135,2077:22,2078:4,2079:24,2080:7,2081:3,2082:11,2083:34,2084:70,2085:94,2086:129,2087:166,2088:19,2089:33,2040:57,2041:4,2042:116,2043:7,2044:118,2045:22,2046:14,2047:16,2048:10,2049:0,2050:121,2051:164,2026:133,2027:127,2028:81,2020:118,2021:7,2022:129,2023:144,2024:156,2025:52,2016:46,2015:138,2014:154,2013:144,2012:135,2011:160,2010:118,2004:1,2005:11,2006:51,2007:16,2008:10,2009:117,0:0,1:1,2:5,3:12,4:18,5:14,6:16,7:8,1009:44,2000:6,2001:21,2002:11,2003:84}
+TWO_MORE.forEach(x=>covers[x[0]]=x[4])
 function rows(list,exercise=false,play=false){
  return list.map((i,k)=>{
  const [name,data]=exercise?moves[i]:routines[i]
@@ -316,9 +341,10 @@ const WF_ICON={All:'<path d="M12 3l2 6 6 .5-4.6 4 1.5 6.5L12 17l-4.9 3 1.5-6.5L4
  Desk:'<path d="M3 9h18M5 9v10M19 9v10M9 5h6v4H9z"/>',Aches:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/>',Energy:'<path d="M13 3 5 14h6l-1 7 8-11h-6z"/>',
  Calm:'<path d="M20 14A8 8 0 1 1 10 4a6 6 0 0 0 10 10z"/>',Sport:'<path d="M4 10v4M20 10v4M7 8v8M17 8v8M7 12h10"/>',Posture:'<circle cx="12" cy="4" r="2"/><path d="M12 6v8M8 9h8M12 14l-3 6M12 14l3 6"/>',
  Home:'<path d="M4 11 12 4l8 7v9H4z"/><path d="M10 20v-5h4v5"/>'}
-const WF_EXTRA={Wake:['Wake Up in Bed','Two minutes to wake up your body'],Aches:['Floor Back','Floor Hips','Tech Neck','Wrists & Forearms','Lower Back Relief','Tight Hips','After Gardening','After Housework','Lift & Carry Relief','Mouse Arm','After DIY','Heavy Legs','Tired Feet','After Driving','Spine Flow'],
- Energy:['Side Body','Energy Boost','Clear Your Head','Reach & Lift','After a Nap','Standing Break','Wake Up','Ready to Move'],Calm:['Floor Break','Breathe Easy','Calm Down','Unwind','Deadline Calm','Before You Present','Gentle Chair','Slow Tide','Easy Full Body'],
- Posture:['Posture Fix','Stand Tall','Open Up','Desk Undo','Steady Balance','Chair-Supported Balance','Steady Feet','Balance Builder','Up From the Chair','Chair Strength']}
+const WF_EXTRA={Wake:['Out of Bed','While the Kettle Boils','Morning Floor Wake','Wake Up at Your Desk','Wake Up in Bed','Two minutes to wake up your body'],Aches:['Low Back Easer','Stiff Neck Fix','Floor Back','Floor Hips','Tech Neck','Wrists & Forearms','Lower Back Relief','Tight Hips','After Gardening','After Housework','Lift & Carry Relief','Mouse Arm','After DIY','Heavy Legs','Tired Feet','After Driving','Spine Flow'],
+ Energy:['Quick Spark','Afternoon Lift','Chair Charge','Shake Off the Slump','Side Body','Energy Boost','Clear Your Head','Reach & Lift','After a Nap','Standing Break','Wake Up','Ready to Move'],Calm:['Two-Minute Unwind','Slow Breath Chair','Before Bed','Floor Break','Breathe Easy','Calm Down','Unwind','Deadline Calm','Before You Present','Gentle Chair','Slow Tide','Easy Full Body'],
+ Desk:['Typing Hands','Meeting Gap','Long Call Stretch','Neck Break','Wake Up at Your Desk'],Home:['Commercial Break','Couch Hips','Doorway Pause','Before a Walk','While the Kettle Boils'],
+ Posture:['Stand Up Straight','Posture Fix','Stand Tall','Open Up','Desk Undo','Steady Balance','Chair-Supported Balance','Steady Feet','Balance Builder','Up From the Chair','Chair Strength']}
 const WF_NAMES=[['All','All'],['Wake','Wake up'],['Desk','Desk & work'],['Aches','Aches & stiffness'],['Energy','Energy boost'],['Calm','Calm & sleep'],['Sport','Exercise & sport'],['Posture','Posture & balance'],['Home','Home & on the go']]
 const WF_LENS=[['Any',()=>true],['2 min',m=>m<=2],['Up to 5',m=>m<=5],['5–10',m=>m>5&&m<=10],['10+',m=>m>10]]
 const WF_PLACES=[['Any',''],['Sitting',' · In a chair'],['Standing',' · Standing'],['Floor',' · On the floor']]
@@ -330,8 +356,8 @@ function wfCats(){
  const col=t=>collections.find(c=>c[0]===t)?.[1]||[],byName={};routines.forEach((r,id)=>{if(r&&!(r[0] in byName))byName[r[0]]=id})
  const ex=k=>(WF_EXTRA[k]||[]).map(n=>byName[n]??Object.keys(leadWhy).map(Number).find(id=>leadWhy[id]===n)).filter(id=>id!=null)
  const sportNames=sports.map(x=>x[0]).filter(n=>n!=='Travel')
- const C={Wake:[...col('Start your day'),...ex('Wake')],Desk:[...col('At your desk'),...col('Work days'),2020,2023],Aches:[...col('Tight spots'),...ex('Aches')],Energy:ex('Energy'),
-  Calm:[...col('Wind down & recover'),...ex('Calm')],Sport:[...col('Before & after exercise'),...sportNames.flatMap(col)],Posture:ex('Posture'),Home:[...col('At home'),...col('Out & about'),...col('Travel'),2025]}
+ const C={Wake:[...col('Start your day'),...ex('Wake')],Desk:[...col('At your desk'),...col('Work days'),2020,2023,...ex('Desk')],Aches:[...col('Tight spots'),...ex('Aches')],Energy:ex('Energy'),
+  Calm:[...col('Wind down & recover'),...ex('Calm')],Sport:[...col('Before & after exercise'),...sportNames.flatMap(col)],Posture:ex('Posture'),Home:[...col('At home'),...col('Out & about'),...col('Travel'),2025,...ex('Home')]}
  for(const k in C)C[k]=[...new Set(C[k])].filter(id=>routines[id])
  C.All=[...new Set([...collections.flatMap(c=>c[1]),...Object.values(C).flat()])].filter(id=>routines[id])
  return WF_CACHE=C

@@ -1164,3 +1164,9 @@ Owner agreed all seven suggestions:
 
 ## v1.35 (build 171) — Help: removing rows from Home (Claude, 17 December 2026)
 - Owner: make sure the help guide covers swipe to remove. "Further down Home" now has its own "Removing one" paragraph, a list of what removing does for each row (resume, programme, check-in) and a screenshot of the Remove button (`help/swipe.webp`).
+
+## v1.36 (build 172) — More 2-minute routines (Claude, 17 December 2026)
+- 22 new 2-minute routines (ids 2103–2124, `TWO_MORE` in app.js): four 30-second moves each, all done in one place (chair, standing or floor), so the 2 min + Where? filters all grow. 2-minute routines go from 9 to 31.
+- Categorised through `WF_EXTRA` (Desk and Home now read it too): Wake 4, Desk 5, Energy 4, Calm 3, Aches 2, Posture 1, Home 5 (two sit in two categories).
+- All are in Today's picks (`PICK_POOL`); morning ones show 5–11am, bedtime and sofa ones from the evening, desk ones on weekdays 9–6 (`PICK_WHEN`).
+- Check: each has 4 valid moves in one place, a subtitle, a cover picture, a category and a picks slot.

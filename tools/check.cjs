@@ -273,6 +273,17 @@ const server = http.createServer((req, res) => {
     })
     if (!r.has || !r.gone || !r.still || !r.due) throw Error(JSON.stringify(r))
   })
+  await step('Explore (build 172): 22 more 2-minute routines, each four moves in one place, categorised and in Today\'s picks', async () => {
+    const r = await page.evaluate(() => {
+      const C = wfCats(), bad = []
+      TWO_MORE.forEach(([id]) => { const l = routines[id]?.[1] || []
+        if (l.length !== 4 || wfMins(id) !== 2 || !posTag(l) || !leadWhy[id] || covers[id] == null || !PICK_POOL.includes(id) || l.some(m => !moves[m])) bad.push('id ' + id)
+        if (!Object.keys(C).some(k => k !== 'All' && C[k].includes(id))) bad.push('uncategorised ' + id) })
+      const two = C.All.filter(id => wfMins(id) <= 2).length; if (TWO_MORE.length !== 22 || two < 30) bad.push('count ' + two)
+      return bad
+    })
+    if (r.length) throw Error(r.slice(0, 8).join(' / '))
+  })
   await step('Everyday life: 50 routines in four groups, in Explore categories, all in Today\'s picks', async () => {
     await page.evaluate(() => { query = ''; posPick = 0; show(1) }); await page.waitForTimeout(200)
     const r = await page.evaluate(() => {
