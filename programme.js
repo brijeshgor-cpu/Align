@@ -21,7 +21,12 @@ const programmes=[
  {name:'Fresh Legs',about:'A week for legs that stand, walk or run a lot: calves, hamstrings, quads and feet.',weeks:1,areas:['Calves','Hamstrings','Quads','Hips','Feet & ankles'],test:null,cover:52},
  {name:'Hands & Wrists',about:'A week for hands and wrists that type, scroll and grip all day.',weeks:1,areas:['Hands','Wrists','Arms','Shoulders'],test:null,cover:144},
  {name:'Sleep Easy',about:'A calm week of evening sessions: slow stretches for the neck, back and hips to help you wind down.',weeks:1,areas:['Neck','Upper back','Lower back','Hips','Hamstrings'],test:null,cover:118,calm:true},
- {name:'Steady on Your Feet',about:'A week of balance and stability for ankles, calves, hips and core.',weeks:1,areas:['Feet & ankles','Calves','Glutes','Core'],test:null,cover:65}
+ {name:'Steady on Your Feet',about:'A week of balance and stability for ankles, calves, hips and core.',weeks:1,areas:['Feet & ankles','Calves','Glutes','Core'],test:null,cover:65},
+ // v1.27 (owner): four more two-week plans (added at the end, so saved programmes keep their index).
+ {name:'Stand Taller',about:'Two weeks to undo the slump: open the chest, wake up the upper back and switch on your core and glutes.',weeks:2,areas:['Upper back','Chest','Neck','Core','Glutes'],test:null,cover:33},
+ {name:'Happy Knees',about:'Strength and mobility around the knee for easier stairs, squats and getting up from low seats.',weeks:2,areas:['Quads','Knees','Glutes','Hips','Calves'],test:null,cover:21},
+ {name:'Better Rotation',about:'Turn more freely through your back and hips: for golf, racket sports, swimming and checking over your shoulder.',weeks:2,areas:['Upper back','Lower back','Hips','Shoulders','Core'],test:null,cover:114},
+ {name:'Commuter Reset',about:'For long drives, trains and flights: ease stiff hips, a tired back, a heavy neck and swollen ankles.',weeks:2,areas:['Hips','Lower back','Neck','Calves','Feet & ankles'],test:null,cover:14}
 ]
 const calmWarm=[2,28,0,163,30,16]
 const phaseNames={1:['Foundation'],2:['Foundation','Deepen'],3:['Foundation','Build','Deepen'],4:['Foundation','Build','Deepen','Consolidate']}
@@ -130,7 +135,7 @@ function progPage(){
  const tag=p?.g===i?'<i class="ptag">Active</i>':i===rec?'<i class="ptag">Suggested</i>':''
   return `<button class="pgcard" onclick="progAbout(${i})"><div class="thumb">${art(x.cover)}</div><span><b>${x.name}${tag}</b><small>${x.about}</small><em>${x.weeks} week${x.weeks>1?'s':''} · ${x.areas.slice(0,3).join(' · ')}${x.areas.length>3?' +'+(x.areas.length-3):''}</em></span></button>`}
  const ids=programmes.map((_,i)=>i).filter(i=>p?.g!==i),group=(t,l)=>l.length?`<h3 class="nh">${t}</h3><div class="pglist">${l.map(card).join('')}</div>`:''
- return `<p class="bdlead">Plans for 1 to 4 weeks that adapt to how each session feels, your check-ins and the days you miss. Each suggests a length; you can choose another.</p>${mine}${group('One-week plans',ids.filter(i=>programmes[i].weeks===1))}${group('Longer plans',ids.filter(i=>programmes[i].weeks>1))}`
+ return `<p class="bdlead">Plans for 1 to 4 weeks that adapt to how each session feels, your check-ins and the days you miss. Each suggests a length; you can choose another.</p>${mine}${group('One-week plans',ids.filter(i=>programmes[i].weeks===1))}${group('Longer plans',ids.filter(i=>programmes[i].weeks>1).sort((a,b)=>programmes[a].weeks-programmes[b].weeks||a-b))}`
 }
 let progDraft
 function progAbout(g){

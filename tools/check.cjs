@@ -193,12 +193,12 @@ const server = http.createServer((req, res) => {
       if (keep) localStorage.setItem('align.programme', keep); else localStorage.removeItem('align.programme'); show(0)
       return { tab, cards, weeks, def, txt, w: p.weeks, t, ph: ph.join(), mine, cards2 }
     })
-    if (r.tab !== 'Programmes' || r.cards !== 12 || r.weeks !== '1,2,3,4' || r.def !== '2' || !/5 sessions over 1 week · suggested 2 weeks/.test(r.txt) || r.w !== 1 || r.t !== 5 || r.ph !== 'Foundation,Build,Deepen' || r.mine !== 1 || r.cards2 !== 11) throw Error(JSON.stringify(r))
+    if (r.tab !== 'Programmes' || r.cards !== 16 || r.weeks !== '1,2,3,4' || r.def !== '2' || !/5 sessions over 1 week · suggested 2 weeks/.test(r.txt) || r.w !== 1 || r.t !== 5 || r.ph !== 'Foundation,Build,Deepen' || r.mine !== 1 || r.cards2 !== 15) throw Error(JSON.stringify(r))
   })
-  await step('One-week programmes (build 162): five plans, every session builds with and without floor', async () => {
+  await step('One-week and two-week programmes (builds 162–163): five of each, every session builds with and without floor', async () => {
     const r = await page.evaluate(() => {
       const bad = [], one = programmes.filter(x => x.weeks === 1)
-      if (one.length !== 5 || programmes[0].name !== 'Touch Your Toes' || programmes[6].name !== 'Morning Mobility') bad.push('order')
+      if (one.length !== 5 || programmes.filter(x => x.weeks === 2).length !== 5 || programmes[0].name !== 'Touch Your Toes' || programmes[6].name !== 'Morning Mobility') bad.push('order')
       programmes.forEach((x, g) => { if (x.areas.some(a => areaAt(a) < 0) || !hasVideo(x.cover)) bad.push('data ' + x.name)
         for (const floor of [true, false]) { const pl = progPlan({ g, start: Date.now(), days: 5, weeks: x.weeks, floor }); if (pl.steps.length < 6 || !pl.steps.every(m => moves[m]) || (!floor && pl.steps.some(m => choices.Position.Floor.includes(m)))) bad.push('plan ' + x.name + floor) } })
       const calm = progPlan({ g: programmes.findIndex(x => x.name === 'Sleep Easy'), start: Date.now(), days: 5, weeks: 1, floor: true }).steps[0]; if (!calmWarm.includes(calm)) bad.push('calm warm')

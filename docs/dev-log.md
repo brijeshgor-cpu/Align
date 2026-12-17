@@ -1119,3 +1119,8 @@ Owner chose Option A, next to the streak, a personal target, and celebrations wi
 - `calm:true` (Sleep Easy) warms up with gentle moves (`calmWarm`: neck tilt, nods, shoulder rolls, self hug, chin tucks) instead of marching.
 - Explore → Programmes groups the plans into One-week plans and Longer plans, and each card shows its suggested length.
 - Help: Programmes section lists all twelve; screenshot retaken. check.cjs: new step "One-week programmes (build 162)".
+
+## v1.27 (build 163) — Four more two-week programmes (Claude, 17 December 2026)
+- Added at the end of `programmes` (indexes 12–15), each `weeks:2`: Stand Taller (posture), Happy Knees, Better Rotation (golf, racket sports, swimming, driving) and Commuter Reset (drives, trains, flights). Two-week plans: 5 (Desk Reset plus these).
+- Longer plans are listed by suggested length (2, then 3, then 4 weeks).
+- Help lists all sixteen; check.cjs step now also counts five two-week plans.
