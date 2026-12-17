@@ -986,3 +986,13 @@ Owner chose Option A, next to the streak, a personal target, and celebrations wi
 - Headlines rotate daily (`resetHead`), 5 each. Old 2031 sessions now show as "Get Up & Move" in history.
 - check.cjs Reset step: new windows, moves from their groups, ≥6 different cards a week, no move two days running.
   Help text and both Home pictures updated.
+
+## v1.9 (build 145) — Evening move on weekdays; bedtime quotes from 10pm (Claude, 17 December 2026)
+- Owner (after a mock-up): alternate the evening Reset, a standing Evening move on weekdays and the floor Evening reset at
+  weekends. `RESET` entries take `days` ('wd'/'we'), `resetOnDay()`; new `evm` (id 2033, 5:30–7:30pm, groups march/step,
+  arms, legs, unwinding spine/chest; no low-impact jacks), headlines rotate. The ✓ line's "next reset" respects the day.
+- Owner: "Late night? Two gentle minutes…" showed at 6:20pm. `LATE_Q` marks bedtime-flavoured evening quotes (late night,
+  before bed, sleep, goodnight…). The evening list is split once into two disjoint pools: 6–10pm (66 quotes, none
+  bedtime-flavoured) and 10pm–4am (101, including all bedtime ones); neither repeats for about a month. (Blocks are 2 hours
+  from 6pm, so "late" starts at 10pm, not 9pm.)
+- check.cjs: Reset step covers four cards (Thursday evening = evm, Sat/Sun = eve, next-reset by day, no jacks); new quote step.

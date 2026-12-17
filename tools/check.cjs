@@ -559,6 +559,10 @@ const server = http.createServer((req, res) => {
     })
     if (r.two || !r.three || r.text !== 'Back up your 3-day streak' || !r.gone || r.later || !r.week || r.never || r.on) throw Error(JSON.stringify(r))
   })
+  await step('bedtime-flavoured evening quotes only from 10pm', async () => {
+    const r = await page.evaluate(() => { const bad = []; for (let k = 0; k < 40; k++) for (const h of [18, 19, 20, 21]) { const q = quoteNow(new Date(2027, 0, 1 + k, h)); if (LATE_Q.test(q)) bad.push(h + ': ' + q) } const late = new Set(Array.from({ length: 40 }, (_, k) => quoteNow(new Date(2027, 0, 1 + k, 23)))); return { bad: bad.slice(0, 3), someLate: [...late].some(q => LATE_Q.test(q)) } })
+    if (r.bad.length || !r.someLate) throw Error(JSON.stringify(r))
+  })
   await step('Reset done line gives the next time as 2pm / 5:30pm (not 14)', async () => {
     const r = await page.evaluate(() => [clock12(14 * 60), clock12(17 * 60 + 30), clock12(10 * 60), clock12(12 * 60), clock12(0)].join(','))
     if (r !== '2pm,5:30pm,10am,12pm,12am') throw Error(r)
@@ -571,6 +575,9 @@ const server = http.createServer((req, res) => {
       const picks = RESET.map(x => { const l = resetMoves(x, new Date(2026, 11, 17, 12)); return l.length === 4 && new Set(l).size === 4 && l.every(m => choices.Position[x.pos].includes(m) && (x.pick ? x.pick.some(g => g.includes(m)) : !bad.has(m))) })
       const varied = RESET.map(x => new Set(Array.from({ length: 7 }, (_, k) => resetMoves(x, new Date(2026, 11, 14 + k, 12)).join())).size >= 6 && new Set(Array.from({ length: 5 }, (_, k) => resetHead(x, new Date(2026, 11, 14 + k)))).size >= (Array.isArray(x.head) ? 5 : 1))
       const noRepeat = RESET.filter(x => x.pick).every(x => Array.from({ length: 10 }, (_, k) => { const a = resetMoves(x, new Date(2026, 11, 14 + k, 12)), b = resetMoves(x, new Date(2026, 11, 15 + k, 12)); return a.every(m => !b.includes(m)) }).every(Boolean))
+      const weekend = [resetNow(new Date(2026, 11, 19, 18))?.k, resetNow(new Date(2026, 11, 20, 18))?.k, resetNow(new Date(2026, 11, 21, 18))?.k].join()
+      const evm = RESET.find(x => x.k === 'evm'), jacks = Array.from({ length: 30 }, (_, k) => resetMoves(evm, new Date(2027, 0, 1 + k))).flat().includes(62)
+      const nextWd = RESET.find(x => x.from > RESET[1].to && resetOnDay(x, new Date(2026, 11, 17)))?.k === 'evm' && RESET.find(x => x.from > RESET[1].to && resetOnDay(x, new Date(2026, 11, 19)))?.k === 'eve'
       const moveGroups = (() => { const l = resetMoves(RESET[1], new Date(2026, 11, 17, 15)); return RESET[1].pick.every((g, i) => g.includes(l[i])) })()
       const same = resetMoves(RESET[1], new Date(2026, 11, 17, 15)).join() === resetMoves(RESET[1], new Date(2026, 11, 17, 15, 40)).join()
       const real = resetNow, keepH = JSON.stringify(historyLog), keepS = localStorage['align.rstSkip']
@@ -581,9 +588,9 @@ const server = http.createServer((req, res) => {
       const done = /Move break done/.test(document.querySelector('main .rst-done')?.textContent || ''), named = sessionName(historyLog.at(-1))
       window.resetNow = () => null; show(0); const none = !document.querySelector('main .rst')
       window.resetNow = real; historyLog.length = 0; historyLog.push(...JSON.parse(keepH)); if (keepS) localStorage['align.rstSkip'] = keepS; else localStorage.removeItem('align.rstSkip'); show(0)
-      return { win, picks: picks.join(), varied: varied.join(), moveGroups, noRepeat, same, card, label, skipped, done, named, none }
+      return { win, picks: picks.join(), varied: varied.join(), moveGroups, noRepeat, weekend, jacks, nextWd, same, card, label, skipped, done, named, none }
     })
-    if (r.win !== '-,mid,mid,-,aft,aft,-,eve,eve,-' || r.picks !== 'true,true,true' || r.varied !== 'true,true,true' || !r.moveGroups || !r.noRepeat || !r.same || !r.card || r.label !== 'Also today' || !r.skipped || !r.done || r.named !== 'Get Up & Move' || !r.none) throw Error(JSON.stringify(r))
+    if (r.win !== '-,mid,mid,-,aft,aft,-,evm,evm,-' || r.weekend !== 'eve,eve,evm' || !r.nextWd || r.picks !== 'true,true,true,true' || r.varied !== 'true,true,true,true' || r.jacks || !r.moveGroups || !r.noRepeat || !r.same || !r.card || r.label !== 'Also today' || !r.skipped || !r.done || r.named !== 'Get Up & Move' || !r.none) throw Error(JSON.stringify(r))
   })
   await step('time of day: morning routines only before noon, bedtime ones only from 6pm; a quote every 2 hours', async () => {
     const r = await page.evaluate(() => {
