@@ -1,7 +1,7 @@
 // v1.00 (owner, 16 December 2026): the version people see is APP_VERSION (v1.00, then v1.01, v1.02 … one step a
 // release unless the owner names a bigger one). BUILD is the internal release number that ?v=, the service worker's
 // cache and the anonymous usage stats use; it still goes up by one every release.
-const BUILD='130',APP_VERSION='1.00'
+const BUILD='131',APP_VERSION='1.00'
 const releaseLabel='Align v'+APP_VERSION+' · Updated <time datetime="2026-12-16">16 December 2026</time>'
 const prefs=JSON.parse(localStorage.getItem('align.preferences')||'{}')
 function preference(key,value){
@@ -638,15 +638,33 @@ function pointsAfter(before){
  return line
 }
 // Activity → Stats: this week's points, where they came from, the last 8 weeks against their targets, and badges.
+// v131 (owner): split rings. donut(segs,total,size,width) draws a ring of coloured segments ([value, css colour])
+// over a track, each value as its share of total, with a 2px gap between segments.
+function donut(segs,total,size,w){
+ const r=(size-w)/2,c=size/2,C=2*Math.PI*r,live=segs.filter(x=>x[0]>0),gap=live.length>1?2:0;let off=0
+ return `<svg viewBox="0 0 ${size} ${size}" aria-hidden="true"><circle class="dtrk" cx="${c}" cy="${c}" r="${r}" stroke-width="${w}"/>${live.map(([v,col])=>{const len=Math.max(1.5,v/total*C-gap),el=`<circle cx="${c}" cy="${c}" r="${r}" stroke="${col}" stroke-width="${w}" stroke-dasharray="${len.toFixed(2)} ${C.toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}"/>`;off+=v/total*C;return el}).join('')}</svg>`
+}
 function pointsCard(){
  const d=pointsData(),b=d.brk,left=6-((dayNum(new Date())+3)%7),over=d.pts-d.target
  const rows=[['Minutes moved',b.min],['Sessions finished',b.done],['Spread through the day',b.spread],['Daily goal reached',b.goal],['New moves tried',b.newMv],['Today’s theme',b.theme],['Daily limit (60)',b.cap]].filter(r=>r[1])
  const ws=Array.from({length:8},(_,k)=>d.week-7+k).filter(w=>w>=d.first),mx=Math.max(...ws.map(w=>Math.max(d.P[w]||0,d.T[w]||0)),1)
- return `<section class="ptscard" id="ptsCard"><small>Movement points · this week</small><div class="ptshead"><b>${d.pts}</b><span>of ${d.target}</span>${over>=0?`<em class="gold">★ +${over} over target</em>`:`<em>${-over} to go · ${left?left+' day'+(left>1?'s':'')+' left':'last day'}</em>`}</div>
- <div class="ptsbar${over>=0?' gold':''}"><i style="width:${Math.min(100,d.pts/d.target*100)}%"></i></div>
- ${rows.length?`<dl class="ptsbrk">${rows.map(r=>`<dt>${r[0]}</dt><dd>${r[1]>0?'+':''}${r[1]}</dd>`).join('')}</dl>`:'<p class="gnote">Finish any routine to start earning. A 2-minute break is worth 7 points.</p>'}
+ return `<section class="ptscard" id="ptsCard"><small>Movement points · this week</small>${ptsRing(d,b,over,left)}
+ ${rows.length?'':'<p class="gnote">Finish any routine to start earning. A 2-minute break is worth 7 points.</p>'}
  ${ws.length>1?`<div class="ptsweeks">${ws.map(w=>{const p=d.P[w]||0,t=d.T[w];return `<div title="${p} of ${t}"><span style="height:${p/mx*100}%" class="${p>=t?'won':''}${w===d.week?' now':''}"></span><i style="bottom:${t/mx*100}%"></i></div>`}).join('')}</div><div class="ptslabels">${ws.map(w=>`<span${w===d.week?' class="now"':''}>${w===d.week?'Now':new Date(1970,0,1+w*7-3).toLocaleDateString('en-GB',{day:'numeric',month:'short'})}</span>`).join('')}</div><p class="gnote">Weeks starting Monday · line = target${d.run>1?' · '+d.run+' weeks in a row beaten':''}</p>`:''}
  <details class="ptshow"><summary>How points work</summary><dl class="ptsrules"><dt>Each minute moved</dt><dd>+1</dd><dt>Each session you finish</dt><dd>+5</dd><dt>A session 2+ hours after your last one<small>Up to 3 a day</small></dt><dd>+5</dd><dt>Reaching your daily minutes goal</dt><dd>+10</dd><dt>Each move you’ve never done before<small>Up to 10 a session</small></dt><dd>+2</dd><dt>Today’s theme routine</dt><dd>+5</dd><dt>Most points in one day</dt><dd>60</dd></dl><p class="ptsnote"><b>Your target</b> is your last two weeks’ average plus 10%, so it grows with you. A quiet week only lowers it a little.</p></details></section>`
+}
+// The points ring: three groups so it never gets too many colours. Minutes (coral), sessions (finishing + spreading them
+// through the day, teal) and bonuses (daily goal, new moves, today's theme, amber). The daily limit is a negative entry, so
+// segments are scaled to the real total. The ring is out of the target, or the total once the target is beaten.
+function ptsRing(d,b,over,left){
+ const sign=n=>(n>0?'+':n<0?'−':'')+Math.abs(n)
+ const parts=(list)=>list.filter(x=>x[1]).map(x=>x[0]+' '+sign(x[1])).join(' · ')
+ const g=[['Minutes moved',b.min,'var(--c1)',[]],['Sessions',b.done+b.spread,'var(--c2)',[['finished',b.done],['spread out',b.spread]]],['Bonuses',b.goal+b.newMv+b.theme,'var(--c3)',[['daily goal',b.goal],['new moves',b.newMv],['theme',b.theme]]]]
+ const pos=g.reduce((a,x)=>a+x[1],0),k=pos?d.pts/pos:0,tot=Math.max(d.target,d.pts)
+ const legend=g.filter(x=>x[1]).map(([n,v,col,sub])=>{const sp=sub.filter(x=>x[1]);return `<li><i style="background:${col}"></i>${n}<b>+${v}</b>${sp.length>1||sp.length===1&&n==='Bonuses'?`<small>${parts(sp)}</small>`:''}</li>`}).join('')
+ const cap=b.cap?`<li><i></i>Daily limit (60)<b>${sign(b.cap)}</b></li>`:''
+ const foot=over>=0?`<span class="pleft gold">★ ${over?'+'+over+' over target':'Target reached'}</span>`:`<span class="pleft">${-over} to go · ${left?left+' day'+(left>1?'s':'')+' left':'last day'}</span>`
+ return `<div class="ptsdn"><div class="dn">${donut(g.map(x=>[x[1]*k,x[2]]),tot,122,14)}<span><b>${d.pts}</b><small>of ${d.target}</small></span></div><ul class="dleg">${legend}${cap}${foot}</ul></div>`
 }
 // Welcome screen (owner, 16 December 2026, before the first testers): shown on first open; Open Align only once the name
 // is in and Align is installed, so testers use the Home Screen app. By where it's opened (welcomeMode()):

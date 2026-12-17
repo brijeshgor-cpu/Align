@@ -335,12 +335,9 @@ function scoreGauge(){
 // section, beside the check-in it mostly comes from. scoreGauge() is kept for reference but no longer drawn.
 function scoreMini(){
  const sc=alignScore();if(!sc)return ''
- const v=sc.total,a0=-120,sweep=240,r=80,c=100
- const pt=a=>{const t=(a-90)*Math.PI/180;return [(c+r*Math.cos(t)).toFixed(1),(c+r*Math.sin(t)).toFixed(1)]}
- const arc=(from,to)=>{const [x1,y1]=pt(from),[x2,y2]=pt(to);return `M${x1} ${y1}A${r} ${r} 0 ${to-from>180?1:0} 1 ${x2} ${y2}`}
  const doneToday=historyLog.some(x=>day(new Date(x.date))===day(new Date()))
  const hint=doneToday?'Stretched today ✓':sc.days<10?'Stretch today: <b>+3</b>':'Consistency full: keep it going'
- return `<div class="smini"><div class="sring"><svg viewBox="0 0 200 170" aria-hidden="true"><path d="${arc(a0,a0+sweep)}" class="gtrack"/>${v?`<path d="${arc(a0,a0+sweep*v/100)}" class="gfill"/>`:''}</svg><b>${v}</b></div><span><button class="glabel" onclick="scoreInfo()">Align score <span aria-label="About the score">ⓘ</span></button><em>${v}/100 · ${hint}</em></span></div>`
+ return `<div class="smini"><div class="dn">${donut([[sc.flex,'var(--c1)'],[sc.cons,'var(--c2)']],100,76,9)}<span><b>${sc.total}</b></span></div><span><button class="glabel" onclick="scoreInfo()">Align score ${sc.total}/100 <span aria-label="About the score">ⓘ</span></button><ul class="dleg"><li><i style="background:var(--c1)"></i>Flexibility<b>${sc.flex}/70</b></li><li><i style="background:var(--c2)"></i>Consistency<b>${sc.cons}/30</b></li></ul><em>${hint}</em></span></div>`
 }
 function scoreInfo(){
  const sc=alignScore()

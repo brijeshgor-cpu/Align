@@ -577,7 +577,7 @@ const server = http.createServer((req, res) => {
       const keep = localStorage.getItem('align.checks'); localStorage.setItem('align.checks', JSON.stringify([{ date: Date.now(), s: [3, 3, 3, 3] }]))
       actView(0); const stats = document.querySelector('.act').innerText
       // v130: no big gauge; the score is small, inside the Flexibility check-in section
-      const small = !document.querySelector('.act .gauge') && !!document.querySelector('#flex .smini .sring') && parseFloat(getComputedStyle(document.querySelector('#flex .smini .sring b')).fontSize) < 30
+      const small = !document.querySelector('.act .gauge') && document.querySelectorAll('#flex .smini .dn circle').length >= 2 && parseFloat(getComputedStyle(document.querySelector('#flex .smini .dn b')).fontSize) < 30 && /Flexibility\s*\d+\/70/.test(document.querySelector('#flex .smini').innerText) && !!document.querySelector('#ptsCard .ptsdn .dn svg')
       if (keep === null) localStorage.removeItem('align.checks'); else localStorage.setItem('align.checks', keep)
       actView(1); const days = document.querySelectorAll('.calgrid .done').length, rows = document.querySelectorAll('.hlist .hrow').length
       return { gauge: small && /Align score/i.test(stats), cur: /Current streak\s*4 days/i.test(stats), longest: longestStreak(), days, rows }

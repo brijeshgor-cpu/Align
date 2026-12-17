@@ -23,12 +23,12 @@
 @font-face{font-family:Fraunces;src:url(fonts/fraunces.woff2) format('woff2');font-weight:100 900;font-display:swap}
 /* Brand "Coast" (v23): Dusk (dark) and Sand (light). Every colour in the app comes from these tokens. */
 body{--bg:#0F1C1D;--s1:#172729;--s2:#203335;--line:#2A3F41;--text:#F5EDE3;--muted:#A3B0AC;--glass:#172729e8;
- --accent:#EE8B6A;--accentText:#F29C7E;--ink:#2A120A;--sea:#6CC5B8;--sand:#F2E3CF;--bad:#FF8A7A;--track:#25393B;--shadow:#0000}
+ --accent:#EE8B6A;--accentText:#F29C7E;--ink:#2A120A;--sea:#6CC5B8;--sand:#F2E3CF;--bad:#FF8A7A;--track:#25393B;--shadow:#0000;--c1:#EE8B6A;--c2:#6CC5B8;--c3:#F2C266}
 body[data-tint=Sea]{--accent:#6CC5B8;--accentText:#7FD0C4;--ink:#08231F}
 body[data-tint=Sage]{--accent:#A9C49A;--accentText:#B6CFA8;--ink:#17220F}
 body[data-tint=Sun]{--accent:#F2C266;--accentText:#F4CB7E;--ink:#2B1E05}
 body.light{--bg:#F5EEE4;--s1:#FFFBF6;--s2:#EFE5D8;--line:#E3D6C5;--text:#1D2B2D;--muted:#6A6F69;--glass:#FFFBF6e8;
- --accent:#C65A3E;--accentText:#A94A31;--ink:#FFFFFF;--sea:#23877B;--bad:#C0392B;--track:#E8DCCB;--shadow:#5a3a1a14}
+ --accent:#C65A3E;--accentText:#A94A31;--ink:#FFFFFF;--sea:#23877B;--bad:#C0392B;--track:#E8DCCB;--shadow:#5a3a1a14;--c1:#C65A3E;--c2:#23877B;--c3:#C9932F}
 body.light[data-tint=Sea]{--accent:#23877B;--accentText:#1B6E64;--ink:#fff}
 body.light[data-tint=Sage]{--accent:#5E7F4E;--accentText:#4D6A3F;--ink:#fff}
 body.light[data-tint=Sun]{--accent:#C9932F;--accentText:#8E6516;--ink:#2B1E05}
@@ -373,7 +373,12 @@ em.lvl{display:block;font-style:normal;color:var(--accentText);margin-top:6px;fo
 .gin{position:absolute;inset:22% 0 auto;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
 .gin b{font-family:Fraunces,Georgia,serif;font-size:64px;font-weight:600;line-height:1;letter-spacing:-1px}
 .gin small,.glabel{color:var(--muted);font-size:13px;text-transform:none;letter-spacing:0;font-weight:500}.gin small b{font:inherit;font-size:13px;color:var(--accent);letter-spacing:0}
-.smini{display:flex;align-items:center;gap:14px;margin:2px 0 8px}.sring{position:relative;width:68px;flex:none}.sring svg{display:block;width:100%;height:auto}.sring path{fill:none;stroke-width:18;stroke-linecap:round}.sring b{position:absolute;inset:0 0 6px;display:grid;place-items:center;font-family:Fraunces,Georgia,serif;font-size:22px;font-weight:600}.smini>span{display:flex;flex-direction:column;align-items:flex-start;gap:2px}.smini .glabel{padding:0;background:none;border:0}.smini em{font-style:normal;color:var(--muted);font-size:14px}.smini em b{color:var(--accent);font-weight:600}
+.smini{display:flex;align-items:center;gap:14px;margin:2px 0 8px}.smini>span{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0}.smini .glabel{padding:0;background:none;border:0}.smini em{font-style:normal;color:var(--muted);font-size:14px}.smini em b{color:var(--accent);font-weight:600}
+.dn{position:relative;flex:none}.dn svg{display:block;width:100%;height:100%;transform:rotate(-90deg)}.dn circle{fill:none}.dn .dtrk{stroke:var(--track)}.dn>span{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.dn>span b{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1;letter-spacing:-.5px}.dn>span small{color:var(--muted);font-size:13px;margin-top:3px;text-transform:none;letter-spacing:0;font-weight:500}
+.dleg{list-style:none;margin:0;padding:0;display:grid;gap:8px;min-width:0;flex:1}.dleg li{display:grid;grid-template-columns:10px 1fr auto;column-gap:9px;align-items:center;font-size:14px;color:var(--muted)}.dleg li>i{width:10px;height:10px;border-radius:50%}.dleg li>b{color:var(--text);font-weight:600}.dleg li>small{grid-column:2/4;font-size:12px;color:var(--muted);opacity:.85;margin-top:1px;text-transform:none;letter-spacing:0;font-weight:400}
+.ptsdn{display:flex;align-items:center;gap:16px;margin:12px 0 4px}.ptsdn .dn{width:122px;height:122px}.ptsdn .dn>span b{font-size:38px}.ptsdn .dleg .pleft{display:block;font-size:14px;color:var(--muted);margin-top:2px}.ptsdn .dleg .pleft.gold{color:var(--c3);font-weight:600}
+.smini .dn{width:76px;height:76px}.smini .dn>span b{font-size:22px}.smini .dleg{gap:4px;align-self:stretch;max-width:230px}.smini .dleg li{font-size:13px}
 .glabel{font-size:12px;letter-spacing:.6px;text-transform:uppercase;font-weight:600}.gin .pill{margin-top:6px;font-size:14px}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 6px}
 .tiles div{background:var(--s1);border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
@@ -467,8 +472,8 @@ h3.ih{font-size:16px;margin:14px 0 2px}dialog h3.ih:first-of-type{margin-top:4px
 .bkp .bkno{background:none;border:0;box-shadow:none;color:var(--muted);font-size:14px;font-weight:600;padding:9px 8px;margin:0}
 </style>
 <main></main>
-<script src="library.js?v=130"></script>
-<script src="motion.js?v=130"></script>
-<script src="custom.js?v=130"></script>
-<script src="guide.js?v=130"></script><script src="personal.js?v=130"></script>
-<script src="content.js?v=130"></script><script src="programme.js?v=130"></script><script src="sync.js?v=130"></script><script src="help.js?v=130"></script><script src="app.js?v=130"></script></html>
+<script src="library.js?v=131"></script>
+<script src="motion.js?v=131"></script>
+<script src="custom.js?v=131"></script>
+<script src="guide.js?v=131"></script><script src="personal.js?v=131"></script>
+<script src="content.js?v=131"></script><script src="programme.js?v=131"></script><script src="sync.js?v=131"></script><script src="help.js?v=131"></script><script src="app.js?v=131"></script></html>

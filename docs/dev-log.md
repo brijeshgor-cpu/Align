@@ -870,3 +870,10 @@ Owner chose Option A, next to the streak, a personal target, and celebrations wi
   draws a small ring (68px, 22px number) with "Align score ⓘ" and "38/100 · Stretch today: +3" at the top of the
   Flexibility check-in section, above the check-in total it mostly comes from. With no check-in it isn't shown (the
   section's Start check-in invite covers it). `scoreGauge()` stays defined but unused. Help text updated.
+- Build 131 (owner): split rings. `donut(segs,total,size,width)` (personal.js) draws coloured segments over a track
+  (2px gaps). Movement points (`ptsRing()`) replace the big number, bar and breakdown list: a 122px ring out of the
+  target (or the total once beaten) in three groups so it never gets busy: minutes (coral `--c1`), sessions = finished +
+  spread out (teal `--c2`), bonuses = daily goal + new moves + theme (amber `--c3`), with a legend, a small line naming a
+  group's parts, the daily limit as a plain row, and "N to go" / "★ Target reached" / "★ +N over target" (it said "+0
+  over target" at exactly the target). The Align score ring (`scoreMini()`) splits flexibility (coral, of 70) and
+  consistency (teal, of 30) out of 100, with both in a legend. Chart colours are fixed tokens per mode, not the tint.
