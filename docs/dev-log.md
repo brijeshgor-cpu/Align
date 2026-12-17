@@ -1161,3 +1161,6 @@ Owner agreed all seven suggestions:
 
 ## v1.34 (build 170) — Check-in row swipeable too (Claude, 17 December 2026)
 - Owner: the Monthly check-in row on Home can be swiped away like the others (`rmFlex`). It hides the row on Home for 28 days (`align.flexHide`); the check-in is still due in Activity → Stats. Help updated; check.cjs step "Home (build 170)".
+
+## v1.35 (build 171) — Help: removing rows from Home (Claude, 17 December 2026)
+- Owner: make sure the help guide covers swipe to remove. "Further down Home" now has its own "Removing one" paragraph, a list of what removing does for each row (resume, programme, check-in) and a screenshot of the Remove button (`help/swipe.webp`).
