@@ -528,10 +528,15 @@ body.bigtext .player .ring{width:min(62vw,25svh,300px)}
 .wfhead{display:flex;justify-content:space-between;align-items:baseline;margin:16px 2px 6px}.wfhead b{font-family:Fraunces,Georgia,serif;font-size:20px}.wfhead button{color:var(--accent);font-weight:600;font-size:14px}.wfhead small{color:var(--muted);font-size:13px;text-transform:none;letter-spacing:0;font-weight:500}
 .wfchips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.wfchips button{background:var(--accent);color:var(--ink);border-radius:999px;padding:6px 11px;font-size:13px;font-weight:600}
 .wfempty{background:var(--s1);border-radius:16px;padding:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.wfempty p{width:100%;margin:0 0 4px;color:var(--muted)}
+.wfdock{position:fixed;top:0;left:50%;z-index:30;width:min(100%,500px);transform:translate(-50%,-110%);transition:transform .2s ease;display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 12px 8px;background:var(--glass);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--line);box-sizing:border-box}
+.wfdock.on{transform:translate(-50%,0)}.wfdock>b{flex:none;min-width:28px;height:28px;padding:0 6px;border-radius:99px;background:var(--s2);display:grid;place-items:center;font-size:13px;box-sizing:border-box}
+.wfdchips{flex:1;min-width:0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.wfdchips::-webkit-scrollbar{display:none}.wfdchips button{flex:none;background:var(--accent);color:var(--ink);border-radius:999px;padding:5px 10px;font-size:13px;font-weight:600}.wfdchips span{color:var(--muted);font-size:14px;font-weight:600;align-self:center}
+.wfdchg{flex:none;color:var(--accentText);font-weight:700;font-size:14px;padding:5px 4px}#wfend{display:block;height:0}
+@media (prefers-reduced-motion:reduce){.wfdock{transition:none}}
 </style>
 <main></main>
-<script src="library.js?v=158"></script>
-<script src="motion.js?v=158"></script>
-<script src="custom.js?v=158"></script>
-<script src="guide.js?v=158"></script><script src="personal.js?v=158"></script>
-<script src="content.js?v=158"></script><script src="programme.js?v=158"></script><script src="sync.js?v=158"></script><script src="help.js?v=158"></script><script src="app.js?v=158"></script></html>
+<script src="library.js?v=159"></script>
+<script src="motion.js?v=159"></script>
+<script src="custom.js?v=159"></script>
+<script src="guide.js?v=159"></script><script src="personal.js?v=159"></script>
+<script src="content.js?v=159"></script><script src="programme.js?v=159"></script><script src="sync.js?v=159"></script><script src="help.js?v=159"></script><script src="app.js?v=159"></script></html>

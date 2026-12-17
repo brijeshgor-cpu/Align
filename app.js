@@ -339,6 +339,9 @@ function wfCats(){
 const wfMins=id=>Math.max(60,Math.round(routineSeconds(routines[id][1],defaultSeconds())/60)*60)/60
 const wfPlace=id=>posTag(routines[id][1])||'mixed'
 function wfSet(k,v){WF[k]=WF[k]===v&&k!=='g'?'Any':v;if(k==='g')WF.s='All';localStorage.setItem('align.wf',JSON.stringify(WF));track('tap','wf:'+k+':'+v);results()}
+function wfDock(){const d=document.getElementById('wfdock'),e=document.getElementById('wfend');if(!d||!e)return;const on=e.getBoundingClientRect().top<40;d.classList.toggle('on',on);d.setAttribute('aria-hidden',!on)}
+function wfTop(){const s=document.getElementById('wfsteps');if(s)scrollTo({top:Math.max(0,s.getBoundingClientRect().top+scrollY-12),behavior:'smooth'})}
+addEventListener('scroll',wfDock,{passive:true})
 function wfList(){
  const C=wfCats(),sportNames=sports.map(x=>x[0]).filter(n=>n!=='Travel')
  let list=WF.g==='Sport'&&WF.s!=='All'?(WF.s==='Before & after'?collections.find(c=>c[0]==='Before & after exercise')[1]:collections.find(c=>c[0]===WF.s)?.[1]||[]):C[WF.g]||C.All
@@ -355,10 +358,11 @@ function wfHTML(){
  const chips=picked.length?`<div class="wfchips">${picked.map(([k,n])=>`<button onclick="wfSet('${k}',${k==='g'?"'All'":`WF.${k}`})" aria-label="Remove ${n}">${n.replace('&','&amp;')} ✕</button>`).join('')}</div>`:''
  const fixes=[WF.p!=='Any'&&['p','Any place'],WF.t!=='Any'&&['t','Any length'],WF.g!=='All'&&['g','All routines']].filter(Boolean)
  const empty=`<div class="wfempty"><p>No routines match all three.</p>${fixes.map(([k,n])=>`<button class="pill" onclick="wfSet('${k}','${k==='g'?'All':'Any'}')">${n}</button>`).join('')}</div>`
- return `<div class="wfstep"><h4><i>1</i>What for?</h4><div class="wfgrid">${grid}</div>${sub}</div>
+ const dock=`<div class="wfdock" id="wfdock" aria-hidden="true"><b>${list.length}</b><div class="wfdchips">${picked.length?picked.map(([k,n])=>`<button onclick="wfSet('${k}',${k==='g'?"'All'":`WF.${k}`})" aria-label="Remove ${n}">${n.replace('&','&amp;')} ✕</button>`).join(''):'<span>All routines</span>'}</div><button class="wfdchg" onclick="wfTop()">Change</button></div>`
+ return dock+`<div class="wfstep" id="wfsteps"><h4><i>1</i>What for?</h4><div class="wfgrid">${grid}</div>${sub}</div>
  <div class="wfstep"><h4><i>2</i>How long?</h4><div class="wflen">${lens}</div></div>
  <div class="wfstep"><h4><i>3</i>Where?</h4><div class="wfplace">${places}</div></div>
- <div class="wfhead"><b>${list.length} routine${list.length===1?'':'s'}</b>${picked.length?'<button onclick="WF={g:\'All\',t:\'Any\',p:\'Any\',s:\'All\'};localStorage.setItem(\'align.wf\',JSON.stringify(WF));results()">Clear</button>':'<small>Shortest first</small>'}</div>${chips}
+ <div class="wfhead"><b>${list.length} routine${list.length===1?'':'s'}</b>${picked.length?'<button onclick="WF={g:\'All\',t:\'Any\',p:\'Any\',s:\'All\'};localStorage.setItem(\'align.wf\',JSON.stringify(WF));results()">Clear</button>':'<small>Shortest first</small>'}</div>${chips}<i id="wfend"></i>
  ${list.length?'<div class="group">'+rows(list)+'</div>':empty}`
 }
 const regions=[
@@ -411,7 +415,7 @@ function results(){
  }else{
   if(page===1&&!q){
    html='<div class="wfbanners"><button class="qs" onclick="quickForm()"><b>✦ Quick Stretch</b><small>Choose minutes and areas</small></button><button class="qs prog" onclick="progList()"><b>Programmes</b><small>'+programmes.length+' plans · 2–4 weeks</small></button></div>'+wfHTML()
-   document.querySelector('#results').innerHTML=html;return
+   document.querySelector('#results').innerHTML=html;wfDock();return
   }
   if(page===1){const list=wfCats().All.filter(match)
    document.querySelector('#results').innerHTML=(programmes.some(x=>x.name.toLowerCase().includes(q))?sectionTitle('Programmes')+progRows(q):'')+(list.length?sectionTitle(list.length+' routine'+(list.length===1?'':'s'))+'<div class="group">'+rows(list)+'</div>':'<p>No matches. Try another search.</p>');return}

@@ -162,6 +162,16 @@ const server = http.createServer((req, res) => {
     })
     if (r.length) throw Error(r.slice(0, 8).join(' / '))
   })
+  await step('Explore (build 159): picks fold into a top bar when you scroll past them', async () => {
+    await page.evaluate(() => { query = ''; WF = { g: 'Desk', t: 'Up to 5', p: 'Any', s: 'All' }; show(1); scrollTo(0, 0) }); await page.waitForTimeout(250)
+    const a = await page.evaluate(() => document.querySelector('#wfdock')?.classList.contains('on'))
+    await page.evaluate(() => scrollTo(0, document.querySelector('#wfend').getBoundingClientRect().top + scrollY + 200)); await page.waitForTimeout(250)
+    const b = await page.evaluate(() => { const d = document.querySelector('#wfdock'), r = d.getBoundingClientRect(); return { on: d.classList.contains('on'), chips: d.querySelectorAll('.wfdchips button').length, n: d.querySelector('b').textContent, list: wfList().length } })
+    await page.evaluate(() => document.querySelector('#wfdock .wfdchips button').click()); await page.waitForTimeout(150)
+    const c = await page.evaluate(() => WF.g)
+    await page.evaluate(() => { WF = { g: 'All', t: 'Any', p: 'Any', s: 'All' }; localStorage.removeItem('align.wf'); show(0) })
+    if (a || !b.on || b.chips !== 2 || +b.n !== b.list || c !== 'All') throw Error(JSON.stringify({ a, b, c }))
+  })
   await step('Everyday life: 50 routines in four groups, in Explore categories, all in Today\'s picks', async () => {
     await page.evaluate(() => { query = ''; posPick = 0; show(1) }); await page.waitForTimeout(200)
     const r = await page.evaluate(() => {

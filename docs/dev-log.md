@@ -1094,3 +1094,8 @@ Owner chose Option A, next to the streak, a personal target, and celebrations wi
   the Chair. Home's "See all" 2-minute breaks open Explore at 2 min.
 - The old Where are you? filter, Everyday life and Sports pickers are gone from Explore (their routines are in the
   categories). check.cjs updated; new help section "Finding a routine" with help/explore.webp.
+
+## v1.23 (build 159) — Explore picks fold into a top bar on scroll (Claude, 17 December 2026)
+- Once you scroll past the What for? / How long? / Where? picks, a slim bar slides down from the top (`.wfdock`, `wfDock()` on scroll): the routine count, your picks as chips (tap ✕ to remove) and Change, which scrolls back to the picks (`wfTop()`). No picks shows "All routines".
+- It appears when the chips row reaches 40px from the top (`#wfend`), so short lists get it too. No motion with reduced-motion set.
+- check.cjs: new step "Explore (build 159)".
