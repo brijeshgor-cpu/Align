@@ -797,7 +797,7 @@ Owner chose Option A, next to the streak, a personal target, and celebrations wi
 - About page animations (owner's request): the logo is an inline SVG that draws itself (arch, body, head, arms) and
   stretches every 6 s; "2 minutes." swells to 108% every 5 s; the three pictures are the app's looping clips (167, 4, 13,
   stills as posters); Open Align jiggles every 4 s. Reduced Motion turns all of it off (the clips pause on their first frame).
-- Build 118: backup prompt on Home (`backupPrompt()` under the greeting): "Keep your N-day streak safe" (or N sessions)
+- Build 118: backup prompt on Home (`backupPrompt()` under the greeting; under the Reset card from build 124): "Keep your N-day streak safe" (or N sessions)
   once someone has a 3-day streak or 3 sessions while cloud backup is off. Turn on backup runs `syncStart()` (shows the
   code); Not now hides it for 7 days, then it asks once more (`align.bkNudge` {n, t}); turning backup off counts as one
   Not now. Never in testing mode. Usage: tap backup-yes / backup-no.
@@ -817,3 +817,11 @@ Owner chose Option A, next to the streak, a personal target, and celebrations wi
   service worker's asset list). The text steps fold under "Prefer text steps?". Chrome and Edge on iPhone, Samsung
   Internet, Chrome's own Install button and desktop keep the text steps (the pictures show Safari and Chrome menus).
   On Android Chrome the Samsung Internet box stays visible under the pictures. Help's welcome picture retaken.
+- Build 124: Align Reset (owner): a compact card on Home under the greeting, mid-morning (10:00–11:59), afternoon
+  (14:00–16:29) and early evening (17:30–19:29). One tap on "2-minute reset" starts 4 moves at 30 s: one from each of
+  the window's focus areas, all in one place (chair, standing, floor), no strength, cardio or balance moves, none from the
+  last two days' resets, fixed for the window today (seeded). Routines 2030–2032 (`RESET`, `resetMoves()`, `resetCard()`
+  in personal.js; `resetPrep()` at boot so history can name them; left out of Do again). Done shows a one-line ✓ with
+  the next window; Not now hides it until the next window (`align.rstSkip`). Got 2 minutes labels its first card "Also
+  today" while a Reset is showing. Usage: tap reset:{mid|aft|eve}, reset-no:{k}. Help's Home section explains it and
+  its picture is retaken (2:05pm, so it shows the afternoon Reset).

@@ -582,6 +582,25 @@ const server = http.createServer((req, res) => {
     })
     if (r.two || !r.three || r.text !== 'Keep your 3-day streak safe' || !r.gone || r.later || !r.week || r.never || r.on) throw Error(JSON.stringify(r))
   })
+  await step('Align Reset: three windows, 4 suitable moves in one place, Not now and Done', async () => {
+    const r = await page.evaluate(() => {
+      const at = (h, m) => { const d = new Date(2026, 11, 17, h, m); return resetNow(d)?.k || '-' }
+      const win = [at(9, 59), at(10, 0), at(11, 59), at(12, 0), at(14, 0), at(16, 29), at(16, 30), at(17, 30), at(19, 29), at(19, 30)].join()
+      const T = choices.Type, bad = new Set([...T.Strength, ...T.Cardio, ...T.Balance])
+      const picks = RESET.map(x => { const l = resetMoves(x, new Date(2026, 11, 17, 12)); return l.length === 4 && new Set(l).size === 4 && l.every(m => choices.Position[x.pos].includes(m) && !bad.has(m)) })
+      const same = resetMoves(RESET[1], new Date(2026, 11, 17, 15)).join() === resetMoves(RESET[1], new Date(2026, 11, 17, 15, 40)).join()
+      const real = resetNow, keepH = JSON.stringify(historyLog), keepS = localStorage['align.rstSkip']
+      window.resetNow = () => RESET[1]; localStorage.removeItem('align.rstSkip'); historyLog.length = 0; show(0)
+      const card = !!document.querySelector('main .rst .rst-go'), label = document.querySelector('main .bcard small')?.textContent
+      window.track = window.track || (() => {}); resetSkip('aft'); show(0); const skipped = !document.querySelector('main .rst')
+      localStorage.removeItem('align.rstSkip'); historyLog.push({ id: 2031, date: Date.now(), seconds: 120, steps: 4, mv: routines[2031][1] }); show(0)
+      const done = /Afternoon reset done/.test(document.querySelector('main .rst-done')?.textContent || ''), named = sessionName(historyLog.at(-1))
+      window.resetNow = () => null; show(0); const none = !document.querySelector('main .rst')
+      window.resetNow = real; historyLog.length = 0; historyLog.push(...JSON.parse(keepH)); if (keepS) localStorage['align.rstSkip'] = keepS; else localStorage.removeItem('align.rstSkip'); show(0)
+      return { win, picks: picks.join(), same, card, label, skipped, done, named, none }
+    })
+    if (r.win !== '-,mid,mid,-,aft,aft,-,eve,eve,-' || r.picks !== 'true,true,true' || !r.same || !r.card || r.label !== 'Also today' || !r.skipped || !r.done || r.named !== 'Afternoon Reset' || !r.none) throw Error(JSON.stringify(r))
+  })
   await step('countdown beeps once, at 1', async () => {
     const n = await page.evaluate(() => { const real = beep; let c = 0; beep = () => { c++ }; countLast = 0; for (const ms of [2900, 1900, 900]) countdown(ms, 10000); goCue(); countdown(0, 0); const one = c; goCue(); beep = real; return one === 1 && c === 2 ? 1 : 'one ' + one + ', no countdown ' + (c - one) })
     if (n !== 1) throw Error('beeps: ' + n)

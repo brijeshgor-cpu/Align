@@ -120,7 +120,7 @@ function breakPicks(d=new Date()){
 }
 function breakCards(){
  const picks=breakPicks()
- return '<div class="bdeck" onscroll="bdot(this)">'+picks.map((id,k)=>`<article class="bcard" onclick="track('tap','bcard:${id}');detail(${id})"><div class="thumb">${art(covers[id])}</div><div><small>${k?'Also today':'Right now'}</small><b>${routines[id][0]}</b><span>2 min${posTag(routines[id][1])} </span><p>${leadWhy[id]||''}</p><button class="rplay" onclick="event.stopPropagation();track('tap','bstart:${id}');detail(${id});start()">Start</button></div></article>`).join('')+
+ return '<div class="bdeck" onscroll="bdot(this)">'+picks.map((id,k)=>`<article class="bcard" onclick="track('tap','bcard:${id}');detail(${id})"><div class="thumb">${art(covers[id])}</div><div><small>${k||resetNow()?'Also today':'Right now'}</small><b>${routines[id][0]}</b><span>2 min${posTag(routines[id][1])} </span><p>${leadWhy[id]||''}</p><button class="rplay" onclick="event.stopPropagation();track('tap','bstart:${id}');detail(${id});start()">Start</button></div></article>`).join('')+
   '</div><div class="bdots">'+picks.map((_,k)=>`<i class="${k?'':'on'}"></i>`).join('')+'</div>'
 }
 function bdot(el){const k=Math.round(el.scrollLeft/(el.firstChild.offsetWidth+12));el.nextElementSibling.querySelectorAll('i').forEach((d,i)=>d.classList.toggle('on',i===k))}
@@ -224,7 +224,7 @@ function rows(list,exercise=false,play=false){
  }).join('')
 }
 function home(){
- return '<p class="hdate"><span>'+longDate()+'</span><button class="qhelp" aria-label="How Align works" onclick="helpGuide()">?</button></p><header class="home"><h1 class="brand"><button class="logo" aria-label="Align logo" onclick="stretchLogo()">'+logoSvg()+'</button>Align<span class="tagline">Move well.<br>Feel aligned.</span></h1>'+statusPill()+'</header>'+greetLine()+backupPrompt()+dashboard()+'<div class="deck">'+homeDeck().map((i,k)=>{
+ return '<p class="hdate"><span>'+longDate()+'</span><button class="qhelp" aria-label="How Align works" onclick="helpGuide()">?</button></p><header class="home"><h1 class="brand"><button class="logo" aria-label="Align logo" onclick="stretchLogo()">'+logoSvg()+'</button>Align<span class="tagline">Move well.<br>Feel aligned.</span></h1>'+statusPill()+'</header>'+greetLine()+resetCard()+backupPrompt()+dashboard()+'<div class="deck">'+homeDeck().map((i,k)=>{
  const [name,data]=routines[i]
  const a=[...new Set(data)].slice(0,8)
  const dn=doneToday().has(i)
@@ -274,7 +274,7 @@ function quickTabs(){
  const used=[...new Set(historyLog.slice().reverse().map(s=>s.id))],made=custom.map(r=>r.id).filter(id=>routines[id])
  const favourites=saved.filter(id=>!singles.includes(id)&&routines[id]),pool=[...new Set([...made,...favourites])]
  const mine=[...used.filter(id=>pool.includes(id)),...pool.filter(id=>!used.includes(id))].slice(0,4)
- const recent=used.filter(id=>id!==9000&&id!==PROG_ID&&routines[id]&&!singles.includes(id)&&!pool.includes(id)).slice(0,3)
+ const recent=used.filter(id=>id!==9000&&id!==PROG_ID&&!RESET_IDS.includes(id)&&routines[id]&&!singles.includes(id)&&!pool.includes(id)).slice(0,3)
  // v79 (owner): Do again comes first and is the default; the remembered tab uses a new key so everyone starts there
  return [['Do again',recent,'actTab=1;show(3)'],['Mine',mine,favourites.length?'show(2)':'show(6)']].filter(t=>t[1].length)
 }
@@ -447,7 +447,7 @@ function detail(i){
  if(isArea(i))areaApply(i,areaPick[i]??areaOptions(i)[0])
  const [name,data]=routines[i]
  preloadVideos(data)
- chosen=isArea(i)?areaSecs:i===9000||i===WAKE_ID||i===SLEEP_ID?30:i===PROG_ID?progSeconds:custom.find(r=>r.id===i)?.seconds||defaultSeconds()
+ chosen=isArea(i)?areaSecs:i===9000||i===WAKE_ID||i===SLEEP_ID||RESET_IDS.includes(i)?30:i===PROG_ID?progSeconds:custom.find(r=>r.id===i)?.seconds||defaultSeconds()
  if(singles.includes(i))chosen=Math.max(30,chosen)
  main.innerHTML='<header>'+btn('Back','show()')+'<h1>'+name+'</h1>'+(i===9000||i===PROG_ID?'':btn('Saved','save()',saved.includes(i)?'round marked':'round'))+'</header>'+(i===PROG_ID?progWhy():'')+(singles.includes(i)?'<div class="preview">'+previewArt(data[0])+'</div>':'')+'<div id="timing">'+timing(data.length)+'</div>'+(i===PROG_ID?'':feelHint(i))+'<button class="cta" onclick="start()">Start</button><p>Move gently within a comfortable range. Stop if you feel pain or dizziness. Pause to change positions.</p>'+(data.length===1?'<div class="row"><div class="thumb">'+art(data[0])+'</div><span>'+moves[data[0]][1]+'</span></div>':rows(data,true))
  // v83 (owner): Share only on routines you made and Quick Stretch; built-in, area and single-exercise pages don't have it
@@ -829,6 +829,7 @@ document.addEventListener('visibilitychange',()=>{
 addSports()
 // R3: built-in routines run standing, then seated, then on the floor (stable, so the designed order holds
 // within each group). Custom routines keep the order their owner chose.
+resetPrep() // Align Reset routines (2030–2032) exist from the start, so Activity and history can name them
 Object.keys(routines).forEach(k=>{if(+k<singleStart||+k>=1000&&+k<9000)routines[k][1]=byPosition(routines[k][1])})
 applyAppearance()
 restoreCustom()

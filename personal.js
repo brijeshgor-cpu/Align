@@ -1,7 +1,7 @@
 // v1.00 (owner, 16 December 2026): the version people see is APP_VERSION (v1.00, then v1.01, v1.02 … one step a
 // release unless the owner names a bigger one). BUILD is the internal release number that ?v=, the service worker's
 // cache and the anonymous usage stats use; it still goes up by one every release.
-const BUILD='123',APP_VERSION='1.00'
+const BUILD='124',APP_VERSION='1.00'
 const releaseLabel='Align v'+APP_VERSION+' · Updated <time datetime="2026-12-16">16 December 2026</time>'
 const prefs=JSON.parse(localStorage.getItem('align.preferences')||'{}')
 function preference(key,value){
@@ -196,6 +196,43 @@ function greetLine(){
  const h=new Date().getHours()
  return `<p class="greet">Good ${h>=4&&h<12||h<4?'morning':h>=18?'evening':'afternoon'}${prefs.name?', '+safeText(prefs.name):''}</p>`
 }
+// Align Reset (build 124, owner): a compact card on Home in three windows of the day (mid-morning, afternoon, early
+// evening). One tap starts a 2-minute, 4-move break chosen for the window: one move from each focus area, in one place
+// (chair, standing, floor), no strength, cardio or balance moves, and none from the last two days' resets. The picks
+// are fixed for that window today (seeded by date and window). Done turns it into a one-line ✓; Not now hides it until
+// the next window ('align.rstSkip' = day + window). Routines 2030–2032 are rebuilt for today on each Home draw.
+const RESET=[
+ {k:'mid',id:2030,from:10*60,to:12*60,label:'Mid-morning reset',name:'Mid-morning Reset',head:'Loosen up from the desk.',where:'in your chair',pos:'Seated',areas:['Neck & posture','Shoulders & arms','Hands & wrists','Chest & upper back']},
+ {k:'aft',id:2031,from:14*60,to:16*60+30,label:'Afternoon reset',name:'Afternoon Reset',head:'Beat the slump.',where:'standing',pos:'Standing',areas:['Chest & upper back','Back & core','Hips & glutes','Shoulders & arms']},
+ {k:'eve',id:2032,from:17*60+30,to:19*60+30,label:'Evening reset',name:'Evening Reset',head:'Shake off the day.',where:'on the floor',pos:'Floor',areas:['Hips & glutes','Back & core','Hamstrings','Chest & upper back']}
+]
+const RESET_IDS=RESET.map(r=>r.id)
+function resetNow(d=new Date()){const m=d.getHours()*60+d.getMinutes();return RESET.find(r=>m>=r.from&&m<r.to)||null}
+function resetMoves(r,d=new Date()){
+ const T=choices.Type,no=new Set([...T.Strength,...T.Cardio,...T.Balance]),place=new Set(choices.Position[r.pos])
+ const since=d.getTime()-2*864e5,recent=new Set(historyLog.filter(x=>RESET_IDS.includes(x.id)&&x.date>=since&&day(new Date(x.date))!==day(d)).flatMap(x=>x.mv||[]))
+ let h=(d.getFullYear()*372+d.getMonth()*31+d.getDate())*7+r.id;const rnd=()=>(h=(h*1103515245+12345)%2147483648)/2147483648
+ const ok=m=>place.has(m)&&!no.has(m)&&hasVideo(m)&&moves[m],out=[]
+ for(const a of r.areas){
+  const list=(groups.find(g=>g[0]===a)?.[1]||[]).filter(m=>ok(m)&&!out.includes(m)),fresh=list.filter(m=>!recent.has(m)),pool=fresh.length?fresh:list
+  if(pool.length)out.push(pool[Math.floor(rnd()*pool.length)])
+ }
+ const spare=choices.Position[r.pos].filter(m=>ok(m)&&!out.includes(m)&&!recent.has(m))
+ while(out.length<4&&spare.length)out.push(spare.splice(Math.floor(rnd()*spare.length),1)[0])
+ return out
+}
+function resetPrep(d=new Date()){for(const r of RESET){const list=resetMoves(r,d);routines[r.id]=[r.name,list];covers[r.id]=list[0];leadWhy[r.id]='Two minutes '+r.where+', chosen for you'}}
+function resetCard(){
+ const r=resetNow();if(!r)return ''
+ resetPrep()
+ const today=day(new Date()),done=historyLog.some(x=>x.id===r.id&&day(new Date(x.date))===today)
+ if(done){const nx=RESET.find(x=>x.from>r.to),at=nx?new Date(2000,0,1,nx.from/60|0,nx.from%60).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}).replace(':00','').replace(' ','').toLowerCase():''
+  return `<div class="rst rst-done"><div class="ok" aria-hidden="true">✓</div><div><b>${r.label} done</b><span>${nx?`Nice. Your ${nx.label.toLowerCase()} is ready from ${at}.`:'Nice. See you tomorrow.'}</span></div></div>`}
+ if(localStorage.getItem('align.rstSkip')===today+':'+r.k)return ''
+ const names=routines[r.id][1].map(m=>moves[m][0].replace(/^(Standing|Seated|Lying|Chair|Supine|Kneeling) /,'').toLowerCase())
+ return `<section class="rst" role="region" aria-label="${r.label}"><div class="rst-top"><small>${r.label}</small><button class="rst-x" onclick="resetSkip('${r.k}')">Not now</button></div><div class="rst-row"><div class="rst-ring" aria-hidden="true">${logoSvg()}</div><div><h2>${r.head}</h2><p>2 minutes ${r.where}: ${names.slice(0,-1).join(', ')} and ${names.at(-1)}.</p></div></div><button class="rst-go" onclick="track('tap','reset:${r.k}');detail(${r.id});start()">▶&nbsp; 2-minute reset</button></section>`
+}
+function resetSkip(k){localStorage.setItem('align.rstSkip',day(new Date())+':'+k);track('tap','reset-no:'+k);document.querySelector('.rst')?.remove()}
 // Backup prompt (build 118): on Home once someone has a 3-day streak or 3 sessions, while cloud backup is off.
 // Not now hides it for 7 days, then it asks once more; turning backup off later counts as one Not now.
 // State in 'align.bkNudge' ({n: times dismissed, t: when}). It never shows once backup is on.
