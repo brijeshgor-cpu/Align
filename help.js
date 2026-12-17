@@ -6,7 +6,7 @@ const helpSections=[
  ['Getting started','welcome,welcome2',`<p>The first time you open Align, a welcome screen helps you set it up:</p>
 <ul><li><b>In Safari on iPhone</b> it shows how to add Align to your Home Screen, right there from the welcome page, with a picture for each step (swipe sideways): Share → Add to Home Screen → Add, then open Align from there. Tap <b>Prefer text steps?</b> for the same steps in words. The Home Screen app keeps its own data, separate from Safari’s, so you start there.</li>
 <li><b>From the Home Screen</b> it asks your first name (only used for your greeting) and shows <b>Open Align</b> once you’ve typed it.</li>
-<li><b>On Android</b> type your name, tap <b>Install Align</b> (or swipe through the pictures for Chrome; Samsung Internet has its own steps), then open Align from your Home Screen. Your name comes with you.</li>
+<li><b>On Android</b> type your name, then, on the same page, tap <b>Install Align</b> (or swipe through the pictures for Chrome; Samsung Internet has its own steps), then open Align from your Home Screen. Your name comes with you.</li>
 <li>Opened the link inside WhatsApp, Instagram or another app? Their built-in browsers can’t install Align: open the link in Safari or Chrome, or use <b>Copy link</b>.</li></ul>`],
  ['The about page','about,about2',`<p><b>aligntoday.uk/about</b> is a one-page introduction to Align: what it’s for, the benefits of a short stretch, a look at the app, and a <b>Get started</b> guide (open Align, add it to your Home Screen, open it from there and enter your name).</p>
 <ul><li>Open it from <b>Settings → About → About Align</b>.</li>

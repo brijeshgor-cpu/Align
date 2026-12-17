@@ -883,3 +883,9 @@ Owner chose Option A, next to the streak, a personal target, and celebrations wi
   this page, tap Share"; a tinted `.wlhere` line "Start here: Safari's Share button is at the bottom of your screen ↓"
   (the arrow nudges, and stays still with Reduce Motion on); closing line "Then open Align from your Home Screen to set your name and
   start." `welcome/ios1.webp` added to the SW refresh list. Help picture `help/welcome.webp` retaken.
+- Build 133 (owner): the "do it on this page" wording for every browser. Chrome/Firefox/Edge on iPhone: "Start here:
+  Share is in the address bar at the top ↑ / Can't see it? Open this page in Safari." Android: "**Do it now, from this
+  page.**", first picture (`welcome/and1.webp`) "Right here, on this page: tap ⋮ at the top right of the screen." (it said
+  "Open aligntoday.uk in Chrome…"), and a start-here line inside `.wlway` (so the Install button still replaces it):
+  Chrome "⋮ menu is at the top right ↑", Samsung Internet "≡ menu is at the bottom ↓". Up arrows nudge upwards.
+  `welcome/and1.webp` added to the SW refresh list.
