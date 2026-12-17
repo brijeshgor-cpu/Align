@@ -1,7 +1,7 @@
 // Owner, 17 December 2026: the version people see is APP_VERSION, v1.0 from build 136, then v1.1, v1.2 … one step
 // every release (after v1.9 comes v1.10; v2.0 only when the owner says). BUILD is the internal release number that ?v=, the service worker's
 // cache and the anonymous usage stats use; it still goes up by one every release.
-const BUILD='145',APP_VERSION='1.9'
+const BUILD='146',APP_VERSION='1.10'
 const releaseLabel='Align v'+APP_VERSION+' · Updated <time datetime="2026-12-17">17 December 2026</time>'
 const prefs=JSON.parse(localStorage.getItem('align.preferences')||'{}')
 function preference(key,value){
@@ -371,9 +371,33 @@ function homeMore(){
 }
 function homeSpots(){
  const spots=[[2020,'At my desk','<path d="M5 21v-6h14v6M7 15V9a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v6M5 12h2m10 0h2"/>'],[2021,'Standing','<circle cx="12" cy="4.5" r="2"/><path d="M12 7.5v7m0 0-3 6.5m3-6.5 3 6.5M7 10.5l5-2 5 2"/>'],[2022,'On the floor','<circle cx="5" cy="13" r="2"/><path d="M7.5 14h7l4 3.5M3 19h18M11 14l3-3"/>']]
- return `<h3 class="nh">Got 2 minutes? Where are you?</h3><div class="spots">${spots.map(([id,l,d])=>`<button onclick="track('tap','spot:${id}');detail(${id})"><svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>${l}</button>`).join('')}</div>
- <div class="nlinks"><button onclick="track('tap','home-tight');show(4)">Something feels tight? ›</button><button onclick="track('tap','home-explore');show(1)">Explore all ›</button></div>`
+ return `<h3 class="nh">Got 2 minutes? Where are you?</h3><div class="spots">${spots.map(([id,l,d])=>`<button onclick="track('tap','spot:${id}');detail(${id})"><svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>${l}</button>`).join('')}</div>`+homeTight()
 }
+// build 146 (owner: no text links on Home): "What feels tight?" is a 3×3 grid of body areas (areas you've said still feel
+// tight get a dot). Tapping one opens up to three routines for it underneath: the area's own routine, then the two built-in
+// routines whose moves work that area most (half or more of their moves), that suit the time of day. More areas opens the
+// Body Areas page. "Explore all" went: Explore is in the tab bar.
+const TIGHT_CHIPS=['Neck','Shoulders','Upper back','Lower back','Hips','Hamstrings','Wrists','Calves']
+let tightOpen=null
+function tightRecs(name,d=new Date()){
+ const a=focusAreas.find(f=>f[0]===name);if(!a)return []
+ const S=new Set(a[2]),h=d.getHours(),wkend=[0,6].includes(d.getDay())
+ const cand=routines.map((r,id)=>[r,id]).filter(([r,id])=>r&&id!==a[1]&&!(id>=singleStart&&id<singleStart+moves.length)&&id<3000&&!RESET_IDS.includes(id)&&id!==9000&&id!==PROG_ID&&!offHours(id,h)&&pickFits(id,d)&&(wkend||routineSeconds(r[1],30)/60<=8))
+  .map(([r,id])=>{const u=[...new Set(r[1])],n=u.filter(m=>S.has(m)).length;return {id,n,f:n/u.length,len:routineSeconds(r[1],30)}})
+  .sort((x,y)=>y.f-x.f||x.len-y.len)
+ const strong=cand.filter(x=>x.n>=3&&x.f>=.5),loose=cand.filter(x=>x.n>=2&&x.f>=.3&&!strong.includes(x)) // looser if too few
+ return [a[1],...[...strong,...loose].slice(0,2).map(x=>x.id)].filter(id=>routines[id])
+}
+function homeTight(){
+ const tight=new Set(tightAreas().map(k=>focusAreas[k][0]))
+ const chips=TIGHT_CHIPS.map(n=>`<button class="${n===tightOpen?'open ':''}${tight.has(n)?'on':''}" aria-expanded="${n===tightOpen}" onclick="tightToggle('${n}')">${n}</button>`).join('')+`<button class="more" onclick="track('tap','tight:more');show(4)">More areas</button>`
+ let recs=''
+ if(tightOpen){const list=tightRecs(tightOpen)
+  recs=`<div class="nlist tightrecs">${list.map((id,k)=>{const r=routines[id],sub=(k?(leadWhy[id]||'Works your '+tightOpen.toLowerCase()):'All '+tightOpen.toLowerCase()+' moves')+' · '+duration(r[1].length)
+   return `<div class="nrow"><button class="ntap" onclick="track('tap','tight:${id}');detail(${id})"><span class="t">${art(covers[id]??r[1][0])}</span><span class="nt"><b>${r[0]}</b><small>${sub}</small></span></button><button class="nbtn" onclick="track('tap','tight:${id}');detail(${id})">Go</button></div>`}).join('')}</div>`}
+ return `<section id="tightbox"><h3 class="nh">What feels tight?</h3><div class="tightchips home">${chips}</div>${recs}</section>`
+}
+function tightToggle(n){tightOpen=tightOpen===n?null:n;track('tap','tight:'+n);const e=document.getElementById('tightbox');if(e)e.outerHTML=homeTight();else show(0)}
 // build 144 (owner): Desk Reset 11am–1pm (seated, desk areas) and Get Up & Move 3–5pm; headlines rotate daily (resetHead).
 // Align Reset (build 124, owner): a compact card on Home in three windows of the day (mid-morning, afternoon, early
 // evening). One tap starts a 2-minute, 4-move break chosen for the window: one move from each focus area, in one place

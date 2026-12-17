@@ -132,6 +132,7 @@ const server = http.createServer((req, res) => {
     if (last.feel !== 'easy' || !(last.tight || []).includes(9)) throw Error('not saved: ' + JSON.stringify(last))
     await page.evaluate(() => show(0))
     if (await page.evaluate(() => /Still tight/.test(document.querySelector('main').innerText))) throw Error('Still tight row should be gone from Home (build 138)')
+    if (!await page.evaluate(() => [...document.querySelectorAll('#tightbox button.on')].some(b => b.textContent === 'Hips'))) throw Error('Hips not marked in What feels tight?')
     await page.evaluate(() => detail(routines.findIndex(r => r && r[0] === 'Stand Tall')))
     if (!await page.evaluate(() => /felt too easy/.test(document.querySelector('main').innerText))) throw Error('no timing hint')
     await page.evaluate(() => { quick = undefined; quickForm() })
@@ -308,9 +309,9 @@ const server = http.createServer((req, res) => {
     const all = await page.evaluate(() => JSON.parse(localStorage['align.checks'] || '[]'))
     if (all.length !== 1 || JSON.stringify(all[0].s) !== '[3,3,2,4]') throw Error('same-day re-check did not replace: ' + JSON.stringify(all))
   })
-  await step('Home (build 125): status pill, at most one main card (none in the daytime), at most one reminder, up to 3 rows, 3 spots, 2 links, one picks deck and no other carousels', async () => {
-    const r = await page.evaluate(() => { show(0); const m = document.querySelector('main'); return { pill: !!m.querySelector('header .status .sc'), hero: m.querySelectorAll('.wake.hero, .wake.done-day, .rst').length, nudges: m.querySelectorAll('.nudge, .wake.invite').length, rows: m.querySelectorAll('.nlist .nrow').length, spots: [...m.querySelectorAll('.spots button')].map(b => b.textContent).join('|'), links: m.querySelectorAll('.nlinks button').length, picks: m.querySelectorAll('.deck.picks .card.pick').length, swipes: m.querySelectorAll('.deck:not(.picks), .topswipe, .bdeck, .tightchips, #quickbox, .actions').length } })
-    if (!r.pill || r.hero > 1 || r.nudges > 1 || r.rows > 3 || r.spots !== 'At my desk|Standing|On the floor' || r.links !== 2 || r.picks !== 5 || r.swipes) throw Error(JSON.stringify(r))
+  await step('Home (build 125): status pill, at most one main card (none in the daytime), at most one reminder, up to 3 rows, 3 spots, no text links, What feels tight? grid, one picks deck and no other carousels', async () => {
+    const r = await page.evaluate(() => { show(0); const m = document.querySelector('main'); return { pill: !!m.querySelector('header .status .sc'), hero: m.querySelectorAll('.wake.hero, .wake.done-day, .rst').length, nudges: m.querySelectorAll('.nudge, .wake.invite').length, rows: m.querySelectorAll('.nlist .nrow').length, spots: [...m.querySelectorAll('.spots button')].map(b => b.textContent).join('|'), links: m.querySelectorAll('.nlinks button').length, tightChips: m.querySelectorAll('#tightbox .tightchips button').length, picks: m.querySelectorAll('.deck.picks .card.pick').length, swipes: m.querySelectorAll('.deck:not(.picks), .topswipe, .bdeck, #quickbox, .actions').length } })
+    if (!r.pill || r.hero > 1 || r.nudges > 1 || r.rows > 3 || r.spots !== 'At my desk|Standing|On the floor' || r.links !== 0 || r.tightChips !== 9 || r.picks !== 5 || r.swipes) throw Error(JSON.stringify(r))
   })
   await step('v102: themed days: the day theme leads and comes first, the lead rotates weekly, Unwind only in the evening', async () => {
     const r = await page.evaluate(() => {
@@ -401,6 +402,16 @@ const server = http.createServer((req, res) => {
       return { empty, one }
     })
     if (!r.empty || r.one !== 1) throw Error(JSON.stringify(r))
+  })
+  await step('What feels tight? (build 146): 8 areas + More areas; a tap lists the area routine and 1–2 related ones; tap again closes', async () => {
+    const r = await page.evaluate(() => {
+      show(0); const bad = []
+      TIGHT_CHIPS.forEach(n => { const l = tightRecs(n); if (l.length < 2 || routines[l[0]][0].toLowerCase() !== n.toLowerCase() || new Set(l).size !== l.length) bad.push(n + ':' + l) })
+      tightToggle('Neck'); const open = document.querySelectorAll('#tightbox .tightrecs .nrow').length, pressed = document.querySelector('#tightbox button.open')?.textContent
+      tightToggle('Neck'); const closed = !document.querySelector('#tightbox .tightrecs')
+      return { bad, open, pressed, closed }
+    })
+    if (r.bad.length || r.open < 2 || r.pressed !== 'Neck' || !r.closed) throw Error(JSON.stringify(r))
   })
   await step('tapping an exercise in a routine opens its guide; the heart does not', async () => {
     const r = await page.evaluate(() => {

@@ -155,6 +155,8 @@ const MORE_LIFE=[[2052,'While Dinner Cooks',[0,52,14,20,59,157,100],'Stretch at 
  [2088,'Open Up',[16,135,19,33,32,7],'Brings your shoulders back after a hunched day'],
  [2089,'Reach & Lift',[1,34,33,19,18,20],'Big, easy reaching moves to wake you up a bit']]
 MORE_LIFE.forEach(([id,name,list,why])=>{routines[id]=[name,list];leadWhy[id]=why})
+// build 146: Hamstrings had no routine besides its area one and Morning Flow (morning only), so What feels tight? had nothing to suggest
+routines[2090]=['Tight Hamstrings',[22,23,47,123,8,69,153]];leadWhy[2090]='Back of the legs: standing, then a chair, then the floor'
 const LIFE=[['At home',[2044,2045,2040,2052,2053,2054,2055,2056,2057,2058,2059,2060,2061]],
  ['Work days',[2046,2047,2051,2062,2063,2064,2065,2066,2067,2068,2069,2070,2071]],
  ['Out & about',[2050,2048,2072,2073,2074,2075,2076,2077,2078,2079,2080,2081]],
@@ -268,7 +270,7 @@ function streak(){
 }
 // v93: say where a routine is done when every move fits one place (seated moves can also be done standing, so chair wins)
 function posTag(list){const P=choices.Position,all=k=>list.length&&list.every(m=>P[k].includes(m));return all('Seated')?' · In a chair':all('Standing')?' · Standing':all('Floor')?' · On the floor':''}
-const covers={2052:52,2053:157,2054:34,2055:145,2056:13,2057:120,2058:145,2059:1,2060:135,2061:22,2062:46,2063:100,2064:170,2065:36,2066:30,2067:125,2068:106,2069:161,2070:55,2071:141,2072:32,2073:20,2074:101,2075:93,2076:135,2077:22,2078:4,2079:24,2080:7,2081:3,2082:11,2083:34,2084:70,2085:94,2086:129,2087:166,2088:19,2089:33,2040:57,2041:4,2042:116,2043:7,2044:118,2045:22,2046:14,2047:16,2048:10,2049:0,2050:121,2051:164,2026:133,2027:127,2028:81,2020:118,2021:7,2022:129,2023:144,2024:156,2025:52,2016:46,2015:138,2014:154,2013:144,2012:135,2011:160,2010:118,2004:1,2005:11,2006:51,2007:16,2008:10,2009:117,0:0,1:1,2:5,3:12,4:18,5:14,6:16,7:8,1009:44,2000:6,2001:21,2002:11,2003:84}
+const covers={2090:47,2052:52,2053:157,2054:34,2055:145,2056:13,2057:120,2058:145,2059:1,2060:135,2061:22,2062:46,2063:100,2064:170,2065:36,2066:30,2067:125,2068:106,2069:161,2070:55,2071:141,2072:32,2073:20,2074:101,2075:93,2076:135,2077:22,2078:4,2079:24,2080:7,2081:3,2082:11,2083:34,2084:70,2085:94,2086:129,2087:166,2088:19,2089:33,2040:57,2041:4,2042:116,2043:7,2044:118,2045:22,2046:14,2047:16,2048:10,2049:0,2050:121,2051:164,2026:133,2027:127,2028:81,2020:118,2021:7,2022:129,2023:144,2024:156,2025:52,2016:46,2015:138,2014:154,2013:144,2012:135,2011:160,2010:118,2004:1,2005:11,2006:51,2007:16,2008:10,2009:117,0:0,1:1,2:5,3:12,4:18,5:14,6:16,7:8,1009:44,2000:6,2001:21,2002:11,2003:84}
 function rows(list,exercise=false,play=false){
  return list.map((i,k)=>{
  const [name,data]=exercise?moves[i]:routines[i]
@@ -284,7 +286,7 @@ const collections=[
  ['Got 2 minutes?',BREAKS.map(b=>b[0])],
  ['Start your day',[WAKE_ID,1,FLOW_ID,2]],
  ['At your desk',[DESK_ID,CHAIR_ID,NECK_ID,POSTURE_ID,WRIST_ID,BACK_ID,HIPS_ID,6,0,CHAIRSTR_ID,1009]],
- ['Before & after exercise',[4,5,2001,BAL_ID]],
+ ['Before & after exercise',[4,5,2001,BAL_ID,2090]],
  ['Wind down & recover',[SLEEP_ID,3,BEDFLOOR_ID,2003,2002,7]],
  ...LIFE
 ]

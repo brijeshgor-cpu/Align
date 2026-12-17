@@ -996,3 +996,15 @@ Owner chose Option A, next to the streak, a personal target, and celebrations wi
   bedtime-flavoured) and 10pm–4am (101, including all bedtime ones); neither repeats for about a month. (Blocks are 2 hours
   from 6pm, so "late" starts at 10pm, not 9pm.)
 - check.cjs: Reset step covers four cards (Thursday evening = evm, Sat/Sun = eve, next-reset by day, no jacks); new quote step.
+
+## v1.10 (build 146) — What feels tight? grid replaces Home's text links (Claude, 17 December 2026)
+- Owner: no text links in the app; bring back the body-area list for "Something feels tight?", recommending routines for
+  the area; remove "Explore all" (Explore is in the tab bar).
+- `homeTight()` (`#tightbox`, after Got 2 minutes?): a 3×3 grid, `TIGHT_CHIPS` (Neck, Shoulders, Upper back, Lower back,
+  Hips, Hamstrings, Wrists, Calves) + More areas (Body Areas). Areas from `tightAreas()` get a dot. `tightToggle()` opens a
+  list from `tightRecs()`: the area routine, then the two built-in routines with the highest share of that area's moves
+  (half or more and 3+ moves, else a third and 2+), fitting the time (`offHours`, `pickFits`, ≤8 min on weekdays).
+- New routine 2090 **Tight Hamstrings** (standing → chair → floor; Explore → Before & after exercise): hamstrings had no
+  other routine outside the morning.
+- check.cjs: Home has no text links and a 9-button grid; new step for the grid; after-session feedback marks Hips.
+  Help text and "Further down Home" picture updated.
