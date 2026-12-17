@@ -1052,3 +1052,7 @@ Owner chose Option A, next to the streak, a personal target, and celebrations wi
 
 ## v1.16 (build 152) — Smaller body icons (Claude, 17 December 2026)
 - Owner: What feels tight? figures 24×32 → 19×25px, chip padding trimmed. help/home.webp, home2.webp updated.
+
+## v1.17 (build 153) — No line under the Home header (Claude, 17 December 2026)
+- Owner: removed the divider between the logo row and the greeting on Home (`header.home`); other pages keep theirs.
+  help/home.webp, home2.webp updated.
