@@ -407,7 +407,7 @@ const server = http.createServer((req, res) => {
     const r = await page.evaluate(() => {
       show(0); const bad = []
       TIGHT_CHIPS.forEach(n => { const l = tightRecs(n); if (l.length < 2 || routines[l[0]][0].toLowerCase() !== n.toLowerCase() || new Set(l).size !== l.length) bad.push(n + ':' + l) })
-      const rot = TIGHT_CHIPS.filter(n => n !== 'Hamstrings').map(n => { const days = Array.from({ length: 4 }, (_, k) => tightRecs(n, new Date(2027, 0, 11 + k, 13)).slice(1)); return days.every((l, k) => !k || l.every(id => !days[k - 1].includes(id))) })
+      const rot = TIGHT_CHIPS.map(n => { const days = Array.from({ length: 4 }, (_, k) => tightRecs(n, new Date(2027, 0, 11 + k, 13)).slice(1)); return days.every((l, k) => !k || l.every(id => !days[k - 1].includes(id))) })
       if (rot.some(x => !x)) bad.push('no daily rotation ' + rot)
       const pk = todayPicks(); TIGHT_CHIPS.forEach(n => { if (tightRecs(n).slice(1).some(id => pk.includes(id))) bad.push('pick repeated under ' + n) })
       tightToggle('Neck'); const open = document.querySelectorAll('#tightbox .tightrecs .nrow').length, pressed = document.querySelector('#tightbox button.open')?.textContent
@@ -415,6 +415,17 @@ const server = http.createServer((req, res) => {
       return { bad, open, pressed, closed }
     })
     if (r.bad.length || r.open < 2 || r.pressed !== 'Neck' || !r.closed) throw Error(JSON.stringify(r))
+  })
+  await step('tight-spot routines (build 149): 8 new routines, legal moves in position order, pools of 5+ for Hamstrings, Hips and Wrists, in Explore', async () => {
+    const r = await page.evaluate(() => {
+      const bad = [], ids = [2091, 2092, 2093, 2094, 2095, 2096, 2097, 2098], P = ['Standing', 'Seated', 'Floor'], pos = m => P.findIndex(k => choices.Position[k].includes(m))
+      ids.forEach(id => { const l = routines[id]?.[1]; if (!l || l.length < 6 || l.some(m => !moves[m] || !hasVideo(m)) || l.some((m, k) => k && pos(m) < pos(l[k - 1])) || !leadWhy[id] || covers[id] == null) bad.push(id) })
+      const pools = {}; ['Hamstrings', 'Hips', 'Wrists'].forEach(n => { const seen = new Set(); for (let k = 0; k < 28; k++) tightRecs(n, new Date(2027, 0, 11 + k, 13)).slice(1).forEach(id => seen.add(id)); pools[n] = seen.size; if (seen.size < 5) bad.push(n + ' pool ' + seen.size) })
+      const ex = collections.flatMap(c => c[1]); ids.forEach(id => { if (ex.filter(x => x === id).length !== 1) bad.push('explore ' + id) })
+      return { bad, pools }
+    })
+    if (r.bad.length) throw Error(JSON.stringify(r))
+    console.log('   pools', JSON.stringify(r.pools))
   })
   await step('area routines change daily (build 148): same length, area moves only, in order, no cardio/balance, little overlap with the day before', async () => {
     const r = await page.evaluate(() => {

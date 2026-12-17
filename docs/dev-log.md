@@ -1024,3 +1024,11 @@ Owner chose Option A, next to the streak, a personal target, and celebrations wi
   block of N, so consecutive days share nothing when the pool is 2N+ (Hands 12/10, Inner thighs 12/10, Arms 17/12, Neck
   14/8, Core 14/9 and a few others overlap partly). `areaBase` is reset so "How long have you got" builds on today's set.
 - Saved area routines and programmes that use them follow the day's set. check.cjs step added.
+
+## v1.13 (build 149) — Tight-spot routines (Claude, 17 December 2026)
+- Owner: more routines for the areas with the fewest. `TIGHT_MORE` (app.js): 2091 Hamstrings at Your Desk, 2092 Hamstrings on
+  the Floor, 2093 Hamstring Strength, 2094 Loose Legs Flow, 2095 Desk Hips, 2096 Hip Openers on the Floor, 2097 Phone Hands,
+  2098 Wrist Warm-up, each in standing → seated → floor order with a cover picture.
+- Explore: new "Tight spots" group (2090–2092, 2094–2097); 2093 and 2098 in Before & after exercise (2090 moved to Tight spots).
+- What feels tight? now has, over 4 weeks at lunchtime: Hamstrings 5 (was 2), Hips 14, Wrists 11, and Hamstrings rotates
+  daily like the rest. check.cjs step added; the rotation check now includes Hamstrings.
