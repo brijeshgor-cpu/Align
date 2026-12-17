@@ -146,6 +146,21 @@ const server = http.createServer((req, res) => {
     if (!await page.evaluate(() => /Match Warm-up/.test(document.querySelector('#results').innerText))) throw Error('sport picker did not switch')
     await page.click('.sportpick button:nth-child(1)')
   })
+  await step('Everyday life: 50 routines in four groups, one picker in Explore, all in Today\'s picks', async () => {
+    await page.evaluate(() => { query = ''; posPick = 0; show(1) }); await page.waitForTimeout(200)
+    const r = await page.evaluate(() => {
+      const all = LIFE.flatMap(l => l[1]), bad = []
+      if (all.length !== 50 || new Set(all).size !== 50) bad.push('count ' + all.length)
+      all.forEach(id => { if (!routines[id] || !leadWhy[id] || !PICK_POOL.includes(id) || offHours(id, 8) || offHours(id, 21)) bad.push('id ' + id); if (routines[id] && pickMins(id) > 8) bad.push('long ' + id) })
+      const names = routines.filter(Boolean).map(x => x[0]); const dup = names.filter((n, i) => names.indexOf(n) !== i); if (dup.length) bad.push('dup names ' + dup)
+      if (document.querySelectorAll('#life').length !== 1 || document.querySelectorAll('.lifepick button').length !== 4) bad.push('picker')
+      return bad
+    })
+    if (r.length) throw Error(r.slice(0, 8).join(' / '))
+    await page.click('.lifepick button:nth-child(3)')
+    if (!await page.evaluate(() => /Waiting Room/.test(document.querySelector('#results').innerText) && !/Gaming Break/.test(document.querySelector('#results').innerText))) throw Error('life picker did not switch')
+    await page.click('.lifepick button:nth-child(1)')
+  })
   await step('exercise video plays, pauses and toggles', async () => {
     await page.evaluate(() => { localStorage.removeItem('align.playerArt'); detail(routines.findIndex(r => r && r[0] === 'Chest Opener')) })
     await page.locator('.cta').first().click(); await page.waitForTimeout(1500)
@@ -312,12 +327,12 @@ const server = http.createServer((req, res) => {
   })
   await step("Today's picks: 5 a day, 35 different each week, calm anytime routines, short on weekdays, never the main card's, dots follow the swipe", async () => {
     const r = await page.evaluate(() => {
-      const bad = [], lively = [2001, 4, BAL_ID, 2024, 2016, 1, 1007, 2000], timed = [...MORNING_IDS, ...EVENING_IDS]
+      let prev = []; const bad = [], lively = [2001, 4, BAL_ID, 2024, 2016, 1, 1007, 2000], timed = [...MORNING_IDS, ...EVENING_IDS]
       for (let w = 0; w < 8; w++) {
         const all = []
         for (let k = 0; k < 7; k++) {
           for (const h of [8, 13, 21]) {
-            const d = new Date(2027, 0, 4 + 7 * w + k, h), p = todayPicks(d)
+            const d = new Date(2027, 0, 11 + 7 * w + k, h), p = todayPicks(d)
             if (p.length !== 5) bad.push('count ' + d)
             if (p.some(id => timed.includes(id) || lively.includes(id) || id >= 3000 || (id >= 2020 && id <= 2039) || offHours(id, h))) bad.push('kind ' + p)
             if (h === 13) all.push(...p)
@@ -325,6 +340,8 @@ const server = http.createServer((req, res) => {
           }
         }
         if (new Set(all).size < 34) bad.push('week ' + w + ' unique ' + new Set(all).size)
+        if (w % 2) { const two = [...prev, ...all]; if (new Set(two).size < 68) bad.push('fortnight ' + w + ' unique ' + new Set(two).size) }
+        prev = all
       }
       show(0); const t = topPick().id, ids = [...document.querySelectorAll('.card.pick')].map(c => +c.getAttribute('onclick').match(/detail\((\d+)\)/)[1])
       if (ids.includes(t)) bad.push('main card in picks')

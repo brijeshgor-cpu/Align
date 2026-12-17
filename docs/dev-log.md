@@ -928,3 +928,15 @@ Owner chose Option A, next to the streak, a personal target, and celebrations wi
   the monthly check-in (owner chose "keep tasks only"). Most days nothing shows. `newPick()` stays (the time-of-day check uses it).
 - check.cjs: the Home rows step now asserts no tight/new/again rows and no heading over the list. Help text and the
   "Further down Home" picture updated.
+
+## v1.3 (build 139) — Everyday life: 50 routines in four groups (Claude, 17 December 2026)
+- Owner: grow the daily-life routines to about 50, use them in Today's picks and group them in Explore.
+- 38 new routines (2052–2089, app.js `MORE_LIFE`, each with a `leadWhy` line and a cover), plus the 12 from build 137, in
+  `LIFE`: At home 13, Work days 13, Out & about 12, Feel better 12. Existing moves only; every one is 3–4 min, calm and
+  not tied to a time of day (names avoid "lunch", "end of the day" and so on, because picks show all day).
+- Explore: one "Everyday life" heading with a group picker (`.lifepick`, `lifePick` in `align.life`), like Sports. Searching
+  shows the matching groups as plain lists. Fixed in passing: in light mode the pressed Sports chip wasn't highlighted.
+- Today's picks: the pool is now 80, so `weekPlan()` deals a fortnight (70 picks, none repeated, 10 spare); the two long
+  routines go to different weekends.
+- check.cjs: new Everyday life step (50 unique, all in the picks pool, any time of day, ≤8 min, unique names across all
+  routines, picker switches); the picks step now also checks 68+ unique per fortnight.

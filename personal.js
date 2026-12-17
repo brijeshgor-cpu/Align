@@ -1,7 +1,7 @@
 // Owner, 17 December 2026: the version people see is APP_VERSION, v1.0 from build 136, then v1.1, v1.2 … one step
 // every release (after v1.9 comes v1.10; v2.0 only when the owner says). BUILD is the internal release number that ?v=, the service worker's
 // cache and the anonymous usage stats use; it still goes up by one every release.
-const BUILD='138',APP_VERSION='1.2'
+const BUILD='139',APP_VERSION='1.3'
 const releaseLabel='Align v'+APP_VERSION+' · Updated <time datetime="2026-12-17">17 December 2026</time>'
 const prefs=JSON.parse(localStorage.getItem('align.preferences')||'{}')
 function preference(key,value){
@@ -233,19 +233,22 @@ function quoteLine(){return `<figure class="qt"><q>${quoteNow()}</q></figure>`}
 // Monday to Friday get routines of 8 minutes or less (at 30 s an exercise); Saturday and Sunday get the longer ones.
 // The main card's routine is never repeated in the deck (a spare from outside this week's plan takes its place);
 // routines done today move to the end with a ✓.
-const PICK_POOL=[0,2,5,6,7,8,9,10,11,12,13,14,15,1000,1001,1002,1003,1004,1005,1006,1008,1009,2002,2006,2007,2008,2009,2010,2012,2013,2040,2041,2042,2043,2044,2045,2046,2047,2048,2049,2050,2051]
+const PICK_POOL=[0,2,5,6,7,8,9,10,11,12,13,14,15,1000,1001,1002,1003,1004,1005,1006,1008,1009,2002,2006,2007,2008,2009,2010,2012,2013,2040,2041,2042,2043,2044,2045,2046,2047,2048,2049,2050,2051,2052,2053,2054,2055,2056,2057,2058,2059,2060,2061,2062,2063,2064,2065,2066,2067,2068,2069,2070,2071,2072,2073,2074,2075,2076,2077,2078,2079,2080,2081,2082,2083,2084,2085,2086,2087,2088,2089]
 const pickMins=id=>routineSeconds(routines[id][1],30)/60
+// build 139: with 80 routines in the pool the deal covers a fortnight (Monday to the Sunday after): 70 picks, none repeated.
 function weekPlan(d=new Date()){
- const n=dayNum(d),w=Math.floor((n+3)/7),order=seededShuffle(PICK_POOL.filter(id=>routines[id]),w*97+13)
+ const n=dayNum(d),f=Math.floor((n+3)/14),order=seededShuffle(PICK_POOL.filter(id=>routines[id]),f*97+13)
  const short=order.filter(id=>pickMins(id)<=8),long=order.filter(id=>pickMins(id)>8),days=[]
- for(let k=0;k<5;k++)days.push(short.splice(0,5))
- const rest=[...long,...short] // weekends: the longer ones first, topped up with short ones
- days.push(rest.splice(0,5),rest.splice(0,5))
- return {days,spare:rest}
+ for(let k=0;k<14;k++){
+  if(k%7<5)days.push(short.splice(0,5))
+  else{const t=long.splice(0,k<7?1:long.length);days.push([...t,...short.splice(0,5-t.length)])} // weekends: the longer ones, spread out
+ }
+ return {days,spare:[...long,...short]}
 }
+
 function todayPicks(d=new Date()){
  const {days,spare}=weekPlan(d),hero=topPick().id
- let list=days[(dayNum(d)+3)%7].slice()
+ let list=days[(dayNum(d)+3)%14].slice()
  if(list.includes(hero)){const sub=spare.find(id=>id!==hero);list=list.map(id=>id===hero?sub:id).filter(id=>id!=null)}
  const done=doneToday()
  return [...list.filter(id=>!done.has(id)),...list.filter(id=>done.has(id))]

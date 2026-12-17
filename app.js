@@ -114,6 +114,51 @@ const NEW_THEMES=[[2040,'At the Wall',[14,57,135,136,140,55,56],'Every move uses
  [2050,'After Driving',[118,121,16,7,52,106,22],'Undoes a long drive: start in the seat, finish standing'],
  [2051,'Chair Shoulders',[163,164,165,169,167,125],'Shoulders and upper back, all from a chair']]
 NEW_THEMES.forEach(([id,name,list,why])=>{routines[id]=[name,list];leadWhy[id]=why})
+// build 139 (owner): Everyday life grows to 50 routines in four groups (At home, Work days, Out & about, Feel better), all
+// calm and fine at any time of day, so they join Today's picks. Explore shows the groups with a picker, like Sports.
+const MORE_LIFE=[[2052,'While Dinner Cooks',[0,52,14,20,59,157,100],'Stretch at the counter while it cooks'],
+ [2053,'After Housework',[157,22,137,3,4,52,106],'Eases back and shoulders after hoovering and tidying'],
+ [2054,'Laundry Day',[1,34,22,157,32,7],'For lots of bending down and reaching up'],
+ [2055,'After DIY',[18,3,128,15,145,144,41],'Hands, wrists and shoulders after a job round the house'],
+ [2056,'Floor Play',[13,11,10,129,12,25],'For time on the floor with children: hips and back'],
+ [2057,'Ad Break',[166,120,118,122,48,49,92],'Seated moves from the sofa, one per ad break'],
+ [2058,'Gaming Break',[16,163,145,144,36,118,121],'Hands, neck and hips after a long session'],
+ [2059,'Rainy Day In',[1,4,7,22,21,20,52],'Stuck indoors? A gentle stand-up for the whole body'],
+ [2060,'After Ironing',[0,17,2,135,22,14],'Neck and shoulders after standing over the board'],
+ [2061,'Before Gardening',[0,18,22,157,52,100],'Warms back and legs before digging and weeding'],
+ [2062,'Between Meetings',[16,163,118,46,1,4],'From chair to standing before the next call'],
+ [2063,'Long Phone Call',[20,59,14,100,22,54],'Legs only: your hands stay free for the phone'],
+ [2064,'Laptop on the Sofa',[16,131,170,164,118,121],'Undoes looking down at a laptop on your lap'],
+ [2065,'After Typing',[27,43,36,145,144,35,31],'Fingers, wrists and forearms after a lot of typing'],
+ [2066,'Before You Present',[30,7,0,17,1,20],'Loosens shoulders and steadies your breathing'],
+ [2067,'Deadline Calm',[128,125,163,164,120,118],'Neck and shoulders, where stress collects'],
+ [2068,'After the Commute',[0,52,14,106,22,7],'Legs and back after the train, bus or car'],
+ [2069,'Meeting Room',[24,48,49,161,162,168,16],'Small moves under the table nobody will notice'],
+ [2070,'On Your Feet All Day',[14,106,55,52,22,4],'For a shift on your feet: calves, ankles and back'],
+ [2071,'Mouse Arm',[165,141,169,145,144,43],'For the arm that holds the mouse all day'],
+ [2072,'After Shopping',[17,0,32,15,22,7],'Shoulders and hands after carrying bags'],
+ [2073,'In the Queue',[20,59,17,16,32,30],'Small standing moves nobody will notice'],
+ [2074,'Park Bench',[166,120,118,101,47,92],'Seated stretches for a bench on your walk'],
+ [2075,'After a Day Out',[14,106,52,92,93,95],'Tired legs and feet after sightseeing'],
+ [2076,'New Parent',[32,135,7,22,157,17,1],'For backs and shoulders that carry a baby'],
+ [2077,'Before a Long Drive',[0,22,52,14,7,4],'Loosen up before hours in the car'],
+ [2078,'Gig & Match Day',[14,106,22,4,20,0],'Legs and back after standing in a crowd'],
+ [2079,'Waiting Room',[24,48,49,16,163,118],'Quiet seated moves while you wait'],
+ [2080,'Pushing a Buggy',[7,135,22,52,14,15],'Opens chest and wrists after pushing a buggy'],
+ [2081,'One-Shoulder Bag',[17,0,128,3,4,32],'Evens out your shoulders after a bag on one side'],
+ [2082,'Calm Down',[30,7,128,11,12,129],'Slow moves and long breaths when you feel wound up'],
+ [2083,'Clear Your Head',[1,34,4,157,22,7],'Big, easy movement to reset your focus'],
+ [2084,'Heavy Legs',[12,70,26,71,92,24],'Gentle leg moves lying down for tired, heavy legs'],
+ [2085,'Tired Feet',[92,93,94,95,96,98,14],'Ankles, toes and soles after a lot of walking'],
+ [2086,'After a Nap',[133,26,12,129,10,11],'Wakes the body gently after a lie-down'],
+ [2087,'Gentle Chair',[163,166,120,118,44,24,48],'All seated and slow: an easy place to start'],
+ [2088,'Open Up',[16,135,19,33,32,7],'Brings your shoulders back after a hunched day'],
+ [2089,'Reach & Lift',[1,34,33,19,18,20],'Big, easy reaching moves to wake you up a bit']]
+MORE_LIFE.forEach(([id,name,list,why])=>{routines[id]=[name,list];leadWhy[id]=why})
+const LIFE=[['At home',[2044,2045,2040,2052,2053,2054,2055,2056,2057,2058,2059,2060,2061]],
+ ['Work days',[2046,2047,2051,2062,2063,2064,2065,2066,2067,2068,2069,2070,2071]],
+ ['Out & about',[2050,2048,2072,2073,2074,2075,2076,2077,2078,2079,2080,2081]],
+ ['Feel better',[2049,2043,2041,2042,2082,2083,2084,2085,2086,2087,2088,2089]]]
 // v93 (owner): the app's niche is short bursts in a busy day. 2-minute breaks, each done in one place (chair, standing, floor),
 // on Home ("Got 2 minutes?") and first in Explore. Four moves at 30 s = 2 min.
 const BREAKS=[[2020,'Chair Break','At my desk',[128,118,119,101]],[2021,'Standing Break','Standing',[0,7,4,22]],[2022,'Floor Break','On the floor',[10,11,129,12]],
@@ -223,7 +268,7 @@ function streak(){
 }
 // v93: say where a routine is done when every move fits one place (seated moves can also be done standing, so chair wins)
 function posTag(list){const P=choices.Position,all=k=>list.length&&list.every(m=>P[k].includes(m));return all('Seated')?' · In a chair':all('Standing')?' · Standing':all('Floor')?' · On the floor':''}
-const covers={2040:57,2041:4,2042:116,2043:7,2044:118,2045:22,2046:14,2047:16,2048:10,2049:0,2050:121,2051:164,2026:133,2027:127,2028:81,2020:118,2021:7,2022:129,2023:144,2024:156,2025:52,2016:46,2015:138,2014:154,2013:144,2012:135,2011:160,2010:118,2004:1,2005:11,2006:51,2007:16,2008:10,2009:117,0:0,1:1,2:5,3:12,4:18,5:14,6:16,7:8,1009:44,2000:6,2001:21,2002:11,2003:84}
+const covers={2052:52,2053:157,2054:34,2055:145,2056:13,2057:120,2058:145,2059:1,2060:135,2061:22,2062:46,2063:100,2064:170,2065:36,2066:30,2067:125,2068:106,2069:161,2070:55,2071:141,2072:32,2073:20,2074:101,2075:93,2076:135,2077:22,2078:4,2079:24,2080:7,2081:3,2082:11,2083:34,2084:70,2085:94,2086:129,2087:166,2088:19,2089:33,2040:57,2041:4,2042:116,2043:7,2044:118,2045:22,2046:14,2047:16,2048:10,2049:0,2050:121,2051:164,2026:133,2027:127,2028:81,2020:118,2021:7,2022:129,2023:144,2024:156,2025:52,2016:46,2015:138,2014:154,2013:144,2012:135,2011:160,2010:118,2004:1,2005:11,2006:51,2007:16,2008:10,2009:117,0:0,1:1,2:5,3:12,4:18,5:14,6:16,7:8,1009:44,2000:6,2001:21,2002:11,2003:84}
 function rows(list,exercise=false,play=false){
  return list.map((i,k)=>{
  const [name,data]=exercise?moves[i]:routines[i]
@@ -241,8 +286,10 @@ const collections=[
  ['At your desk',[DESK_ID,CHAIR_ID,NECK_ID,POSTURE_ID,WRIST_ID,BACK_ID,HIPS_ID,6,0,CHAIRSTR_ID,1009]],
  ['Before & after exercise',[4,5,2001,BAL_ID]],
  ['Wind down & recover',[SLEEP_ID,3,BEDFLOOR_ID,2003,2002,7]],
- ['Everyday life',[2049,2043,2041,2042,2040,2044,2045,2048,2050,2046,2047,2051]]
+ ...LIFE
 ]
+const lifeNames=LIFE.map(l=>l[0])
+let lifePick=localStorage.getItem('align.life')||lifeNames[0]
 let sportPick=localStorage.getItem('align.sport')||'Running'
 const regions=[
  ['Upper Body',[8,9,14,1008,1000]],
@@ -297,9 +344,13 @@ function results(){
   const sportNames=sports.map(([name])=>name)
   for(const [title,items] of page===4?regions:collections){
    const list=items.filter(id=>match(id)||posOk(id)&&title.toLowerCase().includes(q))
-   if(!list.length&&!(page===1&&!q&&title===sports[0][0]))continue
+   if(!list.length&&!(page===1&&!q&&(title===sports[0][0]||title===lifeNames[0])))continue
    if(page===1){
-    if(!sportNames.includes(title))html+=sectionTitle(title)+rows(list)
+    if(lifeNames.includes(title)){
+     if(q)html+=sectionTitle(title)+rows(list)
+     else if(title===lifeNames[0])html+='<h3 id="life">Everyday life</h3><div class="lifepick">'+lifeNames.map(n=>`<button aria-pressed="${n===lifePick}" onclick="lifePick='${n}';localStorage.setItem('align.life',lifePick);results()">${n.replace('&','&amp;')}</button>`).join('')+'</div>'+(()=>{const l=LIFE.find(([t])=>t===lifePick)[1].filter(match);return l.length?rows(l):'<p class="muted">None of these are done only '+POS_OPTS[posPick][1].slice(3).toLowerCase()+'.</p>'})()
+    }
+    else if(!sportNames.includes(title))html+=sectionTitle(title)+rows(list)
     else if(q)html+=sectionTitle(title)+rows(list)
     else if(title===sportNames[0])html+='<h3 id="sports">Sports</h3><div class="sportpick">'+sportNames.map(n=>`<button aria-pressed="${n===sportPick}" onclick="sportPick='${n}';localStorage.setItem('align.sport',sportPick);results()">${n}</button>`).join('')+'</div>'+(()=>{const l=collections.find(([t])=>t===sportPick)[1].filter(match);return l.length?rows(l):'<p class="muted">No '+sportPick+' routines done only '+POS_OPTS[posPick][1].slice(3).toLowerCase()+'.</p>'})()
    }
