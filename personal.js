@@ -1,7 +1,7 @@
 // Owner, 17 December 2026: the version people see is APP_VERSION, v1.0 from build 136, then v1.1, v1.2 … one step
 // every release (after v1.9 comes v1.10; v2.0 only when the owner says). BUILD is the internal release number that ?v=, the service worker's
 // cache and the anonymous usage stats use; it still goes up by one every release.
-const BUILD='136',APP_VERSION='1.0'
+const BUILD='137',APP_VERSION='1.1'
 const releaseLabel='Align v'+APP_VERSION+' · Updated <time datetime="2026-12-17">17 December 2026</time>'
 const prefs=JSON.parse(localStorage.getItem('align.preferences')||'{}')
 function preference(key,value){
@@ -208,7 +208,7 @@ function newPick(rows=[],d=new Date()){
  const last={};for(const x of historyLog)last[x.id]=Math.max(last[x.id]||0,x.date)
  const hero=topPick().id,slot=slotOf(d.getHours()),wk=[0,6].includes(d.getDay()),lively=[2001,4,BAL_ID,2024,2016,1],mins=id=>routineSeconds(routines[id][1],30)/60
  // build 126: nothing energetic in the evening; on weekdays nothing over 8 minutes before the evening
- const pool=deckIds.filter(id=>routines[id]&&id!==hero&&!offHours(id,d.getHours())&&!(slot==='evening'&&lively.includes(id))&&!(slot!=='evening'&&!wk&&mins(id)>8)&&!(last[id]>+d-30*864e5)&&!rows.some(r=>r.includes(`detail(${id})`)||r.includes(`(${id});start`)))
+ const picks=todayPicks(d),pool=deckIds.filter(id=>routines[id]&&id!==hero&&!picks.includes(id)&&!offHours(id,d.getHours())&&!(slot==='evening'&&lively.includes(id))&&!(slot!=='evening'&&!wk&&mins(id)>8)&&!(last[id]>+d-30*864e5)&&!rows.some(r=>r.includes(`detail(${id})`)||r.includes(`(${id});start`)))
  if(!pool.length)return null
  const never=pool.filter(id=>!last[id]),list=seededShuffle(never.length?never:pool,dayNum(d)*31+7)
  return list[0]
@@ -226,6 +226,39 @@ function quoteNow(d=new Date()){
  return list[order[(dayNum(base)*per+j)%list.length]]
 }
 function quoteLine(){return `<figure class="qt"><q>${quoteNow()}</q></figure>`}
+// Build 137 (owner): "Today's picks", five big routine cards to swipe, near the top of Home (the old carousel, back).
+// The week (Monday to Sunday) has a plan of 35 different routines, five a day, so nothing repeats within a week; a new
+// shuffle every week. Only calm routines that suit any time of day are in it (PICK_POOL), so a morning or bedtime
+// routine, or an energetic one, never shows at the wrong time: those stay in the main card and More for today.
+// Monday to Friday get routines of 8 minutes or less (at 30 s an exercise); Saturday and Sunday get the longer ones.
+// The main card's routine is never repeated in the deck (a spare from outside this week's plan takes its place);
+// routines done today move to the end with a ✓.
+const PICK_POOL=[0,2,5,6,7,8,9,10,11,12,13,14,15,1000,1001,1002,1003,1004,1005,1006,1008,1009,2002,2006,2007,2008,2009,2010,2012,2013,2040,2041,2042,2043,2044,2045,2046,2047,2048,2049,2050,2051]
+const pickMins=id=>routineSeconds(routines[id][1],30)/60
+function weekPlan(d=new Date()){
+ const n=dayNum(d),w=Math.floor((n+3)/7),order=seededShuffle(PICK_POOL.filter(id=>routines[id]),w*97+13)
+ const short=order.filter(id=>pickMins(id)<=8),long=order.filter(id=>pickMins(id)>8),days=[]
+ for(let k=0;k<5;k++)days.push(short.splice(0,5))
+ const rest=[...long,...short] // weekends: the longer ones first, topped up with short ones
+ days.push(rest.splice(0,5),rest.splice(0,5))
+ return {days,spare:rest}
+}
+function todayPicks(d=new Date()){
+ const {days,spare}=weekPlan(d),hero=topPick().id
+ let list=days[(dayNum(d)+3)%7].slice()
+ if(list.includes(hero)){const sub=spare.find(id=>id!==hero);list=list.map(id=>id===hero?sub:id).filter(id=>id!=null)}
+ const done=doneToday()
+ return [...list.filter(id=>!done.has(id)),...list.filter(id=>done.has(id))]
+}
+function homePicks(){
+ const list=todayPicks(),done=doneToday()
+ if(!list.length)return ''
+ const cards=list.map(i=>{const [name,data]=routines[i],a=[...new Set(data)],dn=done.has(i)
+  return `<button class="card pick${dn?' isdone':''}" onclick="track('tap','pick:${i}');detail(${i})"><small>${dn?'<em class="dtag">✓ Done</em>':''}${duration(data.length)}</small><h1>${name}</h1><p class="why">${leadWhy[i]||a.length+' moves, one after another'}</p><div class="pkart">${a.slice(0,4).map(art).join('')}</div></button>`}).join('')
+ return `<h3 class="nh">Today’s picks</h3><div class="deck picks" onscroll="picksDots(this)">${cards}</div><div class="dots pdots">${list.map((id,k)=>`<button aria-label="${routines[id][0]}" onclick="picksGo(${k})"${k?'':' class="on"'}><i></i></button>`).join('')}</div>`
+}
+function picksGo(k){const d=document.querySelector('.deck.picks');if(d)d.scrollTo({left:k*(d.firstElementChild.offsetWidth+14),behavior:'smooth'})}
+function picksDots(d){const k=Math.round(d.scrollLeft/(d.firstElementChild.offsetWidth+14));document.querySelectorAll('.pdots button').forEach((b,j)=>b.classList.toggle('on',j===k))}
 function homeHero(){const r=resetCard();return r||heroCard()}
 function heroCard(){
  const hour=new Date().getHours(),morning=hour>=4&&hour<12,evening=hour>=18||hour<4,t=topPick()
@@ -262,7 +295,7 @@ function homeMore(){
  const tight=tightAreas()
  if(tight.length){const a=focusAreas[tight[0]],id=a[1];rows.push(row('tight',art(covers[id]??routines[id]?.[1]?.[0]),routines[id]?.[0]||a[0],`Still tight: ${tight.map(k=>focusAreas[k][0]).join(', ')}`,`detail(${id})`,'Go'))}
  if(flexDue()&&flexChecks().length)rows.push(row('flex','<i class="art"></i>','Monthly check-in','2 minutes, 4 questions','checkIn()'))
- const again=[...new Set(historyLog.slice().reverse().map(s=>s.id))].find(id=>routines[id]&&!today.has(id)&&!offHours(id)&&id!==9000&&id!==PROG_ID&&!RESET_IDS.includes(id)&&!singles.includes(id)&&!rows.some(r=>r.includes(`detail(${id})`)))
+ const picks=todayPicks(),again=[...new Set(historyLog.slice().reverse().map(s=>s.id))].find(id=>routines[id]&&!today.has(id)&&!picks.includes(id)&&!offHours(id)&&id!==9000&&id!==PROG_ID&&!RESET_IDS.includes(id)&&!singles.includes(id)&&!rows.some(r=>r.includes(`detail(${id})`)))
  const fresh=newPick(rows)
  if(fresh!=null){const seen=historyLog.some(x=>x.id===fresh);rows.push(row('new',art(covers[fresh]??routines[fresh][1][0]),routines[fresh][0],`${seen?'Not done for a while':'New for you'} · ${duration(routines[fresh][1].length)}`,`detail(${fresh})`,'Try'))}
  if(again!=null)rows.push(row('again',art(covers[again]??routines[again][1][0]),routines[again][0],`Do again · ${timeText(Math.max(60,Math.round(routineSeconds(routines[again][1],custom.find(r=>r.id===again)?.seconds||defaultSeconds())/60)*60))}`,`detail(${again})`))

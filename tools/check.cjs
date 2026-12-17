@@ -293,9 +293,9 @@ const server = http.createServer((req, res) => {
     const all = await page.evaluate(() => JSON.parse(localStorage['align.checks'] || '[]'))
     if (all.length !== 1 || JSON.stringify(all[0].s) !== '[3,3,2,4]') throw Error('same-day re-check did not replace: ' + JSON.stringify(all))
   })
-  await step('Home (build 125): status pill, one main card, at most one reminder, up to 3 rows, 3 spots, 2 links, no carousels', async () => {
-    const r = await page.evaluate(() => { show(0); const m = document.querySelector('main'); return { pill: !!m.querySelector('header .status .sc'), hero: m.querySelectorAll('.wake.hero, .wake.done-day, .rst').length, nudges: m.querySelectorAll('.nudge, .wake.invite').length, rows: m.querySelectorAll('.nlist .nrow').length, spots: [...m.querySelectorAll('.spots button')].map(b => b.textContent).join('|'), links: m.querySelectorAll('.nlinks button').length, swipes: m.querySelectorAll('.deck, .topswipe, .bdeck, .tightchips, #quickbox, .actions').length } })
-    if (!r.pill || r.hero !== 1 || r.nudges > 1 || r.rows > 3 || r.spots !== 'At my desk|Standing|On the floor' || r.links !== 2 || r.swipes) throw Error(JSON.stringify(r))
+  await step('Home (build 125): status pill, one main card, at most one reminder, up to 3 rows, 3 spots, 2 links, one picks deck and no other carousels', async () => {
+    const r = await page.evaluate(() => { show(0); const m = document.querySelector('main'); return { pill: !!m.querySelector('header .status .sc'), hero: m.querySelectorAll('.wake.hero, .wake.done-day, .rst').length, nudges: m.querySelectorAll('.nudge, .wake.invite').length, rows: m.querySelectorAll('.nlist .nrow').length, spots: [...m.querySelectorAll('.spots button')].map(b => b.textContent).join('|'), links: m.querySelectorAll('.nlinks button').length, picks: m.querySelectorAll('.deck.picks .card.pick').length, swipes: m.querySelectorAll('.deck:not(.picks), .topswipe, .bdeck, .tightchips, #quickbox, .actions').length } })
+    if (!r.pill || r.hero !== 1 || r.nudges > 1 || r.rows > 3 || r.spots !== 'At my desk|Standing|On the floor' || r.links !== 2 || r.picks !== 5 || r.swipes) throw Error(JSON.stringify(r))
   })
   await step('v102: themed days: the day theme leads and comes first, the lead rotates weekly, Unwind only in the evening', async () => {
     const r = await page.evaluate(() => {
@@ -309,6 +309,33 @@ const server = http.createServer((req, res) => {
       return { ok, varied: byDay.map(s => s.size), tag, lead: t.time || t.finished || t.id === deckOrder()[0] || [0, 6].includes(new Date().getDay()) }
     })
     if (!r.ok || r.varied.some(n => n < 2) || !/^Today · /.test(r.tag || '') || !r.lead) throw Error(JSON.stringify(r))
+  })
+  await step("Today's picks: 5 a day, 35 different each week, calm anytime routines, short on weekdays, never the main card's, dots follow the swipe", async () => {
+    const r = await page.evaluate(() => {
+      const bad = [], lively = [2001, 4, BAL_ID, 2024, 2016, 1, 1007, 2000], timed = [...MORNING_IDS, ...EVENING_IDS]
+      for (let w = 0; w < 8; w++) {
+        const all = []
+        for (let k = 0; k < 7; k++) {
+          for (const h of [8, 13, 21]) {
+            const d = new Date(2027, 0, 4 + 7 * w + k, h), p = todayPicks(d)
+            if (p.length !== 5) bad.push('count ' + d)
+            if (p.some(id => timed.includes(id) || lively.includes(id) || id >= 3000 || (id >= 2020 && id <= 2039) || offHours(id, h))) bad.push('kind ' + p)
+            if (h === 13) all.push(...p)
+            if (k < 5 && p.some(id => pickMins(id) > 8)) bad.push('long on weekday ' + p)
+          }
+        }
+        if (new Set(all).size < 34) bad.push('week ' + w + ' unique ' + new Set(all).size)
+      }
+      show(0); const t = topPick().id, ids = [...document.querySelectorAll('.card.pick')].map(c => +c.getAttribute('onclick').match(/detail\((\d+)\)/)[1])
+      if (ids.includes(t)) bad.push('main card in picks')
+      const d = document.querySelector('.deck.picks'); d.scrollLeft = 2 * (d.firstElementChild.offsetWidth + 14); picksDots(d)
+      const on = [...document.querySelectorAll('.pdots button')].findIndex(b => b.classList.contains('on'))
+      if (on !== 2) bad.push('dot ' + on)
+      const nw = ['2040','2041','2042','2043','2044','2045','2046','2047','2048','2049','2050','2051'].filter(id => !routines[id] || !leadWhy[id])
+      if (nw.length) bad.push('new routines ' + nw)
+      return bad.slice(0, 6)
+    })
+    if (r.length) throw Error(r.join(' / '))
   })
   await step('top card moves on once done', async () => {
     const r = await page.evaluate(() => {

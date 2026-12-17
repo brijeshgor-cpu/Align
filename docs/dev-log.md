@@ -911,3 +911,12 @@ Owner chose Option A, next to the streak, a personal target, and celebrations wi
 - Owner: the version shown in the app is now **v1.0** and goes up by 0.1 every release (v1.1, v1.2 …; after v1.9 comes
   v1.10; v2.0 only when the owner says). `releaseLabel` gets that release's date. AGENTS.md updated. (The old rule was
   +0.01 a release, but the shown version had stayed at v1.00 since build 116.)
+
+## v1.1 (build 137) — Today's picks (Claude, 17 December 2026)
+- Owner: Home missed the big swipeable cards with ~5 routines; rotate daily, no repeat within a week, respect time of day, add themed routines if 35 a week isn't possible.
+- **Today's picks** (`homePicks()` in personal.js, under the main card): 5 cards a day with dots (`picksGo`, `picksDots`). `weekPlan()` shuffles `PICK_POOL` once per Monday-to-Sunday week (`seededShuffle`, seed from the week number) and deals 5 a day: ≤8 min on weekdays, the two longer ones (Head to Toe, Slow Tide) at the weekend. 35 different a week, 7 spare.
+- Pool: calm, anytime routines only. Wake-up/bedtime (`MORNING_IDS`, `EVENING_IDS`), energetic (Energy Boost, Balance, Core, Running…), sport routines (3000+), 2-minute breaks and resets stay out, so time-of-day rules can't be broken by a pick.
+- The main card's routine is never repeated in the deck (swapped for a spare); routines done today move to the end with ✓. New for you and Do again skip today's picks.
+- 12 new routines (2040–2051, app.js `NEW_THEMES`), collection **Everyday life** in Explore: At the Wall, Side Body, Spine Flow, Breathe Easy, Sofa Stretch, After Gardening, Standing Desk, Video Call Reset, Lift & Carry Relief, Easy Full Body, After Driving, Chair Shoulders. Each has a `leadWhy` line and a `covers` picture; moves run standing → seated → floor.
+- check.cjs: new step for picks (8 weeks × 7 days × 3 times: 5 a day, ≥34 unique a week, no timed/energetic/sport/break ids, weekdays ≤8 min, not the main card, dots follow the scroll); the Home layout step now expects one picks deck and no other carousel.
+- Help: Home text and both Home pictures retaken.

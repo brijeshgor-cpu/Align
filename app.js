@@ -99,6 +99,21 @@ routines[WRIST_ID]=['Wrists & Forearms',[143,41,144,145,15,27,36,146]]
 routines[FLOW_ID]=['Morning Flow',[154,157,155,126,114,127,129,11]]
 routines[BEDFLOOR_ID]=['Bedtime Floor',[133,138,12,129,13,69,11]]
 routines[CHAIRSTR_ID]=['Chair Strength',[46,45,162,161,149,44,48,49,142]]
+// Build 137 (owner): twelve themed routines from existing exercises, so Home's "Today's picks" has 35+ calm routines for
+// a week without repeats. Each is calm enough for any time of day.
+const NEW_THEMES=[[2040,'At the Wall',[14,57,135,136,140,55,56],'Every move uses a wall: no mat needed'],
+ [2041,'Side Body',[1,4,57,34,3,31],'Lengthens the sides of your body'],
+ [2042,'Spine Flow',[10,116,115,76,81,11,129],'Gently moves your back in every direction'],
+ [2043,'Breathe Easy',[7,1,137,30,4,19],'Opens your chest so breathing feels easier'],
+ [2044,'Sofa Stretch',[163,128,118,122,101,47,92],'All from a seat: the sofa is fine'],
+ [2045,'After Gardening',[22,157,4,15,144,52,7],'Eases back, wrists and legs after bending and digging'],
+ [2046,'Standing Desk',[0,22,14,106,52,59,20],'For legs and back after standing to work'],
+ [2047,'Video Call Reset',[16,17,168,120,49,48,36],'Small seated moves, fine on camera'],
+ [2048,'Lift & Carry Relief',[22,32,135,10,25,11],'For backs that lift children, shopping or boxes'],
+ [2049,'Easy Full Body',[0,128,4,22,52,14],'Six gentle standing moves, head to calves'],
+ [2050,'After Driving',[118,121,16,7,52,106,22],'Undoes a long drive: start in the seat, finish standing'],
+ [2051,'Chair Shoulders',[163,164,165,169,167,125],'Shoulders and upper back, all from a chair']]
+NEW_THEMES.forEach(([id,name,list,why])=>{routines[id]=[name,list];leadWhy[id]=why})
 // v93 (owner): the app's niche is short bursts in a busy day. 2-minute breaks, each done in one place (chair, standing, floor),
 // on Home ("Got 2 minutes?") and first in Explore. Four moves at 30 s = 2 min.
 const BREAKS=[[2020,'Chair Break','At my desk',[128,118,119,101]],[2021,'Standing Break','Standing',[0,7,4,22]],[2022,'Floor Break','On the floor',[10,11,129,12]],
@@ -208,7 +223,7 @@ function streak(){
 }
 // v93: say where a routine is done when every move fits one place (seated moves can also be done standing, so chair wins)
 function posTag(list){const P=choices.Position,all=k=>list.length&&list.every(m=>P[k].includes(m));return all('Seated')?' · In a chair':all('Standing')?' · Standing':all('Floor')?' · On the floor':''}
-const covers={2026:133,2027:127,2028:81,2020:118,2021:7,2022:129,2023:144,2024:156,2025:52,2016:46,2015:138,2014:154,2013:144,2012:135,2011:160,2010:118,2004:1,2005:11,2006:51,2007:16,2008:10,2009:117,0:0,1:1,2:5,3:12,4:18,5:14,6:16,7:8,1009:44,2000:6,2001:21,2002:11,2003:84}
+const covers={2040:57,2041:4,2042:116,2043:7,2044:118,2045:22,2046:14,2047:16,2048:10,2049:0,2050:121,2051:164,2026:133,2027:127,2028:81,2020:118,2021:7,2022:129,2023:144,2024:156,2025:52,2016:46,2015:138,2014:154,2013:144,2012:135,2011:160,2010:118,2004:1,2005:11,2006:51,2007:16,2008:10,2009:117,0:0,1:1,2:5,3:12,4:18,5:14,6:16,7:8,1009:44,2000:6,2001:21,2002:11,2003:84}
 function rows(list,exercise=false,play=false){
  return list.map((i,k)=>{
  const [name,data]=exercise?moves[i]:routines[i]
@@ -217,7 +232,7 @@ function rows(list,exercise=false,play=false){
  }).join('')
 }
 function home(){
- return '<p class="hdate"><span>'+longDate()+'</span><button class="qhelp" aria-label="How Align works" onclick="helpGuide()">?</button></p><header class="home"><h1 class="brand"><button class="logo" aria-label="Align logo" onclick="stretchLogo()">'+logoSvg()+'</button>Align<span class="tagline">Move well.<br>Feel aligned.</span></h1>'+statusPill()+'</header>'+greetLine()+quoteLine()+homeGoal()+homeHero()+homeNudge()+homeMore()+homeSpots()
+ return '<p class="hdate"><span>'+longDate()+'</span><button class="qhelp" aria-label="How Align works" onclick="helpGuide()">?</button></p><header class="home"><h1 class="brand"><button class="logo" aria-label="Align logo" onclick="stretchLogo()">'+logoSvg()+'</button>Align<span class="tagline">Move well.<br>Feel aligned.</span></h1>'+statusPill()+'</header>'+greetLine()+quoteLine()+homeGoal()+homeHero()+homePicks()+homeNudge()+homeMore()+homeSpots()
 }
 // R5: routines grouped by goal; sports have their own section with a picker (addSports adds them).
 const collections=[
@@ -225,7 +240,8 @@ const collections=[
  ['Start your day',[WAKE_ID,1,FLOW_ID,2]],
  ['At your desk',[DESK_ID,CHAIR_ID,NECK_ID,POSTURE_ID,WRIST_ID,BACK_ID,HIPS_ID,6,0,CHAIRSTR_ID,1009]],
  ['Before & after exercise',[4,5,2001,BAL_ID]],
- ['Wind down & recover',[SLEEP_ID,3,BEDFLOOR_ID,2003,2002,7]]
+ ['Wind down & recover',[SLEEP_ID,3,BEDFLOOR_ID,2003,2002,7]],
+ ['Everyday life',[2049,2043,2041,2042,2040,2044,2045,2048,2050,2046,2047,2051]]
 ]
 let sportPick=localStorage.getItem('align.sport')||'Running'
 const regions=[
