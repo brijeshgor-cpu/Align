@@ -1124,3 +1124,8 @@ Owner chose Option A, next to the streak, a personal target, and celebrations wi
 - Added at the end of `programmes` (indexes 12–15), each `weeks:2`: Stand Taller (posture), Happy Knees, Better Rotation (golf, racket sports, swimming, driving) and Commuter Reset (drives, trains, flights). Two-week plans: 5 (Desk Reset plus these).
 - Longer plans are listed by suggested length (2, then 3, then 4 weeks).
 - Help lists all sixteen; check.cjs step now also counts five two-week plans.
+
+## v1.28 (build 164) — Programme lengths are fixed (Claude, 17 December 2026)
+- Owner: programmes are pre-set; you pick a 1-, 2-, 3- or 4-week plan from the list. The How many weeks? chooser (v1.25) is gone; each plan runs for its own `weeks`. Programmes started on v1.25–1.27 with another length keep it (`progWeeks`).
+- Explore → Programmes groups the plans as 1-week, 2-week, 3-week and 4-week plans; the plan sheet shows "N-week plan" above its description. Sessions a week and floor exercises are still chosen at the start.
+- Help rewritten to list the plans by length; screenshot retaken. check.cjs step updated (no chooser, four groups, older lengths kept).

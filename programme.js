@@ -44,7 +44,7 @@ function saveProg(p){
 }
 const progSessions=p=>p?historyLog.filter(x=>x.id===PROG_ID&&x.prog===p.g&&x.date>=p.start):[]
 const progDone=p=>new Set(progSessions(p).map(x=>day(new Date(x.date)))).size
-// v1.25 (owner): every programme runs 1–4 weeks, chosen when you start it (p.weeks; older plans use the programme's own length).
+// v1.25: p.weeks is the length a programme was started with. v1.28 (owner): lengths are fixed per plan again (no chooser); programmes started on v1.25–1.27 with another length keep it.
 const progWeeks=p=>p.weeks||programmes[p.g].weeks
 const progTotal=p=>progWeeks(p)*p.days
 function progLevel(p){
@@ -133,9 +133,9 @@ function progPage(){
  const mine=p?`<h3 class="nh">Your programme</h3>${progCard()}`:''
  const card=i=>{const x=programmes[i]
  const tag=p?.g===i?'<i class="ptag">Active</i>':i===rec?'<i class="ptag">Suggested</i>':''
-  return `<button class="pgcard" onclick="progAbout(${i})"><div class="thumb">${art(x.cover)}</div><span><b>${x.name}${tag}</b><small>${x.about}</small><em>${x.weeks} week${x.weeks>1?'s':''} · ${x.areas.slice(0,3).join(' · ')}${x.areas.length>3?' +'+(x.areas.length-3):''}</em></span></button>`}
+  return `<button class="pgcard" onclick="progAbout(${i})"><div class="thumb">${art(x.cover)}</div><span><b>${x.name}${tag}</b><small>${x.about}</small><em>${x.areas.slice(0,3).join(' · ')}${x.areas.length>3?' +'+(x.areas.length-3):''}</em></span></button>`}
  const ids=programmes.map((_,i)=>i).filter(i=>p?.g!==i),group=(t,l)=>l.length?`<h3 class="nh">${t}</h3><div class="pglist">${l.map(card).join('')}</div>`:''
- return `<p class="bdlead">Plans for 1 to 4 weeks that adapt to how each session feels, your check-ins and the days you miss. Each suggests a length; you can choose another.</p>${mine}${group('One-week plans',ids.filter(i=>programmes[i].weeks===1))}${group('Longer plans',ids.filter(i=>programmes[i].weeks>1).sort((a,b)=>programmes[a].weeks-programmes[b].weeks||a-b))}`
+ return `<p class="bdlead">Ready-made plans of 1, 2, 3 or 4 weeks. Each one adapts to how your sessions feel, your check-ins and the days you miss.</p>${mine}${[1,2,3,4].map(w=>group(w+'-week plans',ids.filter(i=>programmes[i].weeks===w))).join('')}`
 }
 let progDraft
 function progAbout(g){
@@ -144,16 +144,15 @@ function progAbout(g){
  document.querySelector('dialog[open]')?.close()
  const x=programmes[g]
  progDraft={g,days:5,weeks:x.weeks,floor:true}
- modal(x.name,`<div class="flexart">${art(x.cover)}</div><p>${x.about}</p>
+ modal(x.name,`<div class="flexart">${art(x.cover)}</div><p class="pglen">${x.weeks}-week plan</p><p>${x.about}</p>
  <div class="chips static">${x.areas.map(a=>`<span>${a}</span>`).join('')}</div>
- <h3>How many weeks?</h3><div class="segments" id="pweeks">${[1,2,3,4].map(n=>`<button aria-pressed="${n===x.weeks}" onclick="progPick('weeks',${n},this)">${n}</button>`).join('')}</div>
- <h3>Sessions a week</h3><div class="segments" id="pdays">${[3,5,7].map(n=>`<button aria-pressed="${n===5}" onclick="progPick('days',${n},this)">${n}</button>`).join('')}</div>
+  <h3>Sessions a week</h3><div class="segments" id="pdays">${[3,5,7].map(n=>`<button aria-pressed="${n===5}" onclick="progPick('days',${n},this)">${n}</button>`).join('')}</div>
  <p class="gnote" id="plen">${progLenText()}</p>
  <div class="group"><label class="setting">Include floor exercises<input type="checkbox" role="switch" class="switch" checked onchange="progDraft.floor=this.checked"></label></div>
  <h3>How it adapts</h3><ul class="pul"><li>Sessions grow from 6 to 10 minutes, with longer holds in the later weeks.</li><li>Tell it a session felt too easy or too much, and the next one changes.</li><li>Missed days don't break it; after a break you ease back in.</li><li>Your weakest check-in test and tight areas get extra moves.</li></ul>
  <button class="cta" onclick="startProg()">Start programme</button>`)
 }
-function progLenText(){const {g,weeks:w,days:d}=progDraft,x=programmes[g];return `${w*d} sessions over ${w} week${w>1?'s':''}`+(w===x.weeks?' · suggested':` · suggested ${x.weeks} weeks`)}
+function progLenText(){const {weeks:w,days:d}=progDraft;return `${w*d} sessions over ${w} week${w>1?'s':''}`}
 function progPick(k,n,b){progDraft[k]=n;b.parentNode.querySelectorAll('button').forEach(x=>x.ariaPressed=x===b);document.querySelector('#plen').textContent=progLenText()}
 function startProg(){
  track('tap','prog-start')

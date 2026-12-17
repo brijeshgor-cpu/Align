@@ -32,9 +32,14 @@ const helpSections=[
 <li><b>Where?</b> Any, Standing, Sitting, Floor or No floor, and whether you have no equipment.</li>
 <li><b>Which areas?</b> Optional. The number on each area is how many moves fit your choices; leave them all off for a mix. Areas you said still feel tight are picked for you.</li></ul>
 <p>Tap <b>Build</b> and it opens as “Your 5-minute stretch” (or whatever length you chose). <b>Shuffle</b> swaps the moves, <b>Change</b> takes you back to your choices and <b>Save</b> keeps it in Custom.</p>`],
- ['Programmes','programmes',`<p><b>Explore → Programmes</b> has sixteen plans. <b>One-week plans:</b> Neck &amp; Shoulder Relief, Fresh Legs, Hands &amp; Wrists, Sleep Easy (calm evening sessions) and Steady on Your Feet. <b>Longer plans:</b> Desk Reset, Stand Taller, Happy Knees, Better Rotation and Commuter Reset (2 weeks), Touch Your Toes, Open Hips, Shoulder Freedom, Back Care, Whole Body Flow and Morning Mobility. Your programme, once you start one, sits at the top with its progress and a Start button.</p>
-<p>Tap a plan to choose <b>how many weeks</b> (1 to 4; each plan suggests one), <b>sessions a week</b> (3, 5 or 7) and whether to include floor exercises. Sessions grow from about 6 to 10 minutes with longer holds as you go; a 1-week plan does the same within the week.</p>
+ ['Programmes','programmes',`<p><b>Explore → Programmes</b> has sixteen ready-made plans, grouped by length:</p>
+<ul><li><b>1 week:</b> Neck &amp; Shoulder Relief, Fresh Legs, Hands &amp; Wrists, Sleep Easy (calm evening sessions) and Steady on Your Feet.</li>
+<li><b>2 weeks:</b> Desk Reset, Stand Taller, Happy Knees, Better Rotation and Commuter Reset.</li>
+<li><b>3 weeks:</b> Touch Your Toes, Open Hips, Shoulder Freedom and Back Care.</li>
+<li><b>4 weeks:</b> Whole Body Flow and Morning Mobility.</li></ul>
+<p>Pick the plan for the length you want. Before starting you choose <b>sessions a week</b> (3, 5 or 7) and whether to include floor exercises. Sessions grow from about 6 to 10 minutes with longer holds as you go. Your programme, once started, sits at the top with its progress and a Start button.</p>
 <p>It adapts: tell it a session felt too easy or too much and the next one changes, missed days ease you back in, and your weakest check-in test and tight areas get extra moves. You can run one programme at a time.</p>`],
+
  ['Routines and exercises','routine',`<p>A <b>routine</b> is a set of exercises played one after another, like Stand Tall or Tight Hips. Open one to choose the <b>seconds per exercise</b>, then tap Start.</p>
 <p>Area routines (the ones under <b>What feels tight?</b> and the Body map) ask <b>how long you’ve got</b> instead: <b>2, 4 or 6 minutes</b> for every area (4, 8 or 12 moves at about 30 seconds each). They start at 2 minutes. They get a <b>new set of moves every day</b> from that area’s moves, so Neck on Tuesday isn’t Neck on Monday.</p>
 <p>An <b>exercise</b> is a single move. Explore lists them all by body area. On its own page you can hold it for 30 seconds up to 2 minutes.</p>`],

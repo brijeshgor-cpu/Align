@@ -182,18 +182,18 @@ const server = http.createServer((req, res) => {
     })
     if (r.tabs !== 'Build|Routines|Programmes|Areas|Exercises' || r.on !== 'Build' || r.steps !== 3 || r.pos !== 'Any|Standing|Sitting|Floor|No floor' || r.search || r.name !== 'Your 2-minute stretch' || r.n !== 4 || !r.back) throw Error(JSON.stringify(r))
   })
-  await step('Programmes tab (build 161): own tab, 1–4 weeks, a 1-week plan progresses', async () => {
+  await step('Programmes tab (builds 161/164): own tab, grouped by fixed length, no length chooser, a 1-week plan progresses', async () => {
     const r = await page.evaluate(() => {
       const keep = localStorage.getItem('align.programme'); localStorage.removeItem('align.programme')
-      progList(); const tab = page === 8 && document.querySelector('.xtabs button[aria-pressed=true]').textContent, cards = document.querySelectorAll('.pgcard').length
-      progAbout(2); const weeks = [...document.querySelectorAll('#pweeks button')].map(b => b.textContent).join(), def = document.querySelector('#pweeks button[aria-pressed=true]').textContent
-      document.querySelectorAll('#pweeks button')[0].click(); const txt = document.querySelector('#plen').textContent
-      startProg(); document.querySelector('dialog[open]')?.close(); saveProg({ ...readProg(), start: Date.now() - 10 * 864e5 }); const p = readProg(), t = progTotal(p), ph = [0, 2, 4].map(d => { historyLog = historyLog.filter(x => x.id !== PROG_ID); for (let k = 0; k < d; k++) historyLog.push({ date: Date.now() - (k + 1) * 864e5 + 1, id: PROG_ID, prog: 2, steps: 1, seconds: 60 }); return progPlan(p).phase })
+      progList(); const tab = page === 8 && document.querySelector('.xtabs button[aria-pressed=true]').textContent, cards = document.querySelectorAll('.pgcard').length, heads = [...document.querySelectorAll('main h3.nh')].map(h => h.textContent).join('|')
+      const g = programmes.findIndex(x => x.name === 'Fresh Legs'); progAbout(g); const chooser = !!document.querySelector('#pweeks'), len = document.querySelector('.pglen').textContent, txt = document.querySelector('#plen').textContent
+      startProg(); document.querySelector('dialog[open]')?.close(); saveProg({ ...readProg(), start: Date.now() - 10 * 864e5 }); const p = readProg(), t = progTotal(p), ph = [0, 2, 4].map(d => { historyLog = historyLog.filter(x => x.id !== PROG_ID); for (let k = 0; k < d; k++) historyLog.push({ date: Date.now() - (k + 1) * 864e5 + 1, id: PROG_ID, prog: g, steps: 1, seconds: 60 }); return progPlan(p).phase })
       historyLog = historyLog.filter(x => x.id !== PROG_ID); show(8); const mine = document.querySelectorAll('.prog').length, cards2 = document.querySelectorAll('.pgcard').length
+      const old = progWeeks({ g: 0, weeks: 1, days: 5 }) === 1 && progWeeks({ g: 0, days: 5 }) === 3
       if (keep) localStorage.setItem('align.programme', keep); else localStorage.removeItem('align.programme'); show(0)
-      return { tab, cards, weeks, def, txt, w: p.weeks, t, ph: ph.join(), mine, cards2 }
+      return { tab, cards, heads, chooser, len, txt, w: p.weeks, t, ph: ph.join(), mine, cards2, old }
     })
-    if (r.tab !== 'Programmes' || r.cards !== 16 || r.weeks !== '1,2,3,4' || r.def !== '2' || !/5 sessions over 1 week · suggested 2 weeks/.test(r.txt) || r.w !== 1 || r.t !== 5 || r.ph !== 'Foundation,Build,Deepen' || r.mine !== 1 || r.cards2 !== 15) throw Error(JSON.stringify(r))
+    if (r.tab !== 'Programmes' || r.cards !== 16 || r.heads !== '1-week plans|2-week plans|3-week plans|4-week plans' || r.chooser || r.len !== '1-week plan' || r.txt !== '5 sessions over 1 week' || r.w !== 1 || r.t !== 5 || r.ph !== 'Foundation,Build,Deepen' || r.mine !== 1 || r.cards2 !== 15 || !r.old) throw Error(JSON.stringify(r))
   })
   await step('One-week and two-week programmes (builds 162–163): five of each, every session builds with and without floor', async () => {
     const r = await page.evaluate(() => {
@@ -202,7 +202,7 @@ const server = http.createServer((req, res) => {
       programmes.forEach((x, g) => { if (x.areas.some(a => areaAt(a) < 0) || !hasVideo(x.cover)) bad.push('data ' + x.name)
         for (const floor of [true, false]) { const pl = progPlan({ g, start: Date.now(), days: 5, weeks: x.weeks, floor }); if (pl.steps.length < 6 || !pl.steps.every(m => moves[m]) || (!floor && pl.steps.some(m => choices.Position.Floor.includes(m)))) bad.push('plan ' + x.name + floor) } })
       const calm = progPlan({ g: programmes.findIndex(x => x.name === 'Sleep Easy'), start: Date.now(), days: 5, weeks: 1, floor: true }).steps[0]; if (!calmWarm.includes(calm)) bad.push('calm warm')
-      show(8); const heads = [...document.querySelectorAll('main h3.nh')].map(h => h.textContent).join('|'); if (heads !== 'One-week plans|Longer plans') bad.push(heads); show(0)
+      show(8); const heads = [...document.querySelectorAll('main h3.nh')].map(h => h.textContent).join('|'); show(0)
       return bad
     })
     if (r.length) throw Error(r.join(' / '))
