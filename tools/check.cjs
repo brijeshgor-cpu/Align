@@ -224,6 +224,10 @@ const server = http.createServer((req, res) => {
     })
     if (r.length) throw Error(r.join(' / '))
   })
+  await step('Explore (build 166): every section has one line under the tabs saying what it is for', async () => {
+    const r = await page.evaluate(() => { const out = exploreTabs.map(i => { show(i); const p = document.querySelectorAll('main .xlead'); return p.length === 1 && p[0].textContent === XLEAD[i] && p[0].previousElementSibling.classList.contains('xtabs') ? '' : 'tab ' + i }).filter(Boolean); show(0); return out })
+    if (r.length) throw Error(r.join(' / '))
+  })
   await step('Everyday life: 50 routines in four groups, in Explore categories, all in Today\'s picks', async () => {
     await page.evaluate(() => { query = ''; posPick = 0; show(1) }); await page.waitForTimeout(200)
     const r = await page.evaluate(() => {

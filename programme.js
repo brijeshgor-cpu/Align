@@ -135,7 +135,7 @@ function progPage(){
  const tag=p?.g===i?'<i class="ptag">Active</i>':i===rec?'<i class="ptag">Suggested</i>':''
   return `<button class="pgcard" onclick="progAbout(${i})"><div class="thumb">${art(x.cover)}</div><span><b>${x.name}${tag}</b><small>${x.about}</small><em>${x.areas.slice(0,3).join(' · ')}${x.areas.length>3?' +'+(x.areas.length-3):''}</em></span></button>`}
  const ids=programmes.map((_,i)=>i).filter(i=>p?.g!==i),group=(t,l)=>l.length?`<h3 class="nh">${t}</h3><div class="pglist">${l.map(card).join('')}</div>`:''
- return `<p class="bdlead">Ready-made plans of 1, 2, 3 or 4 weeks. Each one adapts to how your sessions feel, your check-ins and the days you miss.</p>${mine}${[1,2,3,4].map(w=>group(w+'-week plans',ids.filter(i=>programmes[i].weeks===w))).join('')}`
+ return `${mine}${[1,2,3,4].map(w=>group(w+'-week plans',ids.filter(i=>programmes[i].weeks===w))).join('')}`
 }
 let progDraft
 function progAbout(g){

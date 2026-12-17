@@ -97,8 +97,7 @@ function quickBody(){
  const note=none?'No moves match. Try another place or allow equipment.':tooMany?`Too many areas for ${quick.minutes} minutes: pick up to ${n}, or more time.`:`${n} moves of 30 sec · ${what}`+(pool.size<n?` · ${pool.size} different move${pool.size>1?'s':''}, so some repeat`:'')
  const gone=dropped.length?`<p class="qnote bad">${dropped.join(', ')} taken off: no ${quick.position==='Any'?'':quick.position.toLowerCase()+' '}moves${quick.free?' without equipment':''}.</p>`:''
  const ic=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${QPICON[k]||WF_PICON[k==='Seated'?'Sitting':k]}</svg>`
- return `<p class="bdlead">A fresh routine from 30-second moves, built for you.</p>
- <div class="wfstep"><h4><i>1</i>How long?</h4><div class="wflen">${[2,5,10,15,20].map(m=>`<button aria-pressed="${quick.minutes===m}" onclick="quickSet('minutes',${m})">${m} min</button>`).join('')}</div></div>
+ return ` <div class="wfstep"><h4><i>1</i>How long?</h4><div class="wflen">${[2,5,10,15,20].map(m=>`<button aria-pressed="${quick.minutes===m}" onclick="quickSet('minutes',${m})">${m} min</button>`).join('')}</div></div>
  <div class="wfstep"><h4><i>2</i>Where?</h4><div class="wfplace bdpos">${QPOS.map(([k,l])=>`<button aria-pressed="${quick.position===k}" onclick="quickSet('position','${k}')">${ic(k)}${l}</button>`).join('')}</div>
  <label class="bdfree"><span>${quick.position==='Seated'?'No equipment (a chair is fine)':'No equipment or support'}</span><input type="checkbox" ${quick.free?'checked':''} onchange="quickSet('free',this.checked)"></label></div>
  <div class="wfstep"><h4><i>3</i>Which areas?<small>optional</small></h4><div class="bdareas">${areas.map(([i,name,c])=>`<button aria-pressed="${quick.areas.includes(i)}" onclick="quickArea(${i})">${name}<i>${c}</i></button>`).join('')}</div>${gone}</div>

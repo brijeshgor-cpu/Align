@@ -373,6 +373,12 @@ const regions=[
 ]
 const routes={0:'Home',1:'Explore',2:'Saved',3:'Activity',4:'Body Areas',5:'Exercises',6:'Custom',7:'Build',8:'Programmes'}
 const exploreTabs=[7,1,8,4,5]
+// v1.30 (owner): one line under the tabs saying what each Explore section is for.
+const XLEAD={7:'Make your own routine: choose how long, where you are and which areas. Every build is different.',
+ 1:'Ready-made routines for every part of your day. Pick what it’s for, how long you have and where you are.',
+ 8:'Plans of 1 to 4 weeks, with a short session most days. Each adapts to how sessions feel and the days you miss.',
+ 4:'Where do you feel it? Tap an area for a stretch made for it, plus the routines, programmes and moves that work it.',
+ 5:'Every single move, with a video and tips. Filter by area, position or type, and heart the ones you like.'}
 const category=id=>custom.some(r=>r.id===id)?2:singles.includes(id)?1:0
 const names=['Routines','Exercises','Custom']
 const filters={filters:{}}
@@ -399,7 +405,7 @@ function areaGo(id,t){areaPick[id]=t;detail(id)}
 function areasHTML(){
  if(AREA_OPEN!=null)return areaPageHTML(AREA_OPEN)
  const tight=new Set(tightAreas())
- return `<p class="bdlead">Where do you feel it? Tap an area for a stretch made for it, plus routines, programmes and single moves that work it.</p>`+regions.map(([t,ids])=>`<h3 class="nh">${t}</h3><div class="argrid">${ids.map(id=>{const i=focusAreas.findIndex(f=>f[1]===id);if(i<0)return '';const n=focusAreas[i][0]
+ return regions.map(([t,ids])=>`<h3 class="nh">${t}</h3><div class="argrid">${ids.map(id=>{const i=focusAreas.findIndex(f=>f[1]===id);if(i<0)return '';const n=focusAreas[i][0]
   return `<button class="artile${tight.has(i)?' on':''}" onclick="areaOpen(${i})">${tightIcon(n)}<b>${n}</b><small>${focusAreas[i][2].filter(m=>moves[m]).length} moves</small></button>`}).join('')}</div>`).join('')
 }
 function areaPageHTML(i){
@@ -623,7 +629,7 @@ function show(i=page){
  let html=i===0?home():'<header><h1>'+routes[active]+'</h1></header>'
  if(active===1){
   const labels=['Build','Routines','Programmes','Areas','Exercises']
-  html+=segments(labels,exploreTabs.indexOf(i),'explore').replace('class="segments"','class="segments xtabs"')+(i===7?buildPage():i===8?progPage():i===4?'<section id="results"></section>':
+  html+=segments(labels,exploreTabs.indexOf(i),'explore').replace('class="segments"','class="segments xtabs"')+`<p class="xlead">${XLEAD[i]}</p>`+(i===7?buildPage():i===8?progPage():i===4?'<section id="results"></section>':
    `<label>${icon('Search')}<input type="search" placeholder="Search ${labels[exploreTabs.indexOf(i)].toLowerCase()}" oninput="query=this.value;results()"></label><section id="results"></section>`)
  }
  if(i===2)html+=savedSection()

@@ -1135,3 +1135,7 @@ Owner chose Option A, next to the streak, a personal target, and celebrations wi
 - Tapping a tile opens its page (`AREA_OPEN`, `areaPageHTML`): figure, name and muscles; 2 / 4 / 6 min buttons (Quick, Steady, Deeper) starting the area routine (`areaGo`); **Customise in Build** (`areaBuild`: opens Build with that area picked); routines that work it most (`areaRoutines`, up to 6); the 3 most relevant programmes; and every move for the area. "‹ All areas" goes back; opening the tab again starts at the list.
 - Build stays the place for custom routines (several areas, 2–20 min, position, equipment); Areas is for browsing by body part.
 - Help: new "Areas" section with two screenshots. check.cjs: new step "Areas (build 165)".
+
+## v1.30 (build 166) — A line under Explore's tabs saying what each section is for (Claude, 17 December 2026)
+- Owner: each section should say what it does. `XLEAD` holds one line per tab (Build, Routines, Programmes, Areas, Exercises), drawn as `.xlead` right under the tabs by `show()`. The separate intro lines in Build, Programmes and Areas were removed so there's one in the same place on every tab.
+- Help screenshots for Explore, Build, Programmes and Areas retaken. check.cjs: new step "Explore (build 166)".
