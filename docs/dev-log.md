@@ -905,3 +905,9 @@ Owner chose Option A, next to the streak, a personal target, and celebrations wi
   again. Checked with the longest instruction (Seated Twist, 213 characters): fits on iPhone 13 at both sizes and on an
   iPhone SE at normal size; with Large text on an SE that one scrolls by ~30px (it overflowed before this build too).
   Help picture `help/player.webp` retaken.
+
+## v1.0 (build 136) — New version numbering (Claude, 17 December 2026)
+
+- Owner: the version shown in the app is now **v1.0** and goes up by 0.1 every release (v1.1, v1.2 …; after v1.9 comes
+  v1.10; v2.0 only when the owner says). `releaseLabel` gets that release's date. AGENTS.md updated. (The old rule was
+  +0.01 a release, but the shown version had stayed at v1.00 since build 116.)

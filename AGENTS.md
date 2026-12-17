@@ -25,8 +25,9 @@ The owner is Brijesh. Both follow these rules so neither overwrites the other's 
 2. Bump the version **after** that pull, to one above the newest on `main`: `?v=N` in `index.html`,
    `version` and `?v=N` in `sw.js` (and add the old number to the cache-clean pattern), and `BUILD` in
    `personal.js`, plus the date in `releaseLabel`. N is the internal build number. The version people see is
-   `APP_VERSION` (v1.00 from 16 December 2026, when the owner first shared Align): raise it by 0.01 each release
-   (v1.01, v1.02 …) unless the owner names a bigger step.
+   `APP_VERSION`. Owner, 17 December 2026: it is **v1.0** from build 136 and goes up by **0.1 every release**, with no
+   exceptions (v1.1, v1.2 … v1.9, then v1.10, v1.11; the owner decides any move to v2.0). Update the date in
+   `releaseLabel` each release too.
 3. Run `node tools/check.cjs` (needs Playwright). It must end with "All checks passed". When you add a feature,
    add a check for it there.
 4. Push to `main`, then move your item in `docs/dev-log.md` from **In progress** to **Done** with the version.
