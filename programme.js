@@ -15,8 +15,15 @@ const programmes=[
  {name:'Back Care',about:'Gentle mobility and core control for a calmer lower back.',weeks:3,areas:['Lower back','Core','Hips','Hamstrings'],test:null,cover:10},
  {name:'Whole Body Flow',about:'A balanced daily habit that reaches every major area.',weeks:4,areas:['Neck','Shoulders','Upper back','Lower back','Hips','Hamstrings','Calves','Core'],test:null,cover:4},
  // v84 (owner): a four-week morning habit
- {name:'Morning Mobility',about:'A morning habit to wake your body up: neck, shoulders, back, hips and legs.',weeks:4,areas:['Neck','Shoulders','Upper back','Lower back','Hips','Hamstrings','Calves'],test:null,cover:34}
+ {name:'Morning Mobility',about:'A morning habit to wake your body up: neck, shoulders, back, hips and legs.',weeks:4,areas:['Neck','Shoulders','Upper back','Lower back','Hips','Hamstrings','Calves'],test:null,cover:34},
+ // v1.26 (owner): five one-week plans (added at the end so saved programmes keep their index). calm: gentle warm-up, no marching.
+ {name:'Neck & Shoulder Relief',about:'A week to ease a stiff neck and tight shoulders from screens, phones and stress.',weeks:1,areas:['Neck','Shoulders','Upper back','Chest'],test:null,cover:132},
+ {name:'Fresh Legs',about:'A week for legs that stand, walk or run a lot: calves, hamstrings, quads and feet.',weeks:1,areas:['Calves','Hamstrings','Quads','Hips','Feet & ankles'],test:null,cover:52},
+ {name:'Hands & Wrists',about:'A week for hands and wrists that type, scroll and grip all day.',weeks:1,areas:['Hands','Wrists','Arms','Shoulders'],test:null,cover:144},
+ {name:'Sleep Easy',about:'A calm week of evening sessions: slow stretches for the neck, back and hips to help you wind down.',weeks:1,areas:['Neck','Upper back','Lower back','Hips','Hamstrings'],test:null,cover:118,calm:true},
+ {name:'Steady on Your Feet',about:'A week of balance and stability for ankles, calves, hips and core.',weeks:1,areas:['Feet & ankles','Calves','Glutes','Core'],test:null,cover:65}
 ]
+const calmWarm=[2,28,0,163,30,16]
 const phaseNames={1:['Foundation'],2:['Foundation','Deepen'],3:['Foundation','Build','Deepen'],4:['Foundation','Build','Deepen','Consolidate']}
 const phaseText={Foundation:'learning the moves',Build:'a little more each time',Deepen:'longer holds',Consolidate:'making it stick'}
 const phaseMinutes={Foundation:6,Build:8,Deepen:10,Consolidate:10}
@@ -71,7 +78,7 @@ function progPlan(p=readProg()){
  const rnd=seeded(p.start%1e9+d*7919)
  const mix=list=>{const a=[...new Set(list)].filter(ok);for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
  const n=Math.max(6,Math.round(minutes*60/seconds)),used=new Set()
- const warm=mix(warmMoves).slice(0,n>=8?2:1)
+ const warm=mix(P.calm?calmWarm:warmMoves).slice(0,n>=8?2:1)
  warm.forEach(m=>used.add(m))
  const pools=Object.fromEntries([...goal,...extra].map(a=>[a,mix(focusAreas[a][2])]))
  const cycle=[...extra,...goal].filter(a=>pools[a].length),main=[]
@@ -119,10 +126,11 @@ function progList(){
 function progPage(){
  const p=readProg(),rec=recommendedProg()
  const mine=p?`<h3 class="nh">Your programme</h3>${progCard()}`:''
- const cards=programmes.map((x,i)=>{if(p?.g===i)return ''
+ const card=i=>{const x=programmes[i]
  const tag=p?.g===i?'<i class="ptag">Active</i>':i===rec?'<i class="ptag">Suggested</i>':''
-  return `<button class="pgcard" onclick="progAbout(${i})"><div class="thumb">${art(x.cover)}</div><span><b>${x.name}${tag}</b><small>${x.about}</small><em>${x.areas.slice(0,3).join(' · ')}${x.areas.length>3?' +'+(x.areas.length-3):''}</em></span></button>`}).join('')
- return `<p class="bdlead">Plans for 1 to 4 weeks that adapt to how each session feels, your check-ins and the days you miss.</p>${mine}<h3 class="nh">${p?'Other plans':'Choose a plan'}</h3><div class="pglist">${cards}</div>`
+  return `<button class="pgcard" onclick="progAbout(${i})"><div class="thumb">${art(x.cover)}</div><span><b>${x.name}${tag}</b><small>${x.about}</small><em>${x.weeks} week${x.weeks>1?'s':''} · ${x.areas.slice(0,3).join(' · ')}${x.areas.length>3?' +'+(x.areas.length-3):''}</em></span></button>`}
+ const ids=programmes.map((_,i)=>i).filter(i=>p?.g!==i),group=(t,l)=>l.length?`<h3 class="nh">${t}</h3><div class="pglist">${l.map(card).join('')}</div>`:''
+ return `<p class="bdlead">Plans for 1 to 4 weeks that adapt to how each session feels, your check-ins and the days you miss. Each suggests a length; you can choose another.</p>${mine}${group('One-week plans',ids.filter(i=>programmes[i].weeks===1))}${group('Longer plans',ids.filter(i=>programmes[i].weeks>1))}`
 }
 let progDraft
 function progAbout(g){

@@ -1113,3 +1113,9 @@ Owner chose Option A, next to the streak, a personal target, and celebrations wi
 - Programme length is chosen when starting (`progDraft.weeks`, saved as `p.weeks`; `progWeeks(p)` falls back to the plan's own length for programmes already running). Default is each plan's suggested length; the note reads "N sessions over W weeks · suggested X weeks". A 1-week plan moves Foundation → Build → Deepen by thirds of its sessions.
 - Morning Mobility's description no longer says four weeks. Help: new "Programmes" section (`help/programmes.webp`); explore and build screenshots retaken.
 - check.cjs: new step "Programmes tab (build 161)".
+
+## v1.26 (build 162) — Five one-week programmes (Claude, 17 December 2026)
+- Added at the end of `programmes` (indexes 7–11, so saved programmes keep theirs), each `weeks:1`: Neck & Shoulder Relief, Fresh Legs, Hands & Wrists, Sleep Easy and Steady on Your Feet. They can still be run for 2–4 weeks.
+- `calm:true` (Sleep Easy) warms up with gentle moves (`calmWarm`: neck tilt, nods, shoulder rolls, self hug, chin tucks) instead of marching.
+- Explore → Programmes groups the plans into One-week plans and Longer plans, and each card shows its suggested length.
+- Help: Programmes section lists all twelve; screenshot retaken. check.cjs: new step "One-week programmes (build 162)".
