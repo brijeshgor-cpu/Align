@@ -1049,3 +1049,6 @@ Owner chose Option A, next to the streak, a personal target, and celebrations wi
   - What feels tight? chips have a small figure above the name with the area marked (`tightIcon()`, `BODY_FIG`,
     `TIGHT_ICON` in personal.js); the "marked from feedback" dot moved to the chip's corner.
 - Help text and help/home.webp, home2.webp updated.
+
+## v1.16 (build 152) — Smaller body icons (Claude, 17 December 2026)
+- Owner: What feels tight? figures 24×32 → 19×25px, chip padding trimmed. help/home.webp, home2.webp updated.
