@@ -1069,3 +1069,7 @@ Owner chose Option A, next to the streak, a personal target, and celebrations wi
 - Hold times now add up exactly (`holdTimes()`: weighted holds rounded to 5 sec by largest remainder), so "4 min" is
   4 min, not 4 min 10 sec. This applies to every routine (Stand Tall 3 min 55 sec → 4 min).
 - check.cjs: all 17 areas give exactly 2/4/6 min with that area's moves. Help text and screenshots updated.
+
+## v1.20 (build 156) — Area routines open at 2 min (Claude, 17 December 2026)
+- Owner: area routines start at 2 min (4 moves) instead of 4; 4 and 6 min stay a tap away and a choice is kept for the
+  session. Home's What feels tight? row shows the area routine's chosen length (2 min). check.cjs tests the default.

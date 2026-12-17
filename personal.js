@@ -1,7 +1,7 @@
 // Owner, 17 December 2026: the version people see is APP_VERSION, v1.0 from build 136, then v1.1, v1.2 … one step
 // every release (after v1.9 comes v1.10; v2.0 only when the owner says). BUILD is the internal release number that ?v=, the service worker's
 // cache and the anonymous usage stats use; it still goes up by one every release.
-const BUILD='155',APP_VERSION='1.19'
+const BUILD='156',APP_VERSION='1.20'
 const releaseLabel='Align v'+APP_VERSION+' · Updated <time datetime="2026-12-17">17 December 2026</time>'
 const prefs=JSON.parse(localStorage.getItem('align.preferences')||'{}')
 function preference(key,value){
@@ -415,7 +415,7 @@ function homeTight(){
  const chips=TIGHT_CHIPS.map(n=>`<button class="${n===tightOpen?'open ':''}${tight.has(n)?'on':''}" aria-expanded="${n===tightOpen}" onclick="tightToggle('${n}')">${tightIcon(n)}<span>${n}</span></button>`).join('')+`<button class="more" onclick="track('tap','tight:more');show(4)"><svg class="bfig" viewBox="0 0 24 32" aria-hidden="true"><path d="M12 11v10M7 16h10"/></svg><span>More areas</span></button>`
  let recs=''
  if(tightOpen){const list=tightRecs(tightOpen)
-  recs=`<div class="nlist tightrecs">${list.map((id,k)=>{const r=routines[id],sub=(k?(leadWhy[id]||'Works your '+tightOpen.toLowerCase()):'All '+tightOpen.toLowerCase()+' moves')+' · '+duration(r[1].length)
+  recs=`<div class="nlist tightrecs">${list.map((id,k)=>{const r=routines[id],sub=(k?(leadWhy[id]||'Works your '+tightOpen.toLowerCase()):'All '+tightOpen.toLowerCase()+' moves')+' · '+(k?duration(r[1].length):timeText(areaPick[id]??120))
    return `<div class="nrow"><button class="ntap" onclick="track('tap','tight:${id}');detail(${id})"><span class="t">${art(covers[id]??r[1][0])}</span><span class="nt"><b>${r[0]}</b><small>${sub}</small></span></button><button class="nbtn" onclick="track('tap','tight:${id}');detail(${id})">Go</button></div>`}).join('')}</div>`}
  return `<section id="tightbox"><h3 class="nh">What feels tight?</h3><div class="tightchips home">${chips}</div>${recs}</section>`
 }

@@ -545,7 +545,7 @@ function show(i=page){
 function detail(i){
  if(main.querySelector('nav'))returnY=scrollY
  current=i
- if(isArea(i))areaApply(i,areaPick[i]??(areaOptions(i),240))
+ if(isArea(i))areaApply(i,areaPick[i]??(areaOptions(i),120))
  const [name,data]=routines[i]
  preloadVideos(data)
  chosen=isArea(i)?areaSecs:i===9000||i===WAKE_ID||i===SLEEP_ID||RESET_IDS.includes(i)?30:i===PROG_ID?progSeconds:custom.find(r=>r.id===i)?.seconds||defaultSeconds()
@@ -733,7 +733,8 @@ const askLong=()=>'How long have you got'+(prefs.name?', '+safeText(prefs.name):
 const isArea=i=>focusAreas.some(a=>a[1]===i&&i!==2)
 const areaBase={},areaPick={}
 let areaSecs=30
-// build 155 (owner): every area routine offers 2, 4 and 6 min (4, 8 and 12 moves at 30 sec); 4 min is the day's set
+// build 155 (owner): every area routine offers 2, 4 and 6 min (4, 8 and 12 moves at 30 sec); 4 min is the day's set.
+// build 156 (owner): they open at 2 min
 const AREA_LENS=[120,240,360],AREA_N=8
 function areaOptions(i){areaBase[i]??=routines[i][1].slice();return AREA_LENS}
 // build 148 (owner: keep them fresh): each area routine gets a new set of moves every day, the same number as its original,
@@ -768,7 +769,7 @@ function timing(n){
  const own=custom.find(r=>r.id===current)?.times
  if(own?.length===sequence().length)return `<div class="bar"><small>Your exercise times</small><b id="length">${timeText(routineSeconds(sequence()))}</b></div>
  <div class="tools"><button onclick="buildRoutine(current)">Change times</button></div>`
- if(isArea(current)){const pick=areaPick[current]??(areaOptions(current),240),n=sequence().length
+ if(isArea(current)){const pick=areaPick[current]??(areaOptions(current),120),n=sequence().length
   return `<div class="bar"><small>${askLong()}</small><b id="length">${timeText(routineSeconds(sequence()))}</b></div>
  <div class="segments">${areaOptions(current).map(t=>`<button aria-pressed="${t===pick}" onclick="setAreaLen(${t})">${timeText(t)}</button>`).join('')}</div><p class="gnote alen">${n} moves · about ${chosen} sec each</p>`}
  return `<div class="bar"><small>${singles.includes(current)?'How long':'Seconds per exercise'}</small><b id="length">${timeText(routineSeconds(sequence()))}</b></div>

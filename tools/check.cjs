@@ -564,8 +564,9 @@ const server = http.createServer((req, res) => {
         const opts = [...document.querySelector('#timing .segments').querySelectorAll('button')].map(b => b.innerText).join('|'); if (opts !== '2 min|4 min|6 min') bad.push(a[0] + ' opts ' + opts)
         const ok = new Set([...AREA_ORIG[id], ...a[2]])
         for (const t of [120, 240, 360]) { setAreaLen(t); const l = sequence(); if (routineSeconds(l) !== t) bad.push(a[0] + ' ' + t + '=' + routineSeconds(l)); if (l.length * areaSecs !== t || new Set(l).size !== l.length || l.some(m => !ok.has(m))) bad.push(a[0] + ' moves ' + t + ' ' + l.length) }
-        setAreaLen(240)
+        delete areaPick[id]
       }
+      detail(8); if (routineSeconds(sequence()) !== 120 || !/2 min/.test(document.querySelector('#timing button[aria-pressed=true]')?.innerText)) bad.push('default not 2 min')
       detail(singleStart + 13); const single = [...document.querySelector('#timing .segments').querySelectorAll('button')].map(b => b.innerText).join('|'), sc = chosen
       show(0); return { bad: bad.slice(0, 8), single, sc }
     })
