@@ -139,28 +139,39 @@ const server = http.createServer((req, res) => {
     if (!await page.evaluate(() => quick.areas.includes(9))) throw Error('Quick Stretch did not preselect Hips')
     await page.evaluate(() => document.querySelector('dialog[open]').close())
   })
-  await step('Explore: goal groups and one sports picker', async () => {
-    await page.evaluate(() => { query = ''; show(1) }); await page.waitForTimeout(200)
-    const info = await page.evaluate(() => ({ sports: document.querySelectorAll('#sports').length, chips: document.querySelectorAll('.sportpick button').length, qs: !!document.querySelector('.qs') }))
-    if (info.sports !== 1 || info.chips !== sportsCount || !info.qs) throw Error(JSON.stringify(info))
-    await page.click('.sportpick button:nth-child(2)')
-    if (!await page.evaluate(() => /Match Warm-up/.test(document.querySelector('#results').innerText))) throw Error('sport picker did not switch')
-    await page.click('.sportpick button:nth-child(1)')
+  await step('Explore (build 158): What for? / How long? / Where? picks, sport sub-picker, every routine in a category, empty state', async () => {
+    await page.evaluate(() => { query = ''; WF = { g: 'All', t: 'Any', p: 'Any', s: 'All' }; show(1) }); await page.waitForTimeout(200)
+    const r = await page.evaluate(() => {
+      const bad = [], C = wfCats(), n = () => document.querySelectorAll('#results .group .row').length
+      if (document.querySelectorAll('.wfgrid button').length !== 9 || document.querySelectorAll('.wflen button').length !== 5 || document.querySelectorAll('.wfplace button').length !== 4 || !document.querySelector('.qs')) bad.push('layout')
+      const inAny = new Set(Object.entries(C).filter(([k]) => k !== 'All').flatMap(([, l]) => l)); C.All.forEach(id => { if (!inAny.has(id)) bad.push('no category ' + id) })
+      ;[2099, 2100, 2101, 2102].forEach(id => { if (!C.Posture.includes(id) || !routines[id] || !leadWhy[id] || covers[id] == null) bad.push('balance ' + id) })
+      Object.entries(C).forEach(([k, l]) => { if (l.length < 6) bad.push('thin ' + k + ' ' + l.length) })
+      if (n() !== C.All.length) bad.push('all ' + n())
+      wfSet('g', 'Desk'); wfSet('t', 'Up to 5'); wfSet('p', 'Sitting')
+      const rows = [...document.querySelectorAll('#results .group .row small')].map(x => x.textContent); if (!rows.length || rows.some(x => !/In a chair/.test(x))) bad.push('sitting ' + rows)
+      const mins = wfList().map(wfMins); if (mins.some(m => m > 5) || mins.some((m, k) => k && m < mins[k - 1])) bad.push('length/order ' + mins)
+      if (document.querySelectorAll('.wfchips button').length !== 3) bad.push('chips')
+      wfSet('p', 'Mixed'); if (wfList().some(id => posTag(routines[id][1]))) bad.push('mixed')
+      wfSet('g', 'Sport'); if (!document.querySelector('.wfsub')) bad.push('no sport picker'); WF.s = 'Football'; WF.t = 'Any'; WF.p = 'Any'; results(); if (!/Match Warm-up/.test(document.querySelector('#results').innerText)) bad.push('football')
+      wfSet('g', 'Wake'); wfSet('t', '10+'); wfSet('p', 'Floor'); if (wfList().length || !document.querySelector('.wfempty button')) bad.push('empty state')
+      document.querySelector('.wfempty button').click(); if (WF.p !== 'Any') bad.push('fix button')
+      query = 'hamstring'; results(); if (!/Tight Hamstrings/.test(document.querySelector('#results').innerText)) bad.push('search')
+      query = ''; WF = { g: 'All', t: 'Any', p: 'Any', s: 'All' }; localStorage.removeItem('align.wf'); show(0)
+      return bad
+    })
+    if (r.length) throw Error(r.slice(0, 8).join(' / '))
   })
-  await step('Everyday life: 50 routines in four groups, one picker in Explore, all in Today\'s picks', async () => {
+  await step('Everyday life: 50 routines in four groups, in Explore categories, all in Today\'s picks', async () => {
     await page.evaluate(() => { query = ''; posPick = 0; show(1) }); await page.waitForTimeout(200)
     const r = await page.evaluate(() => {
       const all = LIFE.flatMap(l => l[1]), bad = []
       if (all.length !== 50 || new Set(all).size !== 50) bad.push('count ' + all.length)
       all.forEach(id => { if (!routines[id] || !leadWhy[id] || !PICK_POOL.includes(id) || offHours(id, 8) || offHours(id, 21)) bad.push('id ' + id); if (routines[id] && pickMins(id) > 8) bad.push('long ' + id) })
       const names = routines.filter(Boolean).map(x => x[0]); const dup = names.filter((n, i) => names.indexOf(n) !== i); if (dup.length) bad.push('dup names ' + dup)
-      if (document.querySelectorAll('#life').length !== 1 || document.querySelectorAll('.lifepick button').length !== 4) bad.push('picker')
       return bad
     })
     if (r.length) throw Error(r.slice(0, 8).join(' / '))
-    await page.click('.lifepick button:nth-child(3)')
-    if (!await page.evaluate(() => /Waiting Room/.test(document.querySelector('#results').innerText) && !/Gaming Break/.test(document.querySelector('#results').innerText))) throw Error('life picker did not switch')
-    await page.click('.lifepick button:nth-child(1)')
   })
   await step('exercise video plays, pauses and toggles', async () => {
     await page.evaluate(() => { localStorage.removeItem('align.playerArt'); detail(routines.findIndex(r => r && r[0] === 'Chest Opener')) })
@@ -488,7 +499,7 @@ const server = http.createServer((req, res) => {
     const r = await page.evaluate(() => {
       show(0); const chips = document.querySelectorAll('main .spots button').length
       const two = BREAKS.every(([id]) => Math.abs(routineSeconds(routines[id][1], 30) - 120) <= 10), tags = BREAKS.every(([id]) => posTag(routines[id][1]))
-      breaksAll(); const ex = [...document.querySelectorAll('main h3')].some(h => h.textContent === 'Got 2 minutes?'); show(0)
+      breaksAll(); const ex = WF.t === '2 min' && wfList().every(id => wfMins(id) <= 2) && wfList().length >= 6; WF = { g: 'All', t: 'Any', p: 'Any', s: 'All' }; localStorage.removeItem('align.wf'); show(0)
       return { chips, two, tags, ex }
     })
     if (r.chips !== 3 || !r.two || !r.tags || !r.ex) throw Error(JSON.stringify(r))
@@ -511,14 +522,6 @@ const server = http.createServer((req, res) => {
     const playing = await page.evaluate(() => current === 2027 && !!document.querySelector('.player'))
     await page.evaluate(() => { clearInterval(interval); show(0) })
     if (!playing) throw Error('Another 2 minutes did not start Floor Hips')
-    const f = await page.evaluate(() => {
-      show(1); posSet(3); const floor = [...document.querySelectorAll('#results .row span')].map(x => x.textContent)
-      const ok = floor.length >= 2 && floor.every(x => /On the floor/.test(x)), prog = /Programmes/.test(document.querySelector('#results').innerText), sports = !!document.querySelector('#sports')
-      posSet(1); const chair = /Chair Break/.test(document.querySelector('#results').innerText)
-      posSet(0); const back = /Programmes/.test(document.querySelector('#results').innerText); show(0)
-      return { ok, n: floor.length, prog, sports, chair, back }
-    })
-    if (!f.ok || f.prog || !f.sports || !f.chair || !f.back) throw Error(JSON.stringify(f))
   })
   await step('v96: the exercise guide and single-exercise page play the clip at once', async () => {
     await page.evaluate(() => { show(0); info(13) }); await page.waitForTimeout(900)

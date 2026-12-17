@@ -1079,3 +1079,18 @@ Owner chose Option A, next to the streak, a personal target, and celebrations wi
   (4 moves at 30 sec, the area's moves first, kept in the routine's order) with a "2 min | Full · N min" switch
   (`SHORT`, `shortList`, `shortApply`, `shortSet`); `show()` restores the full list (`shortOff`), so Explore, Saved and
   everywhere else still show the full routine. Home lists them as "2 min". check.cjs step added; help text updated.
+
+## v1.22 (build 158) — Explore: What for? / How long? / Where? (Claude, 17 December 2026)
+- Owner: Explore → Routines was one long list (18 sections, ~6,500px on a phone). It is now three picks with the list
+  underneath, shortest first (`wfHTML()`, `wfList()`, `wfSet()`, state `WF` in `align.wf`, remembered):
+  - What for? (`WF_NAMES`, `wfCats()`): Wake up 6, Desk & work 26, Aches & stiffness 22, Energy boost 8, Calm & sleep 13,
+    Exercise & sport 34 (with a sport sub-picker), Posture & balance 10, Home & on the go 29; built from the old lists plus
+    named extras (`WF_EXTRA`); every routine is in at least one.
+  - How long? Any, 2 min, Up to 5, 5–10, 10+ (minutes as shown on each row).
+  - Where? Sitting / Standing / Floor (every move, as `posTag`) or Mixed.
+  - Picks show as removable chips; an empty result offers one-tap fixes. Search covers every routine by name, plus
+    programmes. Quick Stretch and Programmes (opens the list) are two banners at the top.
+- Four balance routines (`BALANCE_MORE`): 2099 Chair-Supported Balance, 2100 Steady Feet, 2101 Balance Builder, 2102 Up From
+  the Chair. Home's "See all" 2-minute breaks open Explore at 2 min.
+- The old Where are you? filter, Everyday life and Sports pickers are gone from Explore (their routines are in the
+  categories). check.cjs updated; new help section "Finding a routine" with help/explore.webp.

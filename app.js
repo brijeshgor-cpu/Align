@@ -167,6 +167,12 @@ const TIGHT_MORE=[[2091,'Hamstrings at Your Desk',[53,22,154,23,123,47],'Back of
  [2097,'Phone Hands',[36,37,39,38,27,144,15],'Fingers, thumbs and wrists after a lot of scrolling',37],
  [2098,'Wrist Warm-up',[38,41,40,43,143,145,146],'Readies the wrists for push-ups, yoga or the gym',41]]
 TIGHT_MORE.forEach(([id,name,list,why])=>{routines[id]=[name,list];leadWhy[id]=why})
+// build 158 (owner): balance routines for Posture & balance (there was only Steady Balance); standing moves near a chair first
+const BALANCE_MORE=[[2099,'Chair-Supported Balance',[20,59,53,60,64,65,46],'Hold the back of a chair: steadier legs and ankles',65],
+ [2100,'Steady Feet',[55,20,158,159,98,92,96],'Ankles and feet that keep you upright',158],
+ [2101,'Balance Builder',[6,65,105,160,110,100,77],'A step up once the easy ones feel steady',160],
+ [2102,'Up From the Chair',[21,20,54,60,46,44,162],'Legs that get you out of a chair with ease',46]]
+BALANCE_MORE.forEach(([id,name,list,why])=>{routines[id]=[name,list];leadWhy[id]=why})
 const LIFE=[['At home',[2044,2045,2040,2052,2053,2054,2055,2056,2057,2058,2059,2060,2061]],
  ['Work days',[2046,2047,2051,2062,2063,2064,2065,2066,2067,2068,2069,2070,2071]],
  ['Out & about',[2050,2048,2072,2073,2074,2075,2076,2077,2078,2079,2080,2081]],
@@ -280,7 +286,7 @@ function streak(){
 }
 // v93: say where a routine is done when every move fits one place (seated moves can also be done standing, so chair wins)
 function posTag(list){const P=choices.Position,all=k=>list.length&&list.every(m=>P[k].includes(m));return all('Seated')?' · In a chair':all('Standing')?' · Standing':all('Floor')?' · On the floor':''}
-const covers={2091:123,2092:69,2093:109,2094:126,2095:101,2096:113,2097:37,2098:41,2090:47,2052:52,2053:157,2054:34,2055:145,2056:13,2057:120,2058:145,2059:1,2060:135,2061:22,2062:46,2063:100,2064:170,2065:36,2066:30,2067:125,2068:106,2069:161,2070:55,2071:141,2072:32,2073:20,2074:101,2075:93,2076:135,2077:22,2078:4,2079:24,2080:7,2081:3,2082:11,2083:34,2084:70,2085:94,2086:129,2087:166,2088:19,2089:33,2040:57,2041:4,2042:116,2043:7,2044:118,2045:22,2046:14,2047:16,2048:10,2049:0,2050:121,2051:164,2026:133,2027:127,2028:81,2020:118,2021:7,2022:129,2023:144,2024:156,2025:52,2016:46,2015:138,2014:154,2013:144,2012:135,2011:160,2010:118,2004:1,2005:11,2006:51,2007:16,2008:10,2009:117,0:0,1:1,2:5,3:12,4:18,5:14,6:16,7:8,1009:44,2000:6,2001:21,2002:11,2003:84}
+const covers={2099:65,2100:158,2101:160,2102:46,2091:123,2092:69,2093:109,2094:126,2095:101,2096:113,2097:37,2098:41,2090:47,2052:52,2053:157,2054:34,2055:145,2056:13,2057:120,2058:145,2059:1,2060:135,2061:22,2062:46,2063:100,2064:170,2065:36,2066:30,2067:125,2068:106,2069:161,2070:55,2071:141,2072:32,2073:20,2074:101,2075:93,2076:135,2077:22,2078:4,2079:24,2080:7,2081:3,2082:11,2083:34,2084:70,2085:94,2086:129,2087:166,2088:19,2089:33,2040:57,2041:4,2042:116,2043:7,2044:118,2045:22,2046:14,2047:16,2048:10,2049:0,2050:121,2051:164,2026:133,2027:127,2028:81,2020:118,2021:7,2022:129,2023:144,2024:156,2025:52,2016:46,2015:138,2014:154,2013:144,2012:135,2011:160,2010:118,2004:1,2005:11,2006:51,2007:16,2008:10,2009:117,0:0,1:1,2:5,3:12,4:18,5:14,6:16,7:8,1009:44,2000:6,2001:21,2002:11,2003:84}
 function rows(list,exercise=false,play=false){
  return list.map((i,k)=>{
  const [name,data]=exercise?moves[i]:routines[i]
@@ -304,6 +310,57 @@ const collections=[
 const lifeNames=LIFE.map(l=>l[0])
 let lifePick=localStorage.getItem('align.life')||lifeNames[0]
 let sportPick=localStorage.getItem('align.sport')||'Running'
+// build 158 (owner): Explore → Routines is three picks, What for? / How long? / Where?, with the list underneath, shortest
+// first. Categories are what people come for, not the app's old lists; a routine can be in more than one.
+const WF_ICON={All:'<path d="M12 3l2 6 6 .5-4.6 4 1.5 6.5L12 17l-4.9 3 1.5-6.5L4 9.5 10 9z"/>',Wake:'<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/>',
+ Desk:'<path d="M3 9h18M5 9v10M19 9v10M9 5h6v4H9z"/>',Aches:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/>',Energy:'<path d="M13 3 5 14h6l-1 7 8-11h-6z"/>',
+ Calm:'<path d="M20 14A8 8 0 1 1 10 4a6 6 0 0 0 10 10z"/>',Sport:'<path d="M4 10v4M20 10v4M7 8v8M17 8v8M7 12h10"/>',Posture:'<circle cx="12" cy="4" r="2"/><path d="M12 6v8M8 9h8M12 14l-3 6M12 14l3 6"/>',
+ Home:'<path d="M4 11 12 4l8 7v9H4z"/><path d="M10 20v-5h4v5"/>'}
+const WF_EXTRA={Wake:['Wake Up in Bed','Two minutes to wake up your body'],Aches:['Floor Back','Floor Hips','Tech Neck','Wrists & Forearms','Lower Back Relief','Tight Hips','After Gardening','After Housework','Lift & Carry Relief','Mouse Arm','After DIY','Heavy Legs','Tired Feet','After Driving','Spine Flow'],
+ Energy:['Side Body','Energy Boost','Clear Your Head','Reach & Lift','After a Nap','Standing Break','Wake Up','Ready to Move'],Calm:['Floor Break','Breathe Easy','Calm Down','Unwind','Deadline Calm','Before You Present','Gentle Chair','Slow Tide','Easy Full Body'],
+ Posture:['Posture Fix','Stand Tall','Open Up','Desk Undo','Steady Balance','Chair-Supported Balance','Steady Feet','Balance Builder','Up From the Chair','Chair Strength']}
+const WF_NAMES=[['All','All'],['Wake','Wake up'],['Desk','Desk & work'],['Aches','Aches & stiffness'],['Energy','Energy boost'],['Calm','Calm & sleep'],['Sport','Exercise & sport'],['Posture','Posture & balance'],['Home','Home & on the go']]
+const WF_LENS=[['Any',()=>true],['2 min',m=>m<=2],['Up to 5',m=>m<=5],['5–10',m=>m>5&&m<=10],['10+',m=>m>10]]
+const WF_PLACES=[['Any',''],['Sitting',' · In a chair'],['Standing',' · Standing'],['Floor',' · On the floor'],['Mixed','mixed']]
+const WF_PICON={Sitting:'<path d="M7 4h10v8H7zM6 12h12M8 12v8M16 12v8"/>',Standing:'<circle cx="12" cy="4" r="2"/><path d="M12 6v7M8 9h8M12 13l-3 7M12 13l3 7"/>',Floor:'<circle cx="5" cy="13" r="2"/><path d="M7 14h12M3 18h18M9 14l3-3h4"/>',Mixed:'<path d="M4 7h11l-3-3M15 7l-3 3M20 17H9l3-3M9 17l3 3"/>'}
+let WF=(()=>{try{return {g:'All',t:'Any',p:'Any',s:'All',...JSON.parse(localStorage.getItem('align.wf')||'{}')}}catch{return {g:'All',t:'Any',p:'Any',s:'All'}}})()
+let WF_CACHE=null
+function wfCats(){
+ if(WF_CACHE)return WF_CACHE
+ const col=t=>collections.find(c=>c[0]===t)?.[1]||[],byName={};routines.forEach((r,id)=>{if(r&&!(r[0] in byName))byName[r[0]]=id})
+ const ex=k=>(WF_EXTRA[k]||[]).map(n=>byName[n]??Object.keys(leadWhy).map(Number).find(id=>leadWhy[id]===n)).filter(id=>id!=null)
+ const sportNames=sports.map(x=>x[0]).filter(n=>n!=='Travel')
+ const C={Wake:[...col('Start your day'),...ex('Wake')],Desk:[...col('At your desk'),...col('Work days'),2020,2023],Aches:[...col('Tight spots'),...ex('Aches')],Energy:ex('Energy'),
+  Calm:[...col('Wind down & recover'),...ex('Calm')],Sport:[...col('Before & after exercise'),...sportNames.flatMap(col)],Posture:ex('Posture'),Home:[...col('At home'),...col('Out & about'),...col('Travel'),2025]}
+ for(const k in C)C[k]=[...new Set(C[k])].filter(id=>routines[id])
+ C.All=[...new Set([...collections.flatMap(c=>c[1]),...Object.values(C).flat()])].filter(id=>routines[id])
+ return WF_CACHE=C
+}
+const wfMins=id=>Math.max(60,Math.round(routineSeconds(routines[id][1],defaultSeconds())/60)*60)/60
+const wfPlace=id=>posTag(routines[id][1])||'mixed'
+function wfSet(k,v){WF[k]=WF[k]===v&&k!=='g'?'Any':v;if(k==='g')WF.s='All';localStorage.setItem('align.wf',JSON.stringify(WF));track('tap','wf:'+k+':'+v);results()}
+function wfList(){
+ const C=wfCats(),sportNames=sports.map(x=>x[0]).filter(n=>n!=='Travel')
+ let list=WF.g==='Sport'&&WF.s!=='All'?(WF.s==='Before & after'?collections.find(c=>c[0]==='Before & after exercise')[1]:collections.find(c=>c[0]===WF.s)?.[1]||[]):C[WF.g]||C.All
+ const len=WF_LENS.find(x=>x[0]===WF.t)[1],pl=WF_PLACES.find(x=>x[0]===WF.p)[1]
+ return list.filter(id=>routines[id]&&len(wfMins(id))&&(!pl||wfPlace(id)===pl)).sort((a,b)=>wfMins(a)-wfMins(b)||a-b)
+}
+function wfHTML(){
+ const sportNames=sports.map(x=>x[0]).filter(n=>n!=='Travel'),C=wfCats()
+ const grid=WF_NAMES.map(([k,n])=>`<button aria-pressed="${WF.g===k}" onclick="wfSet('g','${k}')"><svg viewBox="0 0 24 24" aria-hidden="true">${WF_ICON[k]}</svg>${n.replace('&','&amp;')}</button>`).join('')
+ const sub=WF.g==='Sport'?`<div class="wfsub">${['All','Before & after',...sportNames].map(n=>`<button aria-pressed="${WF.s===n}" onclick="WF.s='${n}';localStorage.setItem('align.wf',JSON.stringify(WF));results()">${n.replace('&','&amp;')}</button>`).join('')}</div>`:''
+ const lens=WF_LENS.map(([n])=>`<button aria-pressed="${WF.t===n}" onclick="wfSet('t','${n}')">${n}</button>`).join('')
+ const places=WF_PLACES.slice(1).map(([n])=>`<button aria-pressed="${WF.p===n}" onclick="wfSet('p','${n}')"><svg viewBox="0 0 24 24" aria-hidden="true">${WF_PICON[n]}</svg>${n}</button>`).join('')
+ const list=wfList(),picked=[WF.g!=='All'&&['g',WF_NAMES.find(x=>x[0]===WF.g)[1]+(WF.g==='Sport'&&WF.s!=='All'?' · '+WF.s:'')],WF.t!=='Any'&&['t',WF.t==='2 min'?'2 min':WF.t+' min'],WF.p!=='Any'&&['p',WF.p]].filter(Boolean)
+ const chips=picked.length?`<div class="wfchips">${picked.map(([k,n])=>`<button onclick="wfSet('${k}',${k==='g'?"'All'":`WF.${k}`})" aria-label="Remove ${n}">${n.replace('&','&amp;')} ✕</button>`).join('')}</div>`:''
+ const fixes=[WF.p!=='Any'&&['p','Any place'],WF.t!=='Any'&&['t','Any length'],WF.g!=='All'&&['g','All routines']].filter(Boolean)
+ const empty=`<div class="wfempty"><p>No routines match all three.</p>${fixes.map(([k,n])=>`<button class="pill" onclick="wfSet('${k}','${k==='g'?'All':'Any'}')">${n}</button>`).join('')}</div>`
+ return `<div class="wfstep"><h4><i>1</i>What for?</h4><div class="wfgrid">${grid}</div>${sub}</div>
+ <div class="wfstep"><h4><i>2</i>How long?</h4><div class="wflen">${lens}</div></div>
+ <div class="wfstep"><h4><i>3</i>Where?</h4><div class="wfplace">${places}</div></div>
+ <div class="wfhead"><b>${list.length} routine${list.length===1?'':'s'}</b>${picked.length?'<button onclick="WF={g:\'All\',t:\'Any\',p:\'Any\',s:\'All\'};localStorage.setItem(\'align.wf\',JSON.stringify(WF));results()">Clear</button>':'<small>Shortest first</small>'}</div>${chips}
+ ${list.length?'<div class="group">'+rows(list)+'</div>':empty}`
+}
 const regions=[
  ['Upper Body',[8,9,14,1008,1000]],
  ['Core & Back',[1007,10]],
@@ -324,7 +381,7 @@ const sectionTitle=(title,link='')=>`<div class="bar"><h3>${title}</h3>${link}</
 // v74 (owner): Mine and Favourites were much the same list, so Mine is now routines you made plus ones you've hearted
 // (up to 4, recently used first), and Do again leaves out anything already in Mine. Tapping a tab redraws only this
 // box (v70 redrew the page, which jumped to the top).
-function breaksAll(){show(1);[...document.querySelectorAll('main h3')].find(h=>h.textContent==='Got 2 minutes?')?.closest('.bar').scrollIntoView({block:'start'})}
+function breaksAll(){WF={g:'All',t:'2 min',p:'Any',s:'All'};localStorage.setItem('align.wf',JSON.stringify(WF));show(1)}
 function segments(labels,active,action){
  return '<div class="segments">'+labels.map((name,i)=>`<button aria-pressed="${active===i}" onclick="${action}(${i})">${name}</button>`).join('')+'</div>'
 }
@@ -352,8 +409,13 @@ function results(){
   html=sectionTitle(list.length+' exercises',`<button class="pill" onclick="filterPanel(filters,results)">Filters${n?' · '+n:''}</button>`)+
    (list.length?exerciseTiles(list):'<p>No matches. Try another search or reset your filters.</p>')
  }else{
-  if(!q)html=page===4?'<button class="cta" onclick="bodyMap()">Open body map</button>':'<button class="qs" onclick="quickForm()"><b>✦ Quick Stretch</b><small>Choose minutes and areas: a routine in seconds</small></button>'+(posPick?'':sectionTitle('Programmes · 2–4 weeks')+progRows())
-  if(page===1)html+='<div class="posfilter"><small>Where are you?</small>'+segments(POS_OPTS.map(o=>o[0]),posPick,'posSet')+'</div>'
+  if(page===1&&!q){
+   html='<div class="wfbanners"><button class="qs" onclick="quickForm()"><b>✦ Quick Stretch</b><small>Choose minutes and areas</small></button><button class="qs prog" onclick="progList()"><b>Programmes</b><small>'+programmes.length+' plans · 2–4 weeks</small></button></div>'+wfHTML()
+   document.querySelector('#results').innerHTML=html;return
+  }
+  if(page===1){const list=wfCats().All.filter(match)
+   document.querySelector('#results').innerHTML=(programmes.some(x=>x.name.toLowerCase().includes(q))?sectionTitle('Programmes')+progRows(q):'')+(list.length?sectionTitle(list.length+' routine'+(list.length===1?'':'s'))+'<div class="group">'+rows(list)+'</div>':'<p>No matches. Try another search.</p>');return}
+  if(!q)html='<button class="cta" onclick="bodyMap()">Open body map</button>'
   const sportNames=sports.map(([name])=>name)
   for(const [title,items] of page===4?regions:collections){
    const list=items.filter(id=>match(id)||posOk(id)&&title.toLowerCase().includes(q))
