@@ -1,7 +1,7 @@
 // Owner, 17 December 2026: the version people see is APP_VERSION, v1.0 from build 136, then v1.1, v1.2 … one step
 // every release (after v1.9 comes v1.10; v2.0 only when the owner says). BUILD is the internal release number that ?v=, the service worker's
 // cache and the anonymous usage stats use; it still goes up by one every release.
-const BUILD='141',APP_VERSION='1.5'
+const BUILD='142',APP_VERSION='1.6'
 const releaseLabel='Align v'+APP_VERSION+' · Updated <time datetime="2026-12-17">17 December 2026</time>'
 const prefs=JSON.parse(localStorage.getItem('align.preferences')||'{}')
 function preference(key,value){
@@ -109,6 +109,13 @@ function achievements(){
 // Flow and Wake Up in Bed, the evening card between Sleep Ready, Bedtime Floor and Unwind (Wake Up and Sleep Ready come
 // round most often). Morning ones only 4am–noon, bedtime ones only 6pm–4am. Once one of them is done, the card moves on.
 const MORNING_ROT=[2004,1,2014,2004,2026],EVENING_ROT=[2005,2015,2005,2003] // Wake Up, First Light, Morning Flow, Wake Up in Bed; Sleep Ready, Bedtime Floor, Unwind
+// build 142 (owner): no daytime main card any more ("Up next" / "Today · theme"); the day's themed routine leads
+// Today's picks instead (before 6pm), tagged with the theme. themeNext() is the same choice the card made.
+function themeNext(d=new Date(),forPicks=false,skip=new Set()){
+ const today=new Set(historyLog.filter(x=>day(new Date(x.date))===day(d)).map(x=>x.id)),wkend=[0,6].includes(d.getDay())
+ const order=deckOrder(d),[lead,...rest]=forPicks?order.slice(0,dayTheme(d)[1].length):order // picks: only the theme's own routines
+ return [...(wkend&&lead!==2&&(!forPicks||dayTheme(d)[1].includes(2))?[2]:[]),lead,...rest].find(id=>routines[id]&&!skip.has(id)&&(forPicks||!today.has(id))&&!offHours(id,d.getHours())&&(!forPicks||pickFits(id,d)&&!MORNING_IDS.includes(id)&&!EVENING_IDS.includes(id)&&([0,6].includes(d.getDay())||pickMins(id)<=8)))
+}
 function topPick(){
  const now=new Date(),hour=now.getHours(),slot=slotOf(hour),morning=slot==='morning',evening=slot==='evening'
  const since=new Date();if(hour<4)since.setDate(since.getDate()-1);since.setHours(morning?4:evening?18:0,0,0,0)
@@ -264,38 +271,51 @@ const PICK_CACHE={}
 function fortnightAt(d){ // every day's 5 at this hour, with swaps that avoid anything already used in the fortnight
  const n=dayNum(d),f=Math.floor((n+3)/14),h=d.getHours(),key=f+':'+h
  if(PICK_CACHE[key])return PICK_CACHE[key]
- const {days,spare}=weekPlan(d),used=new Set(days.flat()),out=[]
+ const {days,spare}=weekPlan(d),out=[],dayAt=k=>{const at=new Date(d);at.setDate(d.getDate()-((n+3)%14)+k);at.setHours(h,0,0,0);return at}
+ // build 142: each day's themed routine leads its picks, so it's kept out of the dealing for the whole fortnight
+ const themes=[] // no themed routine twice in a week (theme lists overlap: Seated Stretch leads two days)
+ for(let k=0;k<14;k++)themes.push(slotOf(h)!=='evening'?themeNext(dayAt(k),true,new Set(themes.slice(k<7?0:7))):null)
+ const reserved=new Set(themes.filter(x=>x!=null))
+ const used=new Set([...days.flat(),...reserved])
  for(let k=0;k<14;k++){
-  const at=new Date(d);at.setDate(d.getDate()-((n+3)%14)+k);at.setHours(h,0,0,0)
+  const at=dayAt(k)
   const wkend=at.getDay()%6===0,fits=id=>pickFits(id,at)&&(wkend||pickMins(id)<=8)
   const cur=[],wk=k<7?0:7
   for(const id of days[k]){
-   if(pickFits(id,at)){cur.push(id);continue}
+   if(pickFits(id,at)&&!reserved.has(id)){cur.push(id);continue}
    const sub=[...spare,...PICK_POOL].find(x=>routines[x]&&!used.has(x)&&fits(x))
    if(sub!=null){used.add(sub);cur.push(sub);continue}
    // pool used up: repeat one from the other week of the fortnight, never one already in this week
    const inWeek=new Set([...days.slice(wk,wk+7).flat(),...out.slice(wk).flat(),...cur])
-   const rep=days.slice(7-wk,14-wk).flat().find(x=>!inWeek.has(x)&&fits(x));if(rep!=null)cur.push(rep)
+   const shown=new Set([...out.slice(wk).flat(),...cur,...themes.slice(wk,wk+7)])
+   const rep=days.slice(7-wk,14-wk).flat().find(x=>!inWeek.has(x)&&!reserved.has(x)&&fits(x))
+    ??PICK_POOL.find(x=>routines[x]&&!shown.has(x)&&fits(x)) // anything not shown this week
+    ??PICK_POOL.find(x=>routines[x]&&!cur.includes(x)&&x!==themes[k]&&fits(x)) // last resort: a repeat, never an empty slot
+   if(rep!=null)cur.push(rep)
   }
   out.push(cur)
+  out[k].theme=themes[k]
  }
  return PICK_CACHE[key]=out
 }
 function todayPicks(d=new Date()){
- const hero=topPick().id,k=(dayNum(d)+3)%14,all=fortnightAt(d),list=all[k].slice()
+ const tp=topPick(),hero=tp.time?tp.id:null,k=(dayNum(d)+3)%14,all=fortnightAt(d),list=all[k].slice()
  if(list.includes(hero)){const used=new Set(all.flat()),wkend=d.getDay()%6===0
   const ok=x=>routines[x]&&x!==hero&&pickFits(x,d)&&(wkend||pickMins(x)<=8),wk=k<7?0:7,inWeek=new Set(all.slice(wk,wk+7).flat())
   const sub=PICK_POOL.find(x=>!used.has(x)&&ok(x))??all.slice(7-wk,14-wk).flat().find(x=>!inWeek.has(x)&&ok(x))
   list.splice(list.indexOf(hero),1,...(sub!=null?[sub]:[]))}
  const done=doneToday(),timely=id=>PICK_WHEN[id]?0:1
- const live=list.filter(id=>!done.has(id)).sort((a,b)=>timely(a)-timely(b))
- return [...live,...list.filter(id=>done.has(id))]
+ const th=all[k].theme??null
+ let live=list.filter(id=>!done.has(id)&&id!==th).sort((a,b)=>timely(a)-timely(b))
+ const fin=[...(th!=null&&th!==hero&&done.has(th)?[th]:[]),...list.filter(id=>done.has(id)&&id!==th)]
+ if(th!=null&&th!==hero&&!done.has(th))live=[th,...live]
+ return [...live.slice(0,Math.max(0,5-fin.length)),...fin].slice(0,5) // the theme leads; done ones (with ✓) go last
 }
 function homePicks(){
- const list=todayPicks(),done=doneToday()
+ const list=todayPicks(),done=doneToday(),th=(fortnightAt(new Date())[(dayNum(new Date())+3)%14].theme)??null
  if(!list.length)return ''
  const cards=list.map(i=>{const [name,data]=routines[i],a=[...new Set(data)],dn=done.has(i)
-  return `<button class="card pick${dn?' isdone':''}" onclick="track('tap','pick:${i}');detail(${i})"><small>${dn?'<em class="dtag">✓ Done</em>':''}${duration(data.length)}</small><h1>${name}</h1><p class="why">${leadWhy[i]||a.length+' moves, one after another'}</p><div class="pkart">${a.slice(0,4).map(art).join('')}</div></button>`}).join('')
+  return `<button class="card pick${dn?' isdone':''}" onclick="track('tap','pick:${i}');detail(${i})"><small>${dn?'<em class="dtag">✓ Done</em>':''}${i===th?`<em class="ttag pkth">${dayTheme()[0]}</em>`:''}${duration(data.length)}</small><h1>${name}</h1><p class="why">${leadWhy[i]||a.length+' moves, one after another'}</p><div class="pkart">${a.slice(0,4).map(art).join('')}</div></button>`}).join('')
  return `<h3 class="nh">Today’s picks</h3><div class="deck picks" onscroll="picksDots(this)">${cards}</div><div class="dots pdots">${list.map((id,k)=>`<button aria-label="${routines[id][0]}" onclick="picksGo(${k})"${k?'':' class="on"'}><i></i></button>`).join('')}</div>`
 }
 function picksGo(k){const d=document.querySelector('.deck.picks');if(d)d.scrollTo({left:k*(d.firstElementChild.offsetWidth+14),behavior:'smooth'})}
@@ -303,6 +323,7 @@ function picksDots(d){const k=Math.round(d.scrollLeft/(d.firstElementChild.offse
 function homeHero(){const r=resetCard();return r||heroCard()}
 function heroCard(){
  const hour=new Date().getHours(),morning=hour>=4&&hour<12,evening=hour>=18||hour<4,t=topPick()
+ if(!t.time&&!(t.finished&&evening))return '' // build 142: the main card is only the morning and bedtime routines (and the Reset)
  if(t.finished)return `<div class="wake done-day"><span><small>Today</small><b>Done for today ✓</b>${evening?'See you tomorrow.':'Nice work.'}</span></div>`
  const id=t.id,list=routines[id][1],st=streak(),stretched=historyLog.some(x=>day(new Date(x.date))===day(new Date()))
  const label=t.time?(t.slot==='morning'?'This morning':'Tonight'):t.next?'Up next':`<em class="ttag">Today · ${dayTheme()[0]}</em>`

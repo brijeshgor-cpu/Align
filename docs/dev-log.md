@@ -957,3 +957,16 @@ Owner chose Option A, next to the streak, a personal target, and celebrations wi
 - Owner's idea was a keyword rule; explicit windows are used instead (keywords misfire both ways: "Cool Down" vs "After a
   Nap"), and check.cjs keeps a keyword guard: any pick whose name or line mentions dinner, meeting, commute, nap, drive…
   must have a window or be on a short allow-list. Picks step now samples 1am, 8, 11, 1pm, 5pm and 9pm.
+
+## v1.6 (build 142) — No daytime main card; the day's theme leads Today's picks (Claude, 17 December 2026)
+- Owner (screenshot of "Up next · Wrists & Forearms" at 12:08): remove the Up next card. Chosen: daytime card only.
+- `heroCard()` returns '' unless it's the morning wake-up or bedtime routine (or evening "Done for today ✓"); the Reset card is
+  unchanged. So from noon to 6pm outside the Reset times Home starts with Today's picks.
+- The day's themed routine leads Today's picks, tagged with the theme (`.ttag.pkth`). `themeNext(d, forPicks, skip)`: only the
+  theme's own routines, fitting the time (`pickFits`), not wake-up/bedtime, ≤8 min on weekdays, and none used as a theme
+  earlier that week (theme lists overlap). `fortnightAt()` reserves the fortnight's theme routines so they aren't also dealt
+  elsewhere, and gained a last-resort fallback (any routine not shown this week, then a repeat) so a day never has under 5.
+  Done themed routine moves to the end with ✓. Measured: 35 different routines every week at 9am, 1pm and 7pm, 8 weeks.
+- Desk Stretch line "Good after a day at a desk" (shown at midday) → "A break from sitting at a desk".
+- check.cjs: Home allows no main card; theme tag on the first pick; theme pick within the day's theme; score-invite test no
+  longer needs a main card. Help text and both Home pictures updated.

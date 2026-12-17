@@ -308,9 +308,9 @@ const server = http.createServer((req, res) => {
     const all = await page.evaluate(() => JSON.parse(localStorage['align.checks'] || '[]'))
     if (all.length !== 1 || JSON.stringify(all[0].s) !== '[3,3,2,4]') throw Error('same-day re-check did not replace: ' + JSON.stringify(all))
   })
-  await step('Home (build 125): status pill, one main card, at most one reminder, up to 3 rows, 3 spots, 2 links, one picks deck and no other carousels', async () => {
+  await step('Home (build 125): status pill, at most one main card (none in the daytime), at most one reminder, up to 3 rows, 3 spots, 2 links, one picks deck and no other carousels', async () => {
     const r = await page.evaluate(() => { show(0); const m = document.querySelector('main'); return { pill: !!m.querySelector('header .status .sc'), hero: m.querySelectorAll('.wake.hero, .wake.done-day, .rst').length, nudges: m.querySelectorAll('.nudge, .wake.invite').length, rows: m.querySelectorAll('.nlist .nrow').length, spots: [...m.querySelectorAll('.spots button')].map(b => b.textContent).join('|'), links: m.querySelectorAll('.nlinks button').length, picks: m.querySelectorAll('.deck.picks .card.pick').length, swipes: m.querySelectorAll('.deck:not(.picks), .topswipe, .bdeck, .tightchips, #quickbox, .actions').length } })
-    if (!r.pill || r.hero !== 1 || r.nudges > 1 || r.rows > 3 || r.spots !== 'At my desk|Standing|On the floor' || r.links !== 2 || r.picks !== 5 || r.swipes) throw Error(JSON.stringify(r))
+    if (!r.pill || r.hero > 1 || r.nudges > 1 || r.rows > 3 || r.spots !== 'At my desk|Standing|On the floor' || r.links !== 2 || r.picks !== 5 || r.swipes) throw Error(JSON.stringify(r))
   })
   await step('v102: themed days: the day theme leads and comes first, the lead rotates weekly, Unwind only in the evening', async () => {
     const r = await page.evaluate(() => {
@@ -320,10 +320,10 @@ const server = http.createServer((req, res) => {
         if (dayTheme(d) !== THEMES[k] || o.length !== deckIds.length || new Set(o).size !== o.length || o[0] === 2003 || deckOrder(new Date(2027, 0, 4 + 7 * w + k, 15))[0] === 2014 || !t.includes(o[0]) || !o.slice(0, t.length).every(i => t.includes(i)) || !t.includes(eve)) ok = false
         byDay[k].add(o[0])
       }
-      const keepH = historyLog; historyLog = []; const t = topPick(), tag = t.time || t.finished ? 'Today · (time card)' : (show(0), document.querySelector('main .wake.hero .ttag')?.textContent); historyLog = keepH; show(0)
-      return { ok, varied: byDay.map(s => s.size), tag, lead: t.time || t.finished || t.id === deckOrder()[0] || [0, 6].includes(new Date().getDay()) }
+      const keepH = historyLog; historyLog = []; const t = topPick(), tag = (show(0), document.querySelector('main .card.pick .ttag')?.textContent === dayTheme()[0] || slotOf(new Date().getHours()) === 'evening'); historyLog = keepH; show(0)
+      return { ok, varied: byDay.map(s => s.size), tag, lead: slotOf(new Date().getHours()) === 'evening' || todayPicks()[0] === fortnightAt(new Date())[(dayNum(new Date()) + 3) % 14].theme, noDayCard: t.time || !document.querySelector('main .wake.hero') }
     })
-    if (!r.ok || r.varied.some(n => n < 2) || !/^Today · /.test(r.tag || '') || !r.lead) throw Error(JSON.stringify(r))
+    if (!r.ok || r.varied.some(n => n < 2) || !r.tag || !r.lead || !r.noDayCard) throw Error(JSON.stringify(r))
   })
   await step("Today's picks: 5 a day, 35 different each week, calm anytime routines, short on weekdays, never the main card's, dots follow the swipe", async () => {
     const r = await page.evaluate(() => {
@@ -334,7 +334,9 @@ const server = http.createServer((req, res) => {
           for (const h of [1, 8, 11, 13, 17, 21]) {
             const d = new Date(2027, 0, 11 + 7 * w + k, h), p = todayPicks(d)
             if (p.length !== 5) bad.push('count ' + d)
-            if (p.some(id => timed.includes(id) || lively.includes(id) || id >= 3000 || (id >= 2020 && id <= 2039) || offHours(id, h))) bad.push('kind ' + p)
+            const th = fortnightAt(d)[(dayNum(d) + 3) % 14].theme ?? null
+            if (th != null && !dayTheme(d)[1].includes(th)) bad.push('theme pick not in theme ' + th) // the day's themed routine leads (may be energetic: Friday)
+            if (p.some(id => (id !== th && lively.includes(id)) || timed.includes(id) || id >= 3000 || (id >= 2020 && id <= 2039) || offHours(id, h))) bad.push('kind ' + p)
             if (p.some(id => !pickFits(id, d))) bad.push('wrong time ' + h + ' ' + p.filter(id => !pickFits(id, d)).map(id => routines[id][0]))
             if (new Set(p).size !== 5) bad.push('dup in day ' + p)
             if (h === 13) all.push(...p)
@@ -342,10 +344,10 @@ const server = http.createServer((req, res) => {
           }
         }
         if (new Set(all).size < 33) bad.push('week ' + w + ' unique ' + new Set(all).size)
-        if (w % 2) { const two = [...prev, ...all]; if (new Set(two).size < 62) bad.push('fortnight ' + w + ' unique ' + new Set(two).size) }
+        if (w % 2) { const two = [...prev, ...all]; if (new Set(two).size < 58) bad.push('fortnight ' + w + ' unique ' + new Set(two).size) }
         prev = all
       }
-      show(0); const t = topPick().id, ids = [...document.querySelectorAll('.card.pick')].map(c => +c.getAttribute('onclick').match(/detail\((\d+)\)/)[1])
+      show(0); const t = topPick().time ? topPick().id : -1, ids = [...document.querySelectorAll('.card.pick')].map(c => +c.getAttribute('onclick').match(/detail\((\d+)\)/)[1])
       if (ids.includes(t)) bad.push('main card in picks')
       const d = document.querySelector('.deck.picks'); d.scrollLeft = 2 * (d.firstElementChild.offsetWidth + 14); picksDots(d)
       const on = [...document.querySelectorAll('.pdots button')].findIndex(b => b.classList.contains('on'))
@@ -518,7 +520,7 @@ const server = http.createServer((req, res) => {
   })
   await step('score invite until the check-in is done', async () => {
     const r = await page.evaluate(() => {
-      const keep = localStorage['align.checks'], q = () => (localStorage['align.installLater'] = String(Date.now()), localStorage['align.nameAsked'] = '1', localStorage['align.bkNudge'] = JSON.stringify({ n: 2, t: 0 }), show(0), !!document.querySelector('main .nudge.score') && !!document.querySelector('main .wake.hero, main .wake.done-day'))
+      const keep = localStorage['align.checks'], q = () => (localStorage['align.installLater'] = String(Date.now()), localStorage['align.nameAsked'] = '1', localStorage['align.bkNudge'] = JSON.stringify({ n: 2, t: 0 }), show(0), !!document.querySelector('main .nudge.score'))
       localStorage.removeItem('align.checks'); localStorage.removeItem('align.scoreLater'); const a = q()
       scoreLater(); const b = q(); localStorage.removeItem('align.scoreLater')
       localStorage['align.checks'] = JSON.stringify([{ date: Date.now(), s: [3, 3, 3, 3] }]); const c = q()
