@@ -533,7 +533,7 @@ const server = http.createServer((req, res) => {
       show(0); const line = !!document.querySelector('main .greet + .qt q') && !document.querySelector('main .dayline')
       return { bad: bad.slice(0, 5), slots, sets, rot, qs, reps, slotOk, twoHours, line }
     })
-    if (r.bad.length || r.slots !== 'evening,morning,morning,day,day,evening' || !r.sets || !r.rot || r.qs.n < 200 || r.qs.uniq !== r.qs.n || r.qs.long || r.reps !== '0,0,0' || !r.slotOk || !r.twoHours || !r.line) throw Error(JSON.stringify(r))
+    if (r.bad.length || r.slots !== 'evening,morning,morning,day,day,evening' || !r.sets || !r.rot || r.qs.n < 400 || r.qs.uniq !== r.qs.n || r.qs.long || r.reps !== '0,0,0' || !r.slotOk || !r.twoHours || !r.line) throw Error(JSON.stringify(r))
   })
   await step('countdown beeps once, at 1', async () => {
     const n = await page.evaluate(() => { const real = beep; let c = 0; beep = () => { c++ }; countLast = 0; for (const ms of [2900, 1900, 900]) countdown(ms, 10000); goCue(); countdown(0, 0); const one = c; goCue(); beep = real; return one === 1 && c === 2 ? 1 : 'one ' + one + ', no countdown ' + (c - one) })

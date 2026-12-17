@@ -858,3 +858,6 @@ Owner chose Option A, next to the streak, a personal target, and celebrations wi
   slot (4, 3 and 5 blocks a day), so nothing repeats until the set is used up. Shown as `.qt` (Fraunces italic, coral
   bar). The day's theme still shows on the main card's tag in the daytime. The personal stats lines of dayLine are gone
   with it.
+- Build 128: 400 quotes (owner asked for 400 with no weekly repeats). Split by 2-hour blocks per slot so each set lasts
+  about the same: morning 133 (4 blocks a day, 33 days), day 100 (3, 33 days), evening 167 (5, 33 days). Nothing repeats
+  for about a month; the check now needs 400 unique quotes and walks each set end to end for repeats.
