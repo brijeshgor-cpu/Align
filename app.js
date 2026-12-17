@@ -441,6 +441,63 @@ function calendar(){
  return `<div class="cal"><div class="calhead"><button aria-label="Previous month" ${canBack?'onclick="calMove(-1)"':'disabled'}>‹</button><b>${m.toLocaleDateString('en-GB',{month:'long',year:'numeric'})}</b><button aria-label="Next month" ${canFwd?'onclick="calMove(1)"':'disabled'}>›</button></div>
  <div class="calgrid">${['M','T','W','T','F','S','S'].map(d=>`<i>${d}</i>`).join('')}${cells.join('')}</div><p>${active} active day${active===1?'':'s'} this month</p></div>`
 }
+// build 150 (owner): Week / Month / Year bar charts above the calendar, in Movement points or minutes.
+let chView=0,chOff=0,chUnit=localStorage.getItem('align.chUnit')||'p'
+function chSet(v,o,u){if(v!=null){chView=v;chOff=0}if(o!=null)chOff=o;if(u){chUnit=u;localStorage.setItem('align.chUnit',u)}show(3)}
+function chMonth(y,m){calMonth=new Date(y,m,1);calDay=null;show(3)}
+function histChart(){
+ if(!historyLog.length)return ''
+ const now=new Date(),d=pointsData(),pts=chUnit==='p',nd=dayNum(now),dOf=n=>{const x=new Date(now);x.setDate(now.getDate()-(nd-n));return x}
+ const val=x=>pts?(d.per.get(x.date)||0):sessionSeconds(x)/60,fmt=v=>Math.round(v).toLocaleString('en-GB')
+ const first=new Date(Math.min(...historyLog.map(x=>x.date)))
+ let bars=[],title,big,unit,vs='',tiles,prev=false,next=false,line=null,hint=''
+ const stats=list=>{const days=new Set(list.map(x=>day(new Date(x.date)))).size,secs=list.reduce((a,x)=>a+sessionSeconds(x),0),p=list.reduce((a,x)=>a+(d.per.get(x.date)||0),0);return {days,n:list.length,mins:Math.round(secs/60),p}}
+ if(chView===0){
+  const w=wkOf(nd)+chOff,n0=w*7-3,list=historyLog.filter(x=>wkOf(dayNum(new Date(x.date)))===w)
+  for(let k=0;k<7;k++){const n=n0+k,dt=dOf(n),l=list.filter(x=>dayNum(new Date(x.date))===n),v=l.reduce((a,x)=>a+val(x),0)
+   bars.push({v:n>nd?null:v,lab:'MTWTFSS'[k],cur:n===nd,tap:l.length?`calMonth=new Date(${dt.getFullYear()},${dt.getMonth()},1);calDay=null;pickDay('${day(dt)}')`:'',aria:dt.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})})}
+  const a=dOf(n0),b=dOf(n0+6),st=stats(list),tot=bars.reduce((s,x)=>s+(x.v||0),0)
+  title=a.getMonth()===b.getMonth()?`${a.getDate()} – ${b.getDate()} ${b.toLocaleDateString('en-GB',{month:'short'})}`:`${a.getDate()} ${a.toLocaleDateString('en-GB',{month:'short'})} – ${b.getDate()} ${b.toLocaleDateString('en-GB',{month:'short'})}`
+  big=fmt(tot)
+  if(pts){const t=d.T[w];unit=t?`of ${t} target`:'points';if(t){line=[t/7,'daily pace'];vs=tot>=t?'Target beaten ★':''}}
+  else{unit='minutes';line=[prefs.goal||10,'daily goal']}
+  if(!vs&&w>d.first){const part=chOff===0,pl=historyLog.filter(x=>{const n=dayNum(new Date(x.date));return wkOf(n)===w-1&&(!part||n<=nd-7)}).reduce((a,x)=>a+val(x),0),df=Math.round(tot-pl),wh=' vs last week';vs=df?(df>0?'▲ ':'<span class="dn">▼ ')+Math.abs(df)+wh+(df>0?'':'</span>'):'Same as last week'}
+  tiles=[[st.days,'active day'+(st.days===1?'':'s')],[st.n,'session'+(st.n===1?'':'s')],pts?[st.mins,'minutes']:[fmt(st.p),'points']]
+  prev=w>wkOf(dayNum(first));next=chOff<0;hint=list.length?'Tap a bar to see that day’s sessions.':''
+ }else if(chView===1){
+  const y=now.getFullYear()+chOff,list=historyLog.filter(x=>new Date(x.date).getFullYear()===y)
+  for(let m=0;m<12;m++){const l=list.filter(x=>new Date(x.date).getMonth()===m),fut=y>now.getFullYear()||(y===now.getFullYear()&&m>now.getMonth())
+   const pre=new Date(y,m+1,1)<=new Date(first.getFullYear(),first.getMonth(),1)
+   bars.push({pre,v:fut?null:l.reduce((a,x)=>a+val(x),0),lab:'JFMAMJJASOND'[m],cur:y===now.getFullYear()&&m===now.getMonth(),tap:`chMonth(${y},${m})`,aria:new Date(y,m,1).toLocaleDateString('en-GB',{month:'long',year:'numeric'})})}
+  const st=stats(list),tot=bars.reduce((s,x)=>s+(x.v||0),0),live=bars.filter(x=>x.v!=null&&!x.pre)
+  const best=bars.reduce((b,x,i)=>x.v>(bars[b].v||0)?i:b,0)
+  title=String(y);big=fmt(tot);unit=(pts?'points':'minutes')+' in '+y;vs=live.length>1&&bars[best].v?'Best month: '+new Date(y,best,1).toLocaleDateString('en-GB',{month:'short'}):''
+  const cm=y===now.getFullYear()?now.getMonth():11
+  tiles=[[fmt(bars[cm].v||0),(y===now.getFullYear()?new Date(y,cm,1).toLocaleDateString('en-GB',{month:'long'})+' so far':'December')],[st.days,'active day'+(st.days===1?'':'s')],[fmt(tot/Math.max(1,live.length)),'monthly average']]
+  prev=y>first.getFullYear();next=chOff<0;hint='Tap a month to open it in the calendar.'
+ }else{
+  const ys=[];for(let y=first.getFullYear();y<=now.getFullYear();y++)ys.push(y)
+  for(const y of ys){const l=historyLog.filter(x=>new Date(x.date).getFullYear()===y);bars.push({v:l.reduce((a,x)=>a+val(x),0),lab:String(y),cur:y===now.getFullYear(),tap:'',aria:String(y)})}
+  const st=stats(historyLog),tot=bars.reduce((s,x)=>s+x.v,0),best=bars.reduce((b,x,i)=>x.v>bars[b].v?i:b,0)
+  title='All time';big=fmt(tot);unit=(pts?'points':'minutes')+' in total';vs=bars.length>1?'Best year: '+bars[best].lab:''
+  tiles=[[st.days,'active day'+(st.days===1?'':'s')],[st.n,'session'+(st.n===1?'':'s')],pts?[st.mins>=120?Math.round(st.mins/60)+' h':st.mins+' min','stretching']:[fmt(st.p),'points']]
+  if(first.getMonth()>0||first.getDate()>1)hint=`${first.getFullYear()} is short: you started on ${first.toLocaleDateString('en-GB',{day:'numeric',month:'long'})}.`
+ }
+ const mx=Math.max(1,...bars.map(x=>x.v||0),line?line[0]:0),h=v=>Math.max(3,v/mx*100).toFixed(1)
+ const col=bars.map(x=>{const a=`${x.aria}: ${x.v==null?'still to come':fmt(x.v)+(pts?' points':' minutes')}`
+  if(x.pre)return `<div class="chb pre" aria-label="${x.aria}: before you started"><em></em><i></i></div>`
+  if(x.v==null)return `<div class="chb fut" aria-label="${a}"><em></em><i style="height:24%"></i></div>`
+  const tag=x.tap&&x.v?'button':'div'
+  return `<${tag} class="chb${x.cur?' cur':''}${x.v?'':' zero'}" aria-label="${a}"${tag==='button'?` onclick="${x.tap}"`:''}><em>${fmt(x.v)}</em><i style="height:${x.v?h(x.v):0}%"></i></${tag}>`}).join('')
+ const lab=bars.map(x=>`<span${x.cur?' class="cur"':''}>${x.lab}</span>`).join('')
+ const ln=line?`<div class="chline" style="bottom:calc((100% - 18px) * ${(h(line[0])/100).toFixed(3)})"><span>${line[1]}</span></div>`:''
+ return `<div class="cal chart"><div class="chtabs">${['Week','Month','Year'].map((t,i)=>`<button aria-pressed="${chView===i}" onclick="chSet(${i})">${t}</button>`).join('')}</div>
+ <div class="chunit"><button aria-pressed="${pts}" onclick="chSet(null,null,'p')">Points</button><button aria-pressed="${!pts}" onclick="chSet(null,null,'m')">Minutes</button></div>
+ <div class="calhead"><button aria-label="Previous" ${prev?`onclick="chSet(null,${chOff-1})"`:'disabled'}>${chView===2?'':'‹'}</button><b>${title}</b><button aria-label="Next" ${next?`onclick="chSet(null,${chOff+1})"`:'disabled'}>${chView===2?'':'›'}</button></div>
+ <div class="chsum"><span><b>${big}</b> ${unit}</span>${vs?`<em>${vs}</em>`:''}</div>
+ <div class="chbars${bars.length>8?' many':''}">${ln}${col}</div><div class="chlabs${bars.length>8?' many':''}">${lab}</div>
+ <div class="chtiles">${tiles.map(([v,k])=>`<div><b>${v}</b><small>${k}</small></div>`).join('')}</div>${hint?`<p>${hint}</p>`:''}</div>`
+}
 function calMove(d){const now=new Date(),m=calMonth||new Date(now.getFullYear(),now.getMonth(),1);calMonth=new Date(m.getFullYear(),m.getMonth()+d,1);calDay=null;show(3)}
 function pickDay(k){calDay=calDay===k?null:k;show(3)}
 function historyList(){
@@ -453,7 +510,7 @@ function historyList(){
 function activity(){
  const lengths=historyLog.map(x=>x.steps??(x.name?null:routines[x.id]?.[1].length))
  const body=actTab===0?`${pointsCard()}${statTiles()}${lengths.includes(null)?'<p class="gnote">Minutes exclude older custom sessions without recorded durations.</p>':''}${flexSection()}${achievements()}`
-  :`${calendar()}${historyList()}`
+  :`${histChart()}${calendar()}${historyList()}`
  return `<div class="act">${segments(['Stats','History'],actTab,'actView')}${body}${settings()}</div>`
 }
 // Settings that start off (v32); every other on/off setting starts on.

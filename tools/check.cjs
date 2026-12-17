@@ -427,6 +427,24 @@ const server = http.createServer((req, res) => {
     if (r.bad.length) throw Error(JSON.stringify(r))
     console.log('   pools', JSON.stringify(r.pools))
   })
+  await step('history charts (build 150): Week 7 bars, Month 12, Year one per year; totals match points and minutes; bar tap opens the day', async () => {
+    const r = await page.evaluate(() => {
+      const bad = [], save = historyLog.slice(), now = Date.now()
+      historyLog.length = 0; [[0, 2020, 4], [0, 2021, 4], [1, 2006, 8], [35, 2006, 8]].forEach(([o, id, st]) => historyLog.push({ date: now - o * 864e5 - 6e4, id, steps: st })); historyLog.sort((a, b) => a.date - b.date); PTS = null
+      actTab = 1; const n = v => document.querySelectorAll('.chart .chb').length
+      chSet(0, 0, 'p'); if (n() !== 7) bad.push('week ' + n())
+      const d = pointsData(), wk = [...document.querySelectorAll('.chart .chb em')].reduce((a, e) => a + (+e.textContent.replace(/,/g, '') || 0), 0)
+      if (wk !== (d.P[d.week] || 0)) bad.push('week pts ' + wk + ' vs ' + d.P[d.week])
+      chSet(1); if (n() !== 12) bad.push('month ' + n())
+      chSet(2); if (n() !== new Date().getFullYear() - new Date(historyLog[0].date).getFullYear() + 1) bad.push('year ' + n())
+      const tot = +document.querySelector('.chsum b').textContent.replace(/,/g, ''); if (tot !== d.total) bad.push('total ' + tot + ' vs ' + d.total)
+      chSet(2, null, 'm'); const mins = +document.querySelector('.chsum b').textContent.replace(/,/g, ''), want = Math.round(historyLog.reduce((a, x) => a + sessionSeconds(x), 0) / 60); if (mins !== want) bad.push('mins ' + mins + ' vs ' + want)
+      chSet(0, null, 'p'); const btn = document.querySelector('.chart button.chb.cur'); btn?.click(); if (calDay !== new Date().toDateString()) bad.push('tap ' + calDay)
+      historyLog.length = 0; save.forEach(x => historyLog.push(x)); PTS = null; calDay = null; actTab = 0; show(0)
+      return bad
+    })
+    if (r.length) throw Error(JSON.stringify(r))
+  })
   await step('area routines change daily (build 148): same length, area moves only, in order, no cardio/balance, little overlap with the day before', async () => {
     const r = await page.evaluate(() => {
       const bad = [], T = choices.Type, no = new Set([...T.Cardio, ...T.Balance]), P = choices.Position, rank = m => P.Standing.includes(m) ? 0 : P.Seated.includes(m) ? 1 : 2, at = k => { AREA_DAY = null; areaDaily(new Date(2027, 0, 11 + k, 12)); return Object.fromEntries(focusAreas.filter(a => a[1] !== 2).map(a => [a[1], routines[a[1]][1].slice()])) }

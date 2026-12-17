@@ -1032,3 +1032,11 @@ Owner chose Option A, next to the streak, a personal target, and celebrations wi
 - Explore: new "Tight spots" group (2090–2092, 2094–2097); 2093 and 2098 in Before & after exercise (2090 moved to Tight spots).
 - What feels tight? now has, over 4 weeks at lunchtime: Hamstrings 5 (was 2), Hips 14, Wrists 11, and Hamstrings rotates
   daily like the rest. check.cjs step added; the rotation check now includes Hamstrings.
+
+## v1.14 (build 150) — History charts (Claude, 17 December 2026)
+- Owner: bar charts in Activity → History, above the calendar, with a Points/Minutes switch. `histChart()` (app.js):
+  Week (7 days, Mon–Sun; dashed daily pace = weekly target ÷ 7, or the daily minutes goal; "vs last week" compares with
+  last week up to the same day), Month (12 months of a year; months before the first session are blank) and Year (one bar
+  per year, all time). Points come from `pointsData().per` (the 60-a-day cap applies), minutes from `sessionSeconds`.
+  The current day/month/year is outlined, future ones hatched. Tapping a day opens its sessions; a month opens it in the
+  calendar. State: `chView`, `chOff`, `chUnit` (stored as `align.chUnit`). Help text and help/history.webp updated.
