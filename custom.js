@@ -180,6 +180,6 @@ function removeRoutine(){
 }
 
 function saveQuick(){
- draft={name:'Quick Stretch',steps:[...sequence()],seconds:chosen,q:'',filters:{},onlySaved:false}
+ draft={name:routines[9000]?.[0]||'My stretch',steps:[...sequence()],seconds:chosen,q:'',filters:{},onlySaved:false}
  review()
 }

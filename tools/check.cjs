@@ -136,14 +136,13 @@ const server = http.createServer((req, res) => {
     await page.evaluate(() => detail(routines.findIndex(r => r && r[0] === 'Stand Tall')))
     if (!await page.evaluate(() => /felt too easy/.test(document.querySelector('main').innerText))) throw Error('no timing hint')
     await page.evaluate(() => { quick = undefined; quickForm() })
-    if (!await page.evaluate(() => quick.areas.includes(9))) throw Error('Quick Stretch did not preselect Hips')
-    await page.evaluate(() => document.querySelector('dialog[open]').close())
+    if (!await page.evaluate(() => quick.areas.includes(9))) throw Error('Build did not preselect Hips')
   })
   await step('Explore (build 158): What for? / How long? / Where? picks, sport sub-picker, every routine in a category, empty state', async () => {
     await page.evaluate(() => { query = ''; WF = { g: 'All', t: 'Any', p: 'Any', s: 'All' }; show(1) }); await page.waitForTimeout(200)
     const r = await page.evaluate(() => {
       const bad = [], C = wfCats(), n = () => document.querySelectorAll('#results .group .row').length
-      if (document.querySelectorAll('.wfgrid button').length !== 9 || document.querySelectorAll('.wflen button').length !== 5 || document.querySelectorAll('.wfplace button').length !== 4 || !document.querySelector('.qs')) bad.push('layout')
+      if (document.querySelectorAll('.wfgrid button').length !== 9 || document.querySelectorAll('.wflen button').length !== 5 || document.querySelectorAll('.wfplace button').length !== 4 || !document.querySelector('.wfprog') || document.querySelector('.qs')) bad.push('layout')
       const inAny = new Set(Object.entries(C).filter(([k]) => k !== 'All').flatMap(([, l]) => l)); C.All.forEach(id => { if (!inAny.has(id)) bad.push('no category ' + id) })
       ;[2099, 2100, 2101, 2102].forEach(id => { if (!C.Posture.includes(id) || !routines[id] || !leadWhy[id] || covers[id] == null) bad.push('balance ' + id) })
       Object.entries(C).forEach(([k, l]) => { if (l.length < 6) bad.push('thin ' + k + ' ' + l.length) })
@@ -152,7 +151,7 @@ const server = http.createServer((req, res) => {
       const rows = [...document.querySelectorAll('#results .group .row small')].map(x => x.textContent); if (!rows.length || rows.some(x => !/In a chair/.test(x))) bad.push('sitting ' + rows)
       const mins = wfList().map(wfMins); if (mins.some(m => m > 5) || mins.some((m, k) => k && m < mins[k - 1])) bad.push('length/order ' + mins)
       if (document.querySelectorAll('.wfchips button').length !== 3) bad.push('chips')
-      wfSet('p', 'Mixed'); if (wfList().some(id => posTag(routines[id][1]))) bad.push('mixed')
+      if (document.querySelector('.wfplace button').textContent !== 'Any' || WF_PLACES.some(x => x[0] === 'Mixed')) bad.push('Any first')
       wfSet('g', 'Sport'); if (!document.querySelector('.wfsub')) bad.push('no sport picker'); WF.s = 'Football'; WF.t = 'Any'; WF.p = 'Any'; results(); if (!/Match Warm-up/.test(document.querySelector('#results').innerText)) bad.push('football')
       wfSet('g', 'Wake'); wfSet('t', '10+'); wfSet('p', 'Floor'); if (wfList().length || !document.querySelector('.wfempty button')) bad.push('empty state')
       document.querySelector('.wfempty button').click(); if (WF.p !== 'Any') bad.push('fix button')
@@ -162,7 +161,7 @@ const server = http.createServer((req, res) => {
     })
     if (r.length) throw Error(r.slice(0, 8).join(' / '))
   })
-  await step('Explore (build 159): picks fold into a top bar when you scroll past them', async () => {
+  await step('Explore (build 159/160): picks fold into a top bar when you scroll past them', async () => {
     await page.evaluate(() => { query = ''; WF = { g: 'Desk', t: 'Up to 5', p: 'Any', s: 'All' }; show(1); scrollTo(0, 0) }); await page.waitForTimeout(250)
     const a = await page.evaluate(() => document.querySelector('#wfdock')?.classList.contains('on'))
     await page.evaluate(() => scrollTo(0, document.querySelector('#wfend').getBoundingClientRect().top + scrollY + 200)); await page.waitForTimeout(250)
@@ -171,6 +170,17 @@ const server = http.createServer((req, res) => {
     const c = await page.evaluate(() => WF.g)
     await page.evaluate(() => { WF = { g: 'All', t: 'Any', p: 'Any', s: 'All' }; localStorage.removeItem('align.wf'); show(0) })
     if (a || !b.on || b.chips !== 2 || +b.n !== b.list || c !== 'All') throw Error(JSON.stringify({ a, b, c }))
+  })
+  await step('Build tab (build 160): first in Explore, numbered picks, builds and names the routine, Change returns', async () => {
+    const r = await page.evaluate(() => {
+      quick = null; show(7); const m = document.querySelector('main')
+      const tabs = [...m.querySelectorAll('.segments button')].map(b => b.textContent).join('|'), on = m.querySelector('.segments button[aria-pressed=true]').textContent
+      const steps = m.querySelectorAll('#qbody .wfstep').length, pos = [...m.querySelectorAll('.bdpos button')].map(b => b.textContent).join('|'), search = !!m.querySelector('input[type=search]')
+      quickSet('minutes', 2); m.querySelector('.bdgo').click(); const name = routines[9000][0], n = sequence().length
+      ;[...document.querySelectorAll('main button')].find(b => b.textContent === 'Change').click(); const back = page === 7
+      quick = null; show(0); return { tabs, on, steps, pos, search, name, n, back }
+    })
+    if (r.tabs !== 'Build|Routines|Body Areas|Exercises' || r.on !== 'Build' || r.steps !== 3 || r.pos !== 'Any|Standing|Sitting|Floor|No floor' || r.search || r.name !== 'Your 2-minute stretch' || r.n !== 4 || !r.back) throw Error(JSON.stringify(r))
   })
   await step('Everyday life: 50 routines in four groups, in Explore categories, all in Today\'s picks', async () => {
     await page.evaluate(() => { query = ''; posPick = 0; show(1) }); await page.waitForTimeout(200)
@@ -495,12 +505,12 @@ const server = http.createServer((req, res) => {
   await step('Quick Stretch shows only areas that match the position and equipment', async () => {
     const r = await page.evaluate(() => {
       const keepIT = focusAreas[10][2]; focusAreas[10][2] = [148] // v89: every area now has seated moves, so simulate one that has none (a floor-only move)
-      quick = { minutes: 5, position: 'Any', free: false, areas: [10] }; quickForm(); const d = document.querySelector('dialog[open]')
-      const all = d.querySelectorAll('.qareas button').length
+      quick = { minutes: 5, position: 'Any', free: false, areas: [10] }; show(7); const d = document.querySelector('#qbody')
+      const all = d.querySelectorAll('.bdareas button').length
       quickSet('free', true); quickSet('position', 'Seated')
-      const names = [...d.querySelectorAll('.qareas button')].map(b => b.childNodes[0].textContent), dropped = /Inner thighs taken off/.test(d.innerText)
+      const names = [...d.querySelectorAll('.bdareas button')].map(b => b.childNodes[0].textContent), dropped = /Inner thighs taken off/.test(d.innerText)
       const every = quickAreas().every(([i]) => focusAreas[i][2].some(m => moves[m] && quickMatch(m)))
-      d.querySelector('.cta').click(); const built = routines[9000][1].length === 10 && routines[9000][1].every(quickMatch)
+      d.querySelector('.bdgo').click(); const built = routines[9000][1].length === 10 && routines[9000][1].every(quickMatch)
       focusAreas[10][2] = keepIT; show(0); quick = null; return { all, names, dropped, every, built }
     })
     if (r.all < 15 || r.names.includes('Inner thighs') || !r.names.includes('Core') || !r.names.includes('Lower back') || !r.names.includes('Hips') || !r.names.includes('Neck') || !r.dropped || !r.every || !r.built) throw Error(JSON.stringify(r))
@@ -603,12 +613,11 @@ const server = http.createServer((req, res) => {
     })
     if (r.length) throw Error(JSON.stringify(r))
   })
-  await step('Quick Stretch and area routines ask How long have you got, with the name', async () => {
+  await step('Area routines ask How long have you got, with the name', async () => {
     const r = await page.evaluate(() => {
       const keep = prefs.name; prefs.name = 'Bobby'
-      quickForm(); const q = document.querySelector('dialog[open] small').textContent; document.querySelector('dialog[open]').close()
-      detail(10); const a = document.querySelector('#timing small').textContent
-      prefs.name = ''; quickForm(); const n = document.querySelector('dialog[open] small').textContent; document.querySelector('dialog[open]').close()
+      detail(10); const a = document.querySelector('#timing small').textContent, q = 'How long have you got, Bobby?'
+      prefs.name = ''; detail(10); const n = document.querySelector('#timing small').textContent
       prefs.name = keep; show(0); return { q, a, n }
     })
     if (r.q !== 'How long have you got, Bobby?' || r.a !== r.q || r.n !== 'How long have you got?') throw Error(JSON.stringify(r))

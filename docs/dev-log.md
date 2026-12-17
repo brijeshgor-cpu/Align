@@ -1099,3 +1099,10 @@ Owner chose Option A, next to the streak, a personal target, and celebrations wi
 - Once you scroll past the What for? / How long? / Where? picks, a slim bar slides down from the top (`.wfdock`, `wfDock()` on scroll): the routine count, your picks as chips (tap ✕ to remove) and Change, which scrolls back to the picks (`wfTop()`). No picks shows "All routines".
 - It appears when the chips row reaches 40px from the top (`#wfend`), so short lists get it too. No motion with reduced-motion set.
 - check.cjs: new step "Explore (build 159)".
+
+## v1.24 (build 160) — Build tab replaces Quick Stretch; Where? starts with Any (Claude, 17 December 2026)
+- Explore has four tabs: **Build** · Routines · Body Areas · Exercises (`exploreTabs=[7,1,4,5]`, `routes[7]='Build'`). Build is Quick Stretch moved out of its dialog onto a page (`buildPage()`, `quickInit()` in guide.js), laid out like Explore's numbered picks: How long? (2–20 min), Where? (Any, Standing, Sitting, Floor, No floor, + No equipment), Which areas? (optional, chips with counts), then the Build button.
+- The routine it makes is named "Your N-minute stretch" (it used to be "Quick Stretch" even at 20 minutes). Change on a built routine opens the Build tab; Shuffle and Save work as before. `quickForm()` now only prepares the settings.
+- Routines: Where? is Any, Sitting, Standing, Floor (owner: Mixed became Any, first). Saved "Mixed" picks fall back to Any. Programmes is a slim row with an arrow; the Quick Stretch banner is gone.
+- Help: new section "Build your own stretch" (`help/build.webp`); Finding a routine and Home text updated; explore.webp retaken.
+- check.cjs: new step "Build tab (build 160)"; Quick Stretch steps now use the Build page.

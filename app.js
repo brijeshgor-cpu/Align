@@ -321,9 +321,9 @@ const WF_EXTRA={Wake:['Wake Up in Bed','Two minutes to wake up your body'],Aches
  Posture:['Posture Fix','Stand Tall','Open Up','Desk Undo','Steady Balance','Chair-Supported Balance','Steady Feet','Balance Builder','Up From the Chair','Chair Strength']}
 const WF_NAMES=[['All','All'],['Wake','Wake up'],['Desk','Desk & work'],['Aches','Aches & stiffness'],['Energy','Energy boost'],['Calm','Calm & sleep'],['Sport','Exercise & sport'],['Posture','Posture & balance'],['Home','Home & on the go']]
 const WF_LENS=[['Any',()=>true],['2 min',m=>m<=2],['Up to 5',m=>m<=5],['5–10',m=>m>5&&m<=10],['10+',m=>m>10]]
-const WF_PLACES=[['Any',''],['Sitting',' · In a chair'],['Standing',' · Standing'],['Floor',' · On the floor'],['Mixed','mixed']]
-const WF_PICON={Sitting:'<path d="M7 4h10v8H7zM6 12h12M8 12v8M16 12v8"/>',Standing:'<circle cx="12" cy="4" r="2"/><path d="M12 6v7M8 9h8M12 13l-3 7M12 13l3 7"/>',Floor:'<circle cx="5" cy="13" r="2"/><path d="M7 14h12M3 18h18M9 14l3-3h4"/>',Mixed:'<path d="M4 7h11l-3-3M15 7l-3 3M20 17H9l3-3M9 17l3 3"/>'}
-let WF=(()=>{try{return {g:'All',t:'Any',p:'Any',s:'All',...JSON.parse(localStorage.getItem('align.wf')||'{}')}}catch{return {g:'All',t:'Any',p:'Any',s:'All'}}})()
+const WF_PLACES=[['Any',''],['Sitting',' · In a chair'],['Standing',' · Standing'],['Floor',' · On the floor']]
+const WF_PICON={Sitting:'<path d="M7 4h10v8H7zM6 12h12M8 12v8M16 12v8"/>',Standing:'<circle cx="12" cy="4" r="2"/><path d="M12 6v7M8 9h8M12 13l-3 7M12 13l3 7"/>',Floor:'<circle cx="5" cy="13" r="2"/><path d="M7 14h12M3 18h18M9 14l3-3h4"/>',Any:'<path d="M4 7h11l-3-3M15 7l-3 3M20 17H9l3-3M9 17l3 3"/>'}
+let WF=(()=>{try{const w={g:'All',t:'Any',p:'Any',s:'All',...JSON.parse(localStorage.getItem('align.wf')||'{}')};if(!WF_PLACES.some(x=>x[0]===w.p))w.p='Any';return w}catch{return {g:'All',t:'Any',p:'Any',s:'All'}}})()
 let WF_CACHE=null
 function wfCats(){
  if(WF_CACHE)return WF_CACHE
@@ -353,7 +353,7 @@ function wfHTML(){
  const grid=WF_NAMES.map(([k,n])=>`<button aria-pressed="${WF.g===k}" onclick="wfSet('g','${k}')"><svg viewBox="0 0 24 24" aria-hidden="true">${WF_ICON[k]}</svg>${n.replace('&','&amp;')}</button>`).join('')
  const sub=WF.g==='Sport'?`<div class="wfsub">${['All','Before & after',...sportNames].map(n=>`<button aria-pressed="${WF.s===n}" onclick="WF.s='${n}';localStorage.setItem('align.wf',JSON.stringify(WF));results()">${n.replace('&','&amp;')}</button>`).join('')}</div>`:''
  const lens=WF_LENS.map(([n])=>`<button aria-pressed="${WF.t===n}" onclick="wfSet('t','${n}')">${n}</button>`).join('')
- const places=WF_PLACES.slice(1).map(([n])=>`<button aria-pressed="${WF.p===n}" onclick="wfSet('p','${n}')"><svg viewBox="0 0 24 24" aria-hidden="true">${WF_PICON[n]}</svg>${n}</button>`).join('')
+ const places=WF_PLACES.map(([n])=>`<button aria-pressed="${WF.p===n}" onclick="wfSet('p','${n}')"><svg viewBox="0 0 24 24" aria-hidden="true">${WF_PICON[n]}</svg>${n}</button>`).join('')
  const list=wfList(),picked=[WF.g!=='All'&&['g',WF_NAMES.find(x=>x[0]===WF.g)[1]+(WF.g==='Sport'&&WF.s!=='All'?' · '+WF.s:'')],WF.t!=='Any'&&['t',WF.t==='2 min'?'2 min':WF.t+' min'],WF.p!=='Any'&&['p',WF.p]].filter(Boolean)
  const chips=picked.length?`<div class="wfchips">${picked.map(([k,n])=>`<button onclick="wfSet('${k}',${k==='g'?"'All'":`WF.${k}`})" aria-label="Remove ${n}">${n.replace('&','&amp;')} ✕</button>`).join('')}</div>`:''
  const fixes=[WF.p!=='Any'&&['p','Any place'],WF.t!=='Any'&&['t','Any length'],WF.g!=='All'&&['g','All routines']].filter(Boolean)
@@ -371,8 +371,8 @@ const regions=[
  ['Lower Body',[11,1003,1001,12,1002,1004,13]],
  ['Hands & Feet',[1006,15,1005]]
 ]
-const routes={0:'Home',1:'Explore',2:'Saved',3:'Activity',4:'Body Areas',5:'Exercises',6:'Custom'}
-const exploreTabs=[1,4,5]
+const routes={0:'Home',1:'Explore',2:'Saved',3:'Activity',4:'Body Areas',5:'Exercises',6:'Custom',7:'Build'}
+const exploreTabs=[7,1,4,5]
 const category=id=>custom.some(r=>r.id===id)?2:singles.includes(id)?1:0
 const names=['Routines','Exercises','Custom']
 const filters={filters:{}}
@@ -414,7 +414,7 @@ function results(){
    (list.length?exerciseTiles(list):'<p>No matches. Try another search or reset your filters.</p>')
  }else{
   if(page===1&&!q){
-   html='<div class="wfbanners"><button class="qs" onclick="quickForm()"><b>✦ Quick Stretch</b><small>Choose minutes and areas</small></button><button class="qs prog" onclick="progList()"><b>Programmes</b><small>'+programmes.length+' plans · 2–4 weeks</small></button></div>'+wfHTML()
+   html='<button class="wfprog" onclick="progList()"><span><b>Programmes</b><small>'+programmes.length+' plans · 2–4 weeks</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>'+wfHTML()
    document.querySelector('#results').innerHTML=html;wfDock();return
   }
   if(page===1){const list=wfCats().All.filter(match)
@@ -594,9 +594,9 @@ function show(i=page){
  const active=exploreTabs.includes(i)?1:i
  let html=i===0?home():'<header><h1>'+routes[active]+'</h1></header>'
  if(active===1){
-  const labels=['Routines','Body Areas','Exercises']
-  html+=segments(labels,exploreTabs.indexOf(i),'explore')+
-   `<label>${icon('Search')}<input type="search" placeholder="Search ${labels[exploreTabs.indexOf(i)].toLowerCase()}" oninput="query=this.value;results()"></label><section id="results"></section>`
+  const labels=['Build','Routines','Body Areas','Exercises']
+  html+=segments(labels,exploreTabs.indexOf(i),'explore')+(i===7?buildPage():
+   `<label>${icon('Search')}<input type="search" placeholder="Search ${labels[exploreTabs.indexOf(i)].toLowerCase()}" oninput="query=this.value;results()"></label><section id="results"></section>`)
  }
  if(i===2)html+=savedSection()
  if(i===3)html+=activity()
@@ -604,7 +604,7 @@ function show(i=page){
  const nav=[0,1,6,2,3].map(j=>`<button aria-label="${routes[j]}" class="${active===j?'active':''}" onclick="show(${j})">${icon(routes[j])}<span>${routes[j]}</span></button>`).join('')
  main.innerHTML=html+'<footer onclick="devTap()">'+releaseLabel+'<br>Developed by BG27</footer><nav>'+nav+'</nav>'
  if(i===0){logoOnOpen();setTimeout(celebrate,900)}
- if(active===1){document.querySelector('input').value=query;results()}
+ if(active===1&&i!==7){document.querySelector('input').value=query;results()}
  if(i===6)customCards()
  scrollTo(0,returnY)
 }
@@ -621,7 +621,7 @@ function detail(i){
  main.innerHTML='<header>'+btn('Back','show()')+'<h1>'+name+'</h1>'+(i===9000||i===PROG_ID?'':btn('Saved','save()',saved.includes(i)?'round marked':'round'))+'</header>'+(i===PROG_ID?progWhy():'')+(singles.includes(i)?'<div class="preview">'+previewArt(data[0])+'</div>':'')+'<div id="timing">'+timing(data.length)+'</div>'+(i===PROG_ID?'':feelHint(i))+'<button class="cta" onclick="start()">Start</button><p>Move gently within a comfortable range. Stop if you feel pain or dizziness. Pause to change positions.</p>'+(data.length===1?'<div class="row"><div class="thumb">'+art(data[0])+'</div><span>'+moves[data[0]][1]+'</span></div>':rows(data,true))
  // v83 (owner): Share only on routines you made and Quick Stretch; built-in, area and single-exercise pages don't have it
  const tools=(data.length===1?'<button onclick="info(sequence()[0])">Exercise guide</button>':'')+
-  (i===9000?'<button onclick="quickForm()">Change</button><button onclick="quickForm();generateQuick()">Shuffle</button><button onclick="saveQuick()">Save</button>':'')+
+  (i===9000?'<button onclick="show(7)">Change</button><button onclick="quickForm();generateQuick()">Shuffle</button><button onclick="saveQuick()">Save</button>':'')+
   (i===9000||custom.some(r=>r.id===i)?'<button onclick="shareRoutine()">Share</button>':'')
  if(tools)main.querySelector('.cta').insertAdjacentHTML('afterend',`<div class="tools">${tools}</div>`)
  if(singles.includes(i))playPreviews(main)
@@ -879,7 +879,7 @@ function saveResume(){
 function readResume(){
  const data=JSON.parse(localStorage.getItem('align.resume')||'null')
  if(!data)return null
- if(data.id===9000)routines[9000]=['Quick Stretch',data.steps]
+ if(data.id===9000)routines[9000]=[data.name||'Your stretch',data.steps]
  if(data.id===PROG_ID)routines[PROG_ID]=[(programmes[readProg()?.g]?.name||'Programme')+' session',data.steps]
  if(isArea(data.id)&&routines[data.id]){areaBase[data.id]??=routines[data.id][1].slice();routines[data.id][1]=data.steps;return data}
  if(JSON.stringify(data.steps)===JSON.stringify(routines[data.id]?.[1]))return data
@@ -912,7 +912,7 @@ function step(i,mode='Move'){
   if(full){
    const seconds=Object.values(elapsedByStep).reduce((a,b)=>a+b,0)
    const ptsBefore=pointsData().pts
-   historyLog.push({date:Date.now(),steps:i,seconds,id:current,mv:sequence().slice(0,i),name:current===9000?'Quick Stretch':current===PROG_ID?routines[PROG_ID][0]:custom.find(r=>r.id===current)?.name,...(current===PROG_ID&&readProg()?{prog:readProg().g}:{})})
+   historyLog.push({date:Date.now(),steps:i,seconds,id:current,mv:sequence().slice(0,i),name:current===9000?routines[9000][0]:current===PROG_ID?routines[PROG_ID][0]:custom.find(r=>r.id===current)?.name,...(current===PROG_ID&&readProg()?{prog:readProg().g}:{})})
    localStorage['align.sessions']=JSON.stringify(historyLog)
    track('done',routineKey(current),i,seconds)
    var ptsLine=pointsAfter(ptsBefore)
