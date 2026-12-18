@@ -1170,3 +1170,9 @@ Owner agreed all seven suggestions:
 - Categorised through `WF_EXTRA` (Desk and Home now read it too): Wake 4, Desk 5, Energy 4, Calm 3, Aches 2, Posture 1, Home 5 (two sit in two categories).
 - All are in Today's picks (`PICK_POOL`); morning ones show 5–11am, bedtime and sofa ones from the evening, desk ones on weekdays 9–6 (`PICK_WHEN`).
 - Check: each has 4 valid moves in one place, a subtitle, a cover picture, a category and a picks slot.
+
+## v1.37 (build 173) — Tablets, landscape and tap areas (Claude, 18 December 2026)
+- Tablets (700px+): the page widens from 500 to 860px. Two Today's picks side by side, routines and programmes in two columns, Areas in four columns; nav, Build bar and player dock widen to 600px.
+- Phones in landscape (height 560px or less) and landscape tablets/desktops (900px+ wide): the routine screen puts the video on the left and the name, instructions, timer and controls on the right, so nothing sits below the screen. Narrow landscape phones (SE) stack Start now under the timer.
+- The help "?", logo, Not now and Today's picks dots get a 44px invisible tap area (look unchanged).
+- Fix: on some days the 6-minute Hands routine had 11 moves (6m 25s) instead of 12; extra moves for longer area routines now come from the area's full pool.

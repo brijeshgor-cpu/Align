@@ -919,7 +919,7 @@ function areaApply(i,t){
  const base=areaBase[i]??=routines[i][1].slice(),n=Math.round(t/30)
  if(n<=base.length){routines[i][1]=n===base.length?base.slice():Array.from({length:n},(_,k)=>base[Math.floor(k*base.length/n)]);areaSecs=30;return} // shorter: a spread of the day's moves
  const T=choices.Type,no=new Set([...T.Cardio,...T.Balance]),area=focusAreas.find(a=>a[1]===i)
- const extra=seededShuffle(area[2].filter(m=>moves[m]&&hasVideo(m)&&!no.has(m)&&!base.includes(m)).sort((x,y)=>x-y),i*7+dayNum(new Date()))
+ const extra=seededShuffle([...new Set([...(AREA_ORIG[i]||[]),...area[2]])].filter(m=>moves[m]&&hasVideo(m)&&!no.has(m)&&!base.includes(m)).sort((x,y)=>x-y),i*7+dayNum(new Date()))
  const list=[...base,...extra].slice(0,n)
  routines[i][1]=byPosition(list)
  areaSecs=list.length>=n?30:Math.min(120,Math.round(t/list.length/5)*5)

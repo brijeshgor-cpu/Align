@@ -571,10 +571,34 @@ body.bigtext .player .ring{width:min(62vw,25svh,300px)}
 .xprog{display:flex;align-items:center;gap:10px;background:var(--s1);border-radius:16px;padding:10px 12px;margin:0 0 12px;box-shadow:0 1px 4px var(--shadow);border-left:4px solid var(--accent)}.xpgo{flex:1;min-width:0;display:flex;flex-direction:column;text-align:left}.xpgo small{font-size:11.5px;color:var(--muted)}.xpgo b{font-size:15px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.xpok{font-size:13px;font-weight:600;color:var(--sea)}
 .nrow{position:relative;overflow:hidden}.nsw{flex:1;min-width:0;display:flex;align-items:center;gap:8px;transition:transform .22s ease;position:relative;z-index:1}.nrow.swr .nsw{touch-action:pan-y}
 .nrow.dg .nrm{transition:none}.nrm{position:absolute;top:0;right:0;bottom:0;width:var(--rv,0px);overflow:hidden;background:var(--bad);color:#fff;font-weight:700;font-size:14px;border-radius:0;padding:0;display:flex;align-items:center;justify-content:center;white-space:nowrap;transition:width .22s ease;z-index:0}
+
+/* build 173 (owner): tablets get a wider page, phones in landscape a side-by-side routine screen, small buttons a 44px tap area */
+.qhelp,.nno,.logo,.pdots button{position:relative}.qhelp::after,.nno::after,.logo::after,.pdots button::after{content:'';position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%)}
+@media (min-width:700px){
+ body{max-width:860px;padding-inline:max(40px,env(safe-area-inset-left))}
+ nav{width:min(80%,600px)}.wfdock{width:min(100%,860px)}.bdbar{width:min(80%,600px)}.dock{width:min(80%,600px)}
+ .deck{margin-right:0;padding-right:0}.deck.picks .card{width:calc(50% - 7px)}
+ .group:has(>.row){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px;padding:0 16px}.group>.row{margin:14px 0}.group>.row .thumb{width:84px;flex:none}
+ .pglist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.pgcard{height:100%}
+ .argrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media (orientation:landscape) and (max-height:560px),(orientation:landscape) and (min-width:900px) and (min-aspect-ratio:5/4){
+ body:has(.player){max-width:none;padding:calc(8px + env(safe-area-inset-top)) max(24px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left))}
+ .player{display:grid;grid-template-columns:min(38vw,calc((100svh - 90px)*.88)) minmax(0,1fr) auto;grid-template-rows:auto 1fr auto;column-gap:28px;row-gap:6px;min-height:calc(100svh - 16px - env(safe-area-inset-top) - env(safe-area-inset-bottom));align-items:center;text-align:left}
+ .player header{grid-column:1/-1;grid-row:1}
+ .player .ring,.player:has(#moveText.long) .ring,body.bigtext .player .ring,body.bigtext .player:has(#moveText.long) .ring{grid-column:1;grid-row:2/4;width:100%;max-width:none;margin:0;align-self:center}
+ .player>.ring~div:not(.controls):not(:has(#time)){grid-column:2/4;grid-row:2;align-self:center}.player #moveText{margin-inline:0;max-width:60ch}
+ .player>div:has(#time){grid-column:2;grid-row:3;display:flex;align-items:center;gap:12px}
+ .player .controls{grid-column:3;grid-row:3;margin:0}
+ .player .controls{gap:10px}.player .controls .round{width:50px;height:50px}.player .controls #toggle{width:64px;height:64px}.player>div:has(#time) .pill{white-space:nowrap}.player #time{font-size:44px}
+}
+@media (orientation:landscape) and (max-height:560px){.player h2{font-size:26px;margin:4px 0}.player #moveText,.player #moveText.long{font-size:16px;margin:4px 0}body.bigtext .player h2{font-size:29px}body.bigtext .player #moveText,body.bigtext .player #moveText.long{font-size:18px}}
+@media (orientation:landscape) and (max-height:560px) and (max-width:680px){.player>div:has(#time){flex-direction:column;align-items:flex-start;gap:2px}.player #time{font-size:36px}.player>div:has(#time) .pill{padding:6px 12px;font-size:13px}.player .controls .round{width:44px;height:44px}.player .controls #toggle{width:56px;height:56px}.player h2{font-size:23px;margin:2px 0}.player #moveText,.player #moveText.long{font-size:15px}.player{row-gap:2px}}
+@media (orientation:landscape) and (min-width:900px) and (min-height:561px){body:has(.player){max-width:1200px;margin:auto}.player .ring,.player:has(#moveText.long) .ring{max-width:min(100%,560px)}.player .controls .round{width:62px;height:62px}.player .controls #toggle{width:82px;height:82px}.player #time{font-size:60px}.player{column-gap:48px}}
 </style>
 <main></main>
-<script src="library.js?v=172"></script>
-<script src="motion.js?v=172"></script>
-<script src="custom.js?v=172"></script>
-<script src="guide.js?v=172"></script><script src="personal.js?v=172"></script>
-<script src="content.js?v=172"></script><script src="programme.js?v=172"></script><script src="sync.js?v=172"></script><script src="help.js?v=172"></script><script src="app.js?v=172"></script></html>
+<script src="library.js?v=173"></script>
+<script src="motion.js?v=173"></script>
+<script src="custom.js?v=173"></script>
+<script src="guide.js?v=173"></script><script src="personal.js?v=173"></script>
+<script src="content.js?v=173"></script><script src="programme.js?v=173"></script><script src="sync.js?v=173"></script><script src="help.js?v=173"></script><script src="app.js?v=173"></script></html>
