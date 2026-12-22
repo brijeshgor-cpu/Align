@@ -49,6 +49,7 @@ function customCards(){
  ).join('')||'<p>'+(custom.length?'No matching routines.':'Your routines will be saved on this device.')+'</p>'
 }
 function buildRoutine(id,duplicate=false){
+ if(!needPlus('custom'))return
  const base=id==='running'?{name:'Running',steps:running}:custom.find(r=>r.id===id)
  draft={id:duplicate?undefined:base?.id,name:duplicate?base.name.slice(0,41)+' (copy)':base?.name||'',seconds:base?.seconds||(id==='running'?30:defaultSeconds()),steps:[...(base?.steps||[])],q:'',filters:{},onlySaved:false}
  draft.times=base?.times?[...base.times]:draft.steps.map(()=>draft.seconds)

@@ -121,6 +121,7 @@ function shuffle(list){
  return list
 }
 function generateQuick(){
+ if(!needPlus('build'))return
  const positions=choices.Position
  const pools=(quick.areas.length?quick.areas.map(i=>focusAreas[i][2]):[moves.map((_,i)=>i)]).map(pool=>shuffle([...new Set(pool)].filter(m=>moves[m]&&quickMatch(m))))
  const issue=document.querySelector('#issue')

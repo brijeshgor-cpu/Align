@@ -284,6 +284,27 @@ const server = http.createServer((req, res) => {
     })
     if (r.length) throw Error(r.slice(0, 8).join(' / '))
   })
+  await step('Align Plus (build 174): open on the website; in test mode 2-minute breaks stay free, the rest opens the paywall, a test purchase unlocks', async () => {
+    const r = await page.evaluate(() => {
+      const bad = [], keep = ['align.plusTest', 'align.plus'].map(k => [k, localStorage.getItem(k)]), pw = () => { const d = document.querySelector('dialog.pwdlg'); d?.close(); return !!d }
+      localStorage.removeItem('align.plusTest'); localStorage.removeItem('align.plus')
+      if (plusOn() || !plusFree(2) || !plusFree(PROG_ID)) bad.push('web not open')
+      localStorage.setItem('align.plusTest', '1')
+      if (!plusFree(2020) || !plusFree(2103) || plusFree(singleStart + 3) || plusFree(9000)) bad.push('free set')
+      const locked = wfCats().All.find(id => !plusFree(id)); if (locked == null) bad.push('nothing locked')
+      detail(locked); start(); if (!pw()) bad.push('routine no paywall')
+      startProg(); if (!pw()) bad.push('programme no paywall')
+      generateQuick(); if (!pw()) bad.push('build no paywall')
+      buildRoutine(); if (!pw()) bad.push('custom no paywall')
+      const area = focusAreas.find(a => a[1] !== 2)[1]; areaGo(area, 240); if (!pw()) bad.push('area 4 min no paywall')
+      paywall('prog'); const d = document.querySelector('dialog.pwdlg'); if (d.querySelectorAll('.pwplan').length !== 3 || !/£19\.99/.test(d.innerText) || !/£2\.99/.test(d.innerText) || !/£39\.99/.test(d.innerText) || !/7-day free trial/.test(d.innerText)) bad.push('paywall text'); d.close()
+      plusGranted({ src: 'test', plan: 'plus.yearly', until: Date.now() + 7 * 864e5 }); document.querySelector('dialog[open]')?.close()
+      if (!isPlus() || !plusFree(locked) || !plusFree(9000)) bad.push('purchase did not unlock')
+      keep.forEach(([k, v]) => v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v)); show(0)
+      return bad
+    })
+    if (r.length) throw Error(r.join(' / '))
+  })
   await step('Everyday life: 50 routines in four groups, in Explore categories, all in Today\'s picks', async () => {
     await page.evaluate(() => { query = ''; posPick = 0; show(1) }); await page.waitForTimeout(200)
     const r = await page.evaluate(() => {

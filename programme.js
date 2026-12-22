@@ -133,7 +133,7 @@ function progPage(){
  const mine=p?`<h3 class="nh">Your programme</h3>${progCard()}`:''
  const card=i=>{const x=programmes[i]
  const tag=p?.g===i?'<i class="ptag">Active</i>':i===rec?'<i class="ptag">Suggested</i>':''
-  return `<button class="pgcard" onclick="progAbout(${i})"><div class="thumb">${art(x.cover)}</div><span><b>${x.name}${tag}</b><small>${x.about}</small><em>${x.areas.slice(0,3).join(' · ')}${x.areas.length>3?' +'+(x.areas.length-3):''}</em></span></button>`}
+  return `<button class="pgcard" onclick="progAbout(${i})"><div class="thumb">${art(x.cover)}</div><span><b><i class="pgn">${x.name}${plusOpen()?'':'<i class="plk">Plus</i>'}</i>${tag}</b><small>${x.about}</small><em>${x.areas.slice(0,3).join(' · ')}${x.areas.length>3?' +'+(x.areas.length-3):''}</em></span></button>`}
  const ids=programmes.map((_,i)=>i).filter(i=>p?.g!==i),group=(t,l)=>l.length?`<h3 class="nh">${t}</h3><div class="pglist">${l.map(card).join('')}</div>`:''
  return `${mine}${[1,2,3,4].map(w=>group(w+'-week plans',ids.filter(i=>programmes[i].weeks===w))).join('')}`
 }
@@ -155,6 +155,7 @@ function progAbout(g){
 function progLenText(){const {weeks:w,days:d}=progDraft;return `${w*d} sessions over ${w} week${w>1?'s':''}`}
 function progPick(k,n,b){progDraft[k]=n;b.parentNode.querySelectorAll('button').forEach(x=>x.ariaPressed=x===b);document.querySelector('#plen').textContent=progLenText()}
 function startProg(){
+ if(!needPlus('prog'))return
  track('tap','prog-start')
  const p=readProg(),{g,days,weeks,floor}=progDraft
  if(p&&progDone(p)<progTotal(p)&&!confirm(`End ${programmes[p.g].name} and start ${programmes[g].name}? Your finished sessions stay in your history.`))return

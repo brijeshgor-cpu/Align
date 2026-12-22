@@ -1,7 +1,7 @@
 // Owner, 17 December 2026: the version people see is APP_VERSION, v1.0 from build 136, then v1.1, v1.2 … one step
 // every release (after v1.9 comes v1.10; v2.0 only when the owner says). BUILD is the internal release number that ?v=, the service worker's
 // cache and the anonymous usage stats use; it still goes up by one every release.
-const BUILD='173',APP_VERSION='1.37'
+const BUILD='174',APP_VERSION='1.38'
 const releaseLabel='Align v'+APP_VERSION+' · Updated <time datetime="2026-12-17">17 December 2026</time>'
 const prefs=JSON.parse(localStorage.getItem('align.preferences')||'{}')
 function preference(key,value){
@@ -33,6 +33,7 @@ const toggle=(key,label)=>`<label class="setting">${label}<input type="checkbox"
 const group=(title,rows,note='')=>`<h4 class="gcap">${title}</h4><div class="group">${rows}</div>${note?`<p class="gnote">${note}</p>`:''}`
 function settings(){
  return `<details id="settings"><summary>Settings</summary>
+ ${plusSettingHTML()}
  ${group('You',`<label class="setting">Name<input type="text" maxlength="32" placeholder="Your name" value="${safeText(prefs.name||'').replaceAll('"','&quot;')}" onchange="preference('name',this.value.trim())"></label>${selectPref('Daily goal','goal',[2,5,10,15,20,30,45,60],10)}`)}
  ${group('Sessions',selectPref('Exercise length','seconds',[15,30,45,60],30)+selectPref('Rest','rest',[0,5,10,15,30],0)+toggle('prep','5 sec preparation')+toggle('countdown','3-2-1 countdown')+toggle('breath','Breathing pace')+toggle('holds','Smart hold times'),'The countdown beeps before each exercise ends and before switching sides (with Timer sounds on). Breathing pace guides 4 seconds in, 6 out during held stretches (8 out in Sleep Ready). Smart hold times give long holds more time and quick moves less.')}
  ${group('Sound & motion',toggle('sound','Timer sounds')+`<label class="setting test"><button type="button" class="pill" aria-label="Test sound" onclick="testSound(this)">Test sound</button><span class="tstat" aria-live="polite">Plays the countdown beeps</span></label>`+toggle('silentbeep','Beep in silent mode')+toggle('flash','Screen flash')+toggle('voice','Voice cues')+toggle('animation','Animations'),'Beep in silent mode plays timer sounds even with the ringer off (iPhone), and may pause music while you stretch. Screen flash pulses the screen at 3-2-1 and at each new move. Voice depends on your device. Reduced Motion also limits animation.')}
@@ -40,7 +41,7 @@ function settings(){
  <h4 class="gcap">Daily reminder</h4>${reminderPanel()}
  ${group('Backup & sync',syncRows()+'<button class="setting" onclick="exportData()">Export backup file<span>›</span></button><button class="setting" onclick="document.querySelector(\'#restore\').click()">Restore from file<span>›</span></button>','Cloud backup is end-to-end encrypted with your sync code and works across your devices. A backup file saves the same data on this device; keep it private.')}
  <input type="file" hidden id="restore" accept=".json,application/json" onchange="restoreData(this.files[0]);this.value=''">
- ${group('About',`<button class="setting" onclick="window.open('about/','_blank')">About Align<span>›</span></button><button class="setting" onclick="helpGuide()">How Align works<span>›</span></button><button class="setting" onclick="privacy()">Privacy<span>›</span></button>`+toggle('usage','Share anonymous usage')+`<div class="setting">Version<span class="val">${releaseLabel.replace(/^Align /,'').replace(' · Updated',' ·')}</span></div><button class="setting" onclick="checkUpdate(this.querySelector('span'))">Check for updates<span>›</span></button>`)}
+ ${group('About',`<button class="setting" onclick="window.open('about/','_blank')">About Align<span>›</span></button><button class="setting" onclick="window.open('privacy/','_blank')">Privacy<span>›</span></button><button class="setting" onclick="helpGuide()">How Align works<span>›</span></button><button class="setting" onclick="privacy()">Privacy<span>›</span></button>`+toggle('usage','Share anonymous usage')+`<div class="setting">Version<span class="val">${releaseLabel.replace(/^Align /,'').replace(' · Updated',' ·')}</span></div><button class="setting" onclick="checkUpdate(this.querySelector('span'))">Check for updates<span>›</span></button>`)}
  ${devMode()?group('Testing',`<button class="setting" onclick="replayWelcome()">Show welcome screen again<span>›</span></button><button class="setting" onclick="resetScore()">Reset score<span>›</span></button><button class="setting" onclick="localStorage.setItem('align.dev','0');show()">Turn testing tools off<span>›</span></button>`):''}
  </details>`
 }
@@ -427,7 +428,7 @@ const TIGHT_MEMO={}
 function tightRecs(name,d=new Date()){
  const ai=focusAreas.findIndex(f=>f[0]===name),a=focusAreas[ai];if(!a)return []
  const S=new Set(a[2]),h=d.getHours(),wkend=[0,6].includes(d.getDay())
- const pool=seededShuffle(routines.map((r,id)=>[r,id]).filter(([r,id])=>r&&id!==a[1]&&!(id>=singleStart&&id<singleStart+moves.length)&&id<3000&&!RESET_IDS.includes(id)&&id!==9000&&id!==PROG_ID)
+ const pool=seededShuffle(routines.map((r,id)=>[r,id]).filter(([r,id])=>r&&id!==a[1]&&!isArea(id)&&!(id>=singleStart&&id<singleStart+moves.length)&&id<3000&&!RESET_IDS.includes(id)&&id!==9000&&id!==PROG_ID)
   .filter(([r])=>{const u=[...new Set(r[1])],n=u.filter(m=>S.has(m)).length;return n>=2&&n/u.length>=.3}).map(([,id])=>id).sort((x,y)=>x-y),ai*41+7)
  const skip=new Set([...todayPicks(d),...doneToday()])
  // walk the days of this 4-week block in order, so each day continues where the day before stopped and never repeats it

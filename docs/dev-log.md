@@ -1176,3 +1176,13 @@ Owner agreed all seven suggestions:
 - Phones in landscape (height 560px or less) and landscape tablets/desktops (900px+ wide): the routine screen puts the video on the left and the name, instructions, timer and controls on the right, so nothing sits below the screen. Narrow landscape phones (SE) stack Start now under the timer.
 - The help "?", logo, Not now and Today's picks dots get a 44px invisible tap area (look unchanged).
 - Fix: on some days the 6-minute Hands routine had 11 moves (6m 25s) instead of 12; extra moves for longer area routines now come from the area's full pool.
+
+## v1.38 (build 174) — Align Plus, step 1 (Claude, 22 December 2026)
+- New `plus.js`: the free/Plus split, the paywall and a test switch. Prices (owner): £2.99 a month or £19.99 a year, each with a 7-day free trial, or £39.99 lifetime (`plus.monthly`, `plus.yearly`, `plus.lifetime`).
+- **The paywall is off on the website** (it can't take payments). It turns on in the App Store app (Capacitor, step 2) or in test mode: `?plus=test` on, `?plus=off` off and clears any test purchase.
+- Free: every 2-minute routine, the Reset and Got 2 minutes? breaks, whatever Home offers today (main card and Today's picks), 2-minute area routines, the check-in, streaks, points and badges. Plus: programmes, Build, custom routines, every other routine, single exercises, 4- and 6-minute area routines and the history charts.
+- Locks: one check in `start()` (`plusFree`), plus `startProg`, `generateQuick`, `buildRoutine`, `areaGo`/`setAreaLen` and `histChart`. Locked rows and programme cards carry a small "Plus" tag.
+- Paywall: why it opened, five benefits, three plans (yearly preselected, "Best value"), Start 7-day free trial, Apple's auto-renew wording, Restore purchases, Terms of use (Apple's standard EULA) and Privacy. A test purchase grants Plus (7 days for trial plans); Settings shows an Align Plus row with "Back to free (test)".
+- Native hook for step 2: `window.AlignStore.buy(id)` / `.restore()` returning `{ok, until, plan}`.
+- New `privacy/` page (plain English: on-device data, encrypted backup, reminders, anonymous usage counts, Apple payments), linked from Settings → About.
+- Fix: under What feels tight?, another area's routine (e.g. Inner Thighs under Hips) could appear as a related routine, and its Full routine switch didn't work. Related routines now leave out area routines.

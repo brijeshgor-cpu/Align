@@ -595,10 +595,24 @@ body.bigtext .player .ring{width:min(62vw,25svh,300px)}
 @media (orientation:landscape) and (max-height:560px){.player h2{font-size:26px;margin:4px 0}.player #moveText,.player #moveText.long{font-size:16px;margin:4px 0}body.bigtext .player h2{font-size:29px}body.bigtext .player #moveText,body.bigtext .player #moveText.long{font-size:18px}}
 @media (orientation:landscape) and (max-height:560px) and (max-width:680px){.player>div:has(#time){flex-direction:column;align-items:flex-start;gap:2px}.player #time{font-size:36px}.player>div:has(#time) .pill{padding:6px 12px;font-size:13px}.player .controls .round{width:44px;height:44px}.player .controls #toggle{width:56px;height:56px}.player h2{font-size:23px;margin:2px 0}.player #moveText,.player #moveText.long{font-size:15px}.player{row-gap:2px}}
 @media (orientation:landscape) and (min-width:900px) and (min-height:561px){body:has(.player){max-width:1200px;margin:auto}.player .ring,.player:has(#moveText.long) .ring{max-width:min(100%,560px)}.player .controls .round{width:62px;height:62px}.player .controls #toggle{width:82px;height:82px}.player #time{font-size:60px}.player{column-gap:48px}}
+
+/* build 174 (owner): Align Plus */
+.plk{display:inline-block;vertical-align:middle;margin-left:8px;padding:2px 7px;border-radius:999px;background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent);font:700 10.5px/1.5 -apple-system,BlinkMacSystemFont,Arial,sans-serif;font-style:normal;letter-spacing:.04em;text-transform:uppercase}
+.pgcard .pgn{font-style:normal}.pgcard .plk{margin-left:8px;vertical-align:2px}
+.plock{display:flex;flex-direction:column;align-items:flex-start;gap:6px;background:var(--s1);border-radius:16px;padding:16px;margin:0 0 16px;box-shadow:0 1px 4px var(--shadow)}.plock small{color:var(--muted)}
+.plusrow{display:flex;align-items:center;gap:12px;background:var(--s1);border-radius:16px;padding:12px 14px;margin:8px 0}.plusrow span{flex:1;display:flex;flex-direction:column}.plusrow small{color:var(--muted);font-size:13px;margin-top:2px}
+.pwdlg .pw{padding-bottom:6px}.pwwhy{margin:0 0 12px;color:var(--muted);font-weight:600}
+.pwlist{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:10px}.pwlist li{position:relative;padding-left:30px;font-size:15.5px;font-weight:600;line-height:20px}
+.pwlist li::before{content:'✓';position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:50%;background:var(--accent);color:var(--ink);font:700 12px/20px -apple-system,Arial,sans-serif;text-align:center}
+.pwplans{display:grid;gap:8px}.pwplan{position:relative;display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--s1);border:2px solid var(--line);border-radius:16px;padding:12px 14px}
+.pwplan[aria-checked=true]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 7%,var(--s1))}.pwplan span{display:flex;flex-direction:column}.pwplan span:first-of-type{flex:1}
+.pwplan small{font-size:12.5px;color:var(--muted);margin-top:2px;text-transform:none;letter-spacing:0;font-weight:500}.pwp{align-items:flex-end;text-align:right}.pwp b{font-size:17px}
+.pwplan em{position:absolute;top:-9px;right:14px;background:var(--accent);color:var(--ink);font:700 10.5px/1.6 -apple-system,Arial,sans-serif;font-style:normal;padding:0 8px;border-radius:999px;text-transform:uppercase;letter-spacing:.04em}
+.pwbar{position:sticky;bottom:-1px;background:var(--s1);padding:2px 0 4px;box-shadow:0 -10px 12px -8px var(--s1)}.pwgo{margin:14px 0 6px}.pwfine{font-size:12px;color:var(--muted);margin:0 0 8px;text-align:center}.pwfree{font-size:13px;margin:0 0 10px;text-align:center}.pwmore{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 </style>
 <main></main>
-<script src="library.js?v=173"></script>
-<script src="motion.js?v=173"></script>
-<script src="custom.js?v=173"></script>
-<script src="guide.js?v=173"></script><script src="personal.js?v=173"></script>
-<script src="content.js?v=173"></script><script src="programme.js?v=173"></script><script src="sync.js?v=173"></script><script src="help.js?v=173"></script><script src="app.js?v=173"></script></html>
+<script src="library.js?v=174"></script>
+<script src="motion.js?v=174"></script>
+<script src="custom.js?v=174"></script>
+<script src="guide.js?v=174"></script><script src="personal.js?v=174"></script>
+<script src="content.js?v=174"></script><script src="programme.js?v=174"></script><script src="sync.js?v=174"></script><script src="help.js?v=174"></script><script src="plus.js?v=174"></script><script src="app.js?v=174"></script></html>

@@ -316,7 +316,7 @@ function rows(list,exercise=false,play=false){
  return list.map((i,k)=>{
  const [name,data]=exercise?moves[i]:routines[i]
  const tag=exercise?'div':'button'
- return '<'+tag+(exercise?' role="button" tabindex="0" aria-label="About '+name+'" onclick="info('+i+')"':' onclick="detail('+i+')"')+' class="row'+(exercise?' tapx':'')+'"><div class="thumb">'+art(exercise?i:(covers[i]??data[0]))+'</div><span>'+name+(exercise?'<small data-k="'+k+'">'+stepSeconds(list,k)+' sec':'<small>'+timeText(Math.max(60,Math.round(routineSeconds(data,custom.find(r=>r.id===i)?.seconds||defaultSeconds())/60)*60))+posTag(data))+'</small></span>'+(exercise?btn('Saved','event.stopPropagation();save('+(singleStart+i)+')',saved.includes(singleStart+i)?'round marked':'round'):play?'<span class="rplay" role="button" aria-label="Start '+name+'" onclick="event.stopPropagation();detail('+i+');start()">Start</span>':icon('Next'))+'</'+tag+'>'
+ return '<'+tag+(exercise?' role="button" tabindex="0" aria-label="About '+name+'" onclick="info('+i+')"':' onclick="detail('+i+')"')+' class="row'+(exercise?' tapx':'')+'"><div class="thumb">'+art(exercise?i:(covers[i]??data[0]))+'</div><span>'+name+(exercise?'':plusTag(i))+(exercise?'<small data-k="'+k+'">'+stepSeconds(list,k)+' sec':'<small>'+timeText(Math.max(60,Math.round(routineSeconds(data,custom.find(r=>r.id===i)?.seconds||defaultSeconds())/60)*60))+posTag(data))+'</small></span>'+(exercise?btn('Saved','event.stopPropagation();save('+(singleStart+i)+')',saved.includes(singleStart+i)?'round marked':'round'):play?'<span class="rplay" role="button" aria-label="Start '+name+'" onclick="event.stopPropagation();detail('+i+');start()">Start</span>':icon('Next'))+'</'+tag+'>'
  }).join('')
 }
 function home(){
@@ -427,7 +427,7 @@ function areaRoutines(i){const S=new Set(focusAreas[i][2]),own=focusAreas[i][1]
   .map(([r,id])=>{const u=[...new Set(r[1])],n=u.filter(m=>S.has(m)).length;return [id,n,n/u.length]}).filter(([,n,f])=>n>=2&&f>=.3).sort((a,b)=>b[2]-a[2]||b[1]-a[1]).map(x=>x[0])}
 function areaOpen(i){AREA_OPEN=i;track('tap','area:'+focusAreas[i][0]);results();scrollTo(0,0)}
 function areaBuild(i){quickInit();quick.areas=[i];track('tap','area-build:'+focusAreas[i][0]);show(7)}
-function areaGo(id,t){areaPick[id]=t;detail(id)}
+function areaGo(id,t){if(t>120&&!needPlus('area'))return;areaPick[id]=t;detail(id)}
 function areasHTML(){
  if(AREA_OPEN!=null)return areaPageHTML(AREA_OPEN)
  const tight=new Set(tightAreas())
@@ -593,6 +593,7 @@ function chSet(v,o,u){if(v!=null){chView=v;chOff=0}if(o!=null)chOff=o;if(u){chUn
 function chMonth(y,m){calMonth=new Date(y,m,1);calDay=null;show(3)}
 function histChart(){
  if(!historyLog.length)return ''
+ if(!plusOpen())return `<div class="plock"><b>Week, month and year charts</b><small>See your points and minutes over time with Align Plus.</small><button class="pill sm on" onclick="paywall('history')">See Plus</button></div>`
  const now=new Date(),d=pointsData(),pts=chUnit==='p',nd=dayNum(now),dOf=n=>{const x=new Date(now);x.setDate(now.getDate()-(nd-n));return x}
  const val=x=>pts?(d.per.get(x.date)||0):sessionSeconds(x)/60,fmt=v=>Math.round(v).toLocaleString('en-GB')
  const first=new Date(Math.min(...historyLog.map(x=>x.date)))
@@ -925,6 +926,7 @@ function areaApply(i,t){
  areaSecs=list.length>=n?30:Math.min(120,Math.round(t/list.length/5)*5)
 }
 function setAreaLen(t){
+ if(t>120&&!needPlus('area'))return
  track('tap','len:'+routineKey(current),t)
  areaPick[current]=t;const y=scrollY;detail(current);scrollTo(0,y)
 }
@@ -975,6 +977,7 @@ function resumeLast(){
  start(data)
 }
 function start(data=null){
+ if(!plusFree(current))return needPlus(current===PROG_ID?'prog':current===9000?'build':custom.some(r=>r.id===current)?'custom':current>=singleStart&&current<singleStart+moves.length?'exercise':isArea(current)?'area':'routine')
  track(data?'resume':'start',routineKey(current),sequence().length,routineSeconds(sequence()))
  audioMode(true)
  unlockAudio()
