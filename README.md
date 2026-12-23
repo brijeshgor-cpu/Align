@@ -10,3 +10,7 @@ Static, offline-capable movement library. Serve the directory over HTTPS, or use
 - No account or hosted data store. Use the same browser or installed app consistently. Export a private JSON file before changing devices or clearing site data. Restoring replaces local data. The backup excludes unfinished sessions.
 
 Update releaseLabel in personal.js with the version and date. Release updates must increment the asset versions in index.html and sw.js together. Keep exercise indices and routine IDs stable for bookmarks and shared links.
+
+## Licence
+
+Copyright (c) 2026 BG27. All rights reserved. Proprietary: no copying, modifying or redistributing without written permission. See LICENSE.
