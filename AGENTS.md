@@ -90,3 +90,6 @@ Align must stay visibly distinct from other stretching apps (the owner may relea
   redirect) and keep their own storage. They move with Backup & sync. The Worker still allows the github.io origin so
   they can back up; remove it from `ORIGINS` only once nobody uses the old copy (usage events show the host).
 - The about page is `about/` (outside the service worker's asset list); link previews use `about/og.jpg`/`og2.jpg`.
+
+## App Store
+- For any App Store submission, or a question from App Review, follow `docs/NEW_APP_CHECKLIST.md` and add what is learned to it.

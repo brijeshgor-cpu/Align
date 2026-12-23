@@ -1186,3 +1186,6 @@ Owner agreed all seven suggestions:
 - Native hook for step 2: `window.AlignStore.buy(id)` / `.restore()` returning `{ok, until, plan}`.
 - New `privacy/` page (plain English: on-device data, encrypted backup, reminders, anonymous usage counts, Apple payments), linked from Settings → About.
 - Fix: under What feels tight?, another area's routine (e.g. Inner Thighs under Hips) could appear as a related routine, and its Full routine switch didn't work. Related routines now leave out area routines.
+
+## Docs only, no release — App Store submission checklist (Claude, 23 December 2026)
+- New `docs/NEW_APP_CHECKLIST.md` (owner's request): the steps, review video and Apple's seven questions, learned from submitting Bench of Rivals. `AGENTS.md` points to it. No app files changed, so no version bump.
