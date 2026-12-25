@@ -20,7 +20,7 @@ The owner is Brijesh. Both follow these rules so neither overwrites the other's 
   If you replace an existing picture, add it to the cached-file delete list in `sw.js` `onactivate` so phones
   fetch the new one.
 
-## Releasing (GitHub Pages serves `main`)
+## Releasing (Cloudflare serves aligntoday.uk; pushing to `main` does NOT publish it)
 1. `git pull --rebase origin main` again just before pushing; resolve any conflict by keeping both changes.
 2. Bump the version **after** that pull, to one above the newest on `main`: `?v=N` in `index.html`,
    `version` and `?v=N` in `sw.js` (and add the old number to the cache-clean pattern), and `BUILD` in
@@ -30,7 +30,10 @@ The owner is Brijesh. Both follow these rules so neither overwrites the other's 
    `releaseLabel` each release too.
 3. Run `node tools/check.cjs` (needs Playwright). It must end with "All checks passed". When you add a feature,
    add a check for it there.
-4. Push to `main`, then move your item in `docs/dev-log.md` from **In progress** to **Done** with the version.
+4. Push to `main`, then publish: `cd hosting && node build.mjs && NODE_USE_ENV_PROXY=1 node upload.mjs` (Claude; needs
+   Cloudflare access, uploads only changed files and purges the cache). Codex: push only and ask Claude or the owner to publish.
+   Check https://aligntoday.uk/sw.js shows the new version.
+5. Move your item in `docs/dev-log.md` from **In progress** to **Done** with the version.
 
 ## Hand-over
 - `docs/dev-log.md` is the shared log. Add entries at the bottom; don't edit the other assistant's text.
@@ -81,11 +84,14 @@ Align must stay visibly distinct from other stretching apps (the owner may relea
   Vibration was removed in v36 (iPhones can't vibrate from a web app; the haptic trick didn't fire). Screen flash is
   the silent cue.
 
-## Domain (from 16 December 2026)
-- Align is served at https://aligntoday.uk by GitHub Pages from `main`. The root `CNAME` file holds the domain: never
-  delete or rename it, or the site goes offline. www and the old brijeshgor-cpu.github.io/Align address redirect to it.
-- The domain is registered with Cloudflare (DNS only, grey cloud: four GitHub A records for @, www CNAME to
-  brijeshgor-cpu.github.io). Keep auto-renew on.
+## Domain and hosting (from 25 December 2026)
+- The repository went private on 23 December, so GitHub Pages (free plan) stopped serving it and the site was down.
+  aligntoday.uk is now served by the Cloudflare Worker `align-site` (`hosting/site.js`), which reads the files from Workers
+  KV namespace `align-site-files` (`hosting/upload.mjs` puts them there). It behaves like GitHub Pages did: `/folder/`
+  serves `folder/index.html`, http and www redirect to https://aligntoday.uk, video answers byte ranges.
+- Workers routes `aligntoday.uk/*` and `www.aligntoday.uk/*` send traffic to it; the DNS records must be Proxied (orange).
+- Free-plan limits: 100,000 requests a day (Worker) and 1,000 KV writes a day (an upload writes only changed files).
+- The root `CNAME` file is no longer used. The domain is registered with Cloudflare; keep auto-renew on.
 - Copies installed from the old github.io address can't update (their service worker sits behind a cross-origin
   redirect) and keep their own storage. They move with Backup & sync. The Worker still allows the github.io origin so
   they can back up; remove it from `ORIGINS` only once nobody uses the old copy (usage events show the host).

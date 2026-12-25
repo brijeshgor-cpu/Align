@@ -1203,3 +1203,14 @@ Owner agreed all seven suggestions:
 - Worker: accepts `capacitor://localhost` and platform `ios-native` (deployed, checked). Privacy page and in-app Privacy say
   app reminders stay on the device. Duplicate Privacy button in Settings removed (the in-app Privacy panel links to the full page).
 - Setup guide: `docs/ios-app.md`.
+
+## Hosting moved to Cloudflare (Claude, 25 December 2026)
+- aligntoday.uk was down ("Site not found"): the repository went private on 23 December and GitHub Pages (free plan) only
+  serves public repositories. The owner chose Cloudflare.
+- New `hosting/`: `build.mjs` (copies the served files to `public/`), `upload.mjs` (changed files to Workers KV
+  `align-site-files`, then purges the cache), `site.js` + `wrangler.toml` (Worker `align-site`). Cloudflare's static-assets and
+  Pages uploads can't be used from Claude's sessions (the proxy replaces their upload token), and R2 needs a card, so KV it is.
+- Tested on https://align-site.fc27-fpl.workers.dev: pages, `/about/`, 301 for `/about`, 404s, video byte ranges, the service
+  worker installing every asset, and the app reloading offline.
+- Routes `aligntoday.uk/*` and `www.aligntoday.uk/*` added. The owner turns the DNS records to Proxied to switch over.
+- AGENTS.md release steps now include publishing with `hosting/upload.mjs`.

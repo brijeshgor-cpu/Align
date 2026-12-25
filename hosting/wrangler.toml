@@ -1,0 +1,8 @@
+name = "align-site"
+main = "site.js"
+compatibility_date = "2025-06-01"
+workers_dev = true
+
+[[kv_namespaces]]
+binding = "FILES"
+id = "e4ebf052efca4596aa3193d2f9889e11"
