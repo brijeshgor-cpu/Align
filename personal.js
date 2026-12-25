@@ -1,7 +1,7 @@
 // Owner, 17 December 2026: the version people see is APP_VERSION, v1.0 from build 136, then v1.1, v1.2 … one step
 // every release (after v1.9 comes v1.10; v2.0 only when the owner says). BUILD is the internal release number that ?v=, the service worker's
 // cache and the anonymous usage stats use; it still goes up by one every release.
-const BUILD='174',APP_VERSION='1.38'
+const BUILD='175',APP_VERSION='1.39'
 const releaseLabel='Align v'+APP_VERSION+' · Updated <time datetime="2026-12-17">17 December 2026</time>'
 const prefs=JSON.parse(localStorage.getItem('align.preferences')||'{}')
 function preference(key,value){
@@ -41,7 +41,7 @@ function settings(){
  <h4 class="gcap">Daily reminder</h4>${reminderPanel()}
  ${group('Backup & sync',syncRows()+'<button class="setting" onclick="exportData()">Export backup file<span>›</span></button><button class="setting" onclick="document.querySelector(\'#restore\').click()">Restore from file<span>›</span></button>','Cloud backup is end-to-end encrypted with your sync code and works across your devices. A backup file saves the same data on this device; keep it private.')}
  <input type="file" hidden id="restore" accept=".json,application/json" onchange="restoreData(this.files[0]);this.value=''">
- ${group('About',`<button class="setting" onclick="window.open('about/','_blank')">About Align<span>›</span></button><button class="setting" onclick="window.open('privacy/','_blank')">Privacy<span>›</span></button><button class="setting" onclick="helpGuide()">How Align works<span>›</span></button><button class="setting" onclick="privacy()">Privacy<span>›</span></button>`+toggle('usage','Share anonymous usage')+`<div class="setting">Version<span class="val">${releaseLabel.replace(/^Align /,'').replace(' · Updated',' ·')}</span></div><button class="setting" onclick="checkUpdate(this.querySelector('span'))">Check for updates<span>›</span></button>`)}
+ ${group('About',`<button class="setting" onclick="openSite('about/')">About Align<span>›</span></button><button class="setting" onclick="helpGuide()">How Align works<span>›</span></button><button class="setting" onclick="privacy()">Privacy<span>›</span></button>`+toggle('usage','Share anonymous usage')+`<div class="setting">Version<span class="val">${releaseLabel.replace(/^Align /,'').replace(' · Updated',' ·')}</span></div>${appNative()?'':`<button class="setting" onclick="checkUpdate(this.querySelector('span'))">Check for updates<span>›</span></button>`}`)}
  ${devMode()?group('Testing',`<button class="setting" onclick="replayWelcome()">Show welcome screen again<span>›</span></button><button class="setting" onclick="resetScore()">Reset score<span>›</span></button><button class="setting" onclick="localStorage.setItem('align.dev','0');show()">Turn testing tools off<span>›</span></button>`):''}
  </details>`
 }
@@ -55,6 +55,7 @@ async function checkUpdate(b){
  }catch{b.textContent='Check online again'}
 }
 function download(name,type,text){
+ if(appNative()){const file=new File([text],name,{type});if(navigator.canShare?.({files:[file]})){navigator.share({files:[file]}).catch(()=>{});return}}
  const link=document.createElement('a')
  link.href=URL.createObjectURL(new Blob([text],{type}))
  link.download=name
@@ -160,7 +161,7 @@ function saveName(v){v=v.trim();if(v)preference('name',v);localStorage.setItem('
 // v70: an install card for anyone using Align in the browser (first in the top swipe). On iPhone the Home Screen app
 // keeps its own history, separate from Safari's, so it says to add it now. Not now hides it for 14 days.
 const samsung=()=>/SamsungBrowser/.test(navigator.userAgent)
-const standalone=()=>navigator.standalone||matchMedia('(display-mode: standalone)').matches
+const standalone=()=>navigator.standalone||matchMedia('(display-mode: standalone)').matches||!!window.Capacitor?.isNativePlatform?.()
 const installInvite=()=>!standalone()&&Date.now()-(+localStorage.getItem('align.installLater')||0)>14*864e5
 let installEvent=null
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvent=e;wlInstall()})
@@ -622,9 +623,10 @@ const appVersion=BUILD
 function routineKey(id){return custom.some(r=>r.id===id)?'custom':id===9000?'quick':id===PROG_ID?'prog:'+(readProg()?.g??'-'):id>=singleStart&&id<singleStart+moves.length?'ex:'+(id-singleStart):'r:'+id}
 function track(e,item='',n=0,secs=0){
  try{
-  if(!enabled('usage')||devMode()||!/(\.github\.io|(^|\.)aligntoday\.uk)$/.test(location.hostname)||!navigator.sendBeacon)return
+  const nat=!!window.Capacitor?.isNativePlatform?.()
+  if(!enabled('usage')||devMode()||!nat&&!/(\.github\.io|(^|\.)aligntoday\.uk)$/.test(location.hostname)||!navigator.sendBeacon)return
   const ios=/iPhone|iPad/.test(navigator.userAgent)||/Macintosh/.test(navigator.userAgent)&&'ontouchend' in document,android=/Android/.test(navigator.userAgent)
-  const pl=ios?(standalone()?'ios-app':'ios-web'):android?(standalone()?'android-app':'android-web'):'desktop'
+  const pl=nat?'ios-native':ios?(standalone()?'ios-app':'ios-web'):android?(standalone()?'android-app':'android-web'):'desktop'
   navigator.sendBeacon(PUSH_API+'/u',JSON.stringify({e,i:String(item).slice(0,40),n:Math.round(n)||0,s:Math.round(secs)||0,v:appVersion,pl}))
  }catch{}
 }
@@ -633,23 +635,26 @@ function privacy(){
  modal('Privacy',`<div class="privacy"><p><b>No account, no ads, nothing sold.</b> Align doesn’t track you across apps or websites.</p>
  <h3>On your phone</h3><p>Your history, routines, check-ins, name and settings are stored only on this device.</p>
  <h3>Cloud backup (if you turn it on)</h3><p>Your data is encrypted on your phone with your sync code before it’s sent. Our server only stores scrambled data it can’t read: without your code, nobody can, us included. You can delete it any time in Backup &amp; sync.</p>
- <h3>Reminders (if you turn them on)</h3><p>Our server keeps your phone’s notification address, reminder time, time zone and days, only to send the reminder. Turning reminders off deletes them.</p>
+ <h3>Reminders (if you turn them on)</h3><p>${appNative()?'In the app, reminders are scheduled on your phone: nothing about them is sent to our server.':`Our server keeps your phone’s notification address, reminder time, time zone and days, only to send the reminder. Turning reminders off deletes them.`}</p>
  <h3>Anonymous usage</h3><p>Align counts things like “a routine was started or finished” and “a page was opened”, with the app version and the type of device (iPhone, Android or computer). There’s no name, no ID and no IP address stored, and nothing links one count to another or to you. It only shows which parts of Align are used, so we know what to improve.</p>
  <label class="setting">Share anonymous usage<input type="checkbox" role="switch" class="switch" ${enabled('usage')?'checked':''} onchange="localStorage.setItem('align.usage',this.checked)"></label>
- <h3>Everything else</h3><p>Videos, pictures and fonts come from Align itself. There are no third-party trackers or analytics services.</p></div>`)
+ <h3>Everything else</h3><p>Videos, pictures and fonts come from Align itself. There are no third-party trackers or analytics services.${appNative()?' Align Plus purchases are handled by Apple: Align only learns whether Plus is active.':''}</p>
+ <button class="pill sm" onclick="openSite('privacy/')">Full privacy policy</button></div>`)
 }
 const reminder=()=>JSON.parse(localStorage.getItem('align.reminder')||'{"on":false,"time":"08:00","days":"all"}')
 function reminderPanel(){
- const r=reminder(),supported='serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window
+ const r=reminder(),supported=appNative()||'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window
  const ios=/iPhone|iPad/.test(navigator.userAgent),home=navigator.standalone||matchMedia('(display-mode: standalone)').matches
  const rows=`<label class="setting">Time<input type="time" id="alarm" value="${r.time}"></label>
  <div class="setting">Repeat<div class="mini" id="remDays">${[['all','Every day'],['week','Weekdays']].map(([k,l])=>`<button aria-pressed="${r.days===k}" onclick="this.parentNode.querySelectorAll('button').forEach(b=>b.ariaPressed=b===this)" data-k="${k}">${l}</button>`).join('')}</div></div>`
- const calendar=`<p class="gnote">Or <button class="link" onclick="calendarFile()">add a daily event to your calendar</button>.</p>`
- if(!supported||ios&&!home)return `<div class="group">${rows}</div><p class="gnote">${ios?'To get notifications, add Align to your Home Screen (Share → Add to Home Screen) and open it from there.':'This browser can’t show notifications.'}</p>`+calendar
+ let calendar=`<p class="gnote">Or <button class="link" onclick="calendarFile()">add a daily event to your calendar</button>.</p>`
+ if(appNative())calendar=''
+ if(!supported||ios&&!home&&!appNative())return `<div class="group">${rows}</div><p class="gnote">${ios?'To get notifications, add Align to your Home Screen (Share → Add to Home Screen) and open it from there.':'This browser can’t show notifications.'}</p>`+calendar
  return `<div class="group">${rows}${r.on?'<button class="setting" onclick="setReminder(true)">Save time<span>›</span></button><button class="setting" onclick="testReminder(this.querySelector(\'span\'))">Send a test<span>›</span></button><button class="setting danger" onclick="setReminder(false)">Turn off reminders</button>':'<button class="setting accent" onclick="setReminder(true)">Turn on reminders</button>'}</div>
  <p class="gnote" id="remState">${r.on?'On at '+r.time+(r.days==='week'?' on weekdays':' every day')+'. It can arrive a few minutes after the time.':'Get a notification at this time to stretch.'}</p>`+calendar
 }
 async function setReminder(on){
+ if(appNative())return nativeSetReminder(on)
  const state=document.querySelector('#remState'),say=t=>{if(state)state.textContent=t}
  const time=document.querySelector('#alarm').value||'08:00',days=document.querySelector('#remDays [aria-pressed=true]')?.dataset.k||'all'
  try{
@@ -671,7 +676,7 @@ async function setReminder(on){
 // v21: re-send the subscription (with its encryption keys) once per load while reminders are on, so older
 // subscriptions stored without keys get payload pushes, and a subscription iOS renewed is picked up.
 async function syncReminder(){
- const r=reminder();if(!r.on||!('serviceWorker' in navigator))return
+ const r=reminder();if(!r.on||appNative()||!('serviceWorker' in navigator))return
  try{
   const sub=await (await navigator.serviceWorker.ready).pushManager.getSubscription()
   if(sub)await fetch(PUSH_API+'/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({subscription:sub,time:r.time,tz:Intl.DateTimeFormat().resolvedOptions().timeZone,days:r.days==='week'?[1,2,3,4,5]:[0,1,2,3,4,5,6]})})
@@ -679,6 +684,7 @@ async function syncReminder(){
 }
 setTimeout(syncReminder,2000)
 async function testReminder(button){
+ if(appNative())return nativeTestReminder(button)
  button.textContent='Sending…'
  try{
   const sub=await (await navigator.serviceWorker.ready).pushManager.getSubscription()

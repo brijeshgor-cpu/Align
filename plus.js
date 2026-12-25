@@ -43,7 +43,7 @@ function paywall(why='settings'){
  <div class="pwbar"><button class="cta pwgo" onclick="plusBuy()">${plusCta()}</button>
  <p class="pwfine" id="pwfine">${plusFine()}</p></div>
  <p class="pwfree">Free stays free: every 2-minute break, today's cards on Home, your streak and points.</p>
- <div class="pwmore"><button class="pill sm" onclick="plusRestore()">Restore purchases</button><button class="pill sm" onclick="open('https://www.apple.com/legal/internet-services/itunes/dev/stdeula/','_blank')">Terms of use</button><button class="pill sm" onclick="open('privacy/','_blank')">Privacy</button></div></div>`)
+ <div class="pwmore"><button class="pill sm" onclick="plusRestore()">Restore purchases</button><button class="pill sm" onclick="open('https://www.apple.com/legal/internet-services/itunes/dev/stdeula/','_blank')">Terms of use</button><button class="pill sm" onclick="openSite('privacy/')">Privacy</button></div></div>`)
  d.classList.add('pwdlg');return d
 }
 const plusPlan=()=>PLUS_PLANS.find(p=>p.id===PLUS_PICK)
@@ -59,11 +59,13 @@ async function plusRestore(){
  if(plusNative()&&window.AlignStore){try{const r=await AlignStore.restore();if(r?.ok){plusGranted({src:'apple',plan:r.plan,until:r.until||null});return}}catch{}alert('No Align Plus purchase was found for this Apple ID.');return}
  alert(isPlus()?'Align Plus is already on.':'No Align Plus purchase was found.')
 }
-function plusGranted(s){localStorage.setItem('align.plus',JSON.stringify({tier:'plus',...s,at:Date.now()}));track('plus','on:'+s.plan);document.querySelector('dialog[open]')?.close();show(page);setTimeout(()=>alert('Align Plus is on. Enjoy every routine.'),50)}
+function plusGranted(s){const prev=plusState();localStorage.setItem('align.plus',JSON.stringify({...(prev.src===s.src?prev:{}),tier:'plus',...s,at:Date.now()}));track('tap','plus-on:'+s.plan);document.querySelector('dialog[open]')?.close();show(page);setTimeout(()=>alert('Align Plus is on. Enjoy every routine.'),50)}
 function plusReset(){localStorage.removeItem('align.plus');show(page)}
 // Activity → Settings row (only where the paywall is on)
 function plusSettingHTML(){
  if(!plusOn())return ''
- const s=plusState(),on=isPlus(),plan=PLUS_PLANS.find(p=>p.id===s.plan)
- return `<div class="plusrow"><span><b>Align Plus</b><small>${on?(plan?plan.name:'On')+(s.until?' · until '+new Date(s.until).toLocaleDateString('en-GB',{day:'numeric',month:'short'}):'')+(s.src==='test'?' · test':''):'Programmes, Build and every routine'}</small></span>${on?(plusTest()?'<button class="pill sm" onclick="plusReset()">Back to free (test)</button>':''):'<button class="pill sm on" onclick="paywall(\'settings\')">See Plus</button>'}</div>`
+ const s=plusState(),on=isPlus(),plan=PLUS_PLANS.find(p=>p.id===s.plan),dt=s.until?new Date(s.until).toLocaleDateString('en-GB',{day:'numeric',month:'short'}):''
+ const what=!on?'Programmes, Build and every routine':s.trial?'Free trial · ends '+dt+(plan?', then '+plan.name.toLowerCase():''):(plan?plan.name:'On')+(dt?(s.renews?' · renews ':' · until ')+dt:'')+(s.src==='test'?' · test':'')
+ const btn=!on?'<button class="pill sm on" onclick="paywall(\'settings\')">See Plus</button>':plusTest()&&s.src==='test'?'<button class="pill sm" onclick="plusReset()">Back to free (test)</button>':plusNative()&&s.until?'<button class="pill sm" onclick="window.open(\'https://apps.apple.com/account/subscriptions\',\'_blank\')">Manage</button>':''
+ return `<div class="plusrow"><span><b>Align Plus</b><small>${what}</small></span>${btn}</div>`
 }

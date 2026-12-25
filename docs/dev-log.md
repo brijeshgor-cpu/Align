@@ -1189,3 +1189,17 @@ Owner agreed all seven suggestions:
 
 ## Docs only, no release — App Store submission checklist (Claude, 23 December 2026)
 - New `docs/NEW_APP_CHECKLIST.md` (owner's request): the steps, review video and Apple's seven questions, learned from submitting Bench of Rivals. `AGENTS.md` points to it. No app files changed, so no version bump.
+
+## v1.39 (build 175) — iPhone app, step 2 part 1 (Claude, 25 December 2026)
+- New `native/`: Capacitor 9 iOS project (`uk.aligntoday.app`, Swift Package Manager, iOS 16+, iPhone and iPad), `build-www.mjs`
+  copies the web app in, 1024px icon redrawn from the logo, cream launch screen, `ITSAppUsesNonExemptEncryption` false, arm64.
+- New `codemagic.yaml` (workflow `align-ios`): npm ci, build www, cap sync, signing from the App Store Connect key, build with
+  Codemagic's build number, upload to TestFlight.
+- New `native.js` (does nothing on the website): RevenueCat purchases (`window.AlignStore`, entitlement `plus`, key `RC_IOS_KEY`
+  still empty), App Store prices on the paywall in the person's currency, on-device reminders (28 days ahead, varied wording,
+  refreshed on open), `openSite()` for About and Privacy, file export through the share sheet.
+- In the app: welcome asks only for the name, no service worker, no Check for updates, no calendar file, usage platform
+  `ios-native`. Settings → Align Plus shows "Free trial · ends …" or "renews …" and a Manage button.
+- Worker: accepts `capacitor://localhost` and platform `ios-native` (deployed, checked). Privacy page and in-app Privacy say
+  app reminders stay on the device. Duplicate Privacy button in Settings removed (the in-app Privacy panel links to the full page).
+- Setup guide: `docs/ios-app.md`.

@@ -1135,7 +1135,7 @@ show(location.hash==='#exercises'?5:views[new URLSearchParams(location.search).g
 if(welcomeDue())showWelcome() // first open only
 importLink()
 window.addEventListener('hashchange',()=>importLink())
-if('serviceWorker' in navigator && location.protocol!=='file:'){
+if('serviceWorker' in navigator && location.protocol!=='file:' && !appNative()){
  const workers=navigator.serviceWorker
  let controlled=!!workers.controller
  workers.addEventListener('controllerchange',()=>{

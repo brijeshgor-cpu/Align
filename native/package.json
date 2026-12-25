@@ -1,0 +1,20 @@
+{
+  "name": "align-native",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Align as an iPhone/iPad app (Capacitor). The web app in the parent folder is copied into www/ by build-www.mjs.",
+  "license": "UNLICENSED",
+  "scripts": {
+    "www": "node build-www.mjs",
+    "sync": "node build-www.mjs && npx cap sync ios"
+  },
+  "dependencies": {
+    "@capacitor/core": "^9.2.1",
+    "@capacitor/ios": "^9.2.1",
+    "@capacitor/local-notifications": "^9.0.1",
+    "@revenuecat/purchases-capacitor": "^15.5.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.1"
+  }
+}

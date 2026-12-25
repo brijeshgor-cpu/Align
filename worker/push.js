@@ -3,7 +3,7 @@
 // Pushes carry an encrypted payload (RFC 8291, aes128gcm) when the subscription's keys are stored: iOS can drop
 // empty pushes (v21). Without keys it falls back to an empty push and the service worker's default text.
 // Secret: VAPID_PRIVATE (the private key as JWK JSON). KV: SUBS (one entry per subscription).
-const ORIGINS = ['https://aligntoday.uk', 'https://www.aligntoday.uk', 'https://brijeshgor-cpu.github.io', 'http://localhost:8091']
+const ORIGINS = ['https://aligntoday.uk', 'https://www.aligntoday.uk', 'https://brijeshgor-cpu.github.io', 'http://localhost:8091', 'capacitor://localhost']
 const PUBLIC_KEY = 'BKMRFZXM0NFoelyUbyUWNAosWgSxJCzednl59nnylahmzWmncULA5IulJMW2_45LQyVryGagTBNIssNU20a8_IE'
 const SUBJECT = 'https://aligntoday.uk/'
 const PUSH_HOSTS = /(^|\.)(push\.apple\.com|fcm\.googleapis\.com|googleapis\.com|push\.services\.mozilla\.com|notify\.windows\.com)$/
@@ -93,7 +93,7 @@ async function sync(req, env, path, body) {
 // v84: anonymous usage counts (Workers Analytics Engine dataset align_usage). One data point per event: event, item
 // (a routine/page key), phone type, app version; doubles: a count (steps, minutes) and seconds. No IP, no ID is stored.
 const EVENTS = ['open', 'view', 'start', 'resume', 'done', 'quit', 'tap']
-const PLATFORMS = ['ios-app', 'ios-web', 'android-app', 'android-web', 'desktop']
+const PLATFORMS = ['ios-app', 'ios-web', 'android-app', 'android-web', 'desktop', 'ios-native']
 function usage(req, env, b) {
   if (!ORIGINS.includes(req.headers.get('Origin'))) return json(req, { error: 'forbidden' }, 403)
   const item = typeof b?.i === 'string' ? b.i : ''

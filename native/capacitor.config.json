@@ -1,0 +1,14 @@
+{
+  "appId": "uk.aligntoday.app",
+  "appName": "Align",
+  "webDir": "www",
+  "backgroundColor": "#F5EEE4",
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#F5EEE4",
+    "limitsNavigationsToAppBoundDomains": false
+  },
+  "plugins": {
+    "LocalNotifications": { "iconColor": "#C45A3E" }
+  }
+}
